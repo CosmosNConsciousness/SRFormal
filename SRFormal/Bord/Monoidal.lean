@@ -56,37 +56,57 @@ section castLemmas
 
 variable {m n p : ℕ}
 
-@[simp] lemma finCongr_castAdd_castAdd (h : m + n + p = m + (n + p)) (i : Fin m) :
-    finCongr h (Fin.castAdd p (Fin.castAdd n i)) = Fin.castAdd (n + p) i := by
+@[simp] lemma cast_castAdd_castAdd (h : m + n + p = m + (n + p)) (i : Fin m) :
+    Fin.cast h (Fin.castAdd p (Fin.castAdd n i)) = Fin.castAdd (n + p) i := by
   ext; simp
 
-@[simp] lemma finCongr_castAdd_natAdd (h : m + n + p = m + (n + p)) (i : Fin n) :
-    finCongr h (Fin.castAdd p (Fin.natAdd m i)) = Fin.natAdd m (Fin.castAdd p i) := by
+@[simp] lemma cast_castAdd_natAdd (h : m + n + p = m + (n + p)) (i : Fin n) :
+    Fin.cast h (Fin.castAdd p (Fin.natAdd m i)) = Fin.natAdd m (Fin.castAdd p i) := by
   ext; simp
 
-@[simp] lemma finCongr_natAdd' (h : m + n + p = m + (n + p)) (i : Fin p) :
-    finCongr h (Fin.natAdd (m + n) i) = Fin.natAdd m (Fin.natAdd n i) := by
+@[simp] lemma cast_natAdd_add (h : m + n + p = m + (n + p)) (i : Fin p) :
+    Fin.cast h (Fin.natAdd (m + n) i) = Fin.natAdd m (Fin.natAdd n i) := by
   ext; simp [Nat.add_assoc]
 
-@[simp] lemma finCongr_castAdd_castAdd' (h : m + (n + p) = m + n + p) (i : Fin m) :
-    finCongr h (Fin.castAdd (n + p) i) = Fin.castAdd p (Fin.castAdd n i) := by
+@[simp] lemma cast_castAdd_add (h : m + (n + p) = m + n + p) (i : Fin m) :
+    Fin.cast h (Fin.castAdd (n + p) i) = Fin.castAdd p (Fin.castAdd n i) := by
   ext; simp
 
-@[simp] lemma finCongr_natAdd_castAdd' (h : m + (n + p) = m + n + p) (i : Fin n) :
-    finCongr h (Fin.natAdd m (Fin.castAdd p i)) = Fin.castAdd p (Fin.natAdd m i) := by
+@[simp] lemma cast_natAdd_castAdd (h : m + (n + p) = m + n + p) (i : Fin n) :
+    Fin.cast h (Fin.natAdd m (Fin.castAdd p i)) = Fin.castAdd p (Fin.natAdd m i) := by
   ext; simp
 
-@[simp] lemma finCongr_natAdd_natAdd' (h : m + (n + p) = m + n + p) (i : Fin p) :
-    finCongr h (Fin.natAdd m (Fin.natAdd n i)) = Fin.natAdd (m + n) i := by
+@[simp] lemma cast_natAdd_natAdd (h : m + (n + p) = m + n + p) (i : Fin p) :
+    Fin.cast h (Fin.natAdd m (Fin.natAdd n i)) = Fin.natAdd (m + n) i := by
   ext; simp [Nat.add_assoc]
 
-@[simp] lemma finCongr_natAdd_zero (h : 0 + n = n) (i : Fin n) :
-    finCongr h (Fin.natAdd 0 i) = i := by
+@[simp] lemma cast_natAdd_zero (h : 0 + n = n) (i : Fin n) :
+    Fin.cast h (Fin.natAdd 0 i) = i := by
   ext; simp
 
-@[simp] lemma finCongr_symm_zero (h : n = 0 + n) (i : Fin n) :
-    finCongr h i = Fin.natAdd 0 i := by
+lemma cast_eq_natAdd_zero (h : n = 0 + n) (i : Fin n) :
+    Fin.cast h i = Fin.natAdd 0 i := by
   ext; simp
+
+@[simp] lemma blockSum_zero_left_cast {n n' : ℕ} (σ : Fin 0 ≃ Fin 0) (τ : Fin n ≃ Fin n')
+    (h : n = 0 + n) (i : Fin n) : blockSum σ τ (Fin.cast h i) = Fin.natAdd 0 (τ i) := by
+  rw [cast_eq_natAdd_zero, blockSum_natAdd]
+
+@[simp] lemma append_zero_left_cast {α : Type*} (u : Fin 0 → α) (v : Fin n → α)
+    (h : n = 0 + n) (i : Fin n) : Fin.append u v (Fin.cast h i) = v i := by
+  rw [cast_eq_natAdd_zero, Fin.append_right]
+
+@[simp] lemma append_zero_zero : Fin.append (0 : Fin m → ℕ) (0 : Fin n → ℕ) = 0 := by
+  funext i
+  induction i using Fin.addCases <;> simp
+
+@[simp] lemma blockSum_zero_right {m m' : ℕ} (σ : Fin m ≃ Fin m') (τ : Fin 0 ≃ Fin 0)
+    (i : Fin m) : blockSum σ τ i = σ i :=
+  blockSum_castAdd σ τ i
+
+@[simp] lemma append_zero_right {α : Type*} (u : Fin m → α) (v : Fin 0 → α) (i : Fin m) :
+    Fin.append u v i = u i :=
+  Fin.append_left u v i
 
 end castLemmas
 
@@ -169,6 +189,105 @@ lemma fun_ext_add {a b : ℕ} {β : Type*} {f g : Fin (a + b) → β}
   induction i using Fin.addCases with
   | left i => exact h₁ i
   | right i => exact h₂ i
+
+/-- Function extensionality on `Fin (a + b)`, split into the two blocks (composite form,
+so that it can be applied repeatedly to nested sums). -/
+lemma fun_ext_add' {a b : ℕ} {β : Sort*} {f g : Fin (a + b) → β}
+    (h₁ : f ∘ Fin.castAdd b = g ∘ Fin.castAdd b) (h₂ : f ∘ Fin.natAdd a = g ∘ Fin.natAdd a) :
+    f = g := by
+  funext i
+  induction i using Fin.addCases with
+  | left i => exact congrFun h₁ i
+  | right i => exact congrFun h₂ i
+
+/-- Equality of two morphisms of `Bord^dir_1`, checked point by point on every block. -/
+macro "bord_ext" : tactic => `(tactic| (
+  intros
+  apply hom_ext
+  · apply DFunLike.coe_injective
+    repeat' apply fun_ext_add'
+    all_goals (funext i; first | exact Fin.elim0 i | simp [Function.comp_def])
+  · repeat' apply fun_ext_add'
+    all_goals (funext i; first | exact Fin.elim0 i | simp [Function.comp_def])))
+
+/-- A *structural* morphism: it keeps every point at the same position and has all lengths `0`.
+(Associators, unitors and identities, and anything built from them, are structural.) -/
+def IsStruct {A B : BordDir} (φ : A ⟶ B) : Prop :=
+  (∀ i, (perm φ i).val = i.val) ∧ len φ = 0
+
+lemma eq_of_isStruct {A B : BordDir} {φ ψ : A ⟶ B} (hφ : IsStruct φ) (hψ : IsStruct ψ) :
+    φ = ψ := by
+  apply hom_ext
+  · ext i; rw [hφ.1, hψ.1]
+  · rw [hφ.2, hψ.2]
+
+lemma isStruct_id (A : BordDir) : IsStruct (𝟙 A) := ⟨fun _ => rfl, rfl⟩
+
+lemma isStruct_comp {A B C : BordDir} {φ : A ⟶ B} {ψ : B ⟶ C} (hφ : IsStruct φ)
+    (hψ : IsStruct ψ) : IsStruct (φ ≫ ψ) := by
+  refine ⟨fun i => ?_, ?_⟩
+  · simp [hφ.1, hψ.1]
+  · funext i; simp [hφ.2, hψ.2]
+
+lemma isStruct_castIso_hom {A B : BordDir} (h : A.n = B.n) : IsStruct (castIso h).hom :=
+  ⟨fun _ => rfl, rfl⟩
+
+lemma isStruct_castIso_inv {A B : BordDir} (h : A.n = B.n) : IsStruct (castIso h).inv :=
+  ⟨fun _ => rfl, rfl⟩
+
+lemma isStruct_tensorHom' {A B A' B' : BordDir} {φ : A ⟶ B} {ψ : A' ⟶ B'} (hφ : IsStruct φ)
+    (hψ : IsStruct ψ) : IsStruct (tensorHom' φ ψ) := by
+  refine ⟨fun i => ?_, ?_⟩
+  · induction i using Fin.addCases <;> simp [tensorHom', hφ.1, hψ.1, n_eq_of_hom φ]
+  · simp [tensorHom', hφ.2, hψ.2]
+
+/-- Proves `IsStruct` goals for morphisms built from structural pieces. -/
+macro "is_struct" : tactic => `(tactic| (
+  repeat (first
+    | exact isStruct_id _
+    | exact isStruct_castIso_hom _
+    | exact isStruct_castIso_inv _
+    | apply isStruct_comp
+    | apply isStruct_tensorHom')))
+
+instance : MonoidalCategory BordDir where
+  tensorHom_def φ ψ := by bord_ext
+  id_tensorHom_id A B := by bord_ext
+  tensorHom_comp_tensorHom φ₁ ψ₁ φ₂ ψ₂ := by bord_ext
+  whiskerLeft_id A B := by bord_ext
+  id_whiskerRight A B := by bord_ext
+  associator_naturality φ ψ χ := by bord_ext
+  leftUnitor_naturality φ := by bord_ext
+  rightUnitor_naturality φ := by bord_ext
+  pentagon A B C D := eq_of_isStruct (by is_struct) (by is_struct)
+  triangle A B := eq_of_isStruct (by is_struct) (by is_struct)
+
+/-- The symmetry of `Bord^dir_1`: the block swap, all lengths `0`. -/
+def braidingIso (A B : BordDir) : A ⊗ B ≅ B ⊗ A where
+  hom := mk' (blockSwap A.n B.n) 0
+  inv := mk' (blockSwap B.n A.n) 0
+  hom_inv_id := by bord_ext
+  inv_hom_id := by bord_ext
+
+@[simp] lemma perm_braidingIso_hom (A B : BordDir) :
+    perm (braidingIso A B).hom = blockSwap A.n B.n := rfl
+@[simp] lemma len_braidingIso_hom (A B : BordDir) : len (braidingIso A B).hom = 0 := rfl
+@[simp] lemma perm_braidingIso_inv (A B : BordDir) :
+    perm (braidingIso A B).inv = blockSwap B.n A.n := rfl
+@[simp] lemma len_braidingIso_inv (A B : BordDir) : len (braidingIso A B).inv = 0 := rfl
+
+instance : SymmetricCategory BordDir where
+  braiding := braidingIso
+  braiding_naturality_right A φ := by bord_ext
+  braiding_naturality_left φ A := by bord_ext
+  hexagon_forward A B C := by bord_ext
+  hexagon_reverse A B C := by bord_ext
+  symmetry A B := by bord_ext
+
+@[simp] lemma braiding_hom (A B : BordDir) :
+    (β_ A B).hom = mk' (blockSwap A.n B.n) 0 := rfl
+@[simp] lemma braiding_inv (A B : BordDir) :
+    (β_ A B).inv = mk' (blockSwap B.n A.n) 0 := rfl
 
 end BordDir
 
