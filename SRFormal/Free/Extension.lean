@@ -9,6 +9,8 @@ we construct `Z : Bord^dir_1 ⥤ C` with
   times as its length), then permute the factors.
 -/
 import SRFormal.Free.Block
+import SRFormal.Free.BraidedAux
+import Mathlib.Tactic.FinCases
 import SRFormal.Bord.Theorems
 
 universe v u
@@ -208,6 +210,51 @@ def coreMonoidal (e : X ⟶ X) : (Zfun X e).CoreMonoidal where
     show (ρ_ (T X A.n)).hom = (T X A.n ◁ 𝟙 (𝟙_ C)) ≫ (ρ_ (T X A.n)).hom ≫
       eqToHom (congrArg (T X) (Nat.add_zero A.n))
     rw [this, whiskerLeft_id, Category.id_comp, Category.comp_id]
+
+instance monoidal (e : X ⟶ X) : (Zfun X e).Monoidal := (coreMonoidal X e).toMonoidal
+
+lemma Zfun_μ (e : X ⟶ X) (A B : BordDir) :
+    Functor.LaxMonoidal.μ (Zfun X e) A B = (μ X A.n B.n).hom := rfl
+
+lemma Zfun_δ (e : X ⟶ X) (A B : BordDir) :
+    Functor.OplaxMonoidal.δ (Zfun X e) A B = (μ X A.n B.n).inv := rfl
+
+lemma Zfun_ε (e : X ⟶ X) : Functor.LaxMonoidal.ε (Zfun X e) = 𝟙 (𝟙_ C) := rfl
+
+lemma blockSwap_one_one : (blockSwap 1 1 : Perm (Fin 2)) = sw 1 0 := by
+  ext k : 1; fin_cases k <;> rfl
+
+/-- `Z` preserves the symmetry of `x ⊗ x`. -/
+lemma braidOK_x_x (e : X ⟶ X) : BraidOK (Zfun X e) x x := by
+  unfold BraidOK
+  rw [Zfun_δ, Zfun_μ]
+  show E e 0 ≫ Pc X (blockSwap 1 1) = (μ X 1 1).inv ≫ (β_ (T X 1) (T X 1)).hom ≫ (μ X 1 1).hom
+  rw [E_zero, Category.id_comp, Pc_perm, blockSwap_one_one, P_sw]
+  have hb : (β_ (𝟙_ C ⊗ X) (𝟙_ C ⊗ X)).hom =
+      ((λ_ X).hom ⊗ₘ (λ_ X).hom) ≫ (β_ X X).hom ≫ ((λ_ X).inv ⊗ₘ (λ_ X).inv) := by
+    rw [BraidedCategory.braiding_naturality_assoc, tensorHom_comp_tensorHom, Iso.hom_inv_id,
+      id_tensorHom_id, Category.comp_id]
+  show S X 1 (Fin.last 0) = (μ X 1 1).inv ≫ (β_ (𝟙_ C ⊗ X) (𝟙_ C ⊗ X)).hom ≫ (μ X 1 1).hom
+  rw [S_last, hb]
+  simp only [L, μ_succ_hom, μ_succ_inv, μ_zero, T]
+  monoidal
+
+lemma braidOK_all (e : X ⟶ X) (A B : BordDir) : BraidOK (Zfun X e) A B := by
+  have hx : ∀ m : ℕ, BraidOK (Zfun X e) ⟨m⟩ x := by
+    intro m
+    induction m with
+    | zero => exact braidOK_unit_left (Zfun X e) x
+    | succ k ih => exact braidOK_tensor_left (Zfun X e) ih (braidOK_x_x X e)
+  obtain ⟨n⟩ := B
+  induction n with
+  | zero => exact braidOK_unit_right (Zfun X e) A
+  | succ k ih =>
+    obtain ⟨m⟩ := A
+    exact braidOK_tensor_right (Zfun X e) ih (hx m)
+
+instance braided (e : X ⟶ X) : (Zfun X e).Braided :=
+  { (inferInstance : (Zfun X e).Monoidal) with
+    braided := fun A B => (braidOK_iff (Zfun X e) A B).mp (braidOK_all X e A B) }
 
 end FreeSym
 
