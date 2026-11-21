@@ -46,12 +46,33 @@ the Lean (`FinGraph`); C_N is `FinGraph.cycle N`.
 | g. Q_BV is Hamiltonian for S_BV = ⟨A‡, dc⟩ | P2 Prop "Q_BV is Hamiltonian" | done with partial gradients; no super-vector-space formalism (card 42) |
 | h. Linearity of the inclusion; Def_h = 0 | P2 Rem "Linearity of the inclusion" | done (card 43) |
 
-## Stage 5: the pass chain (P2 §6.7 = P1 Prop 2.5). Formalizable
+## Stage 5: the pass chain (P2 §2.3, §6.6–6.8 = P1 Prop 2.5). Done (cards 44–53)
 
-- SDR data and the Homological Perturbation Lemma in a complete filtered setting. Mathlib has no
-  HPL, so it is proved here from scratch for modules over a ring with a complete filtration.
-- The interaction filtration; the perturbation raises the filtration degree; the n-th pass
-  contributes at degree n; causal time is the valuation; convergence of the intra-node chain.
+Files are under `SRFormal/HPL/`, built on the SDR structure of card 32. Mathlib has no HPL; it
+is proved here.
+
+| Item | Paper | Status |
+|---|---|---|
+| a. The HPL with (id + δK)⁻¹; series forms (δK nilpotent; complete filtration) | P2 Thm "HPL", Rem "Smallness" | done (cards 44, 45) |
+| b. V⟦κ⟧ as sequences, F^m; the perturbation raises filtration degree | P2 Def "filtration", Lem "filtration-raise" | done (card 46) |
+| c. O_{n+1} − O_n ∈ F^{n+1} for a non-linear δ; the linear closed form; the leading coefficient from ℓ₂ alone | P2 Thm "pass-filtration" | done (cards 47, 48); the k ≥ 3 bracket terms are not constructed |
+| d. The action of (ℕ, +, 0); the automaton out of Bord^dir_1 in Type | P2 Cor "valuation", P3 Cor 5.6 | done (card 49) |
+| e. Convergence (i)–(v); linear case i^{(n)} → i_δ | P2 Prop "convergence" = P1 Prop 2.5 | done (card 50) |
+| f. "Pass n finishes edge n"; the forward K | P2 §6.7 | done with K(0) = 0; the forward K is strictly forward only with Ā fixed (card 51) |
+| g. ι_int, π_int, K_int, the pushforward; the iteration content of Thm SR-is-HPL | P2 Cors 6.x, Thm "SR-is-HPL" | done (card 52); geometric reading out of reach |
+| h. The tensor-power SDR (telescoping), K ↦ K∂K | P2 §6.6 | done unsymmetrized (card 53) |
+
+Not formalized from Stage 5, and left for later or out of reach:
+
+- **The symmetrization to Sym^m and the completed cofree coalgebra Ŝ(A[1])**, with L∞-structures
+  as square-zero coderivations, and the HPL applied on Ŝ(A[1]) (P2 §6.6). This needs the
+  symmetric coalgebra, Koszul-signed symmetrizers π_m, ι_m in characteristic 0, and coderivations.
+  None of these is in Mathlib.
+- **The perturbation δ = Σ_{k≥2} κ^{k−1} ℓ_k(x, …, x)/k!** built from multilinear brackets on V⟦κ⟧
+  (multiple Cauchy products). Only the κℓ₂ term is constructed (card 48). The brackets themselves are
+  Stage 7.
+- **The construction of the Koszul sign ε from a grading** (card 53 takes ε as data).
+- **The quantum pushforward** (δ + ħΔ_BV) and the tree formulas of Cattaneo–Mnev.
 
 ## Stage 6: Spectral Realization on classes (P1 §3.3, P3 Lem 3.2). Formalizable as abelian-group algebra
 
