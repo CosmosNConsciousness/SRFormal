@@ -34,4 +34,4 @@ theorem roundtrip (R : RegulatorData H Γ) (S) (p) (hflat : θ (S.S p) = 0) :
 2. **Out of reach** (docs/Roadmap.md): the homotopy-level statement (points of the pullback, the
    witnessing path, the descent along Disc), and P3 Cor "Constructive Sufficiency".
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

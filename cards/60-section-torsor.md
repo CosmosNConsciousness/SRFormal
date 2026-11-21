@@ -29,4 +29,4 @@ theorem additive_section_torsor (h h' : P →+ F) (hq hq') : ∃ g : P →+ q.ke
 2. **"The metric selects the harmonic projection"** is not formalized at this level (the harmonic
    projection is Stage 3, card 18).
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

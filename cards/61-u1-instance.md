@@ -40,4 +40,4 @@ theorem u1_S_zero (S) : Additive.toMul (S.S 0) = 1                              
 3. **Not formalized:** the X = S² case (J(S²) = 0, where Synthesis and Analysis are inverse), and
    J(X) = Hⁿ(X; ℝ)/Hⁿ(X; ℤ) in general.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

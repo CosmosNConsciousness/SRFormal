@@ -29,4 +29,4 @@ theorem residual_eq_zero_iff (S) (O) : residual σ O = 0 ↔ O - S.S (A O) ∈ H
    deviations that differ by an element of J.
 2. **The de Rham reading** (the exact part of F_A after harmonic projection) is not formalized.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

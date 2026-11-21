@@ -52,4 +52,4 @@ def Analysis : Be →+ Bc := H.A
 3. **Only the X-local data.** The non-naturality of Synthesis in X, and the non-existence of a
    section h as a morphism (the Disc ⊣ Γ argument of §3.3.2), are not formalized.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

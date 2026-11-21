@@ -31,4 +31,4 @@ theorem kerA_extension :
 2. **The extension needs no additivity.** The exact sequence 0 → J → ker A → ker q → 0 holds for
    every section.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

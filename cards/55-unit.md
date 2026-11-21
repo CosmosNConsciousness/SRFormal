@@ -41,4 +41,4 @@ theorem A_S (S) (p) : A (S.S p) = p                                             
 2. **"One coset of J"** is stated as: there is O₀ gauge-fixed over p, and O is gauge-fixed over p
    iff O − O₀ ∈ J.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

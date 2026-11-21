@@ -32,4 +32,4 @@ theorem delta_vanishes (hadd : ∀ x y, σ.h (x + y) = σ.h x + σ.h y) :
 1. **"Additive Synthesis maps exist" needs J divisible**, as in card 55. The other conclusions hold
    for every additive h.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

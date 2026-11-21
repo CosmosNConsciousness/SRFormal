@@ -42,4 +42,4 @@ theorem mutually_inverse_iff (S) : (∀ O ∈ GF σ, S.S (A O) = O) ↔ H.J = �
 3. **(3) is stated as S_h A = id on GF.** This is equivalent to "mutually inverse bijections",
    given A S_h = id (card 55) and im S_h ⊆ GF.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21
