@@ -45,4 +45,4 @@ theorem filtration_raise (hδ : RaisesBy δ 1) (hK : RaisesBy K 0) :
 3. **The weighting of brackets** (δ = Σ κ^{k−1} ℓ_k on L(HDA, 𝔤)) is not constructed here. The HDA
    brackets are Stage 7. Card 48 constructs the κℓ₂ term for a bilinear ℓ.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

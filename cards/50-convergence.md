@@ -54,4 +54,4 @@ theorem iLin_tendsto_iδ (hK hδ sq b) :                                        
 5. **Rem no-termination**: the symmetric-degree argument for the lifted linear data depends on the
    symmetric coalgebra, which is not formalized (card 53).
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

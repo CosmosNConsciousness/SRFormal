@@ -50,4 +50,4 @@ theorem pow_succ_K_tmul (X m x y) :
    K⊗² = 0, so the replacement is not needed there. It is proved in general (`SDR.ofNoKK`), as the
    paper's "if necessary" allows.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

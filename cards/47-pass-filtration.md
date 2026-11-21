@@ -44,4 +44,4 @@ theorem iLin_eq_O (a n) : iLin S δ n a = O S δ a n
    general and changes nothing.
 3. **The second sentence** ("the κ^{n+1}-coefficient … is built from ℓ₂ alone") is card 48.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

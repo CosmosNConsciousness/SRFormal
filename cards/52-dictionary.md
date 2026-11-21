@@ -48,4 +48,4 @@ with the series forms i_δ = Σ(−Kδ)^k i and p_δ = p Σ(−δK)^k from card 
 3. **Linear δ.** The theorem is stated for a linear perturbation, as for the lifted data of
    §6.6. The non-linear chain is cards 47–50.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

@@ -50,4 +50,4 @@ theorem dBδ_eq (b) : dBδ b = dB b + p (X (δ (i b)))                      -- �
 3. **No degrees.** As in card 32, the lemma is stated on total modules. The degree of δ is not
    used.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

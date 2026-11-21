@@ -41,4 +41,4 @@ theorem O_eq_automaton (n z) (hz : (λ_ _).hom z = O 0) : (λ_ _).hom (Z.map (f�
    non-zero" (the definition of the κ-adic order). The vanishing of δ at the U(1) level is P2
    Cor "abelian-delta" (Stage 7); here δ = 0 is a hypothesis.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

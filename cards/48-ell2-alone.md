@@ -42,4 +42,4 @@ theorem cauchyKappa_raises (ℓ) : BilinRaises (cauchyKappa ℓ)
    used. The κℓ₂ term is constructed concretely (`cauchyKappa`), without the factor 1/2, which can
    be absorbed into ℓ.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

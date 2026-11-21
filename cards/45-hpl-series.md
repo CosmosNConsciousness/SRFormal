@@ -45,4 +45,4 @@ theorem filtered_Kδ (x) : Kδ x = K (geomInv (δ * K) x)
 2. **The filtered setting is concrete.** V⟦κ⟧ is ℕ → V (card 46). A general complete filtered
    module is not used.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

@@ -60,4 +60,4 @@ theorem fwdK_forward_of_mean (A A' j) (h : ∀ i < j, A i = A' i) (hm : meanE A 
 5. **Not addressed:** the antifield component K† of the doubled forward propagator. Being a
    transpose, it looks backward. The paper's claim is about the gauge (field) sector only.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21
