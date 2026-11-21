@@ -6,8 +6,8 @@ contains no new mathematics: every row is taken from a signed statement card in
 "difference" column is a one-line summary of the card's "Differences from the paper" section.
 
 Paper numbering follows the series as the cards cite it. Only P3 is in this repository
-(`CausalTopologicalQuantumFieldTheory.tex`). Statements attributed to P1 and P4 follow the
-wording given in the stage briefs.
+(`CausalTopologicalQuantumFieldTheory.tex`). P1 and P4 locations refer to the versions of
+21 November 2026.
 
 All Lean names are in the namespace `SRFormal`. Every listed result builds with no `sorry`
 and depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`
@@ -39,6 +39,7 @@ and depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`
 | P1 §2.1 (each step lands in the classifier active at that step) | The input chooses, at each step, a map from 𝔻 into the classifier in force at that step. | `active`, `active_eq`, `CompatibleSteps`, `CompatibleSteps.toStepSpec`, `StepSpec.toCompatibleSteps` — `Generative/Classifier.lean` | [12](../cards/12-classifier.md) | Compatibility is data (a chosen map), not an equality of objects. |
 | P1 §2.1 (runs and indices) | A run from step k to step l has as index the word of classifiers entering at steps k+1, …, l, and a run followed by a run has the concatenated index. | `word`, `word_trans`, `runIndex`, `runIndex_comp`, `indexFunctor` — `Generative/Runs.lean` | [11](../cards/11-runs-indices.md) | The index functor lands in the reversed free monoid (Mathlib's composition order); state 0 is the base, and `entry 0` is never read. |
 | P1 eq. (laxator); P1 Def 2.4 | The classifier of a word is the product of its letters, and the comparison μ from the product of two classifiers to the classifier of the concatenation is an equivalence. | `clsList`, `clsMu`, `cls`, `cls.monoidal`, `cls_μ`, `cls_μ_isIso` — `Generative/Classifier.lean` | [12](../cards/12-classifier.md) | "Equivalence" becomes "isomorphism" (a 1-category); cartesianness is not used in the proofs. |
+| P1 Rem 2.1.1; P1 §2.4.3 | An obstruction at step k forces a classifier to enter at step k+1, and classifiers may also enter silently. | `Valid` — `Generative/Classifier.lean` | [12](../cards/12-classifier.md) | A definition only: the obstruction is an arbitrary predicate and is not computed. |
 | P1 §2.4.3 (tower map) | The projection onto the classifier reached is the tower map. | `towerStep`, `tower`, `towerMap`, `towerMap_succ`, `towerMap_refl`, `towerMap_comp`, `towerMap_eq_proj` — `Tower/TowerMaps.lean` | [13](../cards/13-tower-maps.md) | Defined step by step and identified with the projection ∏word(0,l) → ∏word(0,k) through an equality of words. |
 | P1 §2.2 (the tower of slices) | The slices 𝓔_dSt ← 𝓔_{ω₁} ← ⋯ along the tower, with composition along each tower map left adjoint to pullback, and composition isomorphisms. | `slice`, `sliceProj`, `slicePullback`, `sliceAdj`, `sliceProjRefl`, `slicePullbackRefl`, `sliceProjComp`, `slicePullbackComp`, `sliceProjComp_assoc`, `sliceProjComp_id_left`, `sliceProjComp_id_right` — `Tower/Slices.lean` | [14](../cards/14-tower-of-slices.md) | Slices of V, not of a topos; coherence is proved for composition but not for pullback. |
 | P1 §2.4.3 (iterated slice) | 𝓔_{ω_{n+1}} ≃ 𝓔_{ω_n}/A′, where A′ is the new classifier over the old one. | `nextLevel`, `sliceSuccEquiv` — `Tower/Slices.lean` | [14](../cards/14-tower-of-slices.md) | Mathlib's iterated-slice equivalence, applied to the slices of V. |
@@ -49,13 +50,7 @@ and depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`
 |---|---|---|---|---|
 | P4 Thm 8.1, first part | At each promotion, the classifier of the new level is the product of its factors (the laxator μ is an equivalence). | `cls_μ_isIso`, `activeSuccIso` — `Generative/Classifier.lean` | [12](../cards/12-classifier.md) | On classifier words only, without Π and Γ. |
 | P4 Thm 8.1, second part (lax, coherent) | Evaluation ω ↦ (the slice over cls ω) is lax monoidal for concatenation via the external product, associatively and unitally up to coherent isomorphism. | `Lev`, `levMap`, `levUnit`, `extProd`, `extProdAssoc`, `extProdLeftUnit`, `extProdRightUnit`, `Tot`, `Tot.monoidal`, `Tot.tensorObj_X`, `Tot.associator_hom_top`, `Tot.associator_hom_base`, `Tot.pentagon`, `Tot.triangle` — `Tower/LaxEvaluation.lean` | [15](../cards/15-lax-evaluation.md) | Explicit data plus isomorphisms (Mathlib's Cat is strict); the pentagon and triangle are stated in the total category. |
-| P4 Thm 8.1, second part (not strong) | The external product is not essentially surjective, so the evaluation is lax but not strong. | `boolLetter`, `w1`, `diagObj`, `extProd_not_essSurj` — `Tower/LaxEvaluation.lean` | [15](../cards/15-lax-evaluation.md) | One example in V = Type (the diagonal Bool → Bool × Bool), not a claim about every pair of words. |
-
-## Statements with no paper location (from the briefs only)
-
-| Source | Statement (plain) | Lean name(s) and file | Card | Note |
-|---|---|---|---|---|
-| Stage 1b brief, validity interface | An obstruction at step k forces a classifier to enter at step k+1; entries may also be silent. | `Valid` — `Generative/Classifier.lean` | [12](../cards/12-classifier.md) | A definition only; card 12 gives no paper location for it, and the obstruction itself is not computed. |
+| P4 Thm 8.1, proof | The external product is not essentially surjective, so the evaluation is lax but not strong. | `boolLetter`, `w1`, `diagObj`, `extProd_not_essSurj` — `Tower/LaxEvaluation.lean` | [15](../cards/15-lax-evaluation.md) | One example in V = Type (the diagonal Bool → Bool × Bool), not a claim about every pair of words. |
 
 ## What is not formalized
 
