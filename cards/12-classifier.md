@@ -4,7 +4,8 @@
 (`Valid` uses none).
 
 **Paper reference:** P1 eq. (laxator) and Def 2.4 (μ is an equivalence); P4 Thm 8.1, first part
-(on classifier words, without Π and Γ). Stage 1b brief, B4 and the validity interface.
+(on classifier words, without Π and Γ); P1 Rem 2.1.1 and P1 §2.4.3 (the validity interface:
+every obstruction forces a promotion). Stage 1b brief, B4 and the validity interface.
 
 **Lean file:** `SRFormal/Generative/Classifier.lean`
 
