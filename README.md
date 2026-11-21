@@ -21,3 +21,13 @@ Formalizing the Spectral Realization Framework in Lean 4 with Mathlib.
 | `SRFormal/Bord/Syntax.lean` | The syntax category 𝒟 and the monoidal equivalence 𝒟 ≃ End(x) (P3 Prop 5.3(i)) |
 | `SRFormal/Bord/ClosedCurves.lean` | No closed causal curves (P3 Cor 5.5(ii)) |
 | `SRFormal/Bord/Dagger.lean` | The dagger exists, and every dagger fixes f (P3 Cor 5.5(iv), re-posed) |
+
+## Stage 1b, part B: the generative functor and its input
+
+| File | Content |
+|---|---|
+| `SRFormal/Free/TensorPow.lean` | Tensor powers `X^{⊗n}` and their comparison maps in any monoidal category (moved out of the symmetric-only files) |
+| `SRFormal/Generative/Lambda.lean` | B1: Λ : 𝒟 ⥤ V, strong monoidal, unique given Λ(1) ≅ D |
+| `SRFormal/Generative/Step.lean` | B2: step specifications and their Yoneda reading |
+| `SRFormal/Generative/Runs.lean` | B3: runs, indices (composition ↦ concatenation), lengths (composition ↦ ⊗ in 𝒟) |
+| `SRFormal/Generative/Classifier.lean` | B4: classifier of a word, laxator is an iso, active classifier, compatibility, validity |

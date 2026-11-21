@@ -86,19 +86,6 @@ lemma blockSum_refl_cyc {m n : ℕ} (j : Fin (n + 1)) :
 
 variable (X : C)
 
-/-- The comparison isomorphism `μ m n : T X m ⊗ T X n ≅ T X (m + n)`. -/
-def μ (m : ℕ) : (n : ℕ) → (T X m ⊗ T X n ≅ T X (m + n))
-  | 0 => ρ_ (T X m)
-  | n + 1 => (α_ (T X m) (T X n) X).symm ≪≫ whiskerRightIso (μ m n) X
-
-lemma μ_zero (m : ℕ) : μ X m 0 = ρ_ (T X m) := rfl
-
-lemma μ_succ_hom (m n : ℕ) :
-    (μ X m (n + 1)).hom = (α_ (T X m) (T X n) X).inv ≫ ((μ X m n).hom ▷ X) := rfl
-
-lemma μ_succ_inv (m n : ℕ) :
-    (μ X m (n + 1)).inv = ((μ X m n).inv ▷ X) ≫ (α_ (T X m) (T X n) X).hom := rfl
-
 /-! ### Compatibility of `Hf` with `μ` -/
 
 variable {X} {Y : C}
