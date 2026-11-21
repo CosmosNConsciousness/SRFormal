@@ -74,15 +74,36 @@ Not formalized from Stage 5, and left for later or out of reach:
 - **The construction of the Koszul sign ε from a grading** (card 53 takes ε as data).
 - **The quantum pushforward** (δ + ħΔ_BV) and the tree formulas of Cattaneo–Mnev.
 
-## Stage 6: Spectral Realization on classes (P1 §3.3, P3 Lem 3.2). Formalizable as abelian-group algebra
+## Stage 6: Spectral Realization on classes (P1 §3.3, P3 Lem roundtrip). Done (cards 54–62)
 
-The setting is abelian groups and the exact sequences that the fracture squares give.
+Files are under `SRFormal/Classes/`. The setting is abstract abelian groups at a test object, with
+the exactness of the fracture squares and eq. (fibq) as hypotheses (`Hexagon`).
 
-- P1 Thm unit (Analysis retracts Synthesis), Thm counit (the residual), Thm coreflection (split
-  idempotent, the gauge-fixed sector), and the additivity defect.
-- P3 Lem 3.2 (the Synthesis–Analysis roundtrip) and Cor "Constructive Sufficiency".
+| Item | Paper | Status |
+|---|---|---|
+| a. J, gauge-fixed over p, Synthesis maps, Analysis | P1 Def "The Realization maps" | done (card 54) |
+| b. Thm unit (i), (ii) | P1 Thm "Analysis retracts Synthesis" | done (card 55); additive Synthesis maps need J divisible |
+| c. Thm counit | P1 Thm "The residual" | done (card 56) |
+| d. Thm coreflection (1)–(3) | P1 Thm "Split idempotent" | done (card 57) |
+| e. Be = ker A ⊕ S_h(Bc); 0 → J → ker A → ker q → 0 | P1 §3.3.1 | done (card 58); needs an additive S_h |
+| f. Def_h, Lem Landing, Thm delta-vanishes | P1 §3.3.6 | done (card 59) |
+| g. Sections of q as a torsor | P1 Rem "contractible-scope" | done (card 60) |
+| h. The U(1) instance at C_N | P1 Rem "contractible-scope" | done, modelled (card 61) |
+| i. The roundtrip on classes | P3 Lem "roundtrip" | done, with A = reg ∘ flat output as a hypothesis (card 62) |
 
-The ∞-categorical statements are not formalized, only their algebra on classes.
+Out of reach from Stage 6:
+
+- **The homotopy-level roundtrip** (P3 Lem "roundtrip"): points of the pullback, the witnessing path
+  for θ(O) ≃ 0, and the descent of u ∘ ε_♭ along the full faithfulness of Disc. It needs the
+  hexagon as an ∞-categorical diagram.
+- **P3 Cor "Constructive Sufficiency"** (DCCT suffices). It rests on P3 Thm "Bidirectional
+  Stability", which is out of reach (P3 §3–§4).
+- **The categorical inputs to the class-level setting:** Being and Becoming as subcategories of
+  Stab(𝓔_ω), the exactness of the class sequences from the fracture squares, the non-existence of
+  a section h as a morphism (via Γ♭_dR Ê ≃ 0), and J(X) as a quotient of a real vector space (the
+  source of divisibility in card 55).
+- **The cohomology computations** π₀Becoming(C_N) = H²(S¹; ℤ) = 0, J(X) = Hⁿ(X; ℝ)/Hⁿ(X; ℤ), and the
+  X = S² case.
 
 ## Stage 7: the combinatorics of P2 §3–§4. Formalizable
 

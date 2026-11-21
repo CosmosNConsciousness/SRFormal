@@ -31,3 +31,6 @@ import SRFormal.HPL.Automaton
 import SRFormal.HPL.Causality
 import SRFormal.HPL.Dictionary
 import SRFormal.HPL.Tensor
+import SRFormal.Classes.Basic
+import SRFormal.Classes.U1
+import SRFormal.Classes.Roundtrip

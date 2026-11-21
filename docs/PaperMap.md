@@ -104,6 +104,20 @@ and depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`
 | P2 Cors "Synthesis Lift = ι_int", "Analysis Projection = π_int"; Thm "SR is the Geometric HPL" | i_δ = ι_int, p_δ = π_int, (p_int 𝓕)(a) = 𝓕(i_δ a); the passes iterate T_a and converge to ι_int. | `iotaInt`, `piInt`, `Kint`, `pushforward`, `interactingSDR`, `SR_is_HPL` — `HPL/Dictionary.lean` | [52](../cards/52-dictionary.md) | Corollaries as definitions; geometric reading not formalized. |
 | P2 §6.6 (sec:sdr-lift) | The SDR lifts to A^{⊗m} by the telescoping identity; K ↦ K∂K secures K² = 0. | `SDR.ofNoKK`, `SDR.Sign`, `SDR.tensor`, `SDR.tensorSign`, `SignedSDR`, `SignedSDR.pow`, `SignedSDR.pow_succ_K_tmul` — `HPL/Tensor.lean` | [53](../cards/53-tensor-lift.md) | Unsymmetrized, with Koszul signs; Sym^m and coderivations not formalized. |
 
+## P1 §3.3 and P3 Lem roundtrip — Spectral Realization on classes (Stage 6)
+
+| Paper and location | Statement (plain) | Lean name(s) and file | Card | Difference from the paper |
+|---|---|---|---|---|
+| P1 Def "The Realization maps" | J = im j; O gauge-fixed over p; Synthesis maps; Analysis = A. | `Hexagon`, `Hexagon.Section`, `Hexagon.J`, `GaugeFixedOver`, `SynthesisMap`, `Analysis` — `Classes/Basic.lean` | [54](../cards/54-realization-maps.md) | Abstract groups; exactness as hypotheses. |
+| P1 Thm "Analysis retracts Synthesis" | J = ker θ ∩ ker A; gauge-fixed classes over p form a coset of J; Synthesis maps exist and differ by maps into J; A ∘ S_h = id. | `mem_J_iff`, `J_eq`, `gaugeFixed_coset`, `synthesis_exists`, `synthesis_diff`, `synthesisDiffHom`, `gfSubgroup`, `additive_synthesis_exists`, `A_S` | [55](../cards/55-unit.md) | Additive Synthesis maps need J divisible. |
+| P1 Thm "The residual" | ε_O = θ(O − S_h A O) ∈ ker q = im d; it determines the deviation up to J; it vanishes iff the deviation is in J. | `residual`, `residual_eq`, `residual_mem`, `residual_determines`, `residual_eq_zero_iff` | [56](../cards/56-residual.md) | None of substance. |
+| P1 Thm "Split idempotent and the gauge-fixed sector" | S_h A idempotent; GF = im S_h + J (direct); A : GF/J ≅ Bc; inverse bijections iff J = 0. | `SA_idem`, `SA_range`, `GF`, `GF_eq`, `J_subset_GF`, `residualHom`, `GF_direct`, `GF_fibres`, `gfQuotientEquiv`, `mutually_inverse_iff` | [57](../cards/57-coreflection.md) | Directness holds for every h; the group isomorphism needs h additive. |
+| P1 §3.3.1 "The total space and split idempotent" | Be = ker A ⊕ S_h(Bc); 0 → J → ker A → ker q → 0. | `total_split`, `kerA_extension` | [58](../cards/58-total-space.md) | The splitting needs an additive S_h. |
+| P1 Def "additivity defect", Lem "Landing", Thm "Additivity in the stable sector" | Def_h ∈ ker q; for additive h, ε is a homomorphism and GF = ker ε. | `addDefect`, `addDefect_mem`, `delta_vanishes` | [59](../cards/59-additivity-defect.md) | Additive Synthesis maps need J divisible. |
+| P1 Rem "The choice of section" (torsor) | Sections of q form a torsor over maps P → ker q vanishing at 0; additive ones over Hom(P, ker q). | `Section.add`, `section_torsor`, `section_torsor_free`, `additive_section_torsor` | [60](../cards/60-section-torsor.md) | Torsor given by its properties. |
+| P1 Rem "The choice of section" (U(1) at C_N) | Bc = 0, h = 0, ε ≡ 0, GF = Be = J ≅ (ℋ¹ ⊗ 𝔲(1))/ℤ ≅ U(1). | `u1Hexagon`, `u1Section`, `u1_Bc_trivial`, `u1_residual_zero`, `u1_GF_univ`, `u1_J_top`, `u1_ker_j`, `u1_J_equiv`, `u1_S_zero` — `Classes/U1.lean` | [61](../cards/61-u1-instance.md) | The groups are modelled, not derived. |
+| P3 Lem "Synthesis–Analysis Roundtrip"; P1 Rem "Why A is the shape unit" | For flat O = S(p), reg^intra(σ♭) = p. | `RegulatorData`, `S_flat_iff`, `roundtrip` — `Classes/Roundtrip.lean` | [62](../cards/62-roundtrip.md) | On classes; A = reg ∘ flat output is a hypothesis. |
+
 ## P3 Thm 4.9 at U(1) (Stage 3)
 
 | Paper and location | Statement (plain) | Lean name(s) and file | Card | Difference from the paper |
@@ -153,8 +167,7 @@ Further items that the cards mark as not formalized or out of scope:
 - A lax monoidal functor into Cat in Mathlib's strict sense (card 15). It does not exist here.
   The coherence is given in the total category instead.
 - Parallel instances above cosmology (out of scope in the Stage 1b brief).
-- The remaining stages (Spectral
-  Realization on classes, the combinatorics of P2 §3–§4) and the items out of reach are listed in
+- The remaining stage (the combinatorics of P2 §3–§4) and the items out of reach are listed in
   [`Roadmap.md`](Roadmap.md). Also not started: the Higgs doublet (P5 Prop 6.1) and the Agda
   track (P1 Prop 2.2, P3 Lemma 3.2, Thm 3.5, P5 Lemma 2.2, Thm 5.1, Prop 4.1, Thm 6.7).
 - In the U(1) cards (16–31): strong resolvent convergence of a⁻²Δ₀ (card 20), the general
@@ -167,3 +180,6 @@ Further items that the cards mark as not formalized or out of scope:
 - In the HPL cards (44–53): the symmetric coalgebra and coderivations, the k ≥ 3 bracket terms of δ,
   the Koszul sign from a grading, the quantum pushforward, and the tree formulas (cards 48, 50,
   52, 53).
+- In the class-level cards (54–62): the ∞-categorical inputs (exactness from the fracture squares,
+  the homotopy-level roundtrip, Cor "Constructive Sufficiency") and the cohomology of C_N and S²
+  (cards 54, 61, 62).
