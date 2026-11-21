@@ -49,4 +49,4 @@ theorem gaugeQuotientEquiv_thetaHom (n) : gaugeQuotientEquiv N ⟦θ⁽ⁿ⁾⟧
    |C_N| → U(1), and that π₀ Map(S¹, U(1)) ≅ ℤ. Also not formalized: the identification of
    𝒢/𝒢_small with [C_N, U(1)] ≅ H¹(C_N; ℤ) cited from P4.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

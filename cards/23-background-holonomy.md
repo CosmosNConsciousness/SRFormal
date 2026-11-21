@@ -41,4 +41,4 @@ theorem backgroundField_last_sub_zero (n) :
    `j.castSucc` to `j.succ`. No identification of the endpoints is made, which is the point of
    the lift.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

@@ -49,4 +49,4 @@ The winding of every lift is an integer by its type (`winding θ : ℤ`), and it
 4. **No new axiom for the examples.** The `example` is proved by `windingTurns_thetaM`, not by
    `native_decide` (which would add an axiom). The `#eval`s run the compiled function.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

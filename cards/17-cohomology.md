@@ -47,4 +47,4 @@ theorem mem_range_incidence_iff (ψ) : (∃ φ, d *ᵥ φ = ψ) ↔ ∑ j, ψ j 
    statements over any field. The paper works over ℝ.
 3. **An extra fact.** im d is exactly the 1-cochains with zero sum. It is used for card 18.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

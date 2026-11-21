@@ -50,4 +50,4 @@ theorem hodge_decomposition (ψ : Fin N → ℝ) :                              
 3. **Real scalars and the standard inner product.** Connections are 𝔲(1)-valued; here they are
    recorded by their real coefficient (card 21), with ⟨a, b⟩ = Σ_j a_j b_j.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

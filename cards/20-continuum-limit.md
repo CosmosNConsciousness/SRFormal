@@ -25,4 +25,4 @@ theorem tendsto_eigenvalue_rescaled (k : ℤ) :
    −d²/dθ² on S¹ in the strong resolvent sense, is not formalized.
 2. **k is any integer.** Negative k is allowed, matching the symmetric indexing of P1 §4.8.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

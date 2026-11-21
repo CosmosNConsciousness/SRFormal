@@ -36,4 +36,4 @@ noncomputable def flatModuliEquiv : (Multiplicative ℤ →* Circle) ≃ Circle
 2. **The flat moduli.** The Lean gives Hom(ℤ, U(1)) ≅ U(1) (Mathlib's `zpowersHom`). It does
    not formalize π₁(C_N) ≅ ℤ for the graph C_N. The classical π₁(S¹) ≅ ℤ is card 31.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

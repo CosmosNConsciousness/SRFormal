@@ -43,4 +43,4 @@ theorem hol_eq_one_iff_windingConn (t) : hol (const N t) = 1 ↔ ∃ n, const N 
 3. **"Identical term for term" is stated as two formulas.** Hol(t) = e^{2πiτ} with τ = Nt/2π,
    and τ = n at A⁽ⁿ⁾. The covering sequence of P1 §4.1 itself is card 31.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

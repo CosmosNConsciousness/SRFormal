@@ -41,4 +41,4 @@ noncomputable def fundamentalGroupEquiv (x) : FundamentalGroup U1Circle x ≃* M
 3. **The space ΩS¹ is replaced by π₁.** The paper's ΩS¹ ≃ ℤ is an equivalence of spaces (ΩS¹
    is homotopy-discrete). The Lean states it on π₁ = π₀(ΩS¹).
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

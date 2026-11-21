@@ -28,4 +28,4 @@ theorem backgroundField_action (n : ℤ) :
 1. **The limit sentence.** "n² = lim a⁻²λ_n" is card 20, not repeated here.
 2. **Real coefficients** (card 21).
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

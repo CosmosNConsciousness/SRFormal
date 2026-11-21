@@ -41,4 +41,4 @@ theorem thetaM_act_const (m) (t) : gaugeAct (thetaM N m) (const N t) = const N (
    increments on the edges 0, …, N−1. The periodicity of θ then extends this to every integer,
    which gives θ_j = θ_0 + jδ for all j ∈ ℤ.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

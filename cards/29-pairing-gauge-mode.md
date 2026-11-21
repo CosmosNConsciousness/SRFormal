@@ -32,4 +32,4 @@ theorem gM_injective_of_abs_lt (hm : 2 * |m| < N) (hm' : 2 * |m'| < N)
 3. **"Faithful on |m| < N/2"** is stated as 2|m| < N. The phrase "the range in which
    a⁻²λ_m → m²" is not a separate statement (card 20 is the limit).
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

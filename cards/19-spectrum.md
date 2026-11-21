@@ -58,4 +58,4 @@ theorem lap0_eigenvalue_real_bounds (μ) (h : μ is an eigenvalue of lap0 N ℂ)
    separately in card 21 (`lap0_nonneg`).
 5. **Pairing convention.** `herm` is conjugate-linear in the first argument.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

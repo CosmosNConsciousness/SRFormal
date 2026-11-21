@@ -54,4 +54,4 @@ theorem lap1_eq_lap0 : lap1 N R = lap0 N R
 4. **An extra fact.** On C_N, Δ₁ and Δ₀ have the same matrix (`lap1_eq_lap0`). The paper does
    not state this, and nothing later depends on it.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

@@ -42,4 +42,4 @@ theorem harmonicProj_gaugeAct_small (θ) (hθ : winding θ = 0) (a) :
    background A⁽ʷ⁽θ⁾⁾. The paper says this in words (Rem 6.15). It is what makes holonomy
    invariance and Prop 6.11 fit together.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

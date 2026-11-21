@@ -47,4 +47,4 @@ theorem action_windingConn_add_exact (n φ) :
 3. **More general cross term.** The vanishing of the cross term is proved for every harmonic h,
    and then specialized to A⁽ⁿ⁾.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21
