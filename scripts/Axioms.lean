@@ -13,3 +13,6 @@ open SRFormal BordDir
 #print axioms isEmpty_hasRightDual_x
 #print axioms map_f_pow
 #print axioms SRFormal.BordDir.instSymmetricCategory
+#print axioms SRFormal.extension_exists
+#print axioms SRFormal.extension_unique
+#print axioms SRFormal.extensions_iso

@@ -1,3 +1,3 @@
 import SRFormal.Bord.Monoidal
 import SRFormal.Bord.Theorems
-import SRFormal.Free.Extension
+import SRFormal.Free.Theorem4
