@@ -29,9 +29,17 @@ monoidal category V and an object D in place of the base topos and the formal di
 - **The lax evaluation.** The external product of slices is lax monoidal for concatenation, with
   pentagon and triangle laws. It is not essentially surjective.
 
+It also formalizes the **U(1) level on the pass graph C_N** (P1 §4, P2 §6.2–6.3): the incidence
+matrix and Laplacians, cohomology and the Hodge decomposition, the spectrum of Δ₀ and its
+continuum limit, the DEC action, lifted gauge transformations and their winding, holonomy, the
+large gauge exact sequence, and a computable winding number.
+
 All proofs build with **no `sorry`** and depend only on the standard axioms **`propext`,
 `Classical.choice` and `Quot.sound`** (checked by `scripts/Axioms.lean`).
 
+- [`papers/`](papers) holds P1, P2 and P3 (versions of 21 November 2026), the sources the
+  formalization works from.
+- [`docs/Roadmap.md`](docs/Roadmap.md) is the plan of stages, with what is in and out of reach.
 - [`docs/PaperMap.md`](docs/PaperMap.md) maps each paper statement to its Lean names, and lists
   what is *not* formalized.
 - [`cards/`](cards) holds one signed statement card per result: the paper statement in plain
@@ -78,3 +86,15 @@ All proofs build with **no `sorry`** and depend only on the standard axioms **`p
 | `SRFormal/Tower/TowerMaps.lean` | C1: tower maps `active l ⟶ active k`, the strict functor `ℕᵒᵖ ⥤ V`, and the tower map as product projection |
 | `SRFormal/Tower/Slices.lean` | C2: slices `Over (active k)`, composition ⊣ pullback, composition isos and their coherence (composition side), iterated slice |
 | `SRFormal/Tower/LaxEvaluation.lean` | C3: external product, associativity/unit isos, the monoidal total category (pentagon, triangle), not essentially surjective in `Type` |
+
+### Stage 3: U(1) on the pass graph C_N (P1 §4, P2 §6.2–6.3)
+
+| File | Content |
+|---|---|
+| `SRFormal/U1/PassGraph.lean` | Incidence matrix d, Δ₀ = dᵀd = 2I − Adj, Δ₁ = d dᵀ |
+| `SRFormal/U1/Hodge.lean` | ker d, ker dᵀ, b₀ = b₁ = 1, Hodge decomposition, harmonic projection |
+| `SRFormal/U1/Spectrum.lean` | Fourier modes ψ_k, eigenvalues 4 sin²(πk/N), orthonormality, full spectrum, continuum limit |
+| `SRFormal/U1/Action.lean` | DEC action, vanishing cross term, S[A⁽ⁿ⁾] = 2π²n²/N |
+| `SRFormal/U1/Gauge.lean` | Background field, holonomy, lifted gauge group and winding, P2 Props 6.10–6.12, Thm 6.13, Cor 6.14, pairing (i) |
+| `SRFormal/U1/Constructive.lean` | Computable winding with `#eval` examples (P3 Thm 4.9 at U(1)) |
+| `SRFormal/U1/Circle.lean` | π₁(U(1)) ≅ ℤ by the winding number (Mathlib), in encode–decode form |

@@ -5,9 +5,11 @@ contains no new mathematics: every row is taken from a signed statement card in
 [`cards/`](../cards). The card is the authoritative account of what the Lean says. The
 "difference" column is a one-line summary of the card's "Differences from the paper" section.
 
-Paper numbering follows the series as the cards cite it. Only P3 is in this repository
-(`CausalTopologicalQuantumFieldTheory.tex`). P1 and P4 locations refer to the versions of
-21 November 2026.
+Paper numbering follows the series as the cards cite it. P1, P2 and P3 are in this repository
+under [`papers/`](../papers): P1 [`SpectralRealization-corrected.tex`](../papers/SpectralRealization-corrected.tex),
+P2 [`CausalFactorizationAlgebras.tex`](../papers/CausalFactorizationAlgebras.tex), P3
+[`CausalTopologicalQuantumFieldTheory.tex`](../papers/CausalTopologicalQuantumFieldTheory.tex).
+P1, P2, P3 and P4 locations refer to the versions of 21 November 2026.
 
 All Lean names are in the namespace `SRFormal`. Every listed result builds with no `sorry`
 and depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`
@@ -33,7 +35,7 @@ and depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`
 
 | Paper and location | Statement (plain) | Lean name(s) and file | Card | Difference from the paper |
 |---|---|---|---|---|
-| P1 §2.1 (definition of 𝒟) | The syntax category 𝒟 has objects x^{⊗n}, only identity morphisms, and ⊗ given by addition. | `Syntax`, `Syntax.tensorObj_as`, `Syntax.tensorUnit_as` — `Bord/Syntax.lean` | [6](../cards/06-syntax-category.md) | P1 is not in the repository; the definition follows the brief and P3's description. |
+| P1 §2.1 (definition of 𝒟) | The syntax category 𝒟 has objects x^{⊗n}, only identity morphisms, and ⊗ given by addition. | `Syntax`, `Syntax.tensorObj_as`, `Syntax.tensorUnit_as` — `Bord/Syntax.lean` | [6](../cards/06-syntax-category.md) | The Lean definition is the discrete monoidal category itself (objects ↔ ℕ, ⊗ = +), not its nerve. |
 | P1 §2.1 (Λ) | Λ : 𝒟 → V sends x^{⊗n} to 𝔻ⁿ, is strong monoidal, and is fixed by its value Λ(x) = 𝔻. | `Lambda`, `Lambda_obj`, `Lambda.monoidal`, `Lambda_one`, `lambda_exists`, `lambdaIso`, `lambda_unique` — `Generative/Lambda.lean`; tensor powers `FreeSym.T`, `FreeSym.μ` — `Free/TensorPow.lean` | [9](../cards/09-lambda.md) | V is any monoidal category and D any object; Λ(n) = D^{⊗n}, and Λ(1) ≅ D via the left unitor. |
 | P1 §2.1 (the input) | Each step is a map from the formal disk into a classifier; such a map is a point of the functor of maps out of 𝔻 (Yoneda). | `StepSpec`, `StepSpec.ofRule`, `hom_eq_coyoneda_obj`, `stepSpecEquivElements`, `stepMapEquivNatTrans` — `Generative/Step.lean` | [10](../cards/10-step-input.md) | `StepSpec` lets each step land in any object; landing in the active classifier is `CompatibleSteps` (card 12). |
 | P1 §2.1 (each step lands in the classifier active at that step) | The input chooses, at each step, a map from 𝔻 into the classifier in force at that step. | `active`, `active_eq`, `CompatibleSteps`, `CompatibleSteps.toStepSpec`, `StepSpec.toCompatibleSteps` — `Generative/Classifier.lean` | [12](../cards/12-classifier.md) | Compatibility is data (a chosen map), not an equality of objects. |
@@ -43,6 +45,38 @@ and depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`
 | P1 §2.4.3 (tower map) | The projection onto the classifier reached is the tower map. | `towerStep`, `tower`, `towerMap`, `towerMap_succ`, `towerMap_refl`, `towerMap_comp`, `towerMap_eq_proj` — `Tower/TowerMaps.lean` | [13](../cards/13-tower-maps.md) | Defined step by step and identified with the projection ∏word(0,l) → ∏word(0,k) through an equality of words. |
 | P1 §2.2 (the tower of slices) | The slices 𝓔_dSt ← 𝓔_{ω₁} ← ⋯ along the tower, with composition along each tower map left adjoint to pullback, and composition isomorphisms. | `slice`, `sliceProj`, `slicePullback`, `sliceAdj`, `sliceProjRefl`, `slicePullbackRefl`, `sliceProjComp`, `slicePullbackComp`, `sliceProjComp_assoc`, `sliceProjComp_id_left`, `sliceProjComp_id_right` — `Tower/Slices.lean` | [14](../cards/14-tower-of-slices.md) | Slices of V, not of a topos; coherence is proved for composition but not for pullback. |
 | P1 §2.4.3 (iterated slice) | 𝓔_{ω_{n+1}} ≃ 𝓔_{ω_n}/A′, where A′ is the new classifier over the old one. | `nextLevel`, `sliceSuccEquiv` — `Tower/Slices.lean` | [14](../cards/14-tower-of-slices.md) | Mathlib's iterated-slice equivalence, applied to the slices of V. |
+
+## P1 §4 — the U(1) level on the pass graph C_N (Stage 3)
+
+| Paper and location | Statement (plain) | Lean name(s) and file | Card | Difference from the paper |
+|---|---|---|---|---|
+| P1 §4.1 | π₁(U(1)) ≅ ℤ through the cover ℝ → U(1): decode n to the n-fold loop, encode reads the winding off the cover, encode ∘ decode = id. | `encode`, `decode`, `encode_eq_lift`, `encode_decode`, `decode_encode`, `fundamentalGroupEquiv` — `U1/Circle.lean` | [31](../cards/31-circle-fundamental-group.md) | Classical covering-space proof from Mathlib, not HoTT encode–decode; U(1) = ℝ/2πℤ; stated on π₁. |
+| P1 §4.3, eq. (incidence-CN), (LCN), (LCN-explicit) | d has (dφ)_j = φ_{j+1} − φ_j; Δ₀ = dᵀd = 2I − Adj with (Δ₀φ)_j = 2φ_j − φ_{j−1} − φ_{j+1}. | `incidence`, `incidence_mulVec`, `lap0`, `lap0_mulVec`, `lap0_eq_two_sub_adjacency`, `lap1`, `lap1_eq_lap0` — `U1/PassGraph.lean` | [16](../cards/16-pass-graph.md) | d defined as [k=j+1] − [k=j] (case form for N ≥ 2; 0 at N = 1); any commutative ring. |
+| P1 §4.3, eq. (LCN-eigenvalues); §4.7; §4.8 eq. (kinetic-spectrum) | Δ₀ψ_k = 4 sin²(πk/N)ψ_k with ψ_k orthonormal; the spectrum is exactly these values, real, in [0, 4]. | `psi`, `eigenvalue`, `lap0_psi`, `herm_psi`, `herm_psi_fin`, `sum_psi`, `fourier_inversion`, `lap0_eigenvalue_iff`, `lap0_eigenvalue_real_bounds` — `U1/Spectrum.lean` | [19](../cards/19-spectrum.md) | Full spectrum proved via an orthonormal eigenbasis; integer mode index. |
+| P1 §4.8, eq. (continuum-limit-spectrum) | (N/2π)²·4 sin²(πk/N) → k² for fixed k. | `tendsto_eigenvalue_rescaled` — `U1/Spectrum.lean` | [20](../cards/20-continuum-limit.md) | Eigenvalues only; strong resolvent convergence not formalized. |
+| P1 §4.4, eq. (DEC-action) | S_DEC[φ] = ½Σ(φ_{j+1} − φ_j)² = ½φᵀΔ₀φ, and S[A⁽ⁿ⁾ + i dφ] = ½‖A⁽ⁿ⁾‖² + S_DEC[φ]. | `actionDEC`, `action`, `sum_sq_eq_lap0`, `actionDEC_eq`, `action_harmonic_add_exact`, `action_windingConn_add_exact` — `U1/Action.lean` | [21](../cards/21-dec-action.md) | Connections recorded by their real coefficient (A = i a); cross term vanishes for every harmonic h. |
+| P1 §4.8, Lem pairing (ii) | S[A⁽ⁿ⁾] = 2π²n²/N = ½Na²n². | `action_windingConn`, `action_windingConn_lattice`, `backgroundField_action` — `U1/Action.lean`, `U1/Gauge.lean` | [22](../cards/22-pairing-action.md) | None beyond the real-coefficient convention. |
+| P1 §4.4, eq. (flat-connection-CN), (holonomy), (background-field) | φ⁽ⁿ⁾_j = 2πnj/N on 0..N has increments A⁽ⁿ⁾ and total 2πn; Hol(A⁽ⁿ⁾) = 1. | `windingConn`, `backgroundField`, `backgroundField_increment`, `backgroundField_last_sub_zero`, `hol`, `hol_windingConn` — `U1/Gauge.lean` | [23](../cards/23-background-holonomy.md) | U(1) is Mathlib's `Circle`. |
+| P1 Lem large-gauge-charge (at X = C_N) | The lifted gauge group modulo the small ones is ℤ, by the winding. | `gaugeQuotientEquiv`, `gaugeQuotientEquiv_thetaHom` — `U1/Gauge.lean` | [24](../cards/24-winding-complete.md) | Only at X = C_N; the general π₀(Gau(P)) ≅ H¹(ΠX; ℤ) is out of reach. |
+| P1 §4.8, Lem pairing (i) | g⁽ᵐ⁾ = e^{iθ⁽ᵐ⁾} = √N ψ_m, depending on m only mod N, faithful on \|m\| < N/2. | `gM`, `gM_eq_sqrt_mul_psi`, `gM_eq_iff`, `gM_injective_of_abs_lt` — `U1/Gauge.lean` | [29](../cards/29-pairing-gauge-mode.md) | Stronger: g⁽ᵐ⁾ = g⁽ᵐ'⁾ iff m ≡ m' mod N. |
+
+## P2 §6.2–6.3 — Hodge theory and large gauge on C_N (Stage 3)
+
+| Paper and location | Statement (plain) | Lean name(s) and file | Card | Difference from the paper |
+|---|---|---|---|---|
+| P2 §6.2 (ℋ⁰, ℋ¹ on C_N) | ker d and ker dᵀ are the constants; b₀ = b₁ = 1. | `incidence_mulVec_eq_zero_iff`, `incidence_transpose_mulVec_eq_zero_iff`, `finrank_ker_incidence`, `finrank_ker_incidence_transpose`, `finrank_cokernel_incidence` — `U1/Hodge.lean` | [17](../cards/17-cohomology.md) | b₁ stated as dim Ω¹/im d and as dim ker dᵀ. |
+| P2 §6.2 (pr_ℋ¹), P1 §4.4 | Ω¹ = im d ⊕ ker dᵀ orthogonally; the harmonic part is the mean (Coulomb gauge). | `isCompl_range_ker`, `exact_iff_orthogonal_harmonic`, `harmonicProj`, `hodge_decomposition` — `U1/Hodge.lean` | [18](../cards/18-hodge-decomposition.md) | Projection given explicitly by the mean. |
+| P2 Def 6.9, Prop 6.10 | Lifted gauge transformations, w(θ) = (θ_N − θ_0)/2π; w is a surjective homomorphism and 𝒢/𝒢_small ≅ ℤ. | `gaugeGroup`, `winding`, `winding_eq_div`, `windingHom`, `windingHom_surjective`, `sub_mem_small_iff`, `gaugeQuotientEquiv` — `U1/Gauge.lean` | [24](../cards/24-winding-complete.md) | Remarks on edgewise-affine maps and π₀Map(S¹, U(1)) not formalized. |
+| P2 Prop 6.11 | θ preserves harmonic connections iff θ_j = θ_0 + jδ; then δ = 2πw/N and θ·A(t) = A(t + 2πw/N); m ↦ θ⁽ᵐ⁾ splits w. | `harmonic_preserving_iff`, `harmonic_preserving_delta`, `harmonic_preserving_act`, `thetaHom`, `thetaHom_injective`, `windingHom_comp_thetaHom` — `U1/Gauge.lean` | [26](../cards/26-harmonic-preserving.md) | None of substance. |
+| P2 Prop 6.12 | Hol(A(t)) = e^{iNt}, invariant under every gauge transformation. | `hol_const`, `hol_gaugeAct`, `harmonicProj_gaugeAct` — `U1/Gauge.lean` | [23](../cards/23-background-holonomy.md), [25](../cards/25-holonomy-invariant.md) | Extra: the harmonic part shifts by A⁽ʷ⁽θ⁾⁾. |
+| P2 Thm 6.13 | 0 → ℤ → ℋ¹⊗𝔲(1) → U(1) → 1 is exact and is the covering sequence under τ = Nt/2π. | `large_gauge_exact`, `holHom_covering`, `tau_sectorHom`, `hol_eq_one_iff_windingConn` — `U1/Gauge.lean` | [27](../cards/27-large-gauge-exact.md) | ℋ¹⊗𝔲(1) identified with ℝ; U(1) written additively. |
+| P2 Cor 6.14 | ℋ¹⊗𝔲(1) modulo {θ⁽ᵐ⁾} is U(1); the orbit of A⁽⁰⁾ is ker Hol. | `harmonicQuotientEquiv`, `same_orbit_iff_hol`, `orbit_zero_iff`, `flatModuliEquiv` — `U1/Gauge.lean` | [28](../cards/28-discretization.md) | π₁(C_N) ≅ ℤ for the graph not formalized. |
+
+## P3 Thm 4.9 at U(1) (Stage 3)
+
+| Paper and location | Statement (plain) | Lean name(s) and file | Card | Difference from the paper |
+|---|---|---|---|---|
+| P3 Thm 4.9, proof at U(1) | The charge is read off the lift as the integer w(θ) = (θ_N − θ_0)/2π, computed, and it is n for A⁽ⁿ⁾. | `windingTurns`, `winding_eq_windingTurns`, `windingTurns_thetaM` (with `#eval`s) — `U1/Constructive.lean` | [30](../cards/30-constructive-winding.md) | Computational content only; lifts given in rational turns. |
 
 ## P4 — Thm 8.1 (the classifier and the lax evaluation)
 
@@ -87,7 +121,10 @@ Further items that the cards mark as not formalized or out of scope:
 - A lax monoidal functor into Cat in Mathlib's strict sense (card 15). It does not exist here.
   The coherence is given in the total category instead.
 - Parallel instances above cosmology (out of scope in the Stage 1b brief).
-- The rest of the original roadmap, not started: U(1) gauge theory on the directed cycle graph C_N
-  (P1 §4), the strong deformation retract and the homological perturbation lemma (P2 Thm 6.19,
-  6.35), the Higgs doublet (P5 Prop 6.1), and the Agda track (P1 Prop 2.2, P3 Lemma 3.2,
-  Thm 3.5, P5 Lemma 2.2, Thm 5.1, Prop 4.1, Thm 6.7).
+- The remaining stages (the BV complex and its SDRs, the pass chain and the HPL, Spectral
+  Realization on classes, the combinatorics of P2 §3–§4) and the items out of reach are listed in
+  [`Roadmap.md`](Roadmap.md). Also not started: the Higgs doublet (P5 Prop 6.1) and the Agda
+  track (P1 Prop 2.2, P3 Lemma 3.2, Thm 3.5, P5 Lemma 2.2, Thm 5.1, Prop 4.1, Thm 6.7).
+- In the U(1) cards (16–31): strong resolvent convergence of a⁻²Δ₀ (card 20), the general
+  P1 Lem large-gauge-charge (card 24), π₁(C_N) ≅ ℤ for the graph (card 28), and the
+  identity-type part of P3 Thm 4.9 (card 30).

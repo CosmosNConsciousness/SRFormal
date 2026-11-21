@@ -1,0 +1,1244 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+\usepackage[shortlabels]{enumitem}
+\usepackage{geometry}
+\geometry{margin=1in}
+\usepackage{hyperref}
+\hypersetup{
+	colorlinks=true,
+	linkcolor=blue,
+	citecolor=red,
+	urlcolor=blue
+}
+\usepackage{microtype}
+\usepackage{url}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\shp}{\sharp}
+\newcommand{\spim}{\Im}
+\newcommand{\Eom}[1][\omega]{\mathcal{E}_{#1}}
+\newcommand{\Ebom}[1][\omega]{\hat{\mathbb{E}}_{#1}}
+\newcommand{\EdSt}{E_{\mathrm{dSt}}}
+\newcommand{\infGrpd}{\infty\mathsf{Grpd}}
+\newcommand{\Stab}{\mathrm{Stab}}
+\newcommand{\PiEb}[1][\omega]{\Pi\hat{\mathbb{E}}_{#1}}
+\newcommand{\flatEb}[1][\omega]{\flat\hat{\mathbb{E}}_{#1}}
+\newcommand{\flatdREb}[1][\omega]{\flat_{dR}\hat{\mathbb{E}}_{#1}}
+\newcommand{\PidREb}[1][\omega]{\Pi_{dR}\hat{\mathbb{E}}_{#1}}
+\newcommand{\Lie}{\mathfrak{Lie}}
+\newcommand{\reg}{\mathrm{reg}}
+\newcommand{\regintra}{\mathrm{reg}^{\mathrm{intra}}}
+\newcommand{\reginter}{\mathrm{reg}^{\mathrm{inter}}}
+\newcommand{\etacov}{\eta^{\mathrm{cov}}}
+\newcommand{\etarel}{\eta^{\mathrm{rel}}}
+\newcommand{\Being}{\mathbf{Being}}
+\newcommand{\Becoming}{\mathbf{Becoming}}
+\DeclareMathOperator{\Gau}{Gau}
+\newcommand{\pint}{p_{\mathrm{int}}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\Map}{\mathrm{Map}}
+\newcommand{\hofib}{\mathrm{hofib}}
+\newcommand{\colim}{\mathrm{colim}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\HDA}{\mathsf{HDA}}
+\newcommand{\BV}{\mathrm{BV}}
+\newcommand{\SDR}{\mathrm{SDR}}
+\newcommand{\HPL}{\mathrm{HPL}}
+\newcommand{\Lbr}[2]{\ell_{2}(#1,#2)}
+\DeclareMathOperator{\Aut}{Aut}
+\newcommand{\Om}{\Omega}
+\newcommand{\CN}{C_N}
+\DeclareMathOperator{\Hol}{Hol}
+\DeclareMathOperator{\im}{im}
+%\DeclareMathOperator{\id}{id}
+
+\begin{document}
+	\title{\textbf{Causal Factorization Algebras and the BV Pushforward:\\
+		\large Deriving the $L_{\infty}$ Quasi-Isomorphism from Cohesive Topology}}
+	
+	\author{Barclay Lake Shaw\\
+		\small Independent Researcher\\
+		\small \texttt{barclay.shaw@shawtherapy.com}}
+	
+	\date{\today}
+	
+	\maketitle
+	
+	\begin{abstract}
+\emph{Spectral Realization} traverses the differential cohomology hexagon constructively and derives the BRST complex by Lie differentiation of the automorphism groupoid of the synthesized state. This paper identifies the algebraic content of a single causal level. Its flat observables form a locally constant algebra over a totally ordered causal site, and Synthesis and Analysis are the inclusion and projection of an explicit strong deformation retract. The Batalin--Vilkovisky (BV) pushforward $\pint$ of Cattaneo and Mnev is therefore the pullback of observables along Synthesis, with its perturbative corrections.
+
+We define the physical slice as a \emph{Causal Factorization Algebra} $\calF$, whose local observables $\calF(I) = C_\bullet\bigl(\Omega\,\Gamma(\flatEb\vert_{I});k\bigr)$ over each directed causal interval $I$ are the chains on the holonomies of flat sections. Its unary structure maps invert sheaf restrictions, and its binary structure maps concatenate along the causal order. The causal domain admits no spacelike configurations, so the multiplication of the associated $E_1$-algebra comes from concatenation, not disjointness. The Higher-Dimensional Automaton of the slice linearizes into $\mathfrak g$-valued cubical cochains with brackets $\ell_1,\ell_2$, whose Maurer--Cartan expression reproduces the plaquette field strength through second order. In the retract data $(i,p,K)$, constructed explicitly at the discrete level, the Synthesis lift is the inclusion $\iota_{\mathrm{int}}$ of fields, the linearized Analysis projection is the projection $\pi_{\mathrm{int}}$, and the gauge-fixing propagator is the chain homotopy $K$ of the Homological Perturbation Lemma (HPL). Spectral Realization is therefore the \emph{geometric HPL}, and its chained passes converge in the interaction filtration.
+\end{abstract}
+
+	\tableofcontents
+	
+	\section{Introduction}\label{sec:intro}
+	
+	\subsection{Context and Motivation}\label{sec:context}
+		The Spectral Realization program, initiated in~\cite{Shaw2026P1}, formalizes a directed, bottom-up procedure for constructing a Causal Topological Quantum Field Theory (CTQFT) from discrete causal topology. The framework builds a tower of slice $\infty$-toposes over a differentially cohesive base, in which topological obstructions are diagnosed as Beck--Chevalley base-change failures and resolved by slicing over the minimal resolving classifier. Spectral Realization $\mathbb{S}\to \mathbb{A}$ then traverses the differential cohomology hexagon constructively at each level. It synthesizes a physical gauge field and extracts from it the flat output, together with the discrete spectrum of its kinetic operator over a compact base.
+		
+		Theorem~5.1 of~\cite{Shaw2026P1} establishes that this process generates the BRST complex. The Lie differentiation of the automorphism groupoid of the synthesized state $\mathcal{O}\in\Ebom$ is isomorphic to the \v{C}ech presentation $L_{g_{ij}}$ of the Atiyah Lie algebroid, from which the BRST operator, the ghost field, and the Russian formula follow as geometric consequences and are not external inputs.
+		
+		The present paper proves the complementary theorem for the extraction of observables. The Synthesis lift and the linearized Analysis projection are the inclusion and the projection of an explicit strong deformation retract of fields, so that the Batalin--Vilkovisky (BV) pushforward of perturbative QFT, as formalized by Cattaneo--Mnev~\cite{Cattaneo2026}, is the pullback of observables along Synthesis with its perturbative corrections. This identification translates between the synthetic-geometric language of the cohesive framework and the algebraic-perturbative language of standard QFT. The intra-node regulator, the points-to-pieces transform of differential cohomology, is the map that chains one pass into the next: it consumes what the projection produces, and at the $U(1)$ level its rationalization is null-homotopic (Theorem~\ref{thm:main}(iii)).
+		
+		\subsection{Statement of the Main Theorem}\label{sec:main-thm}
+			We work throughout in the stable enhancement $\Stab(\Eom)\hookrightarrow T\Eom$ of the differentially cohesive base, at the level~$\Eom$ of the tower \cite[\S2.2]{Shaw2026P1}, following the conventions and notation of \cite{Shaw2026P1} and \cite{Schreiber2013}. Let $\Ebom\in\Stab(\Eom)$ be the stable spectrum object, and let
+			\begin{equation}\label{eq:regulator-map}
+				\regintra\colon \Gamma(\flat\hat{\mathbb{E}}_{\omega}) \;\simeq\; \Gamma\hat{\mathbb{E}}_{\omega} \;\longrightarrow\; \Pi\hat{\mathbb{E}}_{\omega}
+			\end{equation}
+			be the \emph{intra-node} regulator of~\cite[\S 3.4.2, eq.~(15)]{Shaw2026P1}: the points-to-pieces transform, which relates the two discrete corners of a \emph{single} hexagon and chains the Analysis output of the $n$-th Spectral Realization pass forward as the Synthesis input of the $(n{+}1)$-th pass \emph{at that level}.
+			
+			\begin{remark}[The two regulators]\label{rem:two-regulators}
+				This paper concerns $\regintra$ exclusively. The \emph{inter-node} regulator $\reginter$ of \cite[Def.~2.6]{Shaw2026P1} crosses tower levels and is assembled from the long exact sequence, the minimal resolving classifier, and delooping rather than from the points-to-pieces transform.
+				
+				Neither map is an equivalence. For the running example $\Ebom=\mathbf{B}U(1)_{\mathrm{conn}}$ the source of \eqref{eq:regulator-map} is $\Gamma\mathbf{B}U(1)_{\mathrm{conn}}\simeq\mathbf{B}U(1)^{\mathrm{disc}}$, the delooping of $U(1)$ as a discrete group, while the target is $K(\mathbb{Z},2)$; the fiber of $\regintra$ is the left corner $\flat\Pi_{dR}\Ebom$ of the hexagon and is generally non-trivial \cite[eq.~(4)]{Shaw2026P1}. The consequences for the factorization structure are drawn in \S\ref{sec:regulator-sewing}.
+			\end{remark}
+			
+			\begin{theorem}[Main Theorem]\label{thm:main}
+				Let $\Eom$ be a level of the tower, $\Ebom$ its stable spectrum object, and $\regintra$ the intra-node regulator~\eqref{eq:regulator-map}.			
+				\begin{enumerate}[(i)]
+					\item \textbf{(Causal factorization structure.)} The assignment $\calF(I) := C_\bullet\bigl(\Omega\,\Gamma(\flatEb\vert_{I});k\bigr)$ over each directed causal interval~$I$ (Definition~\ref{def:local-obs}), with unary structure maps given by inverting sheaf restrictions (Definition~\ref{def:mult-completion}) and binary structure maps given by concatenation along the causal order (Definition~\ref{def:concatenation}), defines a \emph{locally constant Causal Factorization Algebra} (Definition~\ref{def:CFA}) on the directed causal domain.
+					
+					\item \textbf{(Cubical cochains and their brackets.)}
+					The $\mathfrak g$-valued cubical cochains $L(\HDA,\mathfrak g)=C^{\bullet}(\HDA)\otimes\mathfrak g$ of the higher-dimensional automaton (HDA) of the causal slice carry the brackets $\ell_1$ and $\ell_2$ of Theorem~\ref{thm:brackets}, whose Maurer--Cartan expression reproduces the plaquette field strength through second order (Proposition~\ref{prop:bch}). On a $2$-cell $x$ with $\ell_1(A)(x)=0$, the plaquette holonomy is trivial to second order if and only if $\ell_2(A,A)(x)=0$. The interaction vertices are the brackets of arity at least two; they vanish identically when $\mathfrak g$ is abelian, and the curvature on a $2$-cell is then $\ell_1(A)(x)$.
+					
+					\item \textbf{(The regulator after rationalization.)} Because the shape corner $\Pi\hat{\mathbb{E}}_\omega$ is a discrete $\infty$-groupoid, its cohesive Lie algebra is trivial, and its algebraic datum is its rational model $\mathcal{M}(\Pi\hat{\mathbb{E}}_\omega)$ \cite[Def.~10.1]{Shaw2026P4}; the comparison with real coefficients factors uniquely through $\mathbb Q$ \cite[Lem.~10.3]{Shaw2026P4}. The output of the projection $\pint$ of part~(iv) reaches the source $\Gamma(\flatEb)$ of $\regintra$ through the holonomy map $\Hol$ (Definition~\ref{def:complex-B}). At the $U(1)$ level the composite of $\regintra$ with the rationalization $K(\mathbb Z,2)\to K(\mathbb Q,2)$ of its target is null-homotopic, in agreement with \cite[Lem.~3.9]{Shaw2026P1}: the charge lattice $\ker(\Hol)\cong\mathbb Z$ is not transported by $\regintra$, and its realification $\mathcal H^1\otimes\mathfrak u(1)$ is identified with $\pi_2(\Pi\hat{\mathbb{E}}_\omega)\otimes\mathbb R$ through the suspension isomorphism of \cite[Lem.~4.2]{Shaw2026P1}.
+					
+					\item \textbf{(Homological Perturbation Lemma identification.)} The Synthesis lift $i$, with its perturbative corrections, corresponds, under Lie
+					differentiation, to the map of fields $\iota_{\mathrm{int}}$ of the homological perturbation lemma (HPL) data
+					of~\cite{Cattaneo2026}, and the Analysis projection, with its perturbative corrections, corresponds to
+					their map of fields $\pi_{\mathrm{int}}$; on observables the BV pushforward $\pint$ is the pullback along the first, and its quasi-inverse $i_{\mathrm{int}}$ the pullback along the second. Both correspondences are statements about the tangent
+					complexes of the two sides (Definition~\ref{def:complex-B}), the Homological Perturbation Lemma being
+					$\mathbb{R}$-linear. Consequently Spectral Realization $\mathbb{S}\to \mathbb{A}$
+					is the \emph{geometric Homological Perturbation Lemma}, and its iterative chaining
+					generates the perturbative expansion of the interacting field
+					theory.
+				\end{enumerate}
+			\end{theorem}
+			
+			\medskip
+			\noindent\textbf{Where the parts are proved.} Parts (i), (ii), and (iv) are proved in this paper, from the causal factorization and perturbative structures of \S\ref{sec:CFA}, \S\ref{sec:doldkan}, and \S\ref{sec:HPL}. Part (iii) uses the rational intermediate stage of \cite[Lem.~10.3, Thm.~10.4]{Shaw2026P4}, which is derived there in the cohesive setting from the BV complexes defined here (Definitions~\ref{def:complex-A}--\ref{def:complex-B}). The four parts are assembled in \S\ref{sec:proof-main}.
+			
+		\subsection{The Spectral Realization Architecture} \label{sec:recap-SR}
+			We recall the structures we need from~\cite{Shaw2026P1, Schreiber2013}. Let $\mathcal{D}$ be the nerve of the free strict monoidal category generated by a single atomic object $x$, and let $\Lambda\colon\mathcal{D}\to\mathcal{V}$ be the strong monoidal generative functor into the \'etale $\infty$-toposes over the differentially cohesive base $\EdSt$, which sends $x$ to the formal disk $\mathbb{D}$, equipped with the infinitesimal modality $\Im$, and $x^{\otimes n}$ to its infinitesimal steps $\mathbb{D}^{n}$~\cite[{\S}2.1]{Shaw2026P1}. Each step takes a map into the classifier in force there, and over these classifiers Spectral Realization builds a type telescope of slice $\infty$-toposes over $\EdSt$:
+			\begin{equation}
+				\EdSt \;\leftarrow\; \mathcal{E}_{\omega_{1}} \;\leftarrow\; \mathcal{E}_{\omega_{2}} \;\leftarrow\; \cdots
+			\end{equation}
+			Each pass carries the classifier in force at that pass. Writing $\omega$ for the word of the classifiers that have entered and $A_{\omega}$ for their product, the level is $\Eom := \EdSt / A_{\omega}$.
+			
+			Each level $\Eom$ carries, through the base, the adjoint quadruple $(\Pi\dashv\mathrm{Disc}\dashv\Gamma\dashv\mathrm{coDisc})$ and the stable enhancement $\Stab(\Eom)$, in which the stable cohesive homotopy type $\Ebom$ sits at the center of the \emph{differential cohomology hexagon} \cite[Prop.~4.1.17]{Schreiber2013}.
+			
+			Spectral Realization $\mathbb{S}\to \mathbb{A}$ is the composite procedure that:
+			\begin{itemize}
+				\item in its \textbf{Synthesis phase} $\mathbb{S}$, evaluates the $\Pi$-fracture square to lift the discrete topological datum $\PiEb\in\infGrpd$ (extracted from the Beck--Chevalley cell by the long exact sequence) to a canonical physical state $\mathcal{O}\in\Ebom$ by the gauge-fixing lift of the metric condition~\cite[{\S}3.1.2]{Shaw2026P1};
+				\item in its \textbf{Analysis phase} $\mathbb{A}$, evaluates the two diagonal fiber sequences of the hexagon to project $\mathcal{O}$ onto the flat moduli $\flatEb$, extracting the discrete data $\Gamma(\flatEb)\in\infGrpd$.
+			\end{itemize}
+			
+			These two phases are analyzed in \cite[\S 3.3]{Shaw2026P1} as maps between the
+			evaluated mapping objects of the discrete sector
+			$\Becoming_\omega\subset\Stab(\Eom)$ and the stable sector
+			$\Being_\omega=\Stab(\Eom)$, in the sense fixed at
+			\cite[\S~3.3.1]{Shaw2026P1}. The accumulation of higher brackets analyzed in \S\ref{sec:HPL} cannot arise from iterating the composite $\mathbb{A}\mathbb{S}_h$, which is the identity on classes $\pi_0\Becoming_\omega(X)$ \cite[Thm.~3.3]{Shaw2026P1}; it arises from the HPL perturbation $\delta$ acting through the propagator $K$ on the $\Being$ side, which is the mechanism this paper constructs.
+			
+			The residual is valued in the image of the potential corner, $\varepsilon_{\mathcal{O}}\in\mathbf{d}(\Pi_{dR}\Ebom)$, and measures the deviation of a state from its own gauge-fixed representative \cite[Thm.~3.4]{Shaw2026P1}. It is the curvature-sector part of the state-dependent obstruction \cite[Rem.~3.3.3]{Shaw2026P1}. The composite $\mathbb{S}\mathbb{A}$ is a split idempotent on classes. On the gauge-fixed sector, where the residual vanishes, Synthesis and Analysis are mutually inverse modulo the flat holonomy \cite[Thm.~3.5]{Shaw2026P1}. Both bottom corners $\flatEb$ and $\PiEb$ lie in $\Becoming_\omega$, so $\regintra$ is a morphism internal to the discrete sector \cite[\S~3.3.1]{Shaw2026P1}.
+			
+			It was proved in~\cite[Thm.~5.1]{Shaw2026P1} that the Lie differentiation of the automorphism groupoid of $\mathcal{O}$ is isomorphic to the Atiyah Lie algebroid $L_{g_{ij}}$, from which the BRST complex follows. The base of the tower is a topos of \emph{derived} stacks for the following reason. The complexes constructed at the DEC level in \S\ref{sec:antifield} are elementary and require no derived geometry to write down or to compute with. What requires it is their identification. Antifield doubling is passage to a shifted cotangent, the antibracket of \S\ref{sec:antibracket} is the associated $(-1)$-shifted symplectic pairing, and the master action presents the algebra of functions on a derived critical locus. Each of these is a statement about a derived intersection. The topos $\EdSt=\mathrm{Sh}_\infty(dCart)$ receives every derived manifold, derived critical loci among them, as an object through its functor of points \cite[\S2.2]{Shaw2026P1}, and this makes them statements about objects of the ambient topos and not analogies drawn afterwards. The geometric functorial field theory literature works over the site of ordinary manifolds \cite{GradyPavlov2026, KenigPavlov2026}, which is sufficient there because the object being classified is a mapping space out of a bordism category rather than a derived critical locus.
+			
+		\subsection{The Regulator Map and Causal Stability}\label{sec:recap-reg}
+			The \textbf{intra-node regulator} is the canonical morphism:
+			\begin{equation}\label{eq:regulator-def}
+				\regintra\colon \Gamma(\flat\hat{\mathbb{E}}_{\omega}) \;\simeq\; \Gamma\hat{\mathbb{E}}_{\omega} \;\longrightarrow\; \Pi\hat{\mathbb{E}}_{\omega},
+			\end{equation}
+			supplied by the standard points-to-pieces transform of differential cohomology~\cite[Prop.~3.4.7]{Schreiber2013}, which maps the discrete Analysis output of a pass to the topological shape input required by the Synthesis phase of the next pass at the same level. The composite $\mathbb{A}\to\regintra\to \mathbb{S}$ glues the passes, and the higher $\ell_{k}$ brackets of the governing $L_{\infty}$-algebra accumulate in the field at the center, which the next Synthesis takes up together with the corner datum~\cite[{\S}3.4.2]{Shaw2026P1} (Remark~\ref{rem:reg-role-in-HPL}). Passage to the \emph{next tower level} is a different operation, effected by $\reginter$ \cite[Def.~2.6]{Shaw2026P1}; it plays no role below.
+			
+			The Causal Stability Remark (Remark~3.4.1 of~\cite{Shaw2026P1}) records that the directed causal architecture is compatible with the invertible $\infty$-groupoid structure required by the hexagon. The directed causal slice creates the topological obstruction (the forward arrow $A\to B$), and Spectral Realization extracts the charge, which reaches $\pi_2(\Pi\hat{\mathbb{E}}_\omega)$ by the suspension isomorphism of \cite[Lem.~4.2]{Shaw2026P1} and supplies the return $2$-cell $B\to A$; the roundtrip carries the trivial class, while the causal $1$-morphism remains non-invertible \cite[Thm.~3.5, Rem.~5.10]{Shaw2026P3}.
+			
+			\begin{remark}[The Directed Causal Base and DEC]\label{rem:recap-DEC}
+				At foundational gauge levels the base space is the directed graph $C_{N}$ of~\cite[{\S}3.1.2]{Shaw2026P1}, \cite[{\S}4.3]{Shaw2026P1}, with graph Laplacian $\Delta_0^{C_N} = d^{T}d = \mathrm{Deg} - \mathrm{Adj} = 2I_{N} - \mathrm{Adj}$ (degree and adjacency matrices of the underlying undirected cycle) and eigenvalues $\lambda_{k} = 4\sin^{2}(\pi k/N)$. This Laplacian converges to the Hodge Laplacian on the smooth circle as $N\to\infty$, and the present paper works at finite $N$. On this discrete causal base every coefficient of the interacting BV pushforward computed by the Homological Perturbation Lemma is a finite algebraic computation. The series converges $\varkappa$-adically (Proposition~\ref{prop:convergence}) and requires no analytic continuum limit and no ultraviolet regularization. The continuum is carried by the base topos~\cite[\S 2.2]{Shaw2026P1}, and the finite computation is exact on classes at every $N$~\cite[Rem.~2.3]{Shaw2026P4}.
+				
+				For the factorization structure of \S\ref{sec:CFA} the relevant datum is the \emph{causal order} on $C_N$, which is that of the directed interval $\{0,1,\ldots,N\}$: the identification $v_{N}\equiv v_0$ is an identification of data that adjoins no causal morphism, and the order is read on the passes, equivalently on the lift to the interval, and not on the quotient \cite[\S4.3, Rem.~4.3.1]{Shaw2026P1}. The winding number of \S\ref{sec:largegauge} compares a lift at the two identified endpoints; the causal order is total, as Lemma~\ref{lem:no-perp} requires, and no closed causal curve is present, the $N$ passes composing to $f^{N}\in\mathrm{End}_{\mathrm{Bord}^{\mathrm{dir}}_1}(x)\cong(\mathbb N,+,0)$ \cite[Prop.~5.3]{Shaw2026P3}.
+				
+				The identification of the integer charge $\mathrm{Spec}(\Ebom):=\pi_0(\Gau(P))\cong\mathbb{Z}$ as the group of large gauge transformations modulo small ones is established in \S\ref{sec:largegauge} below and is imported by \cite[Lem.~4.1]{Shaw2026P1}; its relation to the obstruction class in $\pi_2(\PiEb)$ is the suspension isomorphism of \cite[Lem.~4.2]{Shaw2026P1}.
+
+				This charge is a different object from the flat output $\Gamma(\flatEb)$ of a pass, and the two must not be conflated: the flat output records holonomy, and over $C_N$ its components form the continuum $\mathrm{Hom}(\pi_1(C_N),U(1))\cong U(1)$, while $\mathrm{Spec}(\Ebom)\cong\ker(\Hol)$ is the discrete lattice inside the harmonic moduli $\mathcal H^1\otimes\mathfrak u(1)$ by which the large gauge quotient acts (Theorem~\ref{thm:large-gauge}). Remark~\ref{rem:largegauge-scope} below is the canonical statement of this separation for the series; it is also recorded at \cite[Rem.~3.2.2]{Shaw2026P1}.
+			\end{remark}
+			
+			
+	\section{Background: Factorization Algebras and the HPL}\label{sec:FA-background}
+		\subsection{Prefactorization Algebras}\label{sec:preFA}
+			Let $X$ be a topological space (or a directed graph/poset for our applications) and $\mathsf{Ch}(k)$ the $\infty$-category of cochain complexes over a field $k$ of characteristic zero.
+			
+			\begin{definition}[Prefactorization Algebra]\label{def:preFA}
+				A \emph{prefactorization algebra} $\calF$ on $X$ valued in $\mathsf{Ch}(k)$ consists of the following data \cite[{\S}3.1]{CostelloGwilliam1}:
+				\begin{enumerate}[(i)]
+					\item For each open set $U\subseteq X$, a cochain complex $\calF(U)\in\mathsf{Ch}(k)$.
+					\item For each configuration of pairwise disjoint open subsets $U_{1},\ldots, U_{m}\hookrightarrow V$ all contained in an open set $V\subseteq X$, a \emph{structure map} (or \emph{multiplication})
+					\begin{equation}\label{eq:preFA-mult}
+						\nu_{U_{1},\ldots,U_{m};V}\colon \calF(U_{1})\otimes_{k}\cdots\otimes_{k}\calF(U_{m}) \;\longrightarrow\; \calF(V).
+					\end{equation}
+				\end{enumerate}
+				These data are required to satisfy:
+				\begin{itemize}
+					\item \emph{Unitality:} $\calF(\emptyset)\simeq k$, and the map $k\simeq\calF(\emptyset)\to\calF(U)$ acts as the unit for each $U$.
+					\item \emph{Associativity:} For nested configurations $U_{ij}\hookrightarrow V_{i}\hookrightarrow W$, the composite
+					\[
+					\bigotimes_{i,j}\calF(U_{ij}) \;\longrightarrow\; \bigotimes_{i}\calF(V_{i}) \;\longrightarrow\; \calF(W)
+					\]
+					equals the direct structure map $\bigotimes_{i,j}\calF(U_{ij})\to\calF(W)$.
+				\end{itemize}
+			\end{definition}
+			
+		\subsection{Factorization Algebras and the Local-to-Global Axiom}\label{sec:FA}
+			\begin{definition}[Factorization Algebra]\label{def:FA}
+				A prefactorization algebra $\calF$ is a \emph{factorization algebra} if it is multiplicative for disjoint unions and satisfies the \emph{local-to-global axiom} \cite[{\S}6.1]{CostelloGwilliam1}: for any open cover $\{U_{i}\}$ of $V$ that is a \emph{Weiss cover} (meaning that for every finite set of points $\{p_{1},\ldots,p_{n}\}\subset V$, there exists some $U_{i}$ containing all of them), the canonical map from the \v{C}ech complex of $\calF$ to $\calF(V)$:
+				\begin{equation}\label{eq:gluing-axiom}
+					\check{C}(\{U_{i}\},\calF) \;\xrightarrow{\;\sim\;}\; \calF(V),
+				\end{equation}
+				is a quasi-isomorphism.
+			\end{definition}
+			
+			\begin{definition}[Locally Constant Factorization Algebra]\label{def:lcFA}
+				A factorization algebra $\calF$ on a manifold $M$ is \emph{locally constant} if for any inclusion $U\hookrightarrow V$ of open contractible subsets of $M$, the structure map $\calF(U)\to\calF(V)$ is a quasi-isomorphism \cite[{\S}3.3.3]{CostelloGwilliam1}.
+			\end{definition}
+			
+			The relation between locally constant factorization algebras and $E_{n}$-algebras is the following theorem.
+			
+			\begin{theorem}[Lurie]\label{thm:Lurie-equiv}
+				Restriction along the morphism of $\infty$-operads $\mathrm{Disk}(\mathbb{R})\to E_{1}$ induces a fully faithful functor from $E_{1}$-algebras in $\mathsf{Ch}(k)$ to $\mathrm{Disk}(\mathbb{R})$-algebras, that is, to prefactorization algebras on finite disjoint unions of open intervals which are multiplicative for disjoint unions; its essential image is the full subcategory of locally constant ones~\cite[Thm.~5.4.5.9]{Lurie2017}. Writing $\mathsf{FA}^{lc}(\mathbb{R};\mathsf{Ch}(k))$ for that subcategory, there is an equivalence of $\infty$-categories:
+				\begin{equation}\label{eq:Lurie-equiv}
+					\mathsf{FA}^{lc}(\mathbb{R};\mathsf{Ch}(k)) \;\simeq\; \mathsf{Alg}_{E_{1}}(\mathsf{Ch}(k)).
+				\end{equation}
+			\end{theorem}
+			
+			Under this equivalence, the BV quantization of a classical field theory 
+			produces a quantum factorization algebra $\calF^{\BV}$ (a quantum $E_{1}$-algebra) whose global sections 
+			$\Gamma(\calF^{\BV})$ encode the full perturbative expansion of the 
+			associated theory~\cite[Ch.~7--8]{CostelloGwilliam2}.
+			
+			In the standard undirected topological setting, such factorization structures map to the homology of based loop spaces and yield a Pontrjagin algebra by loop concatenation, a mechanism used recently to construct the topological light-cone quantization of higher gauge fields~\cite[{\S}4.2.2]{SatiSchreiber2026}. The \emph{directed} causal domain $\mathcal{I}$ of the Spectral Realization framework does not have this loop reversibility. The extracted charge supplies, on $2$-cells, the return class that cancels each obstruction \cite[Rem.~3.4.1]{Shaw2026P1}, \cite[Thm.~3.5]{Shaw2026P3}, and the framework has none of the topological caps and cups of a fully dualizable TQFT. The causal sequence of interactions excludes closed timelike curves, and directed algebraic chaining takes the place of undirected geometric loops.
+			
+		\subsection{The Homological Perturbation Lemma (HPL)}\label{sec:HPL-background}
+			\begin{definition}[Strong Deformation Retract]\label{def:SDR}
+				A \emph{strong deformation retract} (SDR) consists of chain complexes $(A,\partial_{A})$ and $(B,\partial_{B})$, chain maps $i\colon B\to A$ (inclusion) and $p\colon A\to B$ (projection), and a degree~$(-1)$ map $K\colon A\to A$ (chain homotopy), satisfying \cite[{\S}3,~Def.~3.1]{Cattaneo2026}:
+				\begin{align}
+					p\circ i &= \id_{B}, \label{eq:SDR1}\\
+					\id_{A} - i\circ p &= \partial_{A} K + K\partial_{A}, \label{eq:SDR2}\\
+					K\circ i &= 0,\qquad p\circ K = 0,\qquad K\circ K = 0. \label{eq:SDR3}
+				\end{align}
+			\end{definition}
+			
+			\begin{theorem}[Homological Perturbation Lemma (HPL)]\label{thm:HPL}
+				Let $(A,B,i,p,K)$ be a strong deformation retraction satisfying the data of Definition~\ref{def:SDR}, and let $\delta\colon A\to A$ be a perturbation of degree~$+1$ satisfying $(\partial_{A}+\delta)^{2}=0$ such that $\id_A+\delta K$ is invertible, for instance because $\delta K$ is small in the sense of~\cite[Lemma~3.2]{Cattaneo2026}. Then the perturbed maps:
+				\begin{align}
+					i_{\delta} &:= \sum_{k \geq 0} (-K\delta)^{k}\, i, \label{eq:HPL-i}\\
+					p_{\delta} &:= p\sum_{k \geq 0} (-\delta K)^{k}, \label{eq:HPL-p}\\
+					K_{\delta} &:= K\sum_{k \geq 0} (-\delta K)^{k}, \label{eq:HPL-K}\\
+					\partial_{B}^{\delta} &:= \partial_{B} + p\sum_{k \geq 0} (-\delta K)^{k}\,\delta\, i \label{eq:HPL-dB}
+				\end{align}
+				define a new strong deformation retraction between the perturbed complexes $A_{\delta}=(A,\partial_{A}+\delta)$ and $B_{\delta}=(B,\partial_{B}^{\delta})$~\cite[Lemma~3.2]{Cattaneo2026}. The alternating signs are those forced by the sign convention \eqref{eq:SDR2}; under the opposite convention $i\circ p-\id_A=\partial_A K+K\partial_A$ all signs are positive.
+			\end{theorem}
+			
+			In the context of BV quantization~\cite[{\S}5]{Cattaneo2026}, the perturbation $\delta$ encodes the interaction vertices, the perturbed inclusion $i_{\delta}$ and the perturbed projection $p_{\delta}$ of the complex of fields are the maps $\iota_{\mathrm{int}}$ and $\pi_{\mathrm{int}}$, and on observables the \emph{BV pushforward} $\pint$ is the pullback along $i_{\delta}$ and its quasi-inverse $i_{\mathrm{int}}$ the pullback along $p_{\delta}$ (Remark~\ref{rem:CM-notation}). The series of the HPL generates the tree-level perturbative expansion (Feynman diagrams) of the quantum field theory~\cite[{\S}5]{Cattaneo2026}. The lemma takes the full retract $(i,p,K)$ as input, and the homotopy $K$ is the datum that a quasi-isomorphism class discards.
+			
+			\begin{remark}[Notation of \cite{Cattaneo2026}]\label{rem:CM-notation}
+				We write $\iota_{\mathrm{int}}$ and $\pi_{\mathrm{int}}$ for the perturbed inclusion and projection of the complex of fields, and $\pint$ for the BV pushforward and $i_{\mathrm{int}}$ for its quasi-inverse, which act on functions on the fields, that is on observables; classically $\pint=\iota_{\mathrm{int}}^{*}$ and $i_{\mathrm{int}}=\pi_{\mathrm{int}}^{*}$ \cite[Thm.~D]{Cattaneo2026}. In \cite{Cattaneo2026} the pushforward is written $P_*$, and the principal theorem there asserts that $P_*$ is a quasi-isomorphism of \emph{BV complexes}, realized as part of a strong deformation retraction constructed by the homological perturbation lemma; the $L_\infty$-morphism statements are made for the \emph{classical limits} $\iota^{\mathrm{cl}}_{\mathrm{int}}$ and $\pi^{\mathrm{cl}}_{\mathrm{int}}$. Where this paper says ``$L_\infty$-quasi-isomorphism'' the classical-limit statement is meant.
+			\end{remark}
+			
+	\section{The Physical Slice as a Causal Factorization Algebra}\label{sec:CFA}
+		\subsection{The Directed Causal Domain}\label{sec:causal-domain}
+			At the foundational gauge levels of the Spectral Realization tower, the base space is the directed cycle graph $C_{N}$ of~\cite[{\S}3.1.2]{Shaw2026P1}. To construct the factorization algebra, we pass to the directed continuum limit and work on the \emph{directed causal domain} $\mathcal{I}$, defined as follows.
+			
+			\begin{definition}[Directed Causal Domain]\label{def:causal-domain}
+				Let $\mathcal{I}$ be the poset of directed causal intervals, where an object is a directed open interval $I=(t_{1}, t_{2})$ in the causal order of the tower (with $t_{1}\prec t_{2}$) together with the empty interval $\emptyset$, and the partial order is inclusion of intervals. Two intervals $I_{1}$ and $I_{2}$ are \emph{causally disconnected}, written $I_{1}\perp I_{2}$, if there is no directed causal path from $I_{1}$ to $I_{2}$ or from $I_{2}$ to $I_{1}$ in the tower. A family of intervals $\{I_{\alpha}\}_{\alpha}$ is a \emph{causal cover} of an interval $J$ if every finite subset of $J$ is contained in a single member $I_{\alpha}$; this is the Weiss condition of Definition~\ref{def:FA} transported to $\mathcal I$, and it is what Proposition~\ref{prop:CFA-ltg} requires. A causal cover in particular covers $J$, and every directed causal path through $J$ meets a member; neither converse holds: for $J=(0,3)$ the family $\{(0,2),(1,3)\}$ covers $J$ but is not a causal cover, since no member contains $\{\tfrac12,\tfrac52\}$, while $\{(0,1),(1,3)\}$ meets every directed causal path of positive length through $J$ without covering $J$.
+			\end{definition}
+			
+			The directed causal domain $\mathcal{I}$ is the combinatorial counterpart of the directed 1-manifold $\mathbb{R}_{\mathrm{dir}}$. In the continuum limit $N\to\infty$ of the directed cycle graph $C_{N}$, the poset $\mathcal{I}$ converges to the poset of open intervals in $\mathbb{R}_{>0}$ ordered by inclusion, and causal covers converge to Weiss covers of the directed 1-manifold (Definition~\ref{def:FA}).
+			
+		\subsection{Local Observables over Causal Patches}\label{sec:local-obs}
+			\begin{definition}[Local Observables]\label{def:local-obs}
+				For each directed causal interval $I\in\mathcal{I}$, define the cochain complex of \emph{local observables} over $I$ as:	\begin{equation}\label{eq:local-obs}
+					\calF(I) \;:=\; C_{\bullet}\bigl(\Omega\,\Gamma(\flatEb\vert_{I});\,k\bigr),
+				\end{equation}
+				the $k$-chains on the based loop space, at the trivial flat section, of the global sections of the flat moduli stack $\flatEb$ restricted to the causal interval $I$. For contractible $I$ one has $\Omega\,\Gamma(\flatEb\vert_{I})\simeq\Omega\,\Gamma\Ebom$, which for $\Ebom=\mathbf BG_{\mathrm{conn}}$ is the group $G^{\mathrm{disc}}$ of holonomies; its loop composition is composition of holonomies, which $C_\bullet(-;k)$ turns into the Pontryagin product. This is the $E_1$-algebra $C_\bullet(\Omega Z)$, $Z=\Gamma\Ebom$, that enters the nonabelian Poincar\'e duality of \cite[\S3.4.1]{Shaw2026P1}. The connectivity hypothesis of that duality, for one-dimensional causal trajectories, is the connectedness of $\Gamma\Ebom$, which holds at the $U(1)$ level by \cite[Lem.~3.9]{Shaw2026P1}.
+			\end{definition}
+			
+			$\calF(I)$ is built from the $\infty$-groupoid of flat $\Ebom$-bundles on $I$, classified by the fundamental cohesive equivalence:
+			\begin{equation}\label{eq:cohesive-equiv}
+				\Eom(I, \flatEb) \;\simeq\; \infGrpd(\Pi I, \Gamma\Ebom)
+			\end{equation}
+			of~\cite[eq.~(7)]{Shaw2026P1}, \cite[\S 3.8.5]{Schreiber2013}. The Analysis phase of Spectral Realization evaluates the flat fiber sequence of the hexagon at the synthesized state $\mathcal{O}\vert_{I}$ and returns a point of this $\infty$-groupoid; $\calF(I)$ is the algebra of chains on its based loops.
+			
+		\subsection{Chaining, Concatenation, and the Structure Maps}\label{sec:regulator-sewing}
+			The regulator chains the successive passes of a level (\S\ref{sec:recap-reg}). It cannot serve as the sewing map of the factorization algebra, for two independent reasons, and this subsection records what supplies the structure maps.
+			
+			\begin{lemma}[No spacelike separation in $\mathcal{I}$]\label{lem:no-perp}
+				For any two nonempty disjoint intervals $I_1,I_2\in\mathcal{I}$, realized per \S\ref{sec:causal-domain} as open intervals of $\mathbb{R}_{>0}$, exactly one of $I_1\prec I_2$ or $I_2\prec I_1$ holds; $I_1\perp I_2$ never holds.
+			\end{lemma}
+			\begin{proof}
+				Write $I_1=(a_1,b_1)$, $I_2=(a_2,b_2)$. Disjointness of nonempty open intervals in a totally ordered set forces $b_1\le a_2$ or $b_2\le a_1$. In the first case every point of $I_1$ precedes every point of $I_2$, giving $I_1\prec I_2$; the second case is symmetric. Exclusivity follows from strictness of the total order. (The causal order on the underlying finite base is total by Remark~\ref{rem:recap-DEC}.)
+			\end{proof}
+			
+			\begin{remark}[The structure maps of $\calF$]\label{rem:shape-mismatch}
+				First, an arity mismatch. By Lemma~\ref{lem:no-perp}, eq.~\eqref{eq:preFA-mult} never applies to a causally disconnected nonempty pair, and for the only remaining case $I_1\prec I_2$ Definition~\ref{def:preFA} requires a \emph{binary} map $\calF(I_1)\otimes\calF(I_2)\to\calF(J)$, whereas the regulator is unary.
+				
+				Second, a typing mismatch. $\regintra$ has target $\PiEb$, not $\Gamma(\flatEb)$, and is not an equivalence (Remark~\ref{rem:two-regulators}), so there is no canonical identification $\PiEb\vert_{I_2}\simeq\Gamma(\flatEb\vert_{I_2})$ by which a unary regulator could be read as a map $\calF(I_1)\to\calF(I_2)$.
+				
+				
+
+				Definition~\ref{def:mult-completion} accordingly supplies the unary structure maps and Definition~\ref{def:concatenation} the binary ones. The regulator's role is intra-node chaining of successive passes (\S\ref{sec:recap-reg}); it is not part of the factorization data.
+			\end{remark}
+			
+			\begin{definition}[Structure maps for inclusions]\label{def:mult-completion}
+				For $I\subseteq J$ in $\mathcal{I}$, the map $\rho_{J,I}\colon\calF(J)\to\calF(I)$ induced by the sheaf restriction $\Gamma(\flatEb\vert_{J})\to\Gamma(\flatEb\vert_{I})$, a map of $\infty$-groupoids pointed by the trivial flat section, is an equivalence: both $I$ and $J$ are contractible, so by \eqref{eq:cohesive-equiv} each side is $\infGrpd(*,\Gamma\Ebom)\simeq\Gamma\Ebom$ and the restriction is an equivalence between them, which $\Omega$ and $C_\bullet(-;k)$ preserve. The \emph{unary structure map} of the factorization algebra is its inverse,
+				$$\iota_{I,J} \;:=\; \rho_{J,I}^{-1}\colon\ \calF(I)\longrightarrow\calF(J).$$
+				
+				For $I=\emptyset$ the restriction is not of this form and $\iota_{\emptyset,J}$ is
+				instead the unit $k\simeq\calF(\emptyset)\to\calF(J)$ of
+				Definition~\ref{def:preFA}, induced by the constant loop at the trivial flat section. The propositions below that establish $\iota$ as an equivalence concern nonempty intervals.
+			\end{definition}
+
+			The assignment $I\mapsto\Gamma(\flatEb\vert_{I})$, and with it $I\mapsto\calF(I)$, is contravariant, being built from a sheaf, whereas a prefactorization algebra requires covariant structure maps $\calF(U)\to\calF(V)$ for $U\subseteq V$ and a colimit-type local-to-global axiom. On $\mathcal{I}$ the two variances agree, because the restrictions just shown are invertible; $\iota$ is the covariant datum Definition~\ref{def:preFA} requires, and every structure map below is built from it.
+			
+			\begin{definition}[Binary structure maps along the causal order]\label{def:concatenation}
+				Let $I_1,I_2\in\mathcal{I}$ be disjoint with $I_1\prec I_2$ (Lemma~\ref{lem:no-perp}) and let $J\in\mathcal{I}$ contain both. Define
+				$$\nu_{I_1,I_2;J}\colon \calF(I_1)\otimes\calF(I_2)\longrightarrow\calF(J), \qquad
+				s_1\otimes s_2\ \longmapsto\ \iota_{I_1,J}(s_1)\cdot\iota_{I_2,J}(s_2),$$
+				transporting each factor into $J$ by the unary maps of Definition~\ref{def:mult-completion} and composing there by the Pontryagin product of $C_\bullet\bigl(\Omega\,\Gamma(\flatEb\vert_{J});k\bigr)$, induced by concatenation of loops, that is, by composition of holonomies. The product is commutative exactly when the structure group is abelian. The formula is defined on all pairs and imposes no matching condition, so it covers gapped pairs ($\overline{I_1}\cap\overline{I_2}=\emptyset$) and adjacent pairs ($\overline{I_1}\cap\overline{I_2}$ a single shared endpoint) alike.
+			\end{definition}
+			
+			\begin{remark}[Concatenation is the source of the algebra structure]\label{rem:concat-is-product}
+				Definition~\ref{def:concatenation} is what makes $\calF$ an algebra rather than merely a cosheaf. Lemma~\ref{lem:no-perp} shows that $\mathcal{I}$ admits no spacelike configurations: every disjoint pair of nonempty intervals is causally ordered. The multiplication of the associated $E_1$-algebra in \S\ref{sec:Ainf-algebra} is therefore indexed by causally ordered pairs and given by concatenation, and its associativity is the associativity of holonomy composition. In this sense $\calF$ is a \emph{cosheaf with composition on a totally ordered site}. On a one-dimensional totally ordered base, disjointness and causal ordering coincide (Lemma~\ref{lem:no-perp}), so concatenation supplies exactly the structure maps that the disjointness indexing requires, and $\calF$ is a factorization algebra in the sense of Definition~\ref{def:FA}; see the proof of Proposition~\ref{prop:directed-LE}.
+			\end{remark}
+			
+		\subsection{Definition of the Causal Factorization Algebra}\label{sec:CFA-def}	
+			\begin{definition}[Causal Factorization Algebra]\label{def:CFA}
+				The \emph{Causal Factorization Algebra} of the Spectral Realization framework is the factorization algebra $\calF$ on $\mathcal{I}$ defined by:
+				\begin{itemize}
+					\item Local observables $\calF(I) = C_\bullet\bigl(\Omega\,\Gamma(\flatEb\vert_{I});k\bigr)$ for each $I\in\mathcal{I}$ (Definition~\ref{def:local-obs});
+					\item Structure maps: the unary maps $\iota_{I,J}$ of Definition~\ref{def:mult-completion} for inclusions, and the binary maps $\nu_{I_1,I_2;J}$ of Definition~\ref{def:concatenation} for disjoint causally ordered pairs.
+					\end{itemize}
+					Proposition~\ref{prop:CFA-ltg} verifies the local-to-global axiom of Definition~\ref{def:FA} for these data.
+			\end{definition}
+			
+		\subsection{Verification of the Factorization Algebra Axioms}\label{sec:CFA-axioms}
+			\begin{proposition}[Unitality and Associativity]\label{prop:CFA-unit-assoc}
+				The Causal Factorization Algebra $\calF$ of Definition~\ref{def:CFA} is a well-defined prefactorization algebra in the sense of Definition~\ref{def:preFA}.
+			\end{proposition}
+			
+		\begin{proof}
+			\emph{Unitality.}
+			For the empty interval, $\Gamma(\flatEb\vert_{\emptyset})\simeq *$ is terminal, so $\calF(\emptyset)=C_\bullet(\Omega *;k)\simeq k$ (the ground field), which is the required unit object. The unit maps $k\to\calF(J)$ are induced by the constant loop, which is the unit of the Pontryagin product.
+			
+			\emph{Associativity.}
+			For pairwise disjoint $I_{1}\prec I_{2}\prec I_{3}$ in $\mathcal I$, choose $U,V\in\mathcal I$ with $I_{1}\cup I_{2}\subseteq U$ and $I_{2}\cup I_{3}\subseteq V$, and $J\in\mathcal I$ containing $U\cup I_{3}$ and $I_{1}\cup V$; the smallest interval containing each union serves in each case. (The unions themselves need not lie in $\mathcal I$, which is why the bounding intervals are named.) We must verify that the two bracketings of the concatenation maps of Definition~\ref{def:concatenation} agree:
+			\[
+			\nu_{U,\,I_3;\,J}\circ(\nu_{I_1,I_2;\,U}\otimes\mathrm{id}) \;\simeq\; \nu_{I_1,\,V;\,J}\circ(\mathrm{id}\otimes\nu_{I_2,I_3;\,V}) \colon \calF(I_1)\otimes\calF(I_2)\otimes\calF(I_3)\longrightarrow\calF(J).
+			\]
+			
+			By Definition~\ref{def:concatenation} both composites transport all three sections into $J$ by the unary maps of Definition~\ref{def:mult-completion} and compose them there. Since $\iota$ is functorial for inclusions, $\iota_{U,J}\circ\iota_{I_1,U}=\iota_{I_1,J}$ and likewise for the other factors, so both composites equal $\iota_{I_1,J}(s_1)\cdot\iota_{I_2,J}(s_2)\cdot\iota_{I_3,J}(s_3)$; each $\iota$ is multiplicative, being induced by a map of loop spaces, and associativity is then that of the Pontryagin product, that is, of composition of holonomies, in $\calF(J)$.
+		\end{proof}
+			
+			\begin{proposition}[Local-to-Global Axiom]\label{prop:CFA-ltg}
+				The Causal Factorization Algebra $\calF$ satisfies the local-to-global axiom. For any causal cover $\{I_{\alpha}\}$ of $J$, the canonical map:
+				\[
+				\check{C}(\{I_{\alpha}\}, \calF) \;\xrightarrow{\;\sim\;}\; \calF(J)
+				\]
+				is a quasi-isomorphism.
+			\end{proposition}
+			
+			\begin{proof}
+				Write $\mathfrak U=\{I_\alpha\}_{\alpha\in\mathcal A}$ for the cover and $A:=\calF(J)$, and for a nonempty finite $S\subseteq\mathcal A$ put $I_S:=\bigcap_{\alpha\in S}I_\alpha$. By Definition~\ref{def:mult-completion} the \v{C}ech diagram $S\mapsto\calF(I_S)$ is canonically identified with $A$ wherever $I_S\neq\emptyset$, and equals $\calF(\emptyset)\simeq k$ wherever $I_S=\emptyset$, the maps out of the latter being the unit $\eta\colon k\to A$. Compare it with the constant diagram at $A$ by the map that is the identity where $I_S\neq\emptyset$ and $\eta$ where $I_S=\emptyset$. The \v{C}ech complex of the constant diagram is $A\otimes C_\bullet(\Delta^{\mathcal A})\simeq A$, the full simplex on $\mathcal A$ being contractible, and its augmentation to $\calF(J)$ is the identity. The cofiber of the comparison is supported on the simplices with $I_S=\emptyset$, which are exactly the simplices of $\Delta^{\mathcal A}$ not in the nerve $N(\mathfrak U)$, and is
+				\[
+				\mathrm{cofib}(\eta)\otimes C_\bullet\bigl(\Delta^{\mathcal A},N(\mathfrak U)\bigr).
+				\]
+				Every member of $\mathfrak U$ and every nonempty finite intersection of members is an interval, hence contractible, so the nerve theorem \cite[Cor.~4G.3]{Hatcher2002} gives $\lvert N(\mathfrak U)\rvert\simeq J\simeq *$, and the relative complex is acyclic. Hence the comparison $\check{C}(\mathfrak U,\calF)\to A\otimes C_\bullet(\Delta^{\mathcal A})\simeq\calF(J)$ is a quasi-isomorphism, and it is the canonical map. The argument uses only that $\mathfrak U$ covers $J$ by intervals.
+			\end{proof}
+			
+			\begin{proposition}[Local Constancy]\label{prop:CFA-lc}
+				The Causal Factorization Algebra $\calF$ is locally constant in the sense of Definition~\ref{def:lcFA}: for every inclusion $I\hookrightarrow J$ of contractible intervals in $\mathcal{I}$, the structure map $\calF(I)\to\calF(J)$ is a quasi-isomorphism.
+			\end{proposition}
+			
+			\begin{proof}
+				The structure map in question is $\iota_{I,J}$, which is an equivalence by Definition~\ref{def:mult-completion}: a contractible interval carries no non-trivial flat data beyond the fiber, since $\pi_1(I)=0$, so by the classification of flat connections \cite[\S 4.6]{Shaw2026P1} the flat moduli over $I$ is the moduli over a point, and likewise for $J$. Equivalently, $\iota_{I,J}$ is the binary map of Definition~\ref{def:concatenation} with the complementary factor a unit.
+			\end{proof}
+			
+	\section[Cubical Cochains of the Higher-Dimensional Automaton and Their Brackets]{Cubical Cochains of the Higher-Dimensional\\ Automaton and Their Brackets}\label{sec:doldkan}
+		\subsection{The HDA as a Precubical Complex}\label{sec:HDA-cubical}
+			Viewed as a concurrent computational process in the sense of Pratt~\cite{Pratt1991}, the dynamics of a level of the Spectral Realization tower form a Higher-Dimensional Automaton (HDA), a notion formalized in directed algebraic topology~\cite{Fajstrup2016} and in presheaf automata theory~\cite{StruthZiemianski2026}.
+			
+			\begin{definition}[Higher-Dimensional Automaton]\label{def:HDA}
+				A \emph{precubical set} $\mathsf{X}_{\bullet}$ consists of sets $\mathsf{X}_{n}$ for $n\geq 0$ (the $n$-cubes) equipped with face maps $\partial^{\alpha}_{i}\colon\mathsf{X}_{n}\to\mathsf{X}_{n-1}$ for $\alpha\in\{0,1\}$ and $i\in\{1,\ldots,n\}$, satisfying the \emph{precubical identities}:				\begin{equation}\label{eq:precubical-id}
+					\partial^{\alpha}_{i}\circ\partial^{\beta}_{j} \;=\; \partial^{\beta}_{j-1}\circ\partial^{\alpha}_{i} \qquad\text{for } i<j.
+				\end{equation}
+				An \emph{HDA} of a level of the Spectral Realization tower is a precubical set $\HDA_{\bullet}$ in which:
+				\begin{itemize}
+					\item $\HDA_{0}$ = the set of physical states (vacuum configurations $\mathrm{Vac}_{\omega_{n}}$ at each causal index);
+					\item $\HDA_{1}$ = the set of elementary directed causal transitions within a level (one Spectral Realization pass each);
+					\item $\HDA_{2}$ = the set of causal squares (pairs of concurrent causal transitions at the same level, representing independent physical processes evolving simultaneously);
+					\item $\HDA_{n}$ = the set of $n$-dimensional causal cubes ($n$
+					concurrent independent processes).
+				\end{itemize}
+				The face maps $\partial^{0}_{i}$ and $\partial^{1}_{i}$ record the source and target of each transition with respect to the $i$-th concurrent direction. For concurrent processes with pass graphs $\mathcal{G}_1,\ldots,\mathcal{G}_r$, each a precubical set of dimension one, $\HDA_{\bullet}$ is their product $\mathcal{G}_1\otimes\cdots\otimes\mathcal{G}_r$, whose $n$-cubes are the $n$-tuples of passes of $n$ distinct processes together with a state of each of the others. A single worldline $C_N$ has no cubes above dimension one. The results of this section hold for every precubical set. Write $\HDA^{\Gamma}_{\bullet}$ for the \emph{cubical completion} of $\HDA_{\bullet}$: the image of $\HDA_{\bullet}$ under the left adjoint to the forgetful functor from cubical sets with connections to precubical sets. Concretely $\HDA^{\Gamma}_{n}$ consists of the $n$-cubes of $\HDA_{\bullet}$ together with the formal degeneracies $\epsilon_{i}$ and connections $\Gamma^{\alpha}_{i}$ generated by cubes of lower dimension, subject only to the cubical identities; the degeneracies are the idle transitions along a concurrent direction, and the connections the synchronizations of two concurrent directions executing the same idle transition. Being defined by a universal property, the completion is determined by $\HDA_{\bullet}$ up to canonical isomorphism, so no choice is involved. Every statement below treating the HDA as a cubical object refers to $\HDA^{\Gamma}_{\bullet}$.
+			\end{definition}
+			
+			\begin{remark}[Physical Interpretation of the Cubes]
+				An element of $\HDA_{2}$ represents two particles (or field degrees of freedom) evolving independently in the same causal slice. The boundary of the square consists of two causal paths from its initial to its final vertex, and $\partial_\square(x)$ records their formal difference as chains; it is non-zero whenever the four edges are distinct. The square \emph{commutes} if the two paths produce the same transport, $U_x=1$ in the notation of Proposition~\ref{prop:bch}; the two processes then do not interact, advancing from the same initial state to the same final state regardless of the order of evaluation. If the square fails to commute ($U_x\neq 1$), the two processes interact, generating a localized force or curvature (Propositions~\ref{prop:flat-square} and~\ref{prop:curvature}). An element of $\HDA_{n}$ represents $n$ concurrent particles; each pass synthesizes the gauge field over all the cubes present, and the interactions that the non-commuting cubes record accumulate in that field one order per pass~\cite[{\S}3.4.2]{Shaw2026P1}, completing only in the limit of Proposition~\ref{prop:convergence}.
+			\end{remark}
+			
+		\subsection{Abelianization and the Dold--Kan Correspondence}\label{sec:DK-correspondence}
+			Let $\mathsf{Ab}$ denote the category of abelian groups. The \emph{abelianization} of $\HDA_{\bullet}$ is the precubical abelian group:
+			\begin{equation}\label{eq:abelianization}
+				C_{n}(\HDA) \;:=\; \mathbb{Z}[\HDA_{n}],
+			\end{equation}
+			the free abelian group on the $n$-cubes, with face maps extended linearly.
+			
+			\begin{definition}[Cubical Chain Complex]\label{def:cubical-chains}
+				The \emph{cubical chain complex} $(C_{\bullet}(\HDA), \partial_\square)$ of the HDA is defined by:
+				\begin{equation}\label{eq:cubical-differential}
+					\partial_\square\colon C_{n}(\HDA) \;\longrightarrow\; C_{n-1}(\HDA), \qquad \partial_\square(x) \;=\; \sum_{i=1}^{n}(-1)^{i-1} \bigl(\partial^{1}_{i}(x) - \partial^{0}_{i}(x)\bigr).
+				\end{equation}
+			\end{definition}
+			
+			\begin{lemma}[$\partial_\square^{2} = 0$]\label{lem:d-squared}
+				The map $\partial_\square$ defined by~\eqref{eq:cubical-differential} satisfies $\partial_\square^{2}=0$.
+			\end{lemma}
+			
+			\begin{proof}
+				Write $\epsilon_1=+1$ and $\epsilon_0=-1$, so that $\partial_\square x=\sum_{i}\sum_{\alpha}(-1)^{i-1}\epsilon_\alpha\,\partial^{\alpha}_{i}x$. Then
+				\[
+				\partial_\square^{2}(x)\;=\;\sum_{j=1}^{n-1}\sum_{i=1}^{n}\sum_{\alpha,\beta}(-1)^{i+j}\epsilon_\alpha\epsilon_\beta\,\partial^{\beta}_{j}\partial^{\alpha}_{i}x .
+				\]
+				Index each term by the pair (inner index, outer index). For a term $(i,j)$ with $j<i$ the precubical identity~\eqref{eq:precubical-id} gives $\partial^{\beta}_{j}\partial^{\alpha}_{i}=\partial^{\alpha}_{i-1}\partial^{\beta}_{j}$, which is the operator of the term $(j,\,i-1)$, with $i-1\geq j$, whose sign is $(-1)^{i+j-1}\epsilon_\alpha\epsilon_\beta$. This pairing is a bijection between the terms with $j<i$ and those with $j\geq i$, and paired terms cancel.
+			\end{proof}
+			
+			To invoke the categorical equivalence of the Dold--Kan correspondence we work with the cubical completion $\HDA^{\Gamma}_{\bullet}$ of Definition~\ref{def:HDA}, which adjoins degeneracies and connections freely~\cite{BrownHiggins1981},~\cite[{\S}13.1]{BHS2009} and is therefore determined by $\HDA_{\bullet}$ up to canonical isomorphism.
+			
+			With this structure, the \emph{cubical Dold--Kan theorem} due to Brown--Higgins~\cite{BrownHiggins2003} states that the normalized chain complex functor establishes an equivalence of categories.
+			
+			\begin{theorem}[Cubical Dold--Kan, Brown--Higgins]\label{thm:cubical-DK}
+				The category of cubical abelian groups with connections is equivalent to the category $\mathsf{Ch}_{\geq 0}(\mathsf{Ab})$ of chain complexes of abelian groups in non-negative degrees.
+			\end{theorem}
+			
+			This is \cite[Thm., B3 $\simeq$ B1]{BrownHiggins2003}, stated there for categories internal to any additive category with kernels. It is the structural reason for adjoining connections in Definition~\ref{def:HDA}: without them no such equivalence of categories holds. The complex we compute with is the one built directly from the precubical set in Definition~\ref{def:cubical-chains}, whose differential squares to zero by Lemma~\ref{lem:d-squared}; it is the normalized chain complex of the completion (\S\ref{sec:proof-main}).
+			
+		\subsection{Lie Differentiation: From Cubes to Brackets}\label{sec:Lie-diff-DK}
+			Definition~\ref{def:cubical-chains} supplies the underlying complex and its differential, and Theorem~\ref{thm:cubical-DK} the guarantee that the cubical-with-connections setting is where such a linearization is determined. To carry gauge-theoretic content the complex must be given coefficients, and the resulting object is the carrier of the tangent $L_\infty$-algebra.
+			
+			\begin{definition}[The tangent $L_{\infty}$-algebra of the HDA]\label{def:Linf-HDA}
+				Let $\mathfrak{g}$ be the Lie algebra of the structure group of the node, and let $C^{\bullet}(\HDA)$ denote the cubical cochains of the cubical completion $\HDA^{\Gamma}_{\bullet}$ of Definition~\ref{def:HDA}. Define
+				\begin{equation}\label{eq:carrier}
+					L(\HDA,\mathfrak{g}) \;:=\; C^{\bullet}(\HDA)\otimes\mathfrak{g},
+				\end{equation}
+				graded so that
+				\[
+				L^{0}=C^{0}\otimes\mathfrak{g}, \qquad L^{1}=C^{1}\otimes\mathfrak{g}, \qquad L^{2}=C^{2}\otimes\mathfrak{g},
+				\]
+				assigning a $\mathfrak g$-value to each vertex, edge, and $2$-cube respectively. Physically these are the gauge parameters (ghosts), the connection, and the curvature.
+			\end{definition}
+			
+			\begin{theorem}[The brackets]\label{thm:brackets}
+				Write $d_{\square}$ for the cubical coboundary dual to \eqref{eq:cubical-differential} and $\smile$ for the cubical cup product given by the Serre diagonal. On the graded vector space \eqref{eq:carrier} set
+				\begin{equation}\label{eq:brackets}
+					\ell_{1} = d_{\square}\otimes\mathrm{id}_{\mathfrak g}, \qquad
+					\ell_{2}(\alpha\otimes X,\ \beta\otimes Y) \;=\;
+					\tfrac12\bigl(\alpha\smile\beta \;+\; (-1)^{|\alpha||\beta|}\,\beta\smile\alpha\bigr)\otimes[X,Y].
+				\end{equation}
+				Then:
+				\begin{enumerate}[(i)]
+					\item $\ell_{1}^{2}=0$, $\ell_{2}$ is graded antisymmetric, and $\ell_{1}$ is a graded derivation of $\ell_{2}$;
+					\item if $\mathfrak g$ is abelian, $\ell_{2}=0$ and $(L(\HDA,\mathfrak g),\ell_{1})$ is an $L_{\infty}$-algebra with $\ell_{k}=0$ for all $k\geq 2$;
+					\item if $\mathfrak g$ is non-abelian, the Jacobiator of $\ell_{2}$ does not vanish at cochain level: on arguments $\alpha\otimes X$, $f\otimes Y$, $g\otimes Z$ with $\alpha$ a $1$-cochain and $f,g$ $0$-cochains, its value on an edge is $\tfrac14\,\alpha\,(d_\square f)(d_\square g)\otimes[[Y,Z],X]$. In particular $(\ell_1,\ell_2)$ is not itself an $L_\infty$-algebra when $\mathfrak{g}$ is non-abelian; the interaction data of \S\ref{sec:HPL} are drawn from an $L_\infty$-structure extending $\ell_1$ (\S\ref{sec:sdr-lift}), and Proposition~\ref{prop:bch} uses $\ell_2$ only through second order.
+				\end{enumerate}
+			\end{theorem}
+			
+			\begin{proof}
+				(i) $d_\square^{2}=0$ by Lemma~\ref{lem:d-squared}. Graded antisymmetry of $\ell_{2}$ follows from the graded symmetry of the symmetrized cup product and the antisymmetry of $[-,-]$. The cup product satisfies $d_\square(\alpha\smile\beta)=d_\square\alpha\smile\beta+(-1)^{|\alpha|}\alpha\smile d_\square\beta$, and its symmetrization inherits this Leibniz rule, which is the derivation property. (ii) Every term of $\ell_{2}$ contains $[X,Y]=0$. (iii) On an edge $e$ with source $s$ and target $t$ the Serre diagonal is $s\otimes e+e\otimes t$, so $(\alpha\smile f)(e)=\alpha(e)f(t)$, $(f\smile\alpha)(e)=f(s)\alpha(e)$, and $f\smile g=fg$ pointwise. Writing $\circ$ for the symmetrized product, $((\alpha\circ f)\circ g)(e)=((g\circ\alpha)\circ f)(e)=\tfrac14\alpha(e)(f(s)+f(t))(g(s)+g(t))$ and $((fg)\circ\alpha)(e)=\tfrac12\alpha(e)(f(s)g(s)+f(t)g(t))$. Summing the three cyclic terms of the Jacobiator and eliminating $[[Z,X],Y]$ by the Jacobi identity of $\mathfrak g$ leaves
+				\[
+				\bigl((fg)\circ\alpha-(\alpha\circ f)\circ g\bigr)\otimes[[Y,Z],X]\;=\;\tfrac14\,\alpha\,\bigl(f(t)-f(s)\bigr)\bigl(g(t)-g(s)\bigr)\otimes[[Y,Z],X],
+				\]
+				which is non-zero for suitable cochains whenever $[[Y,Z],X]\neq0$.
+			\end{proof}
+			
+			\begin{remark}[Grading and the causal base]\label{rem:carrier-grading}
+				The HDA is not the causal base $C_N$. A maximal directed path in the HDA is a single worldline, and $C_N$ is such a path; the higher cubes of the HDA record \emph{concurrency} between distinct causal processes. Consequently $C^{2}(\HDA)$ is in general non-zero even though the curvature $\theta_{\hat{\mathbb{E}}_\omega}$ evaluated on a one-dimensional worldline vanishes \cite[\S 4.4]{Shaw2026P1}. The two statements refer to different objects.
+			\end{remark}
+		
+		\subsection{Commuting Squares and Vanishing Commutators}\label{sec:flat-squares}
+			The physical content of $\ell_{2}$ is fixed by the following computation, which identifies the algebraic bracket with the lattice field strength.
+			
+			\begin{proposition}[Plaquette holonomy and the discrete Maurer--Cartan expression]\label{prop:bch}
+				Let $x\in\HDA_{2}$ be a $2$-cube with edges $a=\partial^{0}_{2}x$, $b=\partial^{1}_{1}x$, $a'=\partial^{1}_{2}x$, $b'=\partial^{0}_{1}x$, so that the two causal paths around $x$ are $(a,b)$ and $(b',a')$ and $\partial_\square x=a+b-a'-b'$, and let $A\in L^{1}$ assign $\mathfrak g$-values to edges. The plaquette holonomy
+				\[
+				U_{x} \;=\; e^{A(a)}\,e^{A(b)}\,e^{-A(a')}\,e^{-A(b')}
+				\]
+				satisfies, exactly through second order in $A$,
+				\begin{equation}\label{eq:bch}
+					\log U_{x} \;=\; \ell_{1}(A)(x) \;+\; \tfrac12\,\ell_{2}(A,A)(x) \;+\; \tfrac12\bigl[A(a)+A(b),\,\ell_{1}(A)(x)\bigr] \;+\; O(A^{3}),
+				\end{equation}
+				where $\ell_{1}(A)(x)=A(a)+A(b)-A(a')-A(b')$ and $\tfrac12\ell_{2}(A,A)(x)=\tfrac12\bigl([A(a),A(b)]+[A(a'),A(b')]\bigr)$ is the average of the commutators along the two causal paths. Both lie in $L^{2}$, and the second-order part of $\log U_x$ is the discrete Maurer--Cartan expression
+				\begin{equation}\label{eq:discrete-MC}
+					F(x) \;:=\; \ell_{1}(A)(x) \;+\; \tfrac12\,\ell_{2}(A,A)(x)
+				\end{equation}
+				up to the term $\tfrac12[A(a)+A(b),\ell_{1}(A)(x)]$, which vanishes whenever $\ell_{1}(A)(x)=0$ and is of third order in the lattice spacing under the scaling $A=\varepsilon A_\mu$, for which $\ell_{1}(A)(x)=O(\varepsilon^{2})$.
+			\end{proposition}
+			
+			\begin{proof}
+				Write $a,b,a',b'$ for $A(a),A(b),A(a'),A(b')$. By the Baker--Campbell--Hausdorff formula,
+				\[
+				\log(e^{X_1}e^{X_2}e^{X_3}e^{X_4})=\sum_i X_i+\tfrac12\sum_{i<j}[X_i,X_j]+O(3).
+				\]
+				With $(X_1,X_2,X_3,X_4)=(a,b,-a',-b')$ the first-order part is $\ell_{1}(A)(x)$ and the second-order part is
+				\[
+				\tfrac12\bigl([a,b]+[a',b']\bigr)-\tfrac12[a+b,\,a'+b'] \;=\; \tfrac12\bigl([a,b]+[a',b']\bigr)+\tfrac12\bigl[a+b,\,\ell_{1}(A)(x)\bigr],
+				\]
+				using $a'+b'=a+b-\ell_{1}(A)(x)$. For the bracket term, the Serre diagonal of $x$ in bidegree $(1,1)$ is $a\otimes b-b'\otimes a'$, one term for each causal path, the relative sign being forced by the Leibniz rule $d_\square(f\smile d_\square g)=d_\square f\smile d_\square g$ for $0$-cochains $f,g$. Hence $(\delta_e\smile\delta_f)(x)=\delta_e(a)\,\delta_f(b)-\delta_e(b')\,\delta_f(a')$ for the dual-basis $1$-cochains $\delta_e,\delta_f$. Writing $A=\sum_e\delta_e\otimes A(e)$ and using \eqref{eq:brackets} with $|\delta_e|=|\delta_f|=1$,
+				\[
+				\ell_{2}(A,A)(x)\;=\;\tfrac12\sum_{e,f}\bigl((\delta_e\smile\delta_f)(x)-(\delta_f\smile\delta_e)(x)\bigr)[A(e),A(f)]\;=\;[a,b]+[a',b'].
+				\]
+				Substituting gives \eqref{eq:bch}.
+			\end{proof}
+			
+			\begin{proposition}[Flatness $\Leftrightarrow$ Vanishing Bracket]\label{prop:flat-square}
+				Let $x\in\HDA_{2}$ be a $2$-cube with $\ell_{1}(A)(x)=0$. Then
+				\[
+				\log U_{x} \;=\; \tfrac12\,\ell_{2}(A,A)(x) \;+\; O(A^{3}),
+				\]
+				so $x$ \emph{commutes} to second order in $A$ (the two causal paths around its boundary produce the same transport, $U_x=1$) if and only if
+				\begin{equation}\label{eq:vanishing-bracket}
+					\ell_{2}(A,A)(x) = 0 \;\in\; L^{2}.
+				\end{equation}
+				The processes along $a$ and $b$ then do not interact to that order.
+			\end{proposition}
+			
+			\begin{proof}
+				Set $\ell_{1}(A)(x)=0$ in \eqref{eq:bch}: the linear term and the correction $\tfrac12[A(a)+A(b),\ell_{1}(A)(x)]$ both vanish. The $O(A^{3})$ remainder is what confines the equivalence to second order.
+			\end{proof}
+			
+		\subsection{Obstructed Squares and Curvature}\label{sec:obstruct-squares}
+			\begin{proposition}[Obstruction $\Leftrightarrow$ Curvature]\label{prop:curvature}
+				Let $x\in\HDA_{2}$ have edges as in Proposition~\ref{prop:bch}, and let $F(x)$ be the discrete Maurer--Cartan expression \eqref{eq:discrete-MC}. Then
+				\begin{equation}\label{eq:curvature-bracket}
+					\log U_{x} \;=\; F(x) + \tfrac12\bigl[A(a)+A(b),\,\ell_{1}(A)(x)\bigr] + O(A^{3}) \;\in\; L^{2},
+				\end{equation}
+				so $F(x)$ is the lattice field strength of the connection $A$ on the plaquette $x$ through second order, and $x$ is obstructed to that order exactly when the right-hand side of \eqref{eq:curvature-bracket} is non-zero. The linear term $\ell_{1}(A)(x)$ is the abelian part of the curvature and $\tfrac12\ell_{2}(A,A)(x)$ its non-abelian correction; at abelian levels the latter vanishes (Corollary~\ref{cor:abelian-delta}) and the curvature is $\ell_{1}(A)(x)$.
+			\end{proposition}
+			
+			\begin{proof}
+				This is \eqref{eq:bch} written in terms of $F(x)$, together with Theorem~\ref{thm:brackets}(ii) for the abelian case. Over a smooth base the corresponding continuum curvature is that of the Atiyah algebroid connection obtained by Lie differentiation in \cite[Thm.~5.1]{Shaw2026P1}, in agreement with the BRST presentation of \cite{JWZ2026}.
+			\end{proof}
+			
+			\begin{corollary}[The interaction vertices]\label{cor:delta-derived}
+				The free differential is $\ell_{1}$, and the interaction vertices are the brackets $\ell_{k}$ for $k\geq 2$. Accordingly the Homological Perturbation Lemma of \S\ref{sec:HPL} is applied, on the lifted retract of \S\ref{sec:sdr-lift}, with
+				\begin{equation}\label{eq:delta-from-MC}
+					Q_{\mathrm{free}} = \ell_{1}, \qquad \delta = \sum_{k\geq 2}\ell_{k}.
+				\end{equation}
+			\end{corollary}
+			
+			\begin{proof}
+				\eqref{eq:discrete-MC} is the Maurer--Cartan expression of Theorem~\ref{thm:brackets} through second order, whose linear term is $\ell_{1}$ and whose non-linear terms are the brackets of arity at least two evaluated on $A$. The split into free differential and perturbation is the standard split of a Maurer--Cartan expression into its linear and non-linear parts.
+			\end{proof}
+			
+			\begin{corollary}[The abelian sector]\label{cor:abelian-delta}
+				If $\mathfrak g$ is abelian then $\ell_{k}=0$ for every $k\geq 2$, hence $\delta = 0$.
+			\end{corollary}
+			
+			\begin{proof}
+				By Theorem~\ref{thm:brackets}(ii), $\ell_{2}=0$ and $(L(\HDA,\mathfrak g),\ell_{1})$ is an $L_{\infty}$-algebra with no brackets of arity at least two when $\mathfrak g$ is abelian; every bracket of arity at least two built, like $\ell_{2}$, from iterated Lie brackets of $\mathfrak g$ vanishes identically.
+			\end{proof}
+			
+			\begin{remark}[Physical Summary of the Linearization]\label{rem:DK-summary}
+				The topological causal structure of the automaton, the $\mathfrak g$-valued cochains upon it, and the $L_{\infty}$-brackets of Theorem~\ref{thm:brackets} together reproduce the standard content of lattice gauge theory: $\ell_{1}$ is the discrete exterior derivative, $\ell_{2}$ is the plaquette commutator, and $\ell_{1}(A)+\tfrac12\ell_{2}(A,A)$ is the field strength through second order (Proposition~\ref{prop:bch}). Commuting concurrency gives free propagation; obstructed concurrency gives force. Corollary~\ref{cor:abelian-delta} accounts for the exact solvability of the $U(1)$ level treated in \S\ref{sec:antifield}, where the perturbation vanishes identically and the strong deformation retract of Theorem~\ref{thm:extended-sdr} is unperturbed.
+			\end{remark}
+			
+	\section{The Lurie Theorem and the $E_1$-Algebra of the Slice}\label{sec:CG}
+		\subsection{Application of the Lurie Equivalence}\label{sec:directed-CG}
+			Theorem~\ref{thm:Lurie-equiv} identifies locally constant factorization algebras on $\mathbb{R}$ with $E_{1}$-algebras. We apply it as stated.
+			
+			\begin{proposition}[The causal slice is an $E_1$-algebra]
+				\label{prop:directed-LE}
+				The Causal Factorization Algebra $\calF$ of Definition~\ref{def:CFA} is locally constant (Proposition~\ref{prop:CFA-lc}) on the domain $\mathcal{I}$, which by \S\ref{sec:causal-domain} is the poset of open intervals of $\mathbb{R}_{>0}$ ordered by inclusion. Theorem~\ref{thm:Lurie-equiv} therefore applies and yields an $E_{1}$-algebra in $\mathsf{Ch}(k)$, equivalently a unital $A_{\infty}$-algebra, whose multiplication is the concatenation map of Definition~\ref{def:concatenation} and whose unit is the causal vacuum $\calF(\emptyset)\simeq k$ of Proposition~\ref{prop:CFA-unit-assoc}.
+			\end{proposition}
+			
+			\begin{proof}
+				Immediate from Theorem~\ref{thm:Lurie-equiv}~\cite[Thm.~5.4.5.9]{Lurie2017} together with Propositions~\ref{prop:CFA-unit-assoc}--\ref{prop:CFA-lc}. Remark~\ref{rem:concat-is-product} identifies the resulting multiplication.
+				
+				Two points about the hypotheses should be made explicit. First, Theorem~\ref{thm:Lurie-equiv} is stated for factorization algebras whose structure maps are indexed by configurations of \emph{disjoint} opens. On $\mathbb{R}$, and hence on $\mathcal{I}$, disjointness and causal ordering coincide: by Lemma~\ref{lem:no-perp} every disjoint pair of nonempty intervals is causally ordered, and Definition~\ref{def:concatenation} assigns to every such pair inside every bounding $J$, gapped or adjacent, exactly the binary structure map that the disjointness indexing calls for. Remark~\ref{rem:concat-is-product} records which operation plays the role of the product on a totally ordered site.
+				
+				Second, $\calF$ has been constructed on the poset $\mathcal I$ of open intervals, and Theorem~\ref{thm:Lurie-equiv} requires a $\mathrm{Disk}(\mathbb{R}_{>0})$-algebra, that is, values on finite disjoint unions of intervals, multiplicative for disjoint unions. The extension is explicit: for $U=I_1\sqcup\cdots\sqcup I_m$ with $I_1\prec\cdots\prec I_m$ (Lemma~\ref{lem:no-perp}) set $\calF(U):=\calF(I_1)\otimes\cdots\otimes\calF(I_m)$, with structure maps induced componentwise: for pairwise disjoint finite unions of intervals inside $V=J_1\sqcup\cdots\sqcup J_r$, the components lying in each $J_l$ are totally ordered, and the induced map is the tensor product over $l$ of the iterated maps of Definition~\ref{def:concatenation}, well defined by Proposition~\ref{prop:CFA-unit-assoc}. Only finite disjoint unions occur, so no infinite tensor product is required; the result restricts to $\calF$ on $\mathcal I$, is multiplicative by construction, and is locally constant by Proposition~\ref{prop:CFA-lc}, every disk of $\mathbb{R}_{>0}$ being an interval. All hypotheses of Theorem~\ref{thm:Lurie-equiv} are met; the local-to-global axiom of Proposition~\ref{prop:CFA-ltg} is not an input to this step.
+			\end{proof}
+			
+			\begin{remark}[Where directedness resides]\label{rem:directedness-located}
+				The directedness of the framework is carried outside the operad, by three things. The causal order on the base is total and has no return edge (Remark~\ref{rem:recap-DEC}). The endomorphism monoid of the directed cobordism category is $(\mathbb{N},+,0)$ rather than $(\mathbb{Z},+,0)$, so a pass admits no inverse \cite[Prop.~5.3]{Shaw2026P3}. The tower is a sequence of étale geometric morphisms \cite[\S 2.2]{Shaw2026P1}. Directedness is thus extra structure carried alongside the $E_1$-algebra, and it does not modify that algebra.
+			\end{remark}
+			
+		\subsection{The $A_{\infty}$-Algebra of the Causal Slice}\label{sec:Ainf-algebra}
+			Under Proposition~\ref{prop:directed-LE}, the Causal Factorization Algebra $\calF$ corresponds to an $A_{\infty}$-algebra (an $E_{1}$-algebra):
+			\begin{equation}\label{eq:Ainf-alg}
+				\calF(I_{\mathrm{elem}}) \;=\; C_{\bullet}\bigl(\Omega\,\Gamma(\flatEb\vert_{I_{\mathrm{elem}}});\,k\bigr),
+			\end{equation}
+			where $I_{\mathrm{elem}}$ is any elementary causal interval (one Spectral Realization pass).
+			
+			$\calF$ is the algebra of the gauge symmetries over each stretch of passes, composed in pass order, and its link to the BV side runs through the closed pass graph. Over the half-line the composite is again a product of symmetry elements. Closing the pass graph, the identification $v_N\equiv v_0$ of Remark~\ref{rem:recap-DEC}, turns the product into its trace, the holonomy class up to conjugation. By nonabelian Poincar\'e duality \cite[\S3.4.1]{Shaw2026P1}, the factorization homology of $\calF$ over the closed pass graph is the chains on the flat bundles over the circle, whose components are the holonomies: the flat output $\Gamma(\flatEb)$, where Analysis ends and $\regintra$ starts. The BV side reaches the same object, since $\pint$ lands in $B$ (Definition~\ref{def:complex-B}) and $\Hol$ maps $B$ onto it.
+			
+	\section{The Homological Perturbation Lemma Identification}
+	\label{sec:HPL}
+			The BV quantization of the free theory on the causal base proceeds as follows, in the form of~\cite[\S\S~7--8]{CostelloGwilliam2}:
+			\begin{enumerate}[(i)]
+				\item Extend the fields of the theory to the full BV complex $(A^{BV}_{\mathcal G}, Q_{\mathrm{BV}})$ of \S\ref{sec:antifield} by adjoining antifields, with the classical BV bracket $\{-,-\}_{\mathrm{BV}}$ of \S\ref{sec:antibracket};
+				\item Choose a gauge-fixing operator $Q^{\mathrm{GF}}$ whose bracket with the free differential generates a generalized Laplacian, $H := [Q_{\mathrm{free}}, Q^{\mathrm{GF}}]$. At the foundational gauge level $H = \Delta_{0}\oplus\Delta_{1}$ is the degreewise Hodge Laplacian of the causal base (Definition~\ref{def:complex-A}). The propagator is a chain homotopy onto the harmonic sector: the Hodge one $K = G\,d^{*}$, constructed from the Green's operator $G$ of $H$ on the orthogonal complement of $\ker H$ (Definition~\ref{def:homotopy-K}), and for the pass chain the forward one of \S\ref{sec:extended-sdr};
+				\item Project the physical state along the resulting strong deformation retract onto the infrared complex $B$ (Definition~\ref{def:complex-B}), integrating out the acyclic fluctuation field via the effective BV action.
+			\end{enumerate}
+			
+	
+	\subsection{Constructing the Abstract SDR Data}\label{sec:SDR-construction}
+	We now construct the SDR data $(A, B, i, p, K)$ that underlie the HPL identification.
+	
+	\begin{definition}[The Free BV Complex $A$]\label{def:complex-A}
+		Let $A = (\Ebom^{BV}, Q_{\mathrm{free}})$ denote the free BV complex of the causal slice $\Eom$:
+		\begin{itemize}
+			\item The underlying cochain complex is the BV extension of $\Ebom$, obtained by adjoining the antifield complex $\Ebom^{!}[-1]$ (the shifted dual, encoding the antifields). At the DEC level it is the complex $A^{BV}_{\mathcal G}$ of \S\ref{sec:antifield}. Its ghost sector is the reduced $0$-cochains $\Om^{0}_{\mathrm{red}}=(\mathcal H^0)^{\perp}$, because the constant gauge parameters act trivially (with the constants retained the complex would acquire $H^{-1}\cong H^{2}\cong\mathbb R$). At non-abelian levels the ghosts are the $0$-cochains based at a vertex, $c(v_0)=0$, which are closed under the pointwise bracket and likewise give $H^{-1}=0$;
+			\item The differential $Q_{\mathrm{free}}$ is the linear part of the Hamiltonian vector field of the classical BV master action, corresponding to the free kinetic theory (the $\ell_1$ differential of Definition~\ref{def:Linf-HDA} on the one-dimensional causal base, cf.\ Remark~\ref{rem:carrier-grading}). It satisfies $Q_{\mathrm{free}}^2 = 0$ by the $L_\infty$-algebra axioms~\cite[{\S}5]{Cattaneo2026};
+			\item The gauge-fixing operator $Q^{GF}$ is a degree $(-1)$ map chosen so that the
+			even operator $\Delta_{\mathrm{gf}} := [Q_{\mathrm{free}}, Q^{GF}]$ is the
+			degreewise Hodge Laplacian of the causal base,
+			\[
+			\Delta_{\mathrm{gf}} \;=\; \Delta_{0}\oplus\Delta_{1},\qquad
+			\Delta_{0} := d^{*}d \text{ on } \Om^{0},\qquad
+			\Delta_{1} := dd^{*} \text{ on } \Om^{1},
+			\]
+			in the notation of \S\ref{sec:dec-disc-hodge}; for $\mathcal{G}=C_N$ the $0$-form
+			part is the graph Laplacian $\Delta_0^{C_N}$ of \cite[eq.~(18)]{Shaw2026P1}. Over
+			a finite causal base every operator here acts on a finite-dimensional space, so no
+			ellipticity hypothesis is required. The $SO(1,3)$ level is constructed in \cite[Prop.~3.21]{Shaw2026P6}.
+		\end{itemize}
+	\end{definition}
+	
+	\begin{definition}[The IR Complex $B$]\label{def:complex-B}
+		Let $B$ denote the IR effective complex of the causal slice:
+		\begin{itemize}
+			\item The underlying cochain complex is the \emph{tangent complex} of the flat
+			sector, the space of gauge-fixed (harmonic) representatives selected by the
+			Synthesis lift of \cite[\S3.1.2]{Shaw2026P1}, which at the DEC level is
+			$\mathcal H^{1}\otimes\mathfrak g$ together with its antifield double
+			(\S\ref{sec:extended-sdr}). This is the linearization of the Analysis output of
+			one Spectral Realization pass (Remark~\ref{rem:largegauge-scope}).
+			\item The differential $\partial_{\mathrm{free}}$ is the restriction of
+			$Q_{\mathrm{free}}$ to the flat/harmonic sector (the free on-shell BRST operator
+			acting on flat connections), and it vanishes there by
+			Proposition~\ref{prop:bv-cohomology}.
+		\end{itemize}
+		This linear complex $B$ is the harmonic moduli $\mathcal H^{1}\otimes\mathfrak u(1)\cong\mathbb R$ (doubled by antifields): the $\mathbb R$-linear object on which the homological perturbation acts. It linearly covers the non-linear \emph{flat output} $\sigma^{\flat}\in\Gamma(\flatEb)$ via the large gauge quotient of Theorem~\ref{thm:large-gauge}:
+		\[
+		0\longrightarrow\mathbb Z\longrightarrow \mathcal H^{1}\otimes\mathfrak u(1)
+		\xrightarrow{\ \Hol\ } U(1)\longrightarrow 1.
+		\]
+		The distinction matters because the intra-node regulator $\regintra$ takes the quotiented $U(1)$ output as its source. Where the shorthand $B=\Gamma(\flatEb)$ is used, as in \cite[Thm.~10.4(iv)]{Shaw2026P4}, this tangent complex is meant.
+	\end{definition}
+	
+	\begin{definition}[The Inclusion $i$: Synthesis Lift as HPL Inclusion]\label{def:incl-i}
+		The \emph{inclusion} $i\colon B\hookrightarrow A$ is the \textbf{Synthesis lift} of~\cite[{\S}3.1]{Shaw2026P1}:
+		\begin{itemize}
+			\item At the DEC level ($C_{N}$ base): the lift maps each class of $H^0(A_{\mathcal G})\cong\Om^{1}/\mathrm{im}\,d$ to its unique harmonic representative in $\mathcal H^1=\ker(\Delta_1)$ (Proposition~\ref{prop:bv-cohomology}), and on the doubled complex it is $i^{BV}(a,a^\ddagger)=(0,a,a^\ddagger,0)$ of Theorem~\ref{thm:extended-sdr};
+			\item At the $SO(1,3)$ level: the lift is constructed in \cite[Prop.~3.21]{Shaw2026P6}.
+		\end{itemize}
+		This is a chain map $i\colon (B,\partial_{\mathrm{free}})\to(A,Q_{\mathrm{free}})$ because the harmonic representatives are annihilated by the free BV differential: $Q_{\mathrm{free}}(\alpha_{H}) = 0$ (free on-shell condition).
+	\end{definition}
+	
+	\begin{definition}[The Projection $p$: the Linearized Analysis Projection]\label{def:proj-p}
+		The \emph{projection} $p\colon A\to B$ is the \textbf{linearized Analysis projection}. Analysis ends in the global sections functor $\Gamma\colon\Eom\to\infGrpd$, and $p$ is            \begin{equation}\label{eq:proj-p}
+	p \;:=\; \mathrm{pr}_{\mathcal{H}^1}\colon\ A \;\longrightarrow\; B,
+\end{equation}
+the linearization at the trivial flat connection of the passage from a field to its class in the flat moduli. On the field sector $p$ is the differential at $A=0$ of the quotient of $\Omega^1(C_N;\mathfrak{u}(1))$ by small gauge transformations, $\Omega^1\to\Omega^1/\mathrm{im}(d)\cong\mathcal{H}^1\otimes\mathfrak{u}(1)$, and $\mathcal{H}^1\otimes\mathfrak{u}(1)$ is the tangent space at the trivial connection of the flat moduli that $\Gamma(\flatEb)$ records through $\Hol$ (Corollary~\ref{cor:discretization}). It is a chain map because $\mathrm{im}(d)\perp\ker(d^{*})$, so $p\circ Q_{\mathrm{free}}=0$, while $B$ has zero differential; this is verified componentwise in Theorem~\ref{thm:extended-sdr}.
+		
+		As this linearization, $p$ strips the smooth/cohesive
+		structure of the full BV complex and retains the harmonic representative that
+		$\Gamma$ records up to large gauge equivalence. At the DEC level $p^{BV}$ of
+		\eqref{eq:extended-sdr-data} is accordingly the orthogonal projection onto
+		$\mathcal{H}^1_{(0)}\oplus\mathcal{H}^1_{(1)}$, the doubled harmonic sector of
+		Definition~\ref{def:complex-B}; composing it with the large gauge quotient of
+		Theorem~\ref{thm:large-gauge} returns the flat output
+		$\sigma^{\flat}\in\Gamma(\flatEb)$. That $\Gamma\flat\simeq\Gamma$ by full
+		faithfulness of $\mathrm{Disc}$ \cite[Prop.~3.1.1]{Schreiber2013} is what makes the
+		source of the second step unambiguous. In the free theory ($\delta=0$) one has
+		$\pint = p$, the perturbative corrections entering through
+		Corollary~\ref{cor:Gamma-pint}.
+	\end{definition}
+	
+	\begin{definition}[The Chain Homotopy $K$: Gauge-Fixing Propagator]\label{def:homotopy-K}
+		The \emph{chain homotopy} $K\colon A\to A[-1]$ is the \textbf{gauge-fixing propagator}~\cite[{\S}4]{Cattaneo2026}:
+		\begin{itemize}
+			\item At the DEC level: let $G_0 := (\Delta_0 + \mathrm{pr}_{\mathcal{H}^0})^{-1} - \mathrm{pr}_{\mathcal{H}^0}$ denote the Green's operator of $\Delta_0$; the chain homotopy is $K := G_0 d^*$, where $d^*$ is the codifferential. See Section~\ref{sec:dec-disc-hodge} and Section~\ref{sec:extended-sdr} for the full construction and its verification.
+			
+			\item At the $SO(1,3)$ level: the gauge-fixing propagator is constructed in \cite[Prop.~3.21]{Shaw2026P6}.
+		\end{itemize}
+	\end{definition}
+	
+	\begin{remark}[SDR Verification across Continuum Levels]\label{rem:so13-sdr}
+		For the compact non-abelian Synthesis lifts and gauge-fixing propagators, the SDR conditions are verified by a chain-contraction argument in \cite[Thm.~4.3]{Shaw2026P4}. The continuum Synthesis lift and its propagator are extended to the $SO(1,3)$ level on the evaluation manifold. There the Wick rotation replaces $SO^+(1,3)$ by the compact group $SO(4)$ \cite[Prop.~3.21]{Shaw2026P6}.
+	\end{remark}
+	
+	\subsection{Discrete Hodge Theory on the Causal Base}\label{sec:dec-disc-hodge}
+	Let $d_{\mathcal{G}} \in \mathbb R^{\mathcal{G}_1\times \mathcal{G}_0}$ be the signed incidence matrix of $\mathcal G$ (as in \cite[eq.~(8)]{Shaw2026P1}), giving $d:=d_{\mathcal{G}}:\Om^0(\mathcal G)\to\Omega^1(\mathcal G)$ and its adjoint $d^*:=d_{\mathcal{G}}^T$. Set
+	\[
+	\Delta_0 := d^*d,\qquad \Delta_1 := dd^*,\qquad \mathcal H^0:=\ker(d),\qquad \mathcal H^1 := \ker(d^*),
+	\]
+	(Note: on a 1D graph, $\Delta_1 = dd^* + d^*d$ simplifies to $dd^*$ since $d=0$ on 1-forms). Let $\mathrm{pr}_{\mathcal{H}^0},\mathrm{pr}_{\mathcal{H}^1}$ be the orthogonal projections onto $\mathcal H^0\subset\Omega^0$ and $\mathcal H^1\subset\Omega^1$ respectively. Both $\Delta_0$ and $\Delta_1$ are symmetric positive semi-definite, and $\ker(\Delta_0)=\mathcal H^0$, $\ker(\Delta_1)=\mathcal H^1$ (standard: $x^T\Delta_0 x=\|dx\|^2$, and likewise for $\Delta_1$). Define the respective Green's operators:
+	\[
+	G_0 := (\Delta_0+\mathrm{pr}_{\mathcal{H}^0})^{-1}-\mathrm{pr}_{\mathcal{H}^0},\qquad G_1 := (\Delta_1+\mathrm{pr}_{\mathcal{H}^1})^{-1}-\mathrm{pr}_{\mathcal{H}^1}.
+	\]
+	Finally, write
+	\[
+	\Om^0_{\mathrm{red}} \;:=\; \im(d^{*}) \;=\; (\mathcal H^0)^{\perp} \;=\; \ker(\mathrm{pr}_{\mathcal{H}^0}) \;\subset\; \Om^0
+	\]
+	for the \emph{reduced} $0$-cochains, the orthogonal complement of the constants; this is the space of gauge parameters that act non-trivially, and it is the carrier of the ghost sector in \S\ref{sec:antifield}.
+	
+	\begin{lemma}[Finite Green's Operators]\label{lem:dec-hodge}
+		$G_0$ and $G_1$ are well-defined, symmetric, and satisfy $G_0\Delta_0=\Delta_0G_0=\mathrm{id}_{\Omega^0}-\mathrm{pr}_{\mathcal{H}^0}$ and $G_1\Delta_1=\Delta_1G_1=\mathrm{id}_{\Omega^1}-\mathrm{pr}_{\mathcal{H}^1}$.
+	\end{lemma}
+	\begin{proof}
+		By the spectral theorem, decompose $\Omega^0=\bigoplus_{\lambda\geq0}\Omega_\lambda$ into eigenspaces of $\Delta_0$, with $\Omega_0=\mathcal H^0$. On $\Omega_0$, $\Delta_0+\mathrm{pr}_{\mathcal{H}^0}$ acts as $0+\mathrm{id}=\mathrm{id}$; on $\Omega_\lambda$ ($\lambda>0$), it acts as $\lambda+0=\lambda$ (since $\mathrm{pr}_{\mathcal{H}^0}=0$ off $\Omega_0$). Hence $\Delta_0+\mathrm{pr}_{\mathcal{H}^0}$ is invertible, symmetric (as $\Delta_0,\mathrm{pr}_{\mathcal{H}^0}$ are symmetric and commute, both being functions of the spectral decomposition of $\Delta_0$), and $G_0$ acts as $0$ on $\Omega_0$, and $1/\lambda$ on $\Omega_\lambda$. A direct check on each $\Omega_\lambda$ gives $G_0\Delta_0=\Delta_0G_0=\mathrm{id}-\mathrm{pr}_{\mathcal{H}^0}$. The argument for $G_1$ is identical.
+	\end{proof}
+	
+	\begin{lemma}[Commutation]\label{lem:dec-commutation}
+		$dG_0 = G_1 d$ and $d^*G_1 = G_0 d^*$.
+	\end{lemma}
+	\begin{proof}
+		If $\Delta_0\phi=\lambda\phi$, then $\Delta_1(d\phi)=dd^*d\phi=d(\Delta_0\phi)=d(\lambda\phi)=\lambda(d\phi)$, so $d$ maps the $\lambda$-eigenspace of $\Delta_0$ into the $\lambda$-eigenspace of $\Delta_1$. For $\lambda>0$: $dG_0\phi=d(\phi/\lambda)=(d\phi)/\lambda$, and since $\|d\phi\|^2=\langle\phi,\Delta_0\phi\rangle=\lambda\|\phi\|^2>0$, $d\phi$ is a nonzero $\lambda$-eigenvector of $\Delta_1$, so $G_1(d\phi)=(d\phi)/\lambda$ as well, and the two sides agree. For $\phi\in\mathcal H^0=\ker(d)$: $dG_0\phi=d(0)=0=G_1(0)=G_1(d\phi)$, and the two sides agree again. So $dG_0=G_1d$ on all of $\Omega^0$. Since $G_0,G_1$ are symmetric, taking adjoints gives $G_0d^*=d^*G_1$.
+	\end{proof}
+	
+	We now specialize to $\mathcal G=C_N$ throughout, for which $\dim\mathcal H^0=\dim\mathcal H^1=1$: $\mathcal H^0$ is spanned by the constant function $1\in\Om^0$, and $\mathcal H^1$ by the constant cochain $\mathbb 1\in\Om^1$ (one checks directly that $d^*\mathbb 1=0$). We identify $\mathcal H^1\cong\mathbb R$ via the coefficient of $\mathbb 1$, writing a general harmonic connection as
+	\begin{equation}\label{eq:At}
+		A(t) := \mathrm{i}t\cdot\mathbb 1 \in \Om^1(C_N;\mathfrak u(1)), \qquad t\in\mathbb R,
+	\end{equation}
+	so that $A(t)_j = \mathrm{i}t$ for every edge $j=0,\ldots,N-1$; setting $t=\tfrac{2\pi n}{N}$ recovers the flat connection $A^{(n)}$ of \cite[eq.~(21)]{Shaw2026P1}.
+	
+	\subsection{Large Gauge Equivalence and Winding Sectors}\label{sec:largegauge}
+	
+	\subsubsection{Winding Number of a Gauge Transformation}
+	  \begin{definition}[Lifted gauge transformations and winding number]\label{def:winding}
+		A \emph{gauge transformation} of $C_N$ is a map $\theta:\mathbb Z\to\mathbb R$ satisfying, for some necessarily unique $w\in\mathbb Z$, the periodicity condition
+		\[
+		\theta_{j+N}=\theta_j+2\pi w \qquad (j\in\mathbb Z),
+		\]
+		acting on connections by $A_j\mapsto A_j+i(\theta_{j+1}-\theta_j)$. Its \emph{winding number} is
+		\[
+		w(\theta):=\frac{\theta_N-\theta_0}{2\pi}\in\mathbb Z .
+		\]
+		A gauge transformation is \emph{small} if $w(\theta)=0$ and \emph{large} otherwise. Write $\mathcal G$ for the group of gauge transformations under pointwise addition and $\mathcal G_{\mathrm{small}}:=\ker w$.
+		
+		Each $\theta$ descends to a $U(1)$-valued map $g_j:=e^{i\theta_j}$ on the vertex set $\mathcal G_0(C_N)=\mathbb Z/N$, but the winding number is a property of $\theta$ and not of $g$. This is forced and is not a convention, because the displayed action depends on $\theta$: two lifts of the same $g$ differ by $2\pi k_j$ with $k_j\in\mathbb Z$ and move $A_j$ by $2\pi i(k_{j+1}-k_j)$. Equivalently, modulo constant shifts by $2\pi\mathbb Z$, which act trivially on connections, $\mathcal G$ is the group of edgewise-affine gauge transformations of the realization $\lvert C_N\rvert\simeq S^1$, and $\pi_0\mathrm{Map}(S^1,U(1))\cong\mathbb Z$; the group $U(1)^{\mathcal G_0(C_N)}$ of vertex data alone is connected and carries no winding.
+	\end{definition}
+	\begin{proposition}[Winding number is a complete invariant]\label{prop:winding-complete}
+		The map $w:\mathcal G\to\mathbb Z$ is a surjective group homomorphism, and two gauge transformations differ by a small one if and only if they have the same winding number. Consequently
+		\[
+		\mathcal G/\mathcal G_{\mathrm{small}}\;\xrightarrow{\ \sim\ }\;\mathbb Z ,
+		\]
+		which is the classification of $[C_N,U(1)]\cong H^1(C_N;\mathbb Z)$ recorded in \cite[Prop.~5.1(iii)]{Shaw2026P4}.
+	\end{proposition}
+	\begin{proof}
+		Additivity: $(\theta+\theta')_{j+N}=(\theta+\theta')_j+2\pi\big(w(\theta)+w(\theta')\big)$, so $w(\theta+\theta')=w(\theta)+w(\theta')$. Surjectivity: $\theta_j:=2\pi mj/N$ satisfies the periodicity condition with $w=m$, for every $m\in\mathbb Z$. Hence $\mathcal G_{\mathrm{small}}=\ker w$ is a subgroup and $w$ descends to an injection on $\mathcal G/\mathcal G_{\mathrm{small}}$; $\theta$ and $\theta'$ differ by an element of $\ker w$ precisely when $w(\theta)=w(\theta')$, and surjectivity gives the isomorphism.
+	\end{proof}
+	
+	\subsubsection{Harmonic-Preserving Gauge Transformations}
+	A gauge transformation $\theta$ acts on a connection by $A_j\mapsto A_j+i(\theta_{j+1}-\theta_j)$, consistent with \cite[eq.~(24)]{Shaw2026P1}, which records the corresponding relation for the background field.
+	\begin{proposition}[Harmonic-preserving gauge transformations]\label{prop:harmonic-preserving}
+		A gauge transformation $\theta$ maps every harmonic connection $A(t)$ to a harmonic connection if and only if $\theta_{j+1}-\theta_j$ is independent of $j$, i.e.\ $\theta_j=\theta_0+j\delta$ for a fixed $\delta\in\mathbb R$; in that case $\delta=2\pi w(\theta)/N$ and
+		\begin{equation}\label{eq:gauge-action}
+			\theta\cdot A(t)=A\Big(t+\tfrac{2\pi w(\theta)}{N}\Big).
+		\end{equation}
+		For each $m\in\mathbb Z$ the gauge transformation $\theta^{(m)}_j:=2\pi mj/N$ is harmonic-preserving with $w(\theta^{(m)})=m$, and $m\mapsto\theta^{(m)}$ is an injective homomorphism $\mathbb Z\hookrightarrow\mathcal G$ splitting $w$.
+	\end{proposition}
+	\begin{proof}
+		$A(t)_j+i(\theta_{j+1}-\theta_j)=i\big(t+(\theta_{j+1}-\theta_j)\big)$ is independent of $j$, hence harmonic, if and only if $\theta_{j+1}-\theta_j$ is independent of $j$, since $A(t)_j=it$ already is. Writing that common increment as $\delta$ gives $\theta_N-\theta_0=N\delta$, so $\delta=2\pi w(\theta)/N$ and \eqref{eq:gauge-action} follows. The family $\theta^{(m)}$ has constant increment $2\pi m/N$ and satisfies $\theta^{(m)}_{j+N}=\theta^{(m)}_j+2\pi m$, so $w(\theta^{(m)})=m$ directly from Definition~\ref{def:winding}; $\theta^{(m)}_1=2\pi m/N$ recovers $m$, giving injectivity, and $w\circ\theta^{(\bullet)}=\id_{\mathbb Z}$.
+	\end{proof}
+	
+	
+	\subsubsection{Holonomy and the Exact Sequence}
+	\begin{proposition}[Holonomy is Fully Gauge-Invariant]\label{prop:holonomy-invariant}
+		$\Hol(A(t)):=\exp\big(\sum_{j=0}^{N-1}A(t)_j\big)=e^{iNt}$, and $\Hol$ is invariant under every gauge transformation, small or large.
+	\end{proposition}
+	\begin{proof}
+		For a general (not necessarily harmonic-preserving) gauge transformation $\theta$, the transformed total is $\sum_jA_j+i\sum_j(\theta_{j+1}-\theta_j)=\big(\sum_jA_j\big)+i(\theta_N-\theta_0)=\big(\sum_jA_j\big)+2\pi i\,w(\theta)$, so $\Hol\mapsto\Hol\cdot e^{2\pi iw(\theta)}=\Hol$, since $w(\theta)\in\mathbb Z$.
+	\end{proof}
+	\begin{theorem}[Large Gauge Exact Sequence]\label{thm:large-gauge}
+		There is a short exact sequence of abelian groups
+		\begin{equation}\label{eq:les}
+			0\longrightarrow\mathbb Z\xrightarrow{\ n\,\mapsto\,A^{(n)}\ }\mathcal H^1\otimes\mathfrak u(1)\xrightarrow{\ \Hol\ }U(1)\longrightarrow 1,
+		\end{equation}
+		where $\mathcal H^1\otimes\mathfrak u(1)\cong\mathbb R$ via \eqref{eq:At}. Under the rescaling $\tau:=Nt/2\pi$, this sequence is identical, term for term and map for map, to the covering sequence $\mathbb Z\to\mathbb R\xrightarrow{\exp_{2\pi}}U(1)$ of \cite[\S 4.1]{Shaw2026P1}: the winding sectors $\{A^{(n)}\}_{n\in\mathbb Z}$ are exactly $\ker(\Hol)$, and $n$ is the coordinate $\tau$ of \cite[\S 4.1]{Shaw2026P1} at the point $A^{(n)}$.
+	\end{theorem}
+	
+	\begin{proof}
+		$\Hol:\mathbb R\to U(1)$, $t\mapsto e^{iNt}$, is a surjective group homomorphism (surjective since $t\mapsto e^{it}$ already is, and multiplication by $N$ is a bijection on $\mathbb R$) with kernel $\{t:e^{iNt}=1\}=\tfrac{2\pi}{N}\mathbb Z$. The map $\mathbb Z\to\mathbb R$, $n\mapsto\tfrac{2\pi n}{N}$ (i.e.\ $n\mapsto A^{(n)}$ under \eqref{eq:At}), is exactly the inclusion of this kernel, giving exactness of \eqref{eq:les} at $\mathcal H^1\otimes\mathfrak u(1)$; injectivity of $n\mapsto A^{(n)}$ and surjectivity of $\Hol$ complete the sequence. Under $\tau=Nt/2\pi$: $\Hol(t)=e^{iNt}=e^{2\pi i\tau}=\exp_{2\pi}(\tau)$, identically the map of \cite[\S 4.1]{Shaw2026P1}; and $A^{(n)}$ corresponds to $t=2\pi n/N$, i.e.\ $\tau=n$ exactly, so $\ker(\Hol)=\{\tau\in\mathbb Z\}=\{A^{(n)}:n\in\mathbb Z\}$.
+	\end{proof}
+	
+	\begin{corollary}[Discretization by large gauge equivalence]\label{cor:discretization}
+		The quotient of $\mathcal H^1\otimes\mathfrak u(1)$ by the action \eqref{eq:gauge-action} of the harmonic-preserving subgroup $\{\theta^{(m)}\}_{m\in\mathbb Z}\cong\mathbb Z$ is $U(1)$, matching the moduli of flat $U(1)$-connections $\mathrm{Hom}(\pi_1(C_N),U(1))$ of \cite[\S 4.6]{Shaw2026P1}. The winding sectors $n\in\mathbb Z$ of \cite[\S 4]{Shaw2026P1} are exactly the orbit of the trivial connection $A^{(0)}=0$ under that subgroup, and this orbit coincides with $\ker(\Hol)$ by Theorem~\ref{thm:large-gauge}. This is the precise sense in which large gauge equivalence discretizes: the winding sectors form the lattice $\ker(\Hol)$ acting on $\mathcal H^1\otimes\mathfrak u(1)$ by translation, and the quotient by it is the continuum $U(1)$.
+	\end{corollary}	
+	
+	\begin{remark}[Scope of the large gauge quotient]\label{rem:largegauge-scope}
+		The SDR works on $\mathcal H^1$, before this further quotient. For each orbit of \emph{small} gauge transformations it identifies a single harmonic representative. The real parameter $t$ of that representative ranges freely, because a small gauge transformation shifts a connection by an exact cochain, which the harmonic projection annihilates since $\mathrm{im}(d)\perp\ker(d^{*})$ (Lemma~\ref{lem:dec-hodge}). Theorem~\ref{thm:large-gauge} leaves the SDR unchanged and adds a structure on top of it. It identifies which points of $\mathcal H^1$ are equivalent under the full gauge group (those with the same holonomy, via $\Hol$) and which points are the discrete winding sectors of \cite{Shaw2026P1} (the countable subset $\ker(\Hol)$). The statements ``the SDR moduli is $\mathbb R$'' and ``the physical charge sectors are $\mathbb Z$'' are compatible because they answer different questions about the same space.
+
+		This is the canonical form, for the series, of the separation between the flat output of a pass and its charge. Three objects are in play and none is a homotopy group of another: the harmonic moduli $\mathcal H^1\otimes\mathfrak u(1)\cong\mathbb R$ produced by the gauge-fixing lift; the flat output $\Gamma(\flatEb)$, whose components are the holonomies $\mathrm{im}(\Hol)\cong U(1)$; and the charge $\mathrm{Spec}(\Ebom)=\pi_0(\Gau(P))\cong\ker(\Hol)\cong\mathbb Z$. Theorem~\ref{thm:large-gauge} is the exact sequence that relates them, and the discreteness of the physical output is produced by the large gauge quotient acting on $\mathcal H^1$, not by the functor $\Gamma\flat$ acting on $\Ebom$. In particular, since $\Gamma\Ebom\simeq\mathbf BU(1)^\mathrm{disc}$ is $1$-truncated, the charge is not carried by $\Gamma(\flatEb)$ in degree two; its identification with the obstruction class at the shape corner is by suspension \cite[Lem.~4.2]{Shaw2026P1} and not by the regulator.
+	\end{remark}
+	
+	\subsection{The Antifield-Doubled BV Complex}\label{sec:antifield}
+	
+	The standard Koszul--Tate construction for an abelian gauge theory with gauge symmetry $\delta_c A=dc$ generates the field-to-antifield component of the BV differential from the equations of motion, which for a Maxwell-type theory are built from the curvature $2$-form via $A\mapsto d^*dA\in\Om^1$ (using $d:\Om^1\to\Om^2$, $d^*:\Om^2\to\Om^1$). Nilpotency of this map under $A\mapsto A+dc$ then follows from $d^2=0$, since $d^*d(dc)=d^*(d^2c)=0$.
+	\begin{proposition}[Vanishing of the Curvature Sector on a Graph]\label{prop:curvature-vanishes}
+		For any finite directed graph $\mathcal G$ (in particular $C_N$), $\Om^2(\mathcal G)=0$, so the curvature-based Koszul--Tate map $d^*d:\Om^1\to\Om^1$ vanishes identically.
+	\end{proposition}
+	\begin{proof}
+		$\Om^2(\mathcal G)$ would be the space of $2$-cochains, dual to a set of $2$-cells; a directed graph has none. Hence $d:\Om^1\to\Om^2=\{0\}$ is the zero map, and $d^*d=0$ trivially.
+	\end{proof}
+	By Proposition~\ref{prop:curvature-vanishes}, the free (quadratic) BV theory at the DEC level, unlike its continuum ($SO(1,3)$-level) counterpart, has no field-to-antifield term. This is a dimensional fact about $1$-dimensional cell complexes.
+	
+	\subsubsection{The Doubled Complex}\label{sec:doub-com}
+	Using the inner products on $\Om^0_{\mathrm{red}},\Om^1$ to identify each space with its own dual, define
+	\begin{equation}\label{eq:bv-complex}
+		A_{\mathcal G}^{BV} := \underbrace{\Om^0_{\mathrm{red}}}_{c,\ \deg -1}\ \oplus\ \underbrace{\Om^1}_{A,\ \deg\ 0}\ \oplus\ \underbrace{\Om^1}_{A^\ddagger,\ \deg\ 1}\ \oplus\ \underbrace{\Om^0_{\mathrm{red}}}_{c^\ddagger,\ \deg\ 2},
+	\end{equation}
+	which realizes at the DEC level the description in Definition~\ref{def:complex-A} of $\hat{\mathbb E}_\omega^{BV}$ as the field complex $A_{\mathcal G}$ adjoined to its shifted dual $A_{\mathcal G}^\vee[-1]$. Define $Q_{BV}:A^{BV}_{\mathcal G}\to A^{BV}_{\mathcal G}$ (degree $+1$) by
+	\begin{equation}\label{eq:Qbv}
+		Q_{BV}(c,A,A^\ddagger,c^\ddagger) := \big(0,\ dc,\ 0,\ d^*A^\ddagger\big),
+	\end{equation}
+	the field-to-antifield component being $0$ by Proposition~\ref{prop:curvature-vanishes}.
+	\begin{proposition}[Nilpotency]\label{prop:nilpotent}
+		$Q_{BV}^2=0$.
+	\end{proposition}
+	\begin{proof}
+		$Q_{BV}^2(c,A,A^\ddagger,c^\ddagger)=Q_{BV}(0,dc,0,d^*A^\ddagger)=(0,\,d\cdot0,\,0,\,d^*\cdot0)=0$, since the degree-$0$-to-degree-$1$ component of $Q_{BV}$ is identically zero.
+	\end{proof}
+	\begin{proposition}[Cohomology]\label{prop:bv-cohomology}
+		$H^{-1}(A^{BV}_{\mathcal G})=H^2(A^{BV}_{\mathcal G})=0$ and $H^0(A^{BV}_{\mathcal G})\cong H^1(A^{BV}_{\mathcal G})\cong\mathcal H^1$.
+	\end{proposition}
+	\begin{proof}
+		$H^{-1}$: $Q_{BV}|_{\deg-1}=d|_{\Om^0_{\mathrm{red}}}$ is injective, since $\ker(d)\cap\Om^0_{\mathrm{red}}=\mathcal H^0\cap(\mathcal H^0)^\perp=0$, so $H^{-1}=0$. $H^0$: $\ker(Q_{BV}|_{\deg0})=\Om^1$ (the map out of degree $0$ is zero), $\im(Q_{BV}|_{-1\to0})=\im(d)$, so $H^0=\Om^1/\im(d)\cong\mathcal H^1$ exactly as in the unextended complex. $H^1$: $\ker(Q_{BV}|_{\deg1})=\ker(d^*:\Om^1\to\Om^0_{\mathrm{red}})=\ker(d^*:\Om^1\to\Om^0)=\mathcal H^1$ (restricting the codomain of $d^*$ to $\Om^0_{\mathrm{red}}=\im(d^*)$ does not change the kernel), and $\im(Q_{BV}|_{0\to1})=0$, so $H^1=\mathcal H^1$. $H^2$: $\ker(Q_{BV}|_{\deg2})=\Om^0_{\mathrm{red}}$ (nothing at degree $3$), $\im(Q_{BV}|_{1\to2})=\im(d^*:\Om^1\to\Om^0_{\mathrm{red}})=\Om^0_{\mathrm{red}}$ (surjective onto $\Om^0_{\mathrm{red}}$ by its definition as $\im(d^*)$), so $H^2=0$.
+	\end{proof}
+	Accordingly set $B^{BV}_{\mathcal G}:=\mathcal H^1_{(0)}\oplus\mathcal H^1_{(1)}$ with zero differential.
+	
+	\subsection{Verification of the Extended SDR}\label{sec:extended-sdr}
+	Define
+	\begin{equation}
+		\label{eq:extended-sdr-data}
+		\begin{aligned}
+			i^{BV}(a,a^\ddagger)
+			&:= (0,a,a^\ddagger,0), \qquad
+			p^{BV}(c,A,A^\ddagger,c^\ddagger)
+			:= (\mathrm{pr}_{\mathcal{H}^1} A,\mathrm{pr}_{\mathcal{H}^1} A^\ddagger), \\
+			K^{BV}(c,A,A^\ddagger,c^\ddagger)
+			&:= (G_0 d^* A,\,0,\,dG_0 c^\ddagger,\,0).
+		\end{aligned}
+	\end{equation}
+	
+	\begin{theorem}[Antifield-Doubled DEC-Level SDR]\label{thm:extended-sdr}
+		$(A^{BV}_{\mathcal G},B^{BV}_{\mathcal G},i^{BV},p^{BV},K^{BV})$ satisfies the SDR conditions~\eqref{eq:SDR1}--\eqref{eq:SDR3}.
+	\end{theorem}
+	\begin{proof}
+		\emph{$i^{BV}$ and $p^{BV}$ are chain maps.} $Q_{BV}i^{BV}(a,a^\ddagger)=Q_{BV}(0,a,a^\ddagger,0)=(0,0,0,d^*a^\ddagger)=0$ since $a^\ddagger\in\mathcal H^1=\ker(d^*)$, and $B^{BV}_{G}$ carries the zero differential, so $Q_{BV}i^{BV}=i^{BV}\cdot 0$. Dually $p^{BV}Q_{BV}(c,A,A^\ddagger,c^\ddagger)=p^{BV}(0,dc,0,d^*A^\ddagger)=(\mathrm{pr}_{\mathcal H^1}(dc),0)=(0,0)$ since $\im(d)\perp\ker(d^*)=\mathcal H^1$.
+		
+		\emph{Condition~\eqref{eq:SDR1}.} $p^{BV}i^{BV}(a,a^\ddagger)=p^{BV}(0,a,a^\ddagger,0)=(\mathrm{pr}_{\mathcal{H}^1}a,\mathrm{pr}_{\mathcal{H}^1}a^\ddagger)=(a,a^\ddagger)$, since $a,a^\ddagger\in\mathcal H^1=\im(\mathrm{pr}_{\mathcal{H}^1})$.
+		
+		\medskip\noindent\emph{Condition~\eqref{eq:SDR2}.} The left side is $\id-i^{BV}p^{BV}(c,A,A^\ddagger,c^\ddagger)=\big(c,\,(\id-\mathrm{pr}_{\mathcal{H}^1})A,\,(\id-\mathrm{pr}_{\mathcal{H}^1})A^\ddagger,\,c^\ddagger\big)$. For the right side, compute
+		\[
+		Q_{BV}K^{BV}(c,A,A^\ddagger,c^\ddagger)=Q_{BV}(G_0d^*A,0,dG_0c^\ddagger,0)=(0,\,dG_0d^*A,\,0,\,d^*dG_0c^\ddagger),
+		\]
+		\[
+		K^{BV}Q_{BV}(c,A,A^\ddagger,c^\ddagger)=K^{BV}(0,dc,0,d^*A^\ddagger)=(G_0d^*dc,\,0,\,dG_0d^*A^\ddagger,\,0).
+		\]
+		Summing, and using $dG_0=G_1d$ (Lemma~\ref{lem:dec-commutation}) together with $G_1\Delta_1=\id-\mathrm{pr}_{\mathcal{H}^1}$, $G_0\Delta_0=\id-\mathrm{pr}_{\mathcal{H}^0}$ (Lemma~\ref{lem:dec-hodge}):
+		\begin{align*}
+			\text{(1st)}\quad G_0d^*dc&=G_0\Delta_0c=(\id-\mathrm{pr}_{\mathcal{H}^0})c=c\quad(c\in\Om^0_{\mathrm{red}}=\ker\mathrm{pr}_{\mathcal{H}^0}),\\
+			\text{(2nd)}\quad dG_0d^*A&=G_1dd^*A=G_1\Delta_1A=(\id-\mathrm{pr}_{\mathcal{H}^1})A,\\
+			\text{(3rd)}\quad dG_0d^*A^\ddagger&=G_1\Delta_1A^\ddagger=(\id-\mathrm{pr}_{\mathcal{H}^1})A^\ddagger,\\
+			\text{(4th)}\quad d^*dG_0c^\ddagger&= c^\ddagger.
+		\end{align*}
+		For the fourth component, apply Lemma~\ref{lem:dec-commutation} twice: $dG_0c^\ddagger=G_1dc^\ddagger$, so $$d^*dG_0c^\ddagger=d^*G_1dc^\ddagger=G_0d^*dc^\ddagger=G_0\Delta_0c^\ddagger=(\id-\mathrm{pr}_{\mathcal{H}^0})c^\ddagger=c^\ddagger,$$ with $c^\ddagger\in\Om^0_{\mathrm{red}}=\ker\mathrm{pr}_{\mathcal{H}^0}$. The sum $Q_{BV}K^{BV}+K^{BV}Q_{BV}$ therefore has components $(c,\,(\id-\mathrm{pr}_{\mathcal{H}^1})A,\,(\id-\mathrm{pr}_{\mathcal{H}^1})A^\ddagger,\,c^\ddagger)$, which is the left side.
+		
+		\medskip\noindent\emph{Conditions~\eqref{eq:SDR3}.} $K^{BV}i^{BV}(a,a^\ddagger)=K^{BV}(0,a,a^\ddagger,0)=(G_0d^*a,\,0,\,dG_0\cdot0,\,0)=(0,0,0,0)$, since $a\in\mathcal H^1=\ker(d^*)$. $p^{BV}K^{BV}(c,A,A^\ddagger,c^\ddagger)=p^{BV}(G_0d^*A,0,dG_0c^\ddagger,0)=(0,\mathrm{pr}_{\mathcal{H}^1}(dG_0c^\ddagger))=(0,0)$, since $dG_0c^\ddagger\in\im(d)\perp\mathcal H^1$. $(K^{BV})^2(c,A,A^\ddagger,c^\ddagger)=K^{BV}(G_0d^*A,0,dG_0c^\ddagger,0)=(G_0d^*\cdot0,\,0,\,dG_0\cdot0,\,0)=0$, since $K^{BV}$'s only nonzero outputs draw on the (here zero) $A$- and $c^\ddagger$-components of its input, both of which vanish in $K^{BV}(c,A,A^\ddagger,c^\ddagger)$.
+	\end{proof}
+	Restricting Theorem~\ref{thm:extended-sdr} to the sub-complex where $A^\ddagger=c^\ddagger=0$ recovers the un-doubled SDR $(A_{\mathcal G},B_{\mathcal G},i,p,K)$ of Definitions~\ref{def:incl-i}--\ref{def:homotopy-K} as a special case.
+	
+	The propagator of the pass chain is the forward homotopy. With the edges of $C_N$ written $j\colon v_j\to v_{j+1}$, take the ghosts based at $v_0$, $c(v_0)=0$, and set
+	\[
+	(KA)_j \;:=\; \sum_{i<j}\bigl(A_i-\bar A\bigr),\qquad \bar A \;:=\; \frac1N\sum_{i=0}^{N-1}A_i .
+	\]
+	Then $dK=\id-ip$ on fields, $Kd=\id$ on based ghosts, and $Ki=0$, with $i$ and $p$ as above, so $(i,p,K)$ is again a strong deformation retract onto $B$. Extended to the antifields by its transpose, as $K^{BV}$ is in \eqref{eq:extended-sdr-data}, it gives a strong deformation retract of the doubled complex with based ghosts onto $B^{BV}_{\mathcal G}$. It respects the pass order: $(KA)_j$ depends only on the edges before $j$ and on the mean $\bar A$, which is the closure $v_N\equiv v_0$ entering as an identification of data (Remark~\ref{rem:recap-DEC}). Applied to $A=A^{(n)}+\mathrm{i}\,d\phi$ it returns $\mathrm{i}(\phi_j-\phi_0)$, the gauge parameter $\phi$ of \cite[\S4.4]{Shaw2026P1} based at $v_0$. The Hodge propagator $K^{BV}$ shares $i$ and $p$ with it, and the limits of the two pass chains agree up to gauge equivalence. Unlike the forward homotopy, $K^{BV}$ changes every edge on every pass.
+	
+	\begin{remark}[Linearity of the inclusion]\label{rem:i-linear}
+		The inclusion $i^{BV}$ of \eqref{eq:extended-sdr-data} is the inclusion of $\mathcal{H}^1$ into $\Omega^1$, and $p^{BV}$ is the orthogonal projection $\mathrm{pr}_{\mathcal{H}^1}$; both are linear maps associated with the direct sum decomposition of Lemma~\ref{lem:dec-hodge}. In the language of \cite[\S 3.3.6]{Shaw2026P1} the gauge-fixing section $h$ at this level, the harmonic projection, is therefore additive on classes, and its additivity defect $\mathrm{Def}_h$ vanishes identically \cite[Thm.~3.8]{Shaw2026P1}.
+		
+		Two consequences follow. First, the composite of two gauge-fixed states is gauge-fixed, so no obstruction is generated by composing interactions at this level. Second, this linearity is the hypothesis that fails for non-abelian structure groups, where the flatness condition and the gauge action are non-linear and Singer's theorem forbids a global continuous section \cite[Rem.~4.2]{Shaw2026P4}. The scope of Remark~\ref{rem:antifield-scope} below has the same source.
+	\end{remark}	
+	
+	\begin{remark}[Algebraic Convergence of the Interacting Pushforward]\label{rem:algebraic-convergence}
+		Because $A_{\mathcal G}^{BV}$ is a finite-dimensional complex over the finite graph $C_N$, these discrete Hodge SDR data satisfy the hypotheses of \cite[Thm.~5.1, Cor.~5.2]{Cattaneo2026}, and every fiber computation of the pushforward is finite-dimensional. Applying the Homological Perturbation Lemma with an interaction perturbation $\delta$ as in \S\ref{sec:sdr-lift} yields the BV pushforward $p_{\mathrm{int}}$ as an $L_\infty$-quasi-isomorphism in the classical-limit sense of Remark~\ref{rem:CM-notation}. Convergence of the perturbation series is $\varkappa$-adic (Remark~\ref{rem:smallness}) and does not rest on finite-dimensionality; no continuum limit or analytic regulation of ultraviolet divergences is required.
+	\end{remark}
+	
+	\subsection{The BV Antibracket and Master Action}\label{sec:antibracket}
+	The construction of \eqref{eq:bv-complex}--\eqref{eq:Qbv} carries a canonical odd-symplectic pairing $\langle\!\langle -, - \rangle\!\rangle$, inherited from the shifted-dual construction $A_{\mathcal G}\oplus A_{\mathcal G}^\vee[-1]$: $\langle\!\langle -, - \rangle\!\rangle(A,A^\ddagger):=\langle A,A^\ddagger\rangle$, $\langle\!\langle -, - \rangle\!\rangle(c,c^\ddagger):=-\langle c,c^\ddagger\rangle$, all other pairings zero; the sign on the ghost pair is the one for which the master action below generates $Q_{BV}$ exactly.
+	\begin{proposition}[$Q_{BV}$ is Hamiltonian]\label{prop:hamiltonian}
+		Let $S_{BV}:=\langle A^\ddagger,dc\rangle$ (the classical BV master action). The Hamiltonian vector field of $S_{BV}$ under $\langle\!\langle -, - \rangle\!\rangle$, $sX:=\{S_{BV},X\}$, satisfies $sc=0$, $sA=dc$, $sA^\ddagger=0$, $sc^\ddagger=d^*A^\ddagger$, which is $Q_{BV}$ of \eqref{eq:Qbv}. Consequently $\{S_{BV},S_{BV}\}=0$ (the classical master equation), equivalent to Proposition~\ref{prop:nilpotent}.
+	\end{proposition}
+	\begin{proof}
+		For the field--antifield pair, $sA=\partial S_{BV}/\partial A^\ddagger$ and $sA^\ddagger=-\partial S_{BV}/\partial A$; for the ghost pair, whose pairing carries the opposite sign, $sc=-\partial S_{BV}/\partial c^\ddagger$ and $sc^\ddagger=\partial S_{BV}/\partial c$. Since $S_{BV}=\langle A^\ddagger,dc\rangle=\langle d^*A^\ddagger,c\rangle$, one has $\partial S_{BV}/\partial A^\ddagger=dc$, $\partial S_{BV}/\partial A=0$, $\partial S_{BV}/\partial c^\ddagger=0$ and $\partial S_{BV}/\partial c=d^*A^\ddagger$, giving the stated formulas. The equivalence of $Q_{BV}^2=0$ with the classical master equation for a quadratic $S_{BV}$ generating $Q_{BV}$ is standard BV formalism (see e.g.\ \cite{Cattaneo2026}, \S 2).
+	\end{proof}
+	
+	\begin{remark}[Terminology: Antifield versus Antighost]\label{rem:terminology}
+		We write ``$c^\ddagger$, the antifield of the ghost $c$'' throughout, following the shifted-dual construction of Definition~\ref{def:complex-A}. The antifield is distinct from the Faddeev--Popov \emph{antighost} $\bar c$ of the non-BV BRST formalism. The antighost is an independently introduced field, paired with a Nakanishi--Lautrup auxiliary field $b$, which implements gauge fixing through a gauge-fixing fermion $\Psi=\bar c(d^*A)$.
+	\end{remark}
+	
+	\begin{remark}[Consistency with the General SDR Data]\label{rem:consistency}
+		Definition~\ref{def:complex-A} describes $A=\hat{\mathbb E}_\omega^{BV}$
+		abstractly and requires its gauge-fixing operator to satisfy
+		$\Delta_{\mathrm{gf}}:=[Q_{\mathrm{free}},Q^{GF}]=\Delta_0\oplus\Delta_1$, the
+		degreewise Hodge Laplacian of \S\ref{sec:dec-disc-hodge}.
+		Theorem~\ref{thm:extended-sdr} makes this concrete. Taking the degree $(-1)$ map
+		\[
+		Q^{GF}(c,A,A^\ddagger,c^\ddagger) \;:=\; \bigl(d^{*}A,\ 0,\ dc^\ddagger,\ 0\bigr)
+		\]
+		(well defined since $\im(d^{*})=\Om^{0}_{\mathrm{red}}$), one computes
+		directly from \eqref{eq:Qbv}
+		\[
+		Q_{BV}Q^{GF} = (0,\Delta_{1}A,0,\Delta_{0}c^\ddagger),\qquad
+		Q^{GF}Q_{BV} = (\Delta_{0}c,0,\Delta_{1}A^\ddagger,0),
+		\]
+		whence
+		$[Q_{BV},Q^{GF}](c,A,A^\ddagger,c^\ddagger)=(\Delta_{0}c,\Delta_{1}A,\Delta_{1}A^\ddagger,\Delta_{0}c^\ddagger)$,
+		which is $\Delta_{\mathrm{gf}}$ as required. Accordingly $A^{BV}_{\mathcal G}$ of
+		\eqref{eq:bv-complex} is exactly the shifted-dual doubling that definition
+		describes, $Q_{BV}$ of \eqref{eq:Qbv} is exactly its $Q_{\mathrm{free}}$, and
+		$K^{BV}$ of \eqref{eq:extended-sdr-data} is $G\circ Q^{GF}$ for the degreewise
+		Green's operator $G$: on the field sector this is $G_{0}d^{*}$, and on the
+		antifield sector $G_{1}d = dG_{0}$ by Lemma~\ref{lem:dec-commutation}, which is
+		the chain homotopy of Definition~\ref{def:homotopy-K} extended to the antifield
+		directions and built from the same $G_0$.
+	\end{remark}
+	
+	\begin{remark}[Scope of the antifield construction]\label{rem:antifield-scope}
+	The doubled complex of \S\ref{sec:antifield} is constructed over a one-dimensional causal base, where $\Omega^2(\mathcal{G})=0$ and the field-to-antifield component of $Q_{BV}$ vanishes identically (Proposition~\ref{prop:curvature-vanishes}). On a base of dimension at least two, such as the four-manifold supplied by the $SO(1,3)$ level \cite{Shaw2026P5}, the curvature sector is non-zero and the Koszul--Tate map no longer vanishes; extending the construction there requires verifying curvature-dependent terms against the non-abelian Bianchi identity rather than the identity $d^2=0$ on a graph. Over the promoted base the metric is itself dynamical, so that verification and the strong deformation retract at the Lorentz level (Remark~\ref{rem:so13-sdr}) both belong to the gravitational sector, treated in \cite{Shaw2026P6}. What the present construction supplies over the promoted base is the apparatus of the tree-level expansion (Theorem~\ref{thm:HPL}, the lift of \S\ref{sec:sdr-lift}, and Theorem~\ref{thm:pass-filtration}), which holds for any strong deformation retract. This is the part \cite{Shaw2026P5} uses. The linearity hypothesis of Remark~\ref{rem:i-linear} has a different source, the non-abelian structure group, and is independent of the dimension of the base.
+\end{remark}
+	
+	\subsubsection{Lifting the SDR to the Chevalley--Eilenberg Complex}\label{sec:sdr-lift}
+	
+	Theorem~\ref{thm:extended-sdr} produces strong deformation retract data on the
+	\emph{linear} complex $A^{BV}_{\mathcal G}$, whereas the perturbation
+	\eqref{eq:delta-def} below is assembled from the brackets $\ell_{k}$, $k\geq2$,
+	of Theorem~\ref{thm:brackets}, which are multilinear rather than linear on that
+	complex. Definition~\ref{def:SDR} and Theorem~\ref{thm:HPL} require a linear
+	perturbation, so the retract must first be transported to the object on which the
+	higher brackets act by a single linear coderivation. This is the standard passage
+	from homological perturbation to $L_\infty$ homotopy transfer; we record it
+	explicitly because every filtration statement below is made there.
+	
+	Let $(A,B,i,p,K)$ be a strong deformation retract in the sense of
+	Definition~\ref{def:SDR}, over a field of characteristic zero, and write
+	$\hat S(A[1]) := \prod_{m\geq0}\mathrm{Sym}^{m}(A[1])$ for the completed cofree
+	cocommutative coalgebra on $A[1]$, and likewise for $B$. Then
+	\[
+	\hat S(i),\qquad \hat S(p),\qquad
+	\hat K \;:=\; \bigoplus_{m\geq0}\ \pi_{m}\circ\Bigl(\sum_{r+1+s=m}
+	(ip)^{\otimes r}\otimes K\otimes \id^{\otimes s}\Bigr)\circ\iota_{m},
+	\]
+	where $\iota_{m}\colon\mathrm{Sym}^{m}\to(-)^{\otimes m}$ and $\pi_{m}\colon(-)^{\otimes m}\to\mathrm{Sym}^{m}$ are the symmetrization maps, $\pi_{m}\iota_{m}=\id$, form a strong deformation retract of $\hat S(A[1])$ onto $\hat S(B[1])$, after replacing $\hat K$ by $\hat K\,\partial\,\hat K$ if necessary to secure $\hat K^{2}=0$ \cite{LambeStasheff1987}.
+
+	$\hat S(-)$ is a functor and $\hat S(p)\hat S(i)=\hat S(pi)=\id$, which is
+	\eqref{eq:SDR1}. On $(-)^{\otimes m}$ the telescoping identity
+	$\id^{\otimes m}-(ip)^{\otimes m}=\sum_{r+1+s=m}(ip)^{\otimes r}\otimes(\id-ip)\otimes\id^{\otimes s}$,
+	with the middle factor replaced using \eqref{eq:SDR2}, gives \eqref{eq:SDR2} for the
+	unsymmetrized homotopy. Since $\partial$, $\id$ and $(ip)^{\otimes m}$ commute with the
+	symmetric group action, conjugating by $\pi_m$ and $\iota_m$ preserves this identity,
+	together with the side conditions $\hat K\hat S(i)=0$ and $\hat S(p)\hat K=0$, which hold
+	summand by summand from $Ki=0$ and $pK=0$. The replacement $\hat K\mapsto\hat K\partial\hat K$
+	preserves these identities and yields $\hat K^{2}=0$. The symmetrization maps exist because
+	the ground field $\mathbb R$ has characteristic zero.
+	
+	An $L_\infty$-structure on $A$ with brackets $\{\ell_{k}\}$ is exactly a degree
+	$+1$ coderivation $D$ of $\hat S(A[1])$ with $D^{2}=0$, its linear part being
+	$\ell_{1}$ and its $m$-ary component $\ell_{m}$. Accordingly, throughout
+	\S\ref{sec:synthesis-HPL}--\S\ref{sec:SR-HPL} the Homological Perturbation
+	Lemma is applied to the lifted retract of \S\ref{sec:sdr-lift}, with
+	$\partial_{A}$ the coderivation extending $\ell_{1}=Q_{\mathrm{free}}$ and
+	$\delta$ the coderivation extending $\sum_{k\geq2}\varkappa^{k-1}\ell_{k}$. Both
+	are \emph{linear} on $\hat S(A[1])$, as Theorem~\ref{thm:HPL} requires, and the
+	perturbed data $i_\delta,p_\delta,K_\delta$ it returns are the $L_\infty$-morphisms
+	of \cite{Cattaneo2026}. Here $\{\ell_{k}\}_{k\geq2}$ denotes an $L_\infty$-structure on
+	$A^{BV}_{\mathcal G}$ extending $Q_{\mathrm{free}}$: for $\mathfrak{g}$-valued fields it is the cyclic $L_\infty$-structure of the BV master action of lattice gauge theory on the causal base, whose restriction to the field sector $\Omega^0_{\mathrm{red}}\otimes\mathfrak{g}\oplus\Omega^1\otimes\mathfrak{g}$ is the restriction of the brackets of Theorem~\ref{thm:brackets} along the inclusion of the worldline $C_N$ into the HDA (Remark~\ref{rem:carrier-grading}), cup products being natural for that inclusion. At the $U(1)$ level it vanishes
+	(Corollary~\ref{cor:abelian-delta}), so every perturbed datum below reduces to the free
+	one, and the statements of \S\ref{sec:synthesis-HPL}--\S\ref{sec:SR-HPL} hold for any
+	such structure. At compact non-abelian levels the retract to which they apply is that of
+	\cite[Thm.~4.3]{Shaw2026P4}. We suppress $\hat S(-)$ from the notation and write
+	$i,p,K,\delta$ for the lifted data, as is standard.
+	
+	\subsection{The Synthesis Lift as the HPL Inclusion}\label{sec:synthesis-HPL}
+	The full interacting BV differential is $Q^{\mathrm{int}}_{BV} = Q_{\mathrm{free}} + \delta$, the free part $Q_{\mathrm{free}}$ being the $Q_{BV}$ of \eqref{eq:Qbv} (Remark~\ref{rem:consistency}). With the brackets weighted by the formal interaction parameter $\varkappa$ of Definition~\ref{def:filtration} below, the perturbation is
+	\begin{equation}\label{eq:delta-def}
+		\delta \;:=\; \sum_{k\geq 2} \varkappa^{\,k-1}\ell_{k},
+	\end{equation}
+	which collects the interaction vertices of Corollary~\ref{cor:delta-derived}; setting $\varkappa=1$ recovers the unweighted form \eqref{eq:delta-from-MC}. The HPL (Theorem~\ref{thm:HPL}) then produces the perturbed data $(i_{\delta}, p_{\delta}, K_{\delta})$. The perturbation $\delta$ is the classical part of the perturbation of a pass. The quantum perturbation adds the BV Laplacian, $\delta+\hbar\Delta_{\mathrm{BV}}$, and the homological perturbation it produces is the quantum BV pushforward of \cite{Cattaneo2026}. The loop diagrams lie inside a pass: the BV complex sits at the center of the hexagon, so they arise between Synthesis and Analysis, and the projection integrates them out. On a finite base every sum is finite. The statements below concern the classical part (Remark~\ref{rem:CM-notation}).
+	
+	\begin{definition}[The interaction filtration]\label{def:filtration}
+		Assign the bracket $\ell_k$ the weight $\varkappa^{k-1}$ in a formal parameter $\varkappa$, and set
+		\[
+		L^{\varkappa} := L(\HDA,\mathfrak g)\otimes k[[\varkappa]], \qquad F^{m} := \varkappa^{m}L^{\varkappa}.
+		\]
+		The filtration $F^{\bullet}$ is the \emph{interaction filtration}. A tree whose vertices are brackets $\ell_{k_v}$ has $1+\sum_v(k_v-1)$ leaves, so its $\varkappa$-weight is its number of leaves minus one, and $F^{m}$ consists of the contributions of degree at least $m+1$ in the input. When every vertex is binary, these are the contributions carrying at least $m$ interaction vertices. The same weighting defines $V^{\varkappa}:=V\otimes k[[\varkappa]]$ with $F^{m}V^{\varkappa}:=\varkappa^{m}V^{\varkappa}$ for any complex $V$ on which the brackets act, in particular for the state space $A^{\varkappa}:=A^{BV}_{\mathcal G}\otimes k[[\varkappa]]$.
+	\end{definition}
+	
+	\begin{lemma}[The perturbation raises filtration degree]\label{lem:filtration-raise}
+		$\delta$ of \eqref{eq:delta-def} raises filtration degree by at least one, with $\ell_2$ raising it by exactly one, and $K^{BV}$ preserves it.
+	\end{lemma}
+	
+	\begin{proof}
+		The first assertion is Definition~\ref{def:filtration}, since $\delta=\sum_{k\geq2}\varkappa^{k-1}\ell_k$. The second holds because $K^{BV}$ is the Green's operator of the \emph{unperturbed} Laplacian (Definition~\ref{def:homotopy-K}, Lemma~\ref{lem:dec-hodge}), hence $k[[\varkappa]]$-linear.
+	\end{proof}
+	
+	\begin{remark}[Smallness of the perturbation]\label{rem:smallness}
+		Lemma~\ref{lem:filtration-raise} is exactly the smallness required by Theorem~\ref{thm:HPL} in the sense of~\cite[Lem.~3.2]{Cattaneo2026}: each coefficient of the series \eqref{eq:HPL-i}--\eqref{eq:HPL-dB} is a finite sum, since only finitely many terms contribute at any fixed filtration degree.
+	\end{remark}
+	
+	\begin{theorem}[The $n$-th pass contributes at filtration degree $n$]\label{thm:pass-filtration}
+		Let $a\in B$ be an input and define the chain of Synthesis lifts in $A^{\varkappa}$ (Definition~\ref{def:filtration}) by the fixed-point recursion of homotopy transfer,
+		\[
+		\mathcal{O}_0 := i(a), \qquad \mathcal{O}_{n+1} := T_a(\mathcal{O}_n), \qquad T_a(x):=i(a)-K^{BV}\delta(x),
+		\]
+		where $\delta(x):=\sum_{k\geq2}\frac{\varkappa^{k-1}}{k!}\,\ell_{k}(x,\dots,x)$. Then
+		\begin{equation}\label{eq:pass-increment}
+			\mathcal{O}_{n+1}-\mathcal{O}_{n} \;\in\; F^{\,n+1},
+		\end{equation}
+		and the $\varkappa^{n+1}$-coefficient of this increment is built from $\ell_{2}$ alone. For the linear lifted data of \S\ref{sec:sdr-lift} the corresponding recursion $i^{(0)}:=i$, $i^{(n+1)}:=i-K^{BV}\delta\,i^{(n)}$ has the closed form $i^{(n+1)}-i^{(n)}=(-K^{BV}\delta)^{n+1}i\in F^{n+1}$.
+	\end{theorem}
+	
+	\begin{proof}
+		For $n=0$, $\mathcal{O}_1-\mathcal{O}_0=-K^{BV}\delta(i(a))\in F^{1}$, since every term of $\delta$ carries a positive power of $\varkappa$ and $K^{BV}$ preserves filtration degree (Lemma~\ref{lem:filtration-raise}). Suppose $\mathcal{O}_n-\mathcal{O}_{n-1}\in F^{n}$. By multilinearity,
+		\[
+		\ell_{k}(x,\dots,x)-\ell_{k}(y,\dots,y)\;=\;\sum_{j=0}^{k-1}\ell_{k}(\underbrace{x,\dots,x}_{j},\,x-y,\,\underbrace{y,\dots,y}_{k-1-j}),
+		\]
+		so $\delta(\mathcal{O}_n)-\delta(\mathcal{O}_{n-1})\in\varkappa F^{n}=F^{n+1}$, and applying $-K^{BV}$ gives $\mathcal{O}_{n+1}-\mathcal{O}_{n}\in F^{n+1}$. Expanding the recursion, $\mathcal{O}_{n}$ is the sum, with symmetry factors, over rooted trees of depth at most $n$ whose internal vertices are $-K^{BV}\ell_{k}$ and whose leaves are $i(a)$, so $\mathcal{O}_{n+1}-\mathcal{O}_{n}$ is the sum over the trees of depth exactly $n+1$. A vertex $\ell_{k}$ carries weight $\varkappa^{k-1}$ with $k-1\geq1$, and a tree of depth $n+1$ has at least $n+1$ internal vertices, so weight exactly $\varkappa^{n+1}$ forces $n+1$ internal vertices, all binary. The closed form for the lifted data is the same induction with $\delta$ linear: $i^{(n+1)}-i^{(n)}=-K^{BV}\delta\,(i^{(n)}-i^{(n-1)})=(-K^{BV}\delta)^{n+1}i$.
+	\end{proof}
+	
+	\begin{corollary}[Causal time is the valuation]\label{cor:valuation}
+		The pass operator $T_a$ of Theorem~\ref{thm:pass-filtration} defines an action of the pass monoid,
+		\[
+		(\mathbb{N},+,0)\curvearrowright A^{\varkappa}, \qquad n\cdot x := T_a^{\,n}(x),
+		\]
+		under which $\mathcal{O}_n=n\cdot\mathcal{O}_0$: the iteration of a single operator on a single state space of \cite[Cor.~5.6]{Shaw2026P3}, indexed by $\mathrm{End}_{\mathrm{Bord}^{\mathrm{dir}}_1}(x)\cong(\mathbb{N},+,0)$ \cite[Prop.~5.3]{Shaw2026P3}. Since $A^{BV}_{\mathcal G}$ is finite-dimensional, $A^{\varkappa}$ is free and $\varkappa$-adically complete over the complete discrete valuation ring $k[[\varkappa]]$, with uniformizer $\varkappa$. By Theorem~\ref{thm:pass-filtration} the increment contributed by the $n$-th pass has $\varkappa$-adic order at least $n$, so the pass index is a lower bound for the filtration degree. The order equals $n$ exactly when the $\varkappa^{n}$-coefficient of $\mathcal{O}_n-\mathcal{O}_{n-1}$, which is built from $\ell_{2}$ alone, is non-zero, and exceeds $n$ otherwise. When $\delta=0$ every increment vanishes, so causal time advances while the state remains static.
+	\end{corollary}
+	
+	\begin{proof}
+		$T_a^{m+n}=T_a^{m}\circ T_a^{n}$ and $T_a^{0}=\id$. Completeness and freeness of $A\otimes k[[\varkappa]]$ for finite-dimensional $A$ are standard, and $F^{m}/F^{m+1}\cong A^{BV}_{\mathcal G}$ exhibits $\varkappa$ as a uniformizer. The statements on orders are Theorem~\ref{thm:pass-filtration}, and the final assertion is Corollary~\ref{cor:abelian-delta}.
+	\end{proof}
+	
+	A pass is one step of causal time: the directed step $f$, one edge of the pass graph (Remark~\ref{rem:recap-DEC}). Each pass also adds one order of interaction, across the whole class at once, and passes run forward only. With a strictly forward propagator and local vertices, every tree ending at edge $j$ has depth at most $j$, and pass $n$ finishes edge $n$. Precisely, let the cells of the base carry a pass index $\tau$, let $\delta$ be local in $\tau$, and let $K$ be strictly forward: the restriction of $Ky$ to the cells with $\tau\leq j$ depends only on the restriction of $y$ to the cells with $\tau<j$. Then $T_a(x)=i(a)-K\delta(x)$ on the cells with $\tau\leq j$ depends only on $x$ on the cells with $\tau<j$, and by induction on $n$ the stages $\mathcal{O}_n$ and $\mathcal{O}_m$ agree on the cells with $\tau\leq n$ for every $m\geq n$; on a base of $N$ steps the chain is stationary from pass $N$ on. The forward propagator of \S\ref{sec:extended-sdr} is of this kind in the gauge sector once the harmonic datum $a$ is fixed, and where the kinetic operator is of evolution type, as on the promoted base \cite{Shaw2026P5}, the retarded Green operator is. For the Hodge propagator the corresponding statement is the $\varkappa$-adic convergence of Proposition~\ref{prop:convergence}.
+	
+	Interaction needs $2$-cells. On $C_N$ there are none (Proposition~\ref{prop:curvature-vanishes}), so there is no classical action and every bracket vanishes on fields alone: $\delta(x)=0$ for every field $x$, and the chain is constant, $\mathcal{O}_n=i(a)$. The interacting chain is built on a base with $2$-cells: the concurrency squares of the HDA (Remark~\ref{rem:carrier-grading}) or the promoted base \cite{Shaw2026P5}.
+	
+	\begin{proposition}[Convergence of the intra-node chain]\label{prop:convergence}
+		With the notation of Theorem~\ref{thm:pass-filtration}:
+		\begin{enumerate}[(i)]
+			\item \emph{(Per-pass finiteness.)} Every $\varkappa$-coefficient of every pass is a finite sum: the perturbation raises filtration degree, so only finitely many trees contribute at any fixed degree. Each pass is therefore a finite algebraic computation, requiring no analytic limit and no ultraviolet regularization.
+			\item \emph{(Cauchy.)} $\mathcal{O}_{n+1}-\mathcal{O}_{n}\in F^{n+1}$, so $\{\mathcal{O}_n\}$ is Cauchy for the $F$-adic topology.
+			\item \emph{(Convergence.)} $\{\mathcal{O}_n\}$ converges in the completion $\widehat{A^{\varkappa}} = \varprojlim_{k} A^{\varkappa}/F^{k}$ to the unique solution $\mathcal{O}_\infty$ of $\mathcal{O}_\infty=T_a(\mathcal{O}_\infty)$.
+			\item \emph{(Non-attainment.)} $\mathcal{O}_\infty\neq\mathcal{O}_n$ for every $n$ exactly when infinitely many increments are non-zero; the limit then lies in no finite stage and is a formal resummation of the pass sequence. When $\delta=0$ the chain is constant, $\mathcal{O}_n=\mathcal{O}_0$.
+			\item \emph{(The limit is gauge-fixed.)} $p(\mathcal{O}_\infty)=a$ and $\mathcal{O}_\infty-i(a)\in\mathrm{im}(K^{BV})$: the limit is the representative over $a$ in the gauge selected by the propagator, and it is the value on $a$ of the transferred inclusion $\iota_{\mathrm{int}}$. The same holds for every $\mathcal{O}_n$, which lies in $i(a)+\mathrm{im}(K^{BV})$ by construction; what distinguishes the limit is that it satisfies $\mathcal{O}_\infty=T_a(\mathcal{O}_\infty)$, the increment $T_a(\mathcal{O}_n)-\mathcal{O}_n=\mathcal{O}_{n+1}-\mathcal{O}_n\in F^{n+1}$ measuring how far a finite stage is from it.
+		\end{enumerate}
+	\end{proposition}
+	
+	\begin{proof}
+		(i) is Remark~\ref{rem:smallness} applied tree by tree. (ii) is Theorem~\ref{thm:pass-filtration}. (iii) $\widehat{A^{\varkappa}}$ is complete, and by the estimate in the proof of Theorem~\ref{thm:pass-filtration}, $x-y\in F^{m}$ implies $T_a(x)-T_a(y)\in F^{m+1}$; hence $T_a$ has at most one fixed point, and the limit of $\{\mathcal{O}_n\}$ is one. (iv) is immediate from (ii) and (iii). (v) Applying $p$ to $\mathcal{O}_\infty=i(a)-K^{BV}\delta(\mathcal{O}_\infty)$ and using $pi=\id$ and $pK^{BV}=0$ gives $p(\mathcal{O}_\infty)=a$, and the same equation exhibits $\mathcal{O}_\infty-i(a)$ in the image of $K^{BV}$. Its expansion over trees with vertices $-K^{BV}\ell_{k}$ and leaves $i(a)$ is the tree formula for the transferred inclusion evaluated on $a$ \cite{Cattaneo2026}.
+	\end{proof}
+	
+	\begin{remark}[Convergence of the chain]\label{rem:no-termination}
+		What the finite causal base supplies is per-pass finiteness, part~(i): the causal graph makes each individual pass an algebraic computation. Termination is a separate matter. In general the tree expansion of $\mathcal{O}_\infty$ has non-zero terms of arbitrarily large depth, and the chain then reaches its limit only in the completion, which is part~(iv); at abelian levels $\delta=0$ and the chain is constant. Non-termination is a property of the non-linear chain of Theorem~\ref{thm:pass-filtration}: on the lifted linear data of \S\ref{sec:sdr-lift}, $\delta$ strictly lowers symmetric degree while $K^{BV}$ and $i$ preserve it, so $(-K^{BV}\delta)^{n}i$ vanishes on $\mathrm{Sym}^{m}(B[1])$ for $n\geq m$, and each component of the transferred morphism is a finite sum. The limit in the completion is a limit in perturbative order at fixed $N$; the convergence of the pass graph's Laplacian to the Laplacian of the circle is the separate limit $N\to\infty$ \cite[Rem.~4.3.1]{Shaw2026P1}. Proposition~\ref{prop:convergence} is the statement imported at \cite[Prop.~2.5]{Shaw2026P1}.
+	\end{remark}
+	
+	\begin{corollary}[Synthesis Lift $=$ HPL Inclusion $\iota_{\mathrm{int}}$]\label{cor:synthesis-iint}
+		The perturbed inclusion $$i_{\delta} = \sum_{k\geq 0}(-K^{BV}\delta)^{k}\,i^{BV}$$ is the Synthesis lift with perturbative corrections. The bare harmonic lift $i^{BV}$ (the gauge-fixed representative of the free theory) is corrected order by order in the interaction $\delta$ by the Feynman diagrams generated by this series; the term $(-K^{BV}\delta)^{k}i^{BV}$ involves $k$ insertions of interaction vertices from $\delta = \sum_{j\geq 2}\varkappa^{j-1}\ell_j$. With the Synthesis lift identified with $i$ at the DEC level (Definition~\ref{def:incl-i}), the perturbed inclusion is the map of fields $\iota_{\mathrm{int}}$ of Cattaneo--Mnev, and their quasi-inverse $i_{\mathrm{int}}$ on observables \cite[Eq.~(107), (155)]{Cattaneo2026} is the pullback along the perturbed projection.
+	\end{corollary}
+	
+	\begin{corollary}[Analysis Projection $=$ HPL Projection $\pi_{\mathrm{int}}$; the BV Pushforward]\label{cor:Gamma-pint}
+		The perturbed projection $$p_{\delta} = p^{BV}\sum_{k\geq 0}(-\delta K^{BV})^{k}$$ is the Analysis projection with perturbative corrections from the higher $\ell_{k}$ vertices. With the Analysis projection identified with $p$ at the DEC level (Definition~\ref{def:proj-p}), the perturbed projection is the map of fields $\pi_{\mathrm{int}}$ of Cattaneo--Mnev. Their BV pushforward $\pint$ of observables \cite[Thm.~5.1, Cor.~5.2]{Cattaneo2026} is the pullback along the perturbed inclusion: in the classical limit $(\pint\mathcal{F})(a)=\mathcal{F}(i_{\delta}(a))$ for an observable $\mathcal{F}$, the observable evaluated on the synthesized state.
+	\end{corollary}
+	
+	\subsection{Spectral Realization as the Geometric HPL}\label{sec:SR-HPL}
+	\begin{theorem}[Spectral Realization is the Geometric HPL]\label{thm:SR-is-HPL}
+		Spectral Realization $\mathbb{S}\to \mathbb{A}$ is the geometric (cohesive) incarnation of the Homological Perturbation Lemma:
+		\begin{equation}\label{eq:SR-HPL-dict}
+			\begin{aligned}
+				\text{Synthesis } \mathbb{S} \quad&\longleftrightarrow\quad
+				\text{HPL inclusion } i_{\delta} = \iota_{\mathrm{int}}, \\
+				\text{Analysis } \mathbb{A} \quad&\longleftrightarrow\quad
+				\text{HPL projection } p_{\delta} = \pi_{\mathrm{int}}, \\
+				\text{Gauge-fixing propagator } K^{BV} \quad&\longleftrightarrow\quad
+				\text{HPL chain homotopy } K,\ \text{perturbed to } K_{\delta} = K_{\mathrm{int}} .
+			\end{aligned}
+		\end{equation}
+		Consequently, the iterative application of Spectral Realization, chained within a level by $\regintra$,
+		\begin{equation}\label{eq:iterative-SR}
+			\cdots \;\xrightarrow{\;\mathbb{S}\;} \Ebom \;\xrightarrow{\;\mathbb{A}\;} \Gamma(\flatEb) \;\xrightarrow{\;\regintra\;} \PiEb \;\xrightarrow{\;\mathbb{S}\;} \Ebom \;\xrightarrow{\;\mathbb{A}\;}\;\cdots
+		\end{equation}
+		computes the perturbative expansion of the interacting field theory order by order in the interaction vertices $\ell_{k}$, $k\geq 2$. Each pass applies one iteration of the pass operator of Theorem~\ref{thm:pass-filtration}, with the forward propagator of \S\ref{sec:extended-sdr}, accumulating the tree-level Feynman diagrams of the field theory on a discrete causal base with $2$-cells.
+	\end{theorem}
+	
+	\begin{proof}
+		The dictionary~\eqref{eq:SR-HPL-dict} is established by Corollaries~\ref{cor:synthesis-iint} and~\ref{cor:Gamma-pint} together with Theorem~\ref{thm:extended-sdr}, which supplies the unperturbed strong deformation retract to which the HPL is applied. The iterative computation claim follows from the HPL (Theorem~\ref{thm:HPL}) with the perturbation \eqref{eq:delta-def}, whose smallness is Remark~\ref{rem:smallness}: each pass advances the tree expansion by one level of depth, the $n$-th pass contributing at filtration degree at least $n$ (Theorem~\ref{thm:pass-filtration}).
+	\end{proof}
+	
+	\begin{remark}[The regulator's role in \eqref{eq:iterative-SR}]\label{rem:reg-role-in-HPL}
+		The map $\regintra$ appears in \eqref{eq:iterative-SR} as the chaining that returns the Analysis output to the Synthesis input. It is not one of the three HPL data: $\pi_{\mathrm{int}}$ has source the full BV complex $A$ and target the infrared complex $B$, whereas $\regintra$ has source $\Gamma(\flatEb)$, reached from $B$ through $\Hol$, and target $\PiEb$, so the regulator consumes what the projection produces. By Theorem~\ref{thm:main}(iii), at the $U(1)$ level it carries no rational content, and the charge reaches the shape corner by suspension. Synthesis at pass $n+1$ takes two inputs: the corner datum from $\regintra$, which is discrete (Theorem~\ref{thm:main}(iii)), and the field already at the center from pass $n$, which carries the real-valued corrections. The regulator glues the passes, and the orders accumulate in the field, from which the harmonic datum $a$ of the pass operator is read.
+	\end{remark}
+	
+	\subsection{Proof of the Main Theorem}\label{sec:proof-main}
+		We now assemble the preceding results to prove Theorem~\ref{thm:main}.
+		
+		\begin{proof}[Proof of Theorem~\ref{thm:main}]
+			\textbf{Part (i): Causal factorization structure.}
+			This is Propositions~\ref{prop:CFA-unit-assoc}, \ref{prop:CFA-ltg}, and~\ref{prop:CFA-lc} above.
+			
+			\medskip
+			\textbf{Part (ii): Cubical cochains and their brackets.}
+			The HDA of the Spectral Realization tower (Definition~\ref{def:HDA}) is a precubical set. Its free completion to a cubical set with connections adds only degenerate cubes and connections, so the normalized chain complex of the associated free cubical abelian group with connections, which corresponds to that cubical abelian group under the cubical Dold--Kan theorem (Theorem~\ref{thm:cubical-DK}), is the cubical chain complex $(C_{\bullet}(\HDA),\partial_\square)$ of Definition~\ref{def:cubical-chains}. Dualizing and tensoring with $\mathfrak g$ gives $L(\HDA,\mathfrak g)$ with the brackets of Theorem~\ref{thm:brackets}, whose Maurer--Cartan expression reproduces the lattice field strength through second order by Proposition~\ref{prop:bch}. Propositions~\ref{prop:flat-square} and~\ref{prop:curvature} establish the commuting/obstructed square correspondence, and Corollaries~\ref{cor:delta-derived} and~\ref{cor:abelian-delta} identify the interaction vertices and their vanishing in the abelian sector.
+			
+			\medskip
+			\textbf{Part (iii): The regulator after rationalization.}
+			The shape corner $\Pi\hat{\mathbb{E}}_{\omega}$ is a discrete $\infty$-groupoid, so by \cite[Thm.~10.4(ii)]{Shaw2026P4} its cohesive Lie algebra is trivial; its algebraic datum is its rational model \cite[Def.~10.1]{Shaw2026P4}, which exists because $\Pi\hat{\mathbb{E}}_{\omega}\simeq K(\mathbb Z,2)$ is simply connected, and the comparison with real coefficients factors uniquely through $\mathbb Q$ \cite[Lem.~10.3]{Shaw2026P4}. The infrared complex $B$ of Definition~\ref{def:complex-B} reaches the source $\Gamma(\flatEb)$ of $\regintra$ through $\Hol$, whose kernel is the charge lattice (Theorem~\ref{thm:large-gauge}).
+			
+			At the $U(1)$ level, $\regintra\colon\mathbf BU(1)^{\mathrm{disc}}\to K(\mathbb Z,2)$ is classified by the class
+				\[
+				\beta\in H^2\bigl(K(U(1)^{\mathrm{disc}},1);\mathbb Z\bigr)
+				\]
+				of the extension $\mathbb Z\to\mathbb R^{\mathrm{disc}}\to U(1)^{\mathrm{disc}}$. Its composite with $K(\mathbb Z,2)\to K(\mathbb Q,2)$ is classified by the image $\beta_{\mathbb Q}\in H^2(K(U(1)^{\mathrm{disc}},1);\mathbb Q)$. Since $\mathbb Q$ is divisible, $\mathrm{Ext}(-,\mathbb Q)=0$, and the universal coefficient theorem identifies this group with
+				\[
+				\mathrm{Hom}(H_2(U(1)^{\mathrm{disc}};\mathbb Z),\mathbb Q)=\mathrm{Hom}(\Lambda^{2}U(1)^{\mathrm{disc}},\mathbb Q),
+				\]
+				on which the class of a central extension is its commutator pairing. The extension $\mathbb R^{\mathrm{disc}}$ is abelian, so $\beta_{\mathbb Q}=0$ and the rationalized regulator is null-homotopic. This agrees with \cite[Lem.~3.9]{Shaw2026P1}, by which $\regintra$ is zero on $\pi_2$: the charge is not among the data it transports. The charge reaches the shape corner by suspension instead \cite[Lem.~4.2]{Shaw2026P1}; rationally, the lattice $\ker(\Hol)\cong\mathbb Z$ spans $\mathcal H^1\otimes\mathfrak u(1)$ by Theorem~\ref{thm:large-gauge}, which is thereby identified with $\pi_2(\Pi\hat{\mathbb{E}}_\omega)\otimes\mathbb R$, the generator $A^{(1)}$ going to the generator of $\pi_2$.
+			
+			\medskip
+			\textbf{Part (iv): HPL identification.}
+			This is Corollaries~\ref{cor:synthesis-iint} and~\ref{cor:Gamma-pint}, resting on the explicit strong deformation retract of Theorem~\ref{thm:extended-sdr}.
+		\end{proof}
+		
+	\section{Conclusion}\label{sec:conclusion}
+		\subsection{Summary of Results}
+			We have proved Theorem~\ref{thm:main}. The four parts establish, respectively:
+			\begin{enumerate}[(i)]
+				\item The physical slice of the Spectral Realization tower is a locally constant Causal Factorization Algebra $\calF$, a cosheaf with composition on a totally ordered causal site, whose unary structure maps invert sheaf restrictions and whose binary structure maps are concatenation along the causal order.
+				\item The $\mathfrak g$-valued cubical cochains of the HDA of the causal slice carry brackets $\ell_{1},\ell_{2}$ whose Maurer--Cartan expression reproduces the plaquette field strength through second order; on $2$-cells with vanishing linearized curvature, flatness (non-interaction) to second order is the vanishing of $\ell_{2}$, and at abelian levels the curvature is $\ell_{1}$.
+				\item The shape corner admits no cohesive Lie algebra, so its algebraic datum is its rational model; at the $U(1)$ level the rationalized intra-node regulator is null-homotopic, and the charge lattice $\ker(\Hol)$, which lies in the target $B$ of the projection, reaches the shape corner by suspension, its realification being $\pi_2(\PiEb)\otimes\mathbb R$.
+				\item The Synthesis lift is the HPL inclusion $\iota_{\mathrm{int}}$, the Analysis projection is the HPL projection $\pi_{\mathrm{int}}$, the BV pushforward $\pint$ is the pullback of observables along Synthesis, and Spectral Realization $\mathbb{S}\to \mathbb{A}$ is the geometric HPL. Its iterative chaining generates the perturbative expansion of the interacting field theory on a base with $2$-cells: the regulator glues the passes, the field at the center carries the corrections, and the forward propagator adds one order per pass.
+			\end{enumerate}
+			
+			Together with Theorem~5.1 of~\cite{Shaw2026P1}, which established that the states carry the BRST structure, the present paper shows that Spectral Realization has the structure of tree-level perturbation theory. Its lift, projection and propagator form a strong deformation retract, verified explicitly at the $U(1)$ level, where the theory is free (Theorem~\ref{thm:extended-sdr}), and homotopy transfer along the retract is the chain of passes (Theorem~\ref{thm:SR-is-HPL}). At levels with $2$-cells the same transfer generates the interaction, and the chaining of passes converges in the completion of the tangent algebra (Proposition~\ref{prop:convergence}).
+
+		
+		\subsection{Translation Table}			
+			The main theorem gives a translation between three languages for the same physics:
+			\begin{center}
+				\scriptsize
+				\begin{tabular}{l c l c l}
+					\textbf{Synthetic Geometry} & & \textbf{Factorization Algebras} & & \textbf{BV Quantization} \\
+					\hline
+					Synthesis $\mathbb{S}$ (via lift $i$) & $\leftrightarrow$ & Inclusion of elementary algebra & $\leftrightarrow$ & $\iota_{\mathrm{int}}$; pushforward $\pint=\iota_{\mathrm{int}}^{*}$ \\
+					Analysis $\mathbb{A}$ (via $p$) & $\leftrightarrow$ & $\calF$ over the closed pass graph & $\leftrightarrow$ & HPL projection $\pi_{\mathrm{int}}$, then $\Hol$ \\
+					Gauge-fixing propagator $K$ & $\leftrightarrow$ & Forward $K$, $(KA)_j=\sum_{i<j}(A_i-\bar A)$ & $\leftrightarrow$ & Free chain homotopy $K$ \\
+					Concatenation of intervals & $\leftrightarrow$ & Group elements multiplied in pass order & $\leftrightarrow$ & Holonomy of the closed pass graph \\
+					Iteration of $\regintra$ & $\leftrightarrow$ & Chaining of passes over $\mathcal{I}$ & $\leftrightarrow$ & Feynman diagram expansion \\
+				\end{tabular}
+			\end{center}
+			The three columns meet at one object, the flat output over the closed pass graph. The cohesive topological framework and the algebraic perturbative framework are related by three explicit identifications: the factorization homology of $\calF$ over the closed pass graph is the chains on the flat states (\S\ref{sec:Ainf-algebra}); the Synthesis lift, the linearized Analysis projection and the gauge-fixing propagator are the data of a strong deformation retract on the cochains of the pass graph, and $\Hol$ carries its infrared complex to the flat output (Theorem~\ref{thm:extended-sdr}); and homotopy transfer along that retract is the chain of passes (Theorem~\ref{thm:SR-is-HPL}).
+			
+		\subsection*{Acknowledgements}\label{sec:acknowledgements}
+			\subsubsection*{Statement on AI Use}
+			This paper was prepared with the assistance of large language models (Claude Sonnet, Claude Opus and Claude Fable, Anthropic; Gemini 3.1 Pro, Google) between April and November 2026. The framework and its central ideas are the author's. The models assisted with drafting and formalizing arguments in the author's notation, checking proofs, literature search, and preparing the \LaTeX{} source. The author has reviewed all mathematical content and takes full responsibility for it.
+			
+			\subsubsection*{Comments by the Author}
+			The ideas behind this series trace back to my 2010 undergraduate thesis at Case Western Reserve University, which approached the problem through Grothendieck topologies, and to a background in cognitive science that shaped its aim: a mathematical account of physics that extends, through the same construction, to life, mind, conscious experience, culture and sapience. The collaboration described above helped me express those ideas in the language of higher category theory.		
+				
+	\begin{thebibliography}{99}
+		
+		\bibitem{Shaw2026P1}
+		Shaw, Barclay L. ``Spectral Realization: A Constructive Traversal of the Differential Cohomology Hexagon.'' \textit{Zenodo preprint} (2026). Available at: \url{https://doi.org/10.5281/zenodo.24260508}.
+		
+		\bibitem{Cattaneo2026}
+		Cattaneo, Alberto S., and Pavel Mnev. "BV pushforward as a quasi-isomorphism." arXiv preprint arXiv:2605.30558 (2026). Available at: \url{https://arxiv.org/pdf/2605.30558}.
+		
+		\bibitem{Schreiber2013}
+		Schreiber, Urs. "Differential cohomology in a cohesive infinity-topos." arXiv preprint arXiv:1310.7930 (2013). Available at: \url{https://arxiv.org/pdf/1310.7930}.
+		
+		\bibitem{Shaw2026P4}
+		Shaw, Barclay L. ``Spectral Realization, Equivariant Principal $\infty$-Bundles, and the Dagger on $2$-Cells.'' \textit{Zenodo preprint} (2026). Available at: \url{https://doi.org/10.5281/zenodo.24260757}.
+		
+		\bibitem{GradyPavlov2026}
+		Grady, Daniel, and Dmitri Pavlov. "Higher categories of bordisms with geometric structures." arXiv preprint arXiv:2605.03453 (2026). Available at: \url{https://arxiv.org/pdf/2605.03453}.
+		
+		\bibitem{KenigPavlov2026}
+		Kenig, Jacek, and Pavlov, Dmitri. ``Moduli spaces of geometric functorial field theories.'' \textit{arXiv preprint} arXiv:2609.11812 (2026). Available at: \url{https://arxiv.org/pdf/2609.11812}.
+		
+		\bibitem{Shaw2026P3}
+		Shaw, Barclay L. ``Directed Causality, Bidirectional Stability, and the Type Theory of Causal Topological Quantum Field Theories (CTQFTs).'' \textit{Zenodo preprint} (2026). Available at: \url{https://doi.org/10.5281/zenodo.24260689}.
+		
+		\bibitem{CostelloGwilliam1}
+		Costello, Kevin, and Owen Gwilliam. Factorization algebras in quantum field theory. Vol. 1. Cambridge University Press, 2021. %Available at: \url{https://ncatlab.org/nlab/files/CostelloGwilliam-FactorizationAlgebras.pdf}.
+		
+		\bibitem{Lurie2017}
+		J. Lurie, \emph{Higher Algebra}. Unpublished manuscript, version September 18, 2017. Available at: \url{https://www.math.ias.edu/~lurie/papers/HA.pdf}.
+		
+		\bibitem{CostelloGwilliam2}
+		Costello, Kevin, and Owen Gwilliam. Factorization algebras in quantum field theory. Vol. 2. Cambridge University Press, 2021.
+		
+		\bibitem{SatiSchreiber2026}
+		Schreiber, Urs, and Sati, Hisham. "Higher Gauge Theory via Differential Nonabelian Cohomology." arXiv preprint arXiv:2606.12534 (2026). Available at: \url{https://arxiv.org/pdf/2606.12534}.
+		
+		\bibitem{Pratt1991}
+		Pratt, Vaughn. "Modeling concurrency with geometry." Proceedings of the 18th ACM SIGPLAN-SIGACT symposium on Principles of programming languages. 1991. Available at: \url{https://dl.acm.org/doi/pdf/10.1145/99583.99625}.
+		
+		\bibitem{Fajstrup2016}
+		Fajstrup, Lisbeth, et al. Directed algebraic topology and concurrency. Vol. 138. Berlin: Springer, 2016. %Available at: \url{https://link.springer.com/content/pdf/10.1007/978-3-319-15398-8.pdf}. 
+		
+		\bibitem{StruthZiemianski2026}
+		Struth, Georg, and Krzysztof Ziemiański. "Presheaf automata." Annals of Pure and Applied Logic (2025): 103660.  Available at: \url{https://doi.org/10.1016/j.apal.2025.103660}.
+				
+		\bibitem{BrownHiggins1981}
+		Brown, Ronald, and Philip J. Higgins. "The equivalence of $\omega $-groupoids and cubical $ T $-complexes." Cahiers de topologie et géométrie différentielle 22.4 (1981): 349-370. Available at: \url{https://www.numdam.org/item/CTGDC_1981__22_4_349_0.pdf}.
+		
+		\bibitem{BrownHiggins2003}
+		Brown, Ronald, and Philip J. Higgins. "Cubical abelian groups with connections are equivalent to chain complexes." (2003): 49-52.  Available at: \url{https://projecteuclid.org/journals/homology-homotopy-and-applications/volume-5/issue-1/Cubical-abelian-groups-with-connections-are-equivalent-to-chain-complexes/hha/1139839925.pdf}.
+		
+		\bibitem{BHS2009}
+		Brown, Ronald, Philip J. Higgins, and Rafael Sivera. "Nonabelian Algebraic Topology." 2009. %Available at: \url{https://groupoids.org.uk/pdffiles/rbrsbookb-e231109.pdf}
+		
+		\bibitem{JWZ2026}
+		Jia, Weizhen, Yi-Nan Wang, and Yi Zhang. "On Quantum Aspects of 1-Form Symmetries I: BV-BRST Cohomology and Anomaly Polynomials." arXiv preprint arXiv:2606.05656 (2026).Available at: \url{https://arxiv.org/pdf/2606.05656}.
+		
+		\bibitem{Kadeishvili2003}
+		Kadeishvili, Tornike. "Cochain operations defining Steenrod $\cup_i $-products in the bar construction." arXiv preprint math/0207010 (2002). Available at: \url{https://arxiv.org/pdf/math/0207010}. 
+		
+		\bibitem{LadaMarkl1995}
+		Lada, Tom, and Martin Markl. "Strongly homotopy Lie algebras." Communications in algebra 23.6 (1995): 2147-2161.  Available at: \url{https://arxiv.org/pdf/hep-th/9406095}. 
+		
+		\bibitem{Shaw2026P5}
+		Shaw, Barclay L. ``Genesis of Quantum Field Theory: Spectral Realization of the Standard Model.'' \textit{Zenodo preprint} (2026). Available at: \url{https://doi.org/10.5281/zenodo.24260841}.
+		
+		\bibitem{Hatcher2002}
+		Hatcher, Allen. \emph{Algebraic Topology}. Cambridge University Press, 2002. Available at: \url{https://pi.math.cornell.edu/~hatcher/AT/AT.pdf}.
+		
+		\bibitem{LambeStasheff1987}
+		Lambe, Larry, and Jim Stasheff. "Applications of perturbation theory to iterated fibrations." Manuscripta Mathematica 58.3 (1987): 363-376. Available at: \url{https://doi.org/10.1007/BF01165893}.
+		
+		\bibitem{Shaw2026P6}
+		Shaw, Barclay L. ``Cosmological Stabilization of Quantum Gravity: Spectral Realization of the Yang--Mills--Einstein System.'' \textit{Zenodo preprint} (2026). Available at: \url{https://doi.org/10.5281/zenodo.24260903}.
+	\end{thebibliography}
+	
+\end{document}
