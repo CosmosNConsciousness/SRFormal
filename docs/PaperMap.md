@@ -72,6 +72,23 @@ and depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`
 | P2 Thm 6.13 | 0 → ℤ → ℋ¹⊗𝔲(1) → U(1) → 1 is exact and is the covering sequence under τ = Nt/2π. | `large_gauge_exact`, `holHom_covering`, `tau_sectorHom`, `hol_eq_one_iff_windingConn` — `U1/Gauge.lean` | [27](../cards/27-large-gauge-exact.md) | ℋ¹⊗𝔲(1) identified with ℝ; U(1) written additively. |
 | P2 Cor 6.14 | ℋ¹⊗𝔲(1) modulo {θ⁽ᵐ⁾} is U(1); the orbit of A⁽⁰⁾ is ker Hol. | `harmonicQuotientEquiv`, `same_orbit_iff_hol`, `orbit_zero_iff`, `flatModuliEquiv` — `U1/Gauge.lean` | [28](../cards/28-discretization.md) | π₁(C_N) ≅ ℤ for the graph not formalized. |
 
+## P2 §2 and §6.1–6.6 — the SDR and the DEC-level BV complex (Stage 4)
+
+| Paper and location | Statement (plain) | Lean name(s) and file | Card | Difference from the paper |
+|---|---|---|---|---|
+| P2 Def "Strong Deformation Retract", eqs. (SDR1)–(SDR3) | Chain maps i, p and a degree −1 map K with p i = id, id − i p = ∂K + K∂, K i = p K = K K = 0. | `SDR`, `Grading`, `Grading.HasDegree`, `SDR.IsGraded` — `SDR/Basic.lean` | [32](../cards/32-sdr-definition.md) | Complexes as total modules with square-zero differentials; degrees recorded by a separate grading. |
+| P2 §6.2 (sec:dec-disc-hodge) | d, d* = dᵀ, Δ₀ = d*d, Δ₁ = dd*, ℋ⁰, ℋ¹, the projections, Ω⁰_red = im d* = (ℋ⁰)^⊥. | `FinGraph`, `FinGraph.d`, `d_apply`, `dstar`, `dstar_eq_transpose`, `dstar_apply`, `lap0`, `lap1`, `H0`, `H1`, `pr0`, `pr1`, `Omega0red`, `Omega0red_eq_orthogonal`, `Omega0red_eq_ker_pr0`, `cycle`, `cycle_incidence` — `SDR/Graph.lean` | [33](../cards/33-discrete-hodge.md) | d* defined as the adjoint and proved to be the transpose; Euclidean cochain spaces. |
+| P2 Lem "Finite Green's Operators" | G₀, G₁ well defined, symmetric, G₀Δ₀ = Δ₀G₀ = id − pr_ℋ⁰, likewise G₁. | `green`, `green_lap`, `lap_green`, `green_isSymmetric` — `SDR/Green.lean`; `G0_lap0`, `lap0_G0`, `G1_lap1`, `lap1_G1`, `G0_isSymmetric`, `G1_isSymmetric`, `lap0_add_pr0_bijective` — `SDR/Graph.lean` | [34](../cards/34-green-operators.md) | Proved for any T : X → Y; invertibility by injectivity, not the spectral theorem. |
+| P2 Lem "Commutation" | dG₀ = G₁d and d*G₁ = G₀d*. | `T_green`, `adjoint_green`, `FinGraph.d_G0`, `FinGraph.dstar_G1` | [35](../cards/35-commutation.md) | Different proof (intertwining Δ + pr). |
+| P2 Prop "Vanishing of the Curvature Sector on a Graph" | Ω²(𝒢) = 0, so d*d on Ω¹ through Ω² vanishes. | `FinGraph.Omega2`, `FinGraph.curvature_vanishes` | [36](../cards/36-curvature-vanishes.md) | Trivial: no 2-cells. |
+| P2 eq. (bv-complex), (Qbv), Prop "Nilpotency" | A^BV = Ω⁰_red ⊕ Ω¹ ⊕ Ω¹ ⊕ Ω⁰_red, Q_BV = (0, dc, 0, d*A‡), Q_BV² = 0; B^BV = ℋ¹ ⊕ ℋ¹. | `TwoTermRetract`, `TwoTermRetract.QBV`, `QBV_sq`, `gradingBV`, `gradingBBV` — `SDR/TwoTerm.lean`; `hodgeRetract`, `dRed_adjoint_apply`, `hodge_QBV` — `SDR/Graph.lean` | [37](../cards/37-bv-complex.md) | Stated for abstract two-term retracts, then specialized. |
+| P2 Prop "Cohomology" | H⁻¹ = H² = 0, H⁰ ≅ H¹ ≅ ℋ¹. | `ker_d`, `H0Equiv`, `ker_adjd`, `H2_subsingleton`, `QBV_degree_components` — `SDR/TwoTerm.lean`; `range_dRed`, `hodge_cohomology` — `SDR/Graph.lean` | [38](../cards/38-bv-cohomology.md) | Cohomology computed degree by degree. |
+| P2 Def "complex A" (gauge fixing), Rem "Consistency" | [Q_BV, Q^GF] = (Δ₀, Δ₁, Δ₁, Δ₀) and K^BV = G ∘ Q^GF. | `QGF`, `QBV_QGF_anticomm` — `SDR/TwoTerm.lean`; `hodge_QBV_QGF`, `greenBV`, `homotBV_eq_green_QGF` — `SDR/Graph.lean` | [39](../cards/39-gauge-fixing-laplacian.md) | None of substance. |
+| P2 Defs incl-i, proj-p, homotopy-K, eq. (extended-sdr-data), Thm "Antifield-Doubled DEC-Level SDR" | (A^BV, B^BV, i^BV, p^BV, K^BV) is an SDR; the case A‡ = c‡ = 0 is the un-doubled SDR. | `sdrBV`, `sdr`, `sdrBV_isGraded`, `sdr_isGraded`, `restrictBV`, `restrict_Q`, `restrict_homot`, `projBV_restrict`, `inclBV_zero` — `SDR/TwoTerm.lean`; `hodge_homotBV`, `KHodge_adjoint_apply` — `SDR/Graph.lean` | [40](../cards/40-hodge-sdr.md) | Proved once for abstract data; K‡ = transpose of K, shown to be dG₀. |
+| P2 §6.5 (forward homotopy) | With based ghosts, (KA)_j = Σ_{i<j}(A_i − Ā) gives an SDR (and a doubled one); it is causal; on A⁽ⁿ⁾ + dφ it returns φ_j − φ_0. | `based`, `fwdK`, `fwdK_apply`, `cycle_pr1`, `d_fwdK`, `fwdK_d`, `fwdK_harm`, `fwdRetract`, `fwdSDR`, `fwdSDRBV`, `fwd_adjd_apply`, `fwdK_causal`, `fwdK_windingConn_add_d` — `SDR/Forward.lean` | [41](../cards/41-forward-propagator.md) | With based ghosts the antifield part of Q_BV is d*A‡ with its v₀ entry removed. |
+| P2 Prop "Q_BV is Hamiltonian" | The Hamiltonian vector field of S_BV = ⟨A‡, dc⟩ is Q_BV; {S_BV, S_BV} = 0. | `SBV`, `gradC`, `gradA`, `gradA'`, `gradC'`, `hamiltonian`, `antibracket`, `hamiltonian_SBV`, `master_equation` — `SDR/TwoTerm.lean` | [42](../cards/42-hamiltonian.md) | Partial gradients with the ghost sign by hand; no super-vector-space formalism. |
+| P2 Rem "Linearity of the inclusion" | i and p are linear; the harmonic projection is additive, so Def_h = 0. | `gaugeFix`, `H0Equiv_mk`, `gaugeFix_mk`, `gaugeFix_section`, `additivityDefect_eq_zero`, `starProjection_add`, `harm_add_mem` — `SDR/TwoTerm.lean` | [43](../cards/43-linearity.md) | h is defined on Ω¹ ⧸ im d. |
+
 ## P3 Thm 4.9 at U(1) (Stage 3)
 
 | Paper and location | Statement (plain) | Lean name(s) and file | Card | Difference from the paper |
@@ -121,10 +138,14 @@ Further items that the cards mark as not formalized or out of scope:
 - A lax monoidal functor into Cat in Mathlib's strict sense (card 15). It does not exist here.
   The coherence is given in the total category instead.
 - Parallel instances above cosmology (out of scope in the Stage 1b brief).
-- The remaining stages (the BV complex and its SDRs, the pass chain and the HPL, Spectral
+- The remaining stages (the pass chain and the HPL, Spectral
   Realization on classes, the combinatorics of P2 §3–§4) and the items out of reach are listed in
   [`Roadmap.md`](Roadmap.md). Also not started: the Higgs doublet (P5 Prop 6.1) and the Agda
   track (P1 Prop 2.2, P3 Lemma 3.2, Thm 3.5, P5 Lemma 2.2, Thm 5.1, Prop 4.1, Thm 6.7).
 - In the U(1) cards (16–31): strong resolvent convergence of a⁻²Δ₀ (card 20), the general
   P1 Lem large-gauge-charge (card 24), π₁(C_N) ≅ ℤ for the graph (card 28), and the
   identity-type part of P3 Thm 4.9 (card 30).
+- In the SDR cards (32–43): a super-vector-space (graded odd-symplectic) formalism and the
+  equivalence of the master equation with Q_BV² = 0 (card 42); the SO(1,3) level (P2 Rem
+  "SDR Verification across Continuum Levels"); the non-abelian consequences of the linearity remark
+  (card 43).

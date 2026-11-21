@@ -227,3 +227,36 @@ theorem fwdK_windingConn_add_d (n : ℤ) (φ : (cycle N).Omega0) (j : Fin N) :
   rw [this, psum_telescope (fun i => φ i) j j.is_lt]
 
 end SRFormal.DEC
+
+namespace SRFormal.DEC
+
+open FinGraph
+open scoped InnerProductSpace
+
+variable {N : ℕ} [NeZero N]
+
+/-- With based ghosts, the transpose of `d|based` is `d*` with its `v₀` entry removed: the last
+component of `Q_BV` on the doubled complex with based ghosts is
+`(d*A‡)_v` for `v ≠ v₀` and `0` at `v₀`. -/
+theorem fwd_adjd_apply (A : (cycle N).Omega1) (v : Fin N) :
+    ((fwdRetract N).d.adjoint A : (cycle N).Omega0) v =
+      if v = 0 then 0 else (cycle N).dstar A v := by
+  have hw : WithLp.toLp 2 (fun v : Fin N => if v = 0 then 0 else (cycle N).dstar A v) ∈ based N := by
+    change (if (0 : Fin N) = 0 then (0 : ℝ) else (cycle N).dstar A 0) = 0
+    simp
+  have h0c : ∀ c : based N, (c : (cycle N).Omega0) 0 = 0 := fun c => c.2
+  have h : (fwdRetract N).d.adjoint A = ⟨_, hw⟩ := by
+    symm
+    refine ext_inner_right ℝ fun c => ?_
+    rw [LinearMap.adjoint_inner_left, Submodule.coe_inner]
+    change ⟪WithLp.toLp 2 (fun v : Fin N => if v = 0 then 0 else (cycle N).dstar A v),
+      (c : (cycle N).Omega0)⟫_ℝ = ⟪A, (cycle N).d c⟫_ℝ
+    rw [← LinearMap.adjoint_inner_left, ← dstar]
+    simp only [PiLp.inner_apply, RCLike.inner_apply, conj_trivial]
+    refine Finset.sum_congr rfl fun v _ => ?_
+    by_cases hv : v = 0
+    · subst hv; simp [h0c c]
+    · simp [hv]
+  rw [h]
+
+end SRFormal.DEC

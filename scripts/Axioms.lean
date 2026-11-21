@@ -257,3 +257,4 @@ open SRFormal BordDir
 #print axioms SRFormal.DEC.fwdK_causal
 #print axioms SRFormal.DEC.fwdK_windingConn_add_d
 #print axioms SRFormal.DEC.fwdK_apply
+#print axioms SRFormal.DEC.fwd_adjd_apply

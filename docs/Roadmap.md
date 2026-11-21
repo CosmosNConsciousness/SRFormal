@@ -14,7 +14,7 @@ false or needs an extra hypothesis, prove the corrected version and record it in
 P3 §5 (Bord^dir_1, freeness, 𝒟, closed curves, dagger) and the syntax of P1 §2 (Λ, runs, classifiers,
 the tower, slices, the lax evaluation). See [`PaperMap.md`](PaperMap.md).
 
-## Stage 3: U(1) on the pass graph C_N (P1 §4.3, P2 §6.1–6.3). Formalizable
+## Stage 3: U(1) on the pass graph C_N (P1 §4.3, P2 §6.1–6.3). Done (cards 16–31)
 
 Files go under `SRFormal/U1/`, with `0 < N` throughout.
 
@@ -30,12 +30,21 @@ Files go under `SRFormal/U1/`, with `0 < N` throughout.
 | h. Constructivity at U(1): the winding of a lift is an integer and is computable, with a `#eval` | P3 Thm 4.9 at U(1) | formalizable (the computational content only; the identity-type reading is out of reach) |
 | π₁(S¹) ≅ ℤ by the winding number | P1 §4.1 | **cheap**: Mathlib has it (`AddCircle.windingNumberIso`, `AddCircle.windingNumber_eq_div`). Stage 3 restates it and links it to the winding of a lift. The HoTT encode–decode proof itself is out of reach. |
 
-## Stage 4: the free BV complex on C_N and its SDRs (P2 §6.1–6.5). Formalizable
+## Stage 4: the free BV complex and its SDRs (P2 §6.1–6.6). Done (cards 32–43)
 
-- The complexes A and B, the inclusion i, the projection p and the homotopy K (P2 Defs 6.1–6.5).
-- The Green's operators G₀, G₁ and their identities (P2 Lem 6.7), and commutation dG₀ = G₁d (P2 Lem 6.8).
-- The vanishing curvature sector, the antifield-doubled complex, nilpotency and cohomology (P2 §6.4).
-- The extended SDR, both Hodge and forward (P2 Thm "Antifield-Doubled DEC-Level SDR", §6.5).
+Files are under `SRFormal/SDR/`. Wherever the paper works on a finite directed graph, so does
+the Lean (`FinGraph`); C_N is `FinGraph.cycle N`.
+
+| Item | Paper | Status |
+|---|---|---|
+| a. The SDR structure (SDR1–SDR3, chain maps, degrees) | P2 Def "Strong Deformation Retract" | done (card 32), reusable in Stage 5 |
+| b. d, d*, Δ₀, Δ₁, ℋ⁰, ℋ¹, projections, Ω⁰_red; Green's operators; commutation; curvature sector | P2 §6.2, §6.4 | done (cards 33–36) |
+| c. A^BV, Q_BV, nilpotency, cohomology, B^BV | P2 §6.4.1 | done (cards 37–38) |
+| d. [Q_BV, Q^GF] = degreewise Laplacian; K^BV = G ∘ Q^GF | P2 Def complex-A, Rem "Consistency" | done (card 39) |
+| e. i, p, K; the doubled and un-doubled Hodge SDRs | P2 Defs 6.3–6.5, Thm "Antifield-Doubled DEC-Level SDR" | done (card 40) |
+| f. The forward propagator on C_N and its doubled SDR | P2 §6.5 | done (card 41) |
+| g. Q_BV is Hamiltonian for S_BV = ⟨A‡, dc⟩ | P2 Prop "Q_BV is Hamiltonian" | done with partial gradients; no super-vector-space formalism (card 42) |
+| h. Linearity of the inclusion; Def_h = 0 | P2 Rem "Linearity of the inclusion" | done (card 43) |
 
 ## Stage 5: the pass chain (P2 §6.7 = P1 Prop 2.5). Formalizable
 
