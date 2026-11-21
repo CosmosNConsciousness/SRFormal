@@ -58,4 +58,4 @@ theorem towerMap_eq_proj {k l : ℕ} (h : k ≤ l) :
 3. **Steps start at 0.** `active 0` is 𝟙 (the base, card 12). The tower ends there, and
    `towerMap (0 ≤ l)` is the unique map to 𝟙.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

@@ -40,4 +40,4 @@ theorem isEmpty_hasRightDual_x : IsEmpty (HasRightDual x)
    orientation reversal), and the sentence "the Cobordism Hypothesis does not determine
    Z_CTQFT". None of these was in the Stage 1 brief.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

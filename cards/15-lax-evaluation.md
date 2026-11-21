@@ -93,4 +93,4 @@ theorem extProd_not_essSurj : ¬ (extProd boolLetter w1 w1).EssSurj
    invertible on the data the tower has accumulated, is out of scope. So are Π, Γ and the base
    topos.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

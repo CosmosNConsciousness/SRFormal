@@ -80,4 +80,4 @@ def sliceSuccEquiv (k : ℕ) : slice a entry (k + 1) ≌ Over (nextLevel a entry
    isomorphism, a strict functor ℕᵒᵖ ⥤ Cat would need equalities of pullback functors, which
    are false. The data are given level by level instead.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

@@ -55,4 +55,4 @@ How to read the Yoneda statements:
 3. **"Possibly defined by a rule"** is modelled by `StepSpec.ofRule` (a function of k). Any Lean
    function ℕ → … is allowed. Nothing requires the rule to be computable or finite.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

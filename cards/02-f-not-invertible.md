@@ -31,4 +31,4 @@ theorem end_x_not_group : ¬ ∃ G : Group (End x), G.toMonoid = End.monoid
 3. **Proof route.** The paper derives (ii) from (i) because ℕ has no additive inverses. The
    Lean proof does the same through `endEquiv`.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

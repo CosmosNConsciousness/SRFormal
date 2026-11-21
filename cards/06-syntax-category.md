@@ -59,4 +59,4 @@ between discrete categories amounts to.
    recorded in `EndDisc.tensorObj_asHom`.
 4. **Not formalized here:** the functor Λ. That is part B of Stage 1b.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

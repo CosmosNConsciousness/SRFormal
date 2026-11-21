@@ -58,4 +58,4 @@ other value of Λ, and its monoidal structure, is determined up to monoidal isom
    the functors with Λ(1) ≅ D are all monoidally isomorphic. The isomorphism is not claimed to
    restrict to the given jF, jG at 1.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

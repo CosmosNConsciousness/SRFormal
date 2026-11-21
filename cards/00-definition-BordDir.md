@@ -62,4 +62,4 @@ covers the pentagon, the triangle, both hexagons, naturality, and β ∘ β = id
    length 1. `xPow n` (written x^{⊗n}) is defined by x^{⊗0} = 𝟙 and x^{⊗(n+1)} = x^{⊗n} ⊗ x.
    Lean proves `xPow n = ⟨n⟩`, so every object is literally a tensor power of x.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21
