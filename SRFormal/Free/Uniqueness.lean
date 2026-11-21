@@ -95,7 +95,7 @@ lemma mk'_sw_last (m : ℕ) :
       perm_castIso_inv, perm_whiskerLeft, braiding_hom, Equiv.trans_apply, finCongr_apply]
     rw [Fin.val_cast, val_blockSum_refl]
     simp only [Fin.val_cast, blockSwap_one_one, sw, val_swap, Fin.val_castSucc, Fin.val_succ,
-      Fin.val_last, Fin.val_mk, Fin.val_zero]
+      Fin.val_last, Fin.val_zero]
     have := k.isLt
     split_ifs <;> omega
   · funext i; simp
@@ -150,9 +150,7 @@ lemma psi_natural_sw : ∀ (n : ℕ) (i : Fin n),
         Functor.Monoidal.map_whiskerLeft, Functor.map_braiding,
         Functor.Monoidal.map_associator_inv, psi_succ_hom, psi_succ_hom]
       simp only [L, comp_whiskerRight, whiskerLeft_comp, Category.assoc,
-        Functor.Monoidal.μ_δ_assoc, Functor.Monoidal.whiskerRight_μ_δ_assoc,
-        Functor.Monoidal.whiskerLeft_μ_δ_assoc, Functor.Monoidal.μ_δ,
-        Functor.Monoidal.whiskerLeft_μ_δ, Category.comp_id]
+        Functor.Monoidal.μ_δ_assoc, Functor.Monoidal.whiskerLeft_μ_δ_assoc]
       rw [← swap_natural_assoc]
       erw [Functor.Monoidal.μ_δ_assoc]
       simp only [Functor.Monoidal.whiskerRight_μ_δ_assoc]

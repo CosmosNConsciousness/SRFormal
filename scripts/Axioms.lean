@@ -16,3 +16,6 @@ open SRFormal BordDir
 #print axioms SRFormal.extension_exists
 #print axioms SRFormal.extension_unique
 #print axioms SRFormal.extensions_iso
+#print axioms SRFormal.ev_isEquivalence
+#print axioms SRFormal.freenessEquivalence
+#print axioms SRFormal.extension_unique_at_x

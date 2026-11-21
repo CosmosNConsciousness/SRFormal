@@ -12,4 +12,4 @@ Formalizing the Spectral Realization Framework in Lean 4 with Mathlib.
 |---|---|
 | `SRFormal/Bord/Basic.lean`, `Monoidal.lean` | Definition 5.1 (skeletal), symmetric monoidal structure |
 | `SRFormal/Bord/Theorems.lean` | Theorems 1, 2, 3, 5 |
-| `SRFormal/Free/*.lean` | Theorem 4 (freeness): existence and uniqueness of the extension |
+| `SRFormal/Free/*.lean` | Theorem 4 (freeness): existence, uniqueness, and the equivalence `StrongSymFun C ≌ EndoPair C` |
