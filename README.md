@@ -43,6 +43,10 @@ Prop 2.5): the HPL in inverse and series form, the interaction filtration, the i
 passes and their convergence, the action of the passes and the automaton out of Bord^dir_1,
 causality, and the tensor-power SDR.
 
+It also formalizes **Spectral Realization on classes** (P1 §3.3): Analysis retracts Synthesis, the
+residual, the split idempotent and the gauge-fixed sector, the additivity defect, the U(1)
+instance at C_N, and the Synthesis–Analysis roundtrip of P3 on classes.
+
 All proofs build with **no `sorry`** and depend only on the standard axioms **`propext`,
 `Classical.choice` and `Quot.sound`** (checked by `scripts/Axioms.lean`).
 
@@ -130,3 +134,11 @@ All proofs build with **no `sorry`** and depend only on the standard axioms **`p
 | `SRFormal/HPL/Causality.lean` | Pass n finishes edge n; the forward propagator |
 | `SRFormal/HPL/Dictionary.lean` | ι_int, π_int, the pushforward, the iteration content of SR = HPL |
 | `SRFormal/HPL/Tensor.lean` | K ↦ K∂K; tensor products and tensor powers of signed SDRs |
+
+### Stage 6: Spectral Realization on classes (P1 §3.3, P3 Lem roundtrip)
+
+| File | Content |
+|---|---|
+| `SRFormal/Classes/Basic.lean` | The class-level hexagon, Synthesis maps, Thms unit, counit, coreflection, the total space, Def_h, the section torsor |
+| `SRFormal/Classes/U1.lean` | The U(1) instance at X = C_N |
+| `SRFormal/Classes/Roundtrip.lean` | The roundtrip on classes |
