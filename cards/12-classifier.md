@@ -70,4 +70,4 @@ def Valid (obstructed : ℕ → Prop) : Prop := ∀ k, obstructed k → entry (k
 5. **State 0 is the base.** `active 0` is the classifier of the empty word, i.e. 𝟙. `entry 0` is
    never read (see card 11, difference 2).
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

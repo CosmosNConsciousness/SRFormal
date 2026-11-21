@@ -28,4 +28,4 @@ theorem map_f_pow {C : Type*} [Category* C] (Z : BordDir ⥤ C) (n : ℕ) :
    precisely a pair (Z(x), Z(f))") is Theorem 4. The physical identifications (state space,
    Spectral Realization pass, 𝒪ₙ) are interpretation and are not formalized.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

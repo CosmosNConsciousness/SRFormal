@@ -68,4 +68,4 @@ causal step.
 4. **Not formalized:** the O(2)-dagger of Mueller [Def 3.7, Thm 4.2]. It concerns the source
    category of another construction and was not part of the brief.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

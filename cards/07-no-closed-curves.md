@@ -43,4 +43,4 @@ theorem isEmpty_hom_xPow_unit {n : ℕ} (hn : 1 ≤ n) : IsEmpty (xPow n ⟶ �
    nonempty boundaries, such as a morphism x → x, is not a closed curve in this sense. Those
    are the paths fᵏ, which do not close up. Card 2 shows that none of them is invertible.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

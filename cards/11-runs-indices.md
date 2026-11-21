@@ -56,4 +56,4 @@ words, not merely an isomorphism. `indexFunctor` packages it as a functor.
    𝒟 ≃ End(x) (card 6) to f^{m−k} = f^{l−k} ≫ f^{m−l} in Bord^dir_1.
 4. **C is any type.** The classifier alphabet is not further structured.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

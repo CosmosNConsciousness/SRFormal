@@ -92,4 +92,4 @@ How to read them:
 4. **𝒞 is any symmetric monoidal category in any universe.** Bord^dir_1 itself lives in the
    lowest universe.
 
-**Sign-off:** ☐ approved ☐ changes requested (part 1 approved earlier)
+**Sign-off:** ☒ approved — 2026-11-21

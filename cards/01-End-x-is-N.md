@@ -33,4 +33,4 @@ theorem end_x_eq_f_pow (φ : End x) :
    equivalence 𝒟 ≃ (End(x), ∘, id) with the syntax category of P1 §2.1. The Stage 1 brief did
    not ask for it, and 𝒟 is not defined in Lean. Say if you want it added.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

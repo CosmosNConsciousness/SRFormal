@@ -8,3 +8,6 @@ import SRFormal.Generative.Lambda
 import SRFormal.Generative.Step
 import SRFormal.Generative.Runs
 import SRFormal.Generative.Classifier
+import SRFormal.Tower.TowerMaps
+import SRFormal.Tower.Slices
+import SRFormal.Tower.LaxEvaluation

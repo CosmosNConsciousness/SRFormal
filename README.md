@@ -31,3 +31,11 @@ Formalizing the Spectral Realization Framework in Lean 4 with Mathlib.
 | `SRFormal/Generative/Step.lean` | B2: step specifications and their Yoneda reading |
 | `SRFormal/Generative/Runs.lean` | B3: runs, indices (composition ↦ concatenation), lengths (composition ↦ ⊗ in 𝒟) |
 | `SRFormal/Generative/Classifier.lean` | B4: classifier of a word, laxator is an iso, active classifier, compatibility, validity |
+
+## Stage 2: the tower and the lax evaluation
+
+| File | Content |
+|---|---|
+| `SRFormal/Tower/TowerMaps.lean` | C1: tower maps `active l ⟶ active k` and the strict functor `ℕᵒᵖ ⥤ V` |
+| `SRFormal/Tower/Slices.lean` | C2: slices `Over (active k)`, composition ⊣ pullback, composition isos, iterated slice |
+| `SRFormal/Tower/LaxEvaluation.lean` | C3: external product, associativity/unit isos, not essentially surjective in `Type` |
