@@ -19,3 +19,20 @@ open SRFormal BordDir
 #print axioms SRFormal.ev_isEquivalence
 #print axioms SRFormal.freenessEquivalence
 #print axioms SRFormal.extension_unique_at_x
+-- Stage 1b, part A
+#print axioms SRFormal.syntaxEquiv
+#print axioms SRFormal.syntaxEquiv_functor_obj
+#print axioms SRFormal.syntaxEquiv_functor_monoidal
+#print axioms SRFormal.syntaxEquiv_inverse_monoidal
+#print axioms SRFormal.syntaxEquiv_isMonoidal
+#print axioms SRFormal.BordDir.end_unit_eq_id
+#print axioms SRFormal.BordDir.isEmpty_hom_unit_xPow
+#print axioms SRFormal.BordDir.isEmpty_hom_xPow_unit
+#print axioms SRFormal.BordDir.dagger
+#print axioms SRFormal.BordDir.dagger_f
+#print axioms SRFormal.BordDir.dagger_perm
+#print axioms SRFormal.BordDir.dagger_tensor
+#print axioms SRFormal.BordDir.dagger_braiding
+#print axioms SRFormal.BordDir.endDagger_f
+#print axioms SRFormal.DaggerStructure.dag_f
+#print axioms SRFormal.DaggerStructure.dag_f_pow
