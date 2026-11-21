@@ -81,3 +81,12 @@ open SRFormal BordDir
 #print axioms SRFormal.extProdLeftUnit
 #print axioms SRFormal.extProdRightUnit
 #print axioms SRFormal.extProd_not_essSurj
+-- Stage 2 follow-ups
+#print axioms SRFormal.towerMap_eq_proj
+#print axioms SRFormal.sliceProjComp_assoc
+#print axioms SRFormal.sliceProjComp_id_left
+#print axioms SRFormal.sliceProjComp_id_right
+#print axioms SRFormal.Tot.monoidal
+#print axioms SRFormal.Tot.pentagon
+#print axioms SRFormal.Tot.triangle
+#print axioms SRFormal.Tot.associator_hom_top

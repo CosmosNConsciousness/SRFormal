@@ -34,6 +34,19 @@ def extProdLeftUnit (ω) :
 def extProdRightUnit (ω) :
     (𝟭 _).prod' (const levUnit) ⋙ extProd ω (𝟙_ _) ⋙ levMap (ρ_ ω).hom ≅ 𝟭 (Lev a ω)
 
+-- coherence: the total category (pairs (ω, X), X over cls ω) is monoidal under extProd
+structure Tot where  ω : Discrete (FreeMonoid C);  X : Lev a ω
+instance Tot.monoidal : MonoidalCategory (Tot a)     -- Monoidal.induced along Tot ⥤ V × V
+lemma Tot.tensorObj_X (P Q) : (P ⊗ Q).X = (extProd a P.ω Q.ω).obj (P.X, Q.X)
+lemma Tot.associator_hom_top (P Q R) :
+    (α_ P Q R).hom.top = ((extProdAssoc a P.ω Q.ω R.ω).app ((P.X, Q.X), R.X)).hom.left
+lemma Tot.associator_hom_base (P Q R) : (α_ P Q R).hom.base = (cls a).map (α_ P.ω Q.ω R.ω).hom
+theorem Tot.pentagon (P Q R S : Tot a) :
+    (α_ P Q R).hom ▷ S ≫ (α_ P (Q ⊗ R) S).hom ≫ P ◁ (α_ Q R S).hom =
+      (α_ (P ⊗ Q) R S).hom ≫ (α_ P Q (R ⊗ S)).hom
+theorem Tot.triangle (P Q : Tot a) :
+    (α_ P (𝟙_ _) Q).hom ≫ P ◁ (λ_ Q).hom = (ρ_ P).hom ▷ Q
+
 -- in V = Type, one letter with classifier Bool, the one-letter word w1:
 theorem extProd_not_essSurj : ¬ (extProd boolLetter w1 w1).EssSurj
 ```
@@ -42,6 +55,16 @@ theorem extProd_not_essSurj : ¬ (extProd boolLetter w1 w1).EssSurj
   isomorphisms `extProdAssoc`, `extProdLeftUnit` and `extProdRightUnit`. Their components are
   the associator and unitors of V, and their compatibility with the base maps is exactly the
   monoidality of `cls` (card 12).
+* **Coherence ("coherent" in P4 Thm 8.1).** The slices for all words are assembled into one
+  *total category* `Tot a`: an object is a word ω with an object X over cls ω, and a morphism
+  is a commutative square. The external product makes `Tot a` a monoidal category. Its
+  associator and unitors are exactly `extProdAssoc`, `extProdLeftUnit`, `extProdRightUnit` on
+  total objects, and cls of the word associators and unitors on classifiers
+  (`associator_hom_top`, `associator_hom_base`, …). So `Tot.pentagon` and `Tot.triangle` are
+  the pentagon and triangle laws for the external product, with the transports along words
+  carried by the classifier component. They are **derived** from the coherence of V × V, along
+  the faithful functor (ω, X) ↦ (X.left, cls ω) (Mathlib's `Monoidal.induced`). On the
+  classifier component the external product is the tensor of V transported along μ.
 * **The counterexample.** Take the diagonal Bool → Bool × Bool as an object over
   cls w1 × cls w1. If it were isomorphic to X₁ × X₂, pick points of X₁ × X₂ over (true, true)
   and over (false, false). Mixing their coordinates gives a point of X₁ × X₂ over
@@ -56,9 +79,13 @@ theorem extProd_not_essSurj : ¬ (extProd boolLetter w1 w1).EssSurj
    associativity law can hold only up to isomorphism, and a lax monoidal functor into Cat in
    Mathlib's sense does not exist. As the brief allows, I give explicit data plus coherence
    isomorphisms.
-2. **Coherence of the coherence isomorphisms is not proved.** The isomorphisms for
-   associativity and the two units are constructed and natural. Their mutual coherence
-   (pentagon and triangle for these isomorphisms) is not stated.
+2. **Coherence is stated in the total category.** The pentagon and triangle are proved in
+   `Tot a`, where all words live in one category. Stating them separately inside the individual
+   slices Over(cls ω) would require explicit transport functors between slices for every
+   rebracketing of words. In `Tot a` these transports are the classifier components cls(α),
+   cls(λ), cls(ρ). A morphism of `Tot a` may use any map of classifiers, not only maps of the
+   form cls(φ), so `Tot a` is the full subcategory of commutative squares in V whose bottom
+   edges join classifiers.
 3. **The counterexample is the simplest case.** V = Type, one letter, a(c) = Bool, and the word
    w1 concatenated with itself. It shows non-essential-surjectivity for this word pair, which is
    what "not essentially surjective" requires. It is not a claim about every pair of words.

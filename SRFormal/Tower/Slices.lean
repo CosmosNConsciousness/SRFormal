@@ -27,6 +27,15 @@ def overPullbackCongr {V : Type u} [Category.{v} V] [HasPullbacks V] {X Y : V} {
     (h : f = g) : Over.pullback f ≅ Over.pullback g := by
   subst h; exact Iso.refl _
 
+/-- Composition with equal morphisms gives isomorphic functors. -/
+def overMapCongr {V : Type u} [Category.{v} V] {X Y : V} {f g : X ⟶ Y}
+    (h : f = g) : Over.map f ≅ Over.map g := by
+  subst h; exact Iso.refl _
+
+@[simp] lemma overMapCongr_hom_app_left {V : Type u} [Category.{v} V] {X Y : V} {f g : X ⟶ Y}
+    (h : f = g) (Z : Over X) : ((overMapCongr h).hom.app Z).left = 𝟙 _ := by
+  subst h; rfl
+
 variable {V : Type u} [Category.{v} V] [CartesianMonoidalCategory V] [HasPullbacks V]
 variable {C : Type*} (a : C → V) (entry : ℕ → List C)
 
@@ -34,11 +43,11 @@ variable {C : Type*} (a : C → V) (entry : ℕ → List C)
 abbrev slice (k : ℕ) : Type _ := Over (active a entry k)
 
 /-- Composition with the tower map: `Over (active l) ⥤ Over (active k)`. -/
-def sliceProj {k l : ℕ} (h : k ≤ l) : slice a entry l ⥤ slice a entry k :=
+abbrev sliceProj {k l : ℕ} (h : k ≤ l) : slice a entry l ⥤ slice a entry k :=
   Over.map (towerMap a entry h)
 
 /-- Pullback along the tower map: `Over (active k) ⥤ Over (active l)`. -/
-def slicePullback {k l : ℕ} (h : k ≤ l) : slice a entry k ⥤ slice a entry l :=
+abbrev slicePullback {k l : ℕ} (h : k ≤ l) : slice a entry k ⥤ slice a entry l :=
   Over.pullback (towerMap a entry h)
 
 /-- **The adjunction**: composition with the tower map is left adjoint to pullback along it. -/
@@ -47,7 +56,7 @@ def sliceAdj {k l : ℕ} (h : k ≤ l) : sliceProj a entry h ⊣ slicePullback a
 
 /-- Identity: composition with the identity tower map. -/
 def sliceProjRefl (k : ℕ) : sliceProj a entry (le_refl k) ≅ 𝟭 _ :=
-  eqToIso (by rw [sliceProj, towerMap_refl]) ≪≫ Over.mapId _
+  overMapCongr (towerMap_refl a entry k) ≪≫ Over.mapId _
 
 /-- Identity: pullback along the identity tower map. -/
 def slicePullbackRefl (k : ℕ) : slicePullback a entry (le_refl k) ≅ 𝟭 _ :=
@@ -56,13 +65,59 @@ def slicePullbackRefl (k : ℕ) : slicePullback a entry (le_refl k) ≅ 𝟭 _ :
 /-- **Composition isomorphism for `sliceProj`**: for `k ≤ l ≤ m`. -/
 def sliceProjComp {k l m : ℕ} (hkl : k ≤ l) (hlm : l ≤ m) :
     sliceProj a entry (hkl.trans hlm) ≅ sliceProj a entry hlm ⋙ sliceProj a entry hkl :=
-  eqToIso (by rw [sliceProj, towerMap_comp]) ≪≫ Over.mapComp _ _
+  overMapCongr (towerMap_comp a entry hkl hlm) ≪≫ Over.mapComp _ _
 
 /-- **Composition isomorphism for `slicePullback`**: for `k ≤ l ≤ m`. -/
 def slicePullbackComp {k l m : ℕ} (hkl : k ≤ l) (hlm : l ≤ m) :
     slicePullback a entry (hkl.trans hlm) ≅
       slicePullback a entry hkl ⋙ slicePullback a entry hlm :=
   overPullbackCongr (towerMap_comp a entry hkl hlm) ≪≫ Over.pullbackComp _ _
+
+/-! ### Coherence of the composition isomorphisms for `sliceProj`
+
+`Over.mapComp` and `Over.mapId` have identity underlying maps, so the composition and
+identity isomorphisms for `sliceProj` satisfy the associativity and unit laws of a
+pseudofunctor. (The analogous statements for `slicePullback` are not proved: Mathlib provides
+no coherence lemmas for `Over.pullbackComp`.) -/
+
+omit [HasPullbacks V] in
+@[simp] lemma sliceProjComp_hom_app_left {k l m : ℕ} (hkl : k ≤ l) (hlm : l ≤ m)
+    (X : slice a entry m) : ((sliceProjComp a entry hkl hlm).hom.app X).left = 𝟙 _ := by
+  simp [sliceProjComp]
+
+omit [HasPullbacks V] in
+@[simp] lemma sliceProjRefl_hom_app_left (k : ℕ) (X : slice a entry k) :
+    ((sliceProjRefl a entry k).hom.app X).left = 𝟙 _ := by
+  simp [sliceProjRefl, Over.mapId]
+
+omit [HasPullbacks V] in
+/-- **Associativity** of the composition isomorphisms for `sliceProj`. -/
+theorem sliceProjComp_assoc {k l m n : ℕ} (hkl : k ≤ l) (hlm : l ≤ m) (hmn : m ≤ n) :
+    (sliceProjComp a entry hkl (hlm.trans hmn)).hom ≫
+        Functor.whiskerRight (sliceProjComp a entry hlm hmn).hom (sliceProj a entry hkl) ≫
+          (Functor.associator _ _ _).hom =
+      (sliceProjComp a entry (hkl.trans hlm) hmn).hom ≫
+        Functor.whiskerLeft (sliceProj a entry hmn) (sliceProjComp a entry hkl hlm).hom := by
+  ext X
+  simp [sliceProj]
+
+omit [HasPullbacks V] in
+/-- **Left unit law** for the composition isomorphisms of `sliceProj`. -/
+theorem sliceProjComp_id_left {k l : ℕ} (h : k ≤ l) :
+    (sliceProjComp a entry h (le_refl l)).hom ≫
+        Functor.whiskerRight (sliceProjRefl a entry l).hom (sliceProj a entry h) ≫
+          (Functor.leftUnitor _).hom = 𝟙 _ := by
+  ext X
+  simp [sliceProj]
+
+omit [HasPullbacks V] in
+/-- **Right unit law** for the composition isomorphisms of `sliceProj`. -/
+theorem sliceProjComp_id_right {k l : ℕ} (h : k ≤ l) :
+    (sliceProjComp a entry (le_refl k) h).hom ≫
+        Functor.whiskerLeft (sliceProj a entry h) (sliceProjRefl a entry k).hom ≫
+          (Functor.rightUnitor _).hom = 𝟙 _ := by
+  ext X
+  simp [sliceProj]
 
 /-- The object `A′ = (active (k+1) ⟶ active k)` of the slice at step `k`. -/
 def nextLevel (k : ℕ) : slice a entry k := Over.mk (towerStep a entry k)
