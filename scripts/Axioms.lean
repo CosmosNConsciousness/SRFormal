@@ -36,3 +36,26 @@ open SRFormal BordDir
 #print axioms SRFormal.BordDir.endDagger_f
 #print axioms SRFormal.DaggerStructure.dag_f
 #print axioms SRFormal.DaggerStructure.dag_f_pow
+-- Stage 1b, part B
+#print axioms SRFormal.Lambda
+#print axioms SRFormal.Lambda.monoidal
+#print axioms SRFormal.Lambda_one
+#print axioms SRFormal.lambdaIso
+#print axioms SRFormal.lambda_unique
+#print axioms SRFormal.lambda_exists
+#print axioms SRFormal.StepSpec.ofRule
+#print axioms SRFormal.hom_eq_coyoneda_obj
+#print axioms SRFormal.stepSpecEquivElements
+#print axioms SRFormal.stepMapEquivNatTrans
+#print axioms SRFormal.stepMapEquivNatTrans_app
+#print axioms SRFormal.word_trans
+#print axioms SRFormal.runIndex_comp
+#print axioms SRFormal.indexFunctor
+#print axioms SRFormal.runLength_comp
+#print axioms SRFormal.runLength_comp_bord
+#print axioms SRFormal.cls
+#print axioms SRFormal.cls.monoidal
+#print axioms SRFormal.cls_μ_isIso
+#print axioms SRFormal.activeSuccIso
+#print axioms SRFormal.StepCompatible
+#print axioms SRFormal.Valid

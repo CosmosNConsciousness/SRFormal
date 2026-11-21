@@ -10,6 +10,7 @@ and that it is natural with respect to families of morphisms applied factorwise.
 This is the coherence statement for symmetric monoidal categories needed for Theorem 4.
 -/
 import SRFormal.Free.PermFin
+import SRFormal.Free.TensorPow
 import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
 
@@ -24,15 +25,6 @@ open CategoryTheory MonoidalCategory PermFin Equiv
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [SymmetricCategory C]
 
 set_option linter.unusedSectionVars false
-
-/-- Tensor powers: `T X 0 = 𝟙`, `T X (n+1) = T X n ⊗ X`.
-(Reducible, so that `T X (n+1)` and `T X n ⊗ X` are identified by all tactics.) -/
-@[reducible] def T (X : C) : ℕ → C
-  | 0 => 𝟙_ C
-  | n + 1 => T X n ⊗ X
-
-@[simp] lemma T_zero (X : C) : T X 0 = 𝟙_ C := rfl
-@[simp] lemma T_succ (X : C) (n : ℕ) : T X (n + 1) = T X n ⊗ X := rfl
 
 variable (X : C)
 
