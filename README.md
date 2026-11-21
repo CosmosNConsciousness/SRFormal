@@ -38,6 +38,11 @@ It also formalizes the **DEC-level BV complex and its strong deformation retract
 on any finite directed graph: the SDR structure, discrete Hodge theory and Green's operators, the
 antifield-doubled complex with its cohomology, the Hodge and forward SDRs, and the master action.
 
+It also proves the **Homological Perturbation Lemma** and the **pass chain** (P2 §6.6–6.8, P1
+Prop 2.5): the HPL in inverse and series form, the interaction filtration, the increments of the
+passes and their convergence, the action of the passes and the automaton out of Bord^dir_1,
+causality, and the tensor-power SDR.
+
 All proofs build with **no `sorry`** and depend only on the standard axioms **`propext`,
 `Classical.choice` and `Quot.sound`** (checked by `scripts/Axioms.lean`).
 
@@ -112,3 +117,16 @@ All proofs build with **no `sorry`** and depend only on the standard axioms **`p
 | `SRFormal/SDR/TwoTerm.lean` | Two-term retracts: the un-doubled and doubled SDRs, gradings, cohomology, Q^GF, the Hamiltonian, linearity |
 | `SRFormal/SDR/Graph.lean` | Finite directed graphs: d, d*, Δ, ℋ, Ω⁰_red, G₀, G₁, curvature, the Hodge retract, C_N |
 | `SRFormal/SDR/Forward.lean` | The forward propagator on C_N: SDRs, causality, the background field |
+
+### Stage 5: the HPL and the pass chain (P2 §2.3, §6.6–6.8, P1 Prop 2.5)
+
+| File | Content |
+|---|---|
+| `SRFormal/HPL/Lemma.lean` | The HPL with (id + δK)⁻¹; the nilpotent series form |
+| `SRFormal/HPL/Filtration.lean` | V⟦κ⟧ as sequences, F^m, κ, the filtered HPL and its series |
+| `SRFormal/HPL/PassChain.lean` | T_a, O_n, increments, convergence (i)–(v), the pass action, the linear chain |
+| `SRFormal/HPL/Ell2.lean` | The leading coefficient of each pass from ℓ₂ alone |
+| `SRFormal/HPL/Automaton.lean` | The automaton Bord^dir_1 ⥤ Type with Z(f) = T_a |
+| `SRFormal/HPL/Causality.lean` | Pass n finishes edge n; the forward propagator |
+| `SRFormal/HPL/Dictionary.lean` | ι_int, π_int, the pushforward, the iteration content of SR = HPL |
+| `SRFormal/HPL/Tensor.lean` | K ↦ K∂K; tensor products and tensor powers of signed SDRs |

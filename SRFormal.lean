@@ -23,3 +23,11 @@ import SRFormal.SDR.Green
 import SRFormal.SDR.TwoTerm
 import SRFormal.SDR.Graph
 import SRFormal.SDR.Forward
+import SRFormal.HPL.Lemma
+import SRFormal.HPL.Filtration
+import SRFormal.HPL.PassChain
+import SRFormal.HPL.Ell2
+import SRFormal.HPL.Automaton
+import SRFormal.HPL.Causality
+import SRFormal.HPL.Dictionary
+import SRFormal.HPL.Tensor

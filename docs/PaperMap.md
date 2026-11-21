@@ -89,6 +89,21 @@ and depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`
 | P2 Prop "Q_BV is Hamiltonian" | The Hamiltonian vector field of S_BV = ⟨A‡, dc⟩ is Q_BV; {S_BV, S_BV} = 0. | `SBV`, `gradC`, `gradA`, `gradA'`, `gradC'`, `hamiltonian`, `antibracket`, `hamiltonian_SBV`, `master_equation` — `SDR/TwoTerm.lean` | [42](../cards/42-hamiltonian.md) | Partial gradients with the ghost sign by hand; no super-vector-space formalism. |
 | P2 Rem "Linearity of the inclusion" | i and p are linear; the harmonic projection is additive, so Def_h = 0. | `gaugeFix`, `H0Equiv_mk`, `gaugeFix_mk`, `gaugeFix_section`, `additivityDefect_eq_zero`, `starProjection_add`, `harm_add_mem` — `SDR/TwoTerm.lean` | [43](../cards/43-linearity.md) | h is defined on Ω¹ ⧸ im d. |
 
+## P2 §2.3 and §6.6–6.8, P1 Prop 2.5 — the HPL and the pass chain (Stage 5)
+
+| Paper and location | Statement (plain) | Lean name(s) and file | Card | Difference from the paper |
+|---|---|---|---|---|
+| P2 Thm "HPL" | For an SDR and δ with (∂+δ)² = 0 and id + δK invertible, i_δ, p_δ, K_δ, ∂_B^δ form an SDR between the perturbed complexes. | `SDR.Perturbation`, `SDR.Perturbation.key`, `perturbed`, `iδ`, `pδ`, `Kδ`, `dBδ`, `iδ_inverse_form`, `pδ_eq`, `Kδ_eq`, `dBδ_eq` — `HPL/Lemma.lean` | [44](../cards/44-hpl.md) | Inverses in place of the series; Mathlib has no HPL. |
+| P2 Thm "HPL" (series), Rem "Smallness" | When δK is small the geometric series converge and are those inverses; each coefficient is a finite sum. | `ofNilpotent`, `ofNilpotent_iδ`, `ofNilpotent_pδ`, `ofNilpotent_Kδ`, `ofNilpotent_dBδ` — `HPL/Lemma.lean`; `geomInv`, `one_add_geomInv`, `geomInv_one_add`, `geomInv_coeff_finite`, `filteredPerturbation`, `filtered_iδ`, `filtered_pδ`, `filtered_Kδ` — `HPL/Filtration.lean` | [45](../cards/45-hpl-series.md) | Two forms of "small": nilpotent, or raising a complete filtration. |
+| P2 Def "The interaction filtration", Lem "The perturbation raises filtration degree" | F^m = κ^m V^κ; δ raises degree by ≥ 1, K preserves it. | `Fil`, `RaisesBy`, `ext`, `ext_raises`, `SDR.ext`, `kappa`, `kappa_mem_Fil_iff`, `kappa_ext_raises`, `filtration_raise` — `HPL/Filtration.lean` | [46](../cards/46-interaction-filtration.md) | V⟦κ⟧ as sequences; the lemma in abstract form. |
+| P2 Thm "The n-th pass contributes at filtration degree n" | O_{n+1} − O_n ∈ F^{n+1}; linear closed form i^{(n+1)} − i^{(n)} = (−Kδ)^{n+1} i. | `Raises1`, `PassChain.T`, `PassChain.O`, `T_sub`, `increment`, `iLin`, `iLin_closed`, `iLin_increment`, `iLin_eq_O` — `HPL/PassChain.lean` | [47](../cards/47-pass-filtration.md) | Non-linear δ with only the two estimates. |
+| P2 Thm "pass-filtration", second sentence | The κ^{n+1}-coefficient of the increment is built from ℓ₂ alone. | `BilinRaises`, `Raises2`, `ell2_alone`, `cauchyKappa`, `cauchyKappa_raises` — `HPL/Ell2.lean` | [48](../cards/48-ell2-alone.md) | Stated by comparison with δ₂ = B(x,x); k ≥ 3 terms not constructed. |
+| P2 Cor "Causal time is the valuation"; P3 Cor 5.6 | (ℕ, +, 0) acts by T_aⁿ, O_n = n·O₀; the automaton Z with Z(f) = T_a, Z(fⁿ) = T_aⁿ. | `passAction`, `O_eq_vadd`, `vadd_const_of_zero` — `HPL/PassChain.lean`; `automaton`, `automaton_f`, `automaton_f_pow`, `O_eq_automaton` — `HPL/Automaton.lean` | [49](../cards/49-valuation-automaton.md) | The automaton lives in Type (T_a is affine). |
+| P2 Prop "Convergence of the intra-node chain" = P1 Prop 2.5 | (i) finiteness, (ii) Cauchy, (iii) convergence to the unique fixed point, (iv) non-attainment, (v) gauge-fixed; linear case i^{(n)} → i_δ. | `coeff_stable`, `cauchy`, `Olim`, `tendsto`, `Olim_fixed`, `fixed_unique`, `nonattainment`, `constant_of_zero`, `Olim_gauge_fixed`, `O_gauge_fixed`, `iLin_tendsto_iδ` — `HPL/PassChain.lean` | [50](../cards/50-convergence.md) | (i) as coefficient stabilization; convergence is κ-adic. |
+| P2 §6.7 (pass n finishes edge n) | With δ local and K strictly forward, O_n and O_m agree on τ ≤ n; stationary from pass N. | `AgreeLe`, `AgreeLt`, `LocalIn`, `StrictlyForward`, `Tc_forward`, `Oc_agree`, `Oc_stationary`, `DEC.fwdK_not_strictlyForward`, `DEC.fwdKc`, `DEC.fwdK_eq_fwdKc`, `DEC.fwdKc_strictlyForward`, `DEC.fwdK_forward_of_mean` — `HPL/Causality.lean` | [51](../cards/51-causality.md) | Needs K(0) = 0; the forward K is strictly forward only with Ā fixed. |
+| P2 Cors "Synthesis Lift = ι_int", "Analysis Projection = π_int"; Thm "SR is the Geometric HPL" | i_δ = ι_int, p_δ = π_int, (p_int 𝓕)(a) = 𝓕(i_δ a); the passes iterate T_a and converge to ι_int. | `iotaInt`, `piInt`, `Kint`, `pushforward`, `interactingSDR`, `SR_is_HPL` — `HPL/Dictionary.lean` | [52](../cards/52-dictionary.md) | Corollaries as definitions; geometric reading not formalized. |
+| P2 §6.6 (sec:sdr-lift) | The SDR lifts to A^{⊗m} by the telescoping identity; K ↦ K∂K secures K² = 0. | `SDR.ofNoKK`, `SDR.Sign`, `SDR.tensor`, `SDR.tensorSign`, `SignedSDR`, `SignedSDR.pow`, `SignedSDR.pow_succ_K_tmul` — `HPL/Tensor.lean` | [53](../cards/53-tensor-lift.md) | Unsymmetrized, with Koszul signs; Sym^m and coderivations not formalized. |
+
 ## P3 Thm 4.9 at U(1) (Stage 3)
 
 | Paper and location | Statement (plain) | Lean name(s) and file | Card | Difference from the paper |
@@ -138,7 +153,7 @@ Further items that the cards mark as not formalized or out of scope:
 - A lax monoidal functor into Cat in Mathlib's strict sense (card 15). It does not exist here.
   The coherence is given in the total category instead.
 - Parallel instances above cosmology (out of scope in the Stage 1b brief).
-- The remaining stages (the pass chain and the HPL, Spectral
+- The remaining stages (Spectral
   Realization on classes, the combinatorics of P2 §3–§4) and the items out of reach are listed in
   [`Roadmap.md`](Roadmap.md). Also not started: the Higgs doublet (P5 Prop 6.1) and the Agda
   track (P1 Prop 2.2, P3 Lemma 3.2, Thm 3.5, P5 Lemma 2.2, Thm 5.1, Prop 4.1, Thm 6.7).
@@ -149,3 +164,6 @@ Further items that the cards mark as not formalized or out of scope:
   equivalence of the master equation with Q_BV² = 0 (card 42); the SO(1,3) level (P2 Rem
   "SDR Verification across Continuum Levels"); the non-abelian consequences of the linearity remark
   (card 43).
+- In the HPL cards (44–53): the symmetric coalgebra and coderivations, the k ≥ 3 bracket terms of δ,
+  the Koszul sign from a grading, the quantum pushforward, and the tree formulas (cards 48, 50,
+  52, 53).
