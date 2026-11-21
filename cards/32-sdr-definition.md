@@ -57,4 +57,4 @@ structure SDR.IsGraded (S : SDR dA dB) (gA gB) : Prop where
 3. **The differentials are parameters, and their nilpotency is a field.** So an SDR is always
    between complexes.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

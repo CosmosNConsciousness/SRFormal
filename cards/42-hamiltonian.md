@@ -46,4 +46,4 @@ theorem master_equation (x) : antibracket R.SBV R.SBV x = 0
 3. **Abstract.** S_BV and the result are stated for every `TwoTermRetract`, hence for both the
    Hodge and the based-ghost complexes.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

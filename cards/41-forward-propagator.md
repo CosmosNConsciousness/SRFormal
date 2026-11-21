@@ -55,4 +55,4 @@ theorem fwdK_windingConn_add_d (n φ j) :
 5. **Causality is stated pointwise.** Two field configurations that agree before j and have the same
    mean give the same (KA)_j.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

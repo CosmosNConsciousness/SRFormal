@@ -54,4 +54,4 @@ theorem cycle_incidence : (cycle N).incidence = U1.incidence N ℝ
 3. **Graphs with loops and multiple edges are allowed.** A loop (src e = tgt e) has a zero row in
    d. The paper does not exclude these cases.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

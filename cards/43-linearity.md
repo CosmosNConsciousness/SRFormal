@@ -35,4 +35,4 @@ theorem harm_add_mem (ha : a ∈ R.H) (hb : b ∈ R.H) : a + b ∈ R.H
 2. **Not formalized:** the consequences in the remark about non-abelian structure groups (Singer's
    theorem), and P1's general Def_h on the fracture-square classes (that is Stage 6).
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

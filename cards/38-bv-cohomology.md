@@ -37,4 +37,4 @@ theorem hodge_cohomology :
 3. **Valid for both instances.** The proof uses only the `TwoTermRetract` identities, so it also
    gives the cohomology of the doubled complex with based ghosts (card 41).
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

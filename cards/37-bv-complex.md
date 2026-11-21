@@ -43,4 +43,4 @@ theorem hodge_QBV (x) : G.hodgeRetract.QBV x = (0, G.d x.1, 0, ⟨G.dstar x.2.2.
 2. **Abstract first.** The complex, its grading and its nilpotency are defined for every
    `TwoTermRetract`, then specialized.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

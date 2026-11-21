@@ -25,4 +25,4 @@ theorem dstar_G1 (A) : G.dstar (G.G1 A) = G.G0 (G.dstar A)
    d(Δ₀ + pr_ℋ⁰) = (Δ₁ + pr_ℋ¹)d (using d pr_ℋ⁰ = 0 and pr_ℋ¹ d = 0), so the inverses intertwine
    d as well. The second identity is the first applied to d*, not obtained by taking adjoints.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

@@ -47,4 +47,4 @@ theorem KHodge_adjoint_apply (c) : G.KHodge.adjoint c = G.d (G.G0 c)
 3. **The un-doubled SDR is a separate SDR, plus a restriction statement.** `sdr` is an SDR in its
    own right. `restrictBV` shows that it is the sub-complex A‡ = c‡ = 0 of the doubled one.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

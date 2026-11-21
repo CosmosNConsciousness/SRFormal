@@ -26,4 +26,4 @@ theorem curvature_vanishes (d₁ : G.Omega1 →ₗ[ℝ] Omega2) : d₁ = 0 ∧ d
    and so is d₁†d₁. The Lean says nothing about higher-dimensional bases, where the paper notes
    the term is non-zero.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

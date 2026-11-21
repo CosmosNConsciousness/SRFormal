@@ -43,4 +43,4 @@ theorem G1_isSymmetric : G.G1.IsSymmetric
    that Δ + pr is injective, by ⟨Δx, x⟩ = ‖Tx‖² and pr Δ = 0, and then uses finite dimension.
    No spectral decomposition is needed.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

@@ -34,4 +34,4 @@ theorem homotBV_eq_green_QGF (x) : G.hodgeRetract.homotBV x = G.greenBV (G.hodge
 2. **K^BV = G ∘ Q^GF uses commutation.** On the antifield sector G₁d = dG₀ (card 35), as the
    paper says.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21
