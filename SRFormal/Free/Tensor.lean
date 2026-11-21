@@ -233,6 +233,90 @@ lemma P_trans : ∀ (n : ℕ) (σ τ : Perm (Fin n)), P X n (σ.trans τ) = P X 
     | mul a b _ _ ha hb =>
       rw [Perm.mul_def, ← Equiv.trans_assoc, ha, hb, ha b, Category.assoc]
 
+/-! ### Naturality with respect to factorwise families of morphisms -/
+
+variable {X} {Y Z : C}
+
+/-- Apply a family `h i : X ⟶ Y` factorwise: `Hf n h : T X n ⟶ T Y n`. -/
+def Hf : (n : ℕ) → (Fin n → (X ⟶ Y)) → (T X n ⟶ T Y n)
+  | 0, _ => 𝟙 _
+  | n + 1, h => Hf n (fun i => h (Fin.castSucc i)) ⊗ₘ h (Fin.last n)
+
+lemma Hf_succ (n : ℕ) (h : Fin (n + 1) → (X ⟶ Y)) :
+    Hf (n + 1) h = Hf n (fun i => h (Fin.castSucc i)) ⊗ₘ h (Fin.last n) := rfl
+
+@[simp] lemma Hf_zero (h : Fin 0 → (X ⟶ Y)) : Hf 0 h = 𝟙 _ := rfl
+
+@[simp] lemma Hf_id : ∀ n : ℕ, Hf n (fun _ => 𝟙 X) = 𝟙 (T X n)
+  | 0 => rfl
+  | n + 1 => by rw [Hf_succ, Hf_id n, id_tensorHom_id]
+
+@[reassoc]
+lemma Hf_comp : ∀ (n : ℕ) (h : Fin n → (X ⟶ Y)) (h' : Fin n → (Y ⟶ Z)),
+    Hf n h ≫ Hf n h' = Hf n (fun i => h i ≫ h' i)
+  | 0, _, _ => by simp
+  | n + 1, h, h' => by
+    rw [Hf_succ, Hf_succ, Hf_succ, tensorHom_comp_tensorHom, Hf_comp n]
+
+lemma Hf_congr {n : ℕ} {h h' : Fin n → (X ⟶ Y)} (e : h = h') : Hf n h = Hf n h' := by rw [e]
+
+/-- Naturality of the last-two-factor swap. -/
+@[reassoc]
+lemma L_natural (n : ℕ) (g : T X n ⟶ T Y n) (p q : X ⟶ Y) :
+    L X n ≫ ((g ⊗ₘ p) ⊗ₘ q) = ((g ⊗ₘ q) ⊗ₘ p) ≫ L Y n := by
+  simp only [L, Category.assoc]
+  rw [← associator_inv_naturality, tensorHom_def' g (p ⊗ₘ q)]
+  simp only [Category.assoc]
+  rw [← whiskerLeft_comp_assoc, ← BraidedCategory.braiding_naturality, whiskerLeft_comp_assoc,
+    whisker_exchange_assoc, ← tensorHom_def'_assoc, ← associator_naturality_assoc]
+
+lemma sw_last_castSucc_castSucc (m : ℕ) (k : Fin m) :
+    sw (m + 1) (Fin.last m) (Fin.castSucc (Fin.castSucc k)) = Fin.castSucc (Fin.castSucc k) := by
+  apply Fin.ext; simp only [sw, val_swap, Fin.val_castSucc, Fin.val_last, Fin.val_succ]
+  have := k.isLt; split_ifs <;> omega
+
+lemma sw_last_castSucc_last (m : ℕ) :
+    sw (m + 1) (Fin.last m) (Fin.castSucc (Fin.last m)) = Fin.last (m + 1) := by
+  apply Fin.ext; simp [sw]
+
+lemma sw_last_last (m : ℕ) :
+    sw (m + 1) (Fin.last m) (Fin.last (m + 1)) = Fin.castSucc (Fin.last m) := by
+  apply Fin.ext; simp [sw]
+
+variable (X Y) in
+/-- Naturality of the adjacent swaps. -/
+lemma S_natural : ∀ (n : ℕ) (i : Fin n) (h : Fin (n + 1) → (X ⟶ Y)),
+    S X n i ≫ Hf (n + 1) h = Hf (n + 1) (fun k => h (sw n i k)) ≫ S Y n i
+  | 0, i, _ => i.elim0
+  | m + 1, i, h => by
+    induction i using Fin.lastCases with
+    | last =>
+      rw [S_last, S_last, Hf_succ, Hf_succ, Hf_succ, Hf_succ, L_natural]
+      simp only [sw_last_castSucc_castSucc, sw_last_castSucc_last, sw_last_last]
+    | cast i' =>
+      rw [S_castSucc, S_castSucc, Hf_succ (m + 1) h, Hf_succ (m + 1), sw_ext_castSucc]
+      simp only [ext_castSucc, ext_last]
+      rw [← tensorHom_id, ← tensorHom_id, tensorHom_comp_tensorHom, tensorHom_comp_tensorHom,
+        S_natural m i' (fun k => h (Fin.castSucc k)), Category.id_comp, Category.comp_id]
+
+variable (X Y) in
+/-- Naturality of the permutation action: `P σ ≫ Hf h = Hf (h ∘ σ) ≫ P σ`. -/
+lemma P_natural : ∀ (n : ℕ) (σ : Perm (Fin n)) (h : Fin n → (X ⟶ Y)),
+    P X n σ ≫ Hf n h = Hf n (fun k => h (σ k)) ≫ P Y n σ
+  | 0, _, _ => by simp [P]
+  | n + 1, σ, h => by
+    have hσ : σ ∈ Submonoid.closure (Set.range (fun i : Fin n => sw n i)) := by
+      rw [mclosure_sw]; trivial
+    induction hσ using Submonoid.closure_induction generalizing h with
+    | mem σ hmem =>
+      obtain ⟨i, rfl⟩ := hmem
+      rw [P_sw, P_sw, S_natural]
+    | one => simp [Perm.one_def]
+    | mul a b _ _ ha hb =>
+      rw [Perm.mul_def, P_trans, P_trans, Category.assoc, ha, ← Category.assoc, hb,
+        Category.assoc]
+      rfl
+
 end FreeSym
 
 end SRFormal
