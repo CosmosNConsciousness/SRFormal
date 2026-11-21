@@ -5,9 +5,11 @@ contains no new mathematics: every row is taken from a signed statement card in
 [`cards/`](../cards). The card is the authoritative account of what the Lean says. The
 "difference" column is a one-line summary of the card's "Differences from the paper" section.
 
-Paper numbering follows the series as the cards cite it. Only P3 is in this repository
-(`CausalTopologicalQuantumFieldTheory.tex`). P1 and P4 locations refer to the versions of
-21 November 2026.
+Paper numbering follows the series as the cards cite it. P1, P2 and P3 are in this repository
+under [`papers/`](../papers): P1 [`SpectralRealization-corrected.tex`](../papers/SpectralRealization-corrected.tex),
+P2 [`CausalFactorizationAlgebras.tex`](../papers/CausalFactorizationAlgebras.tex), P3
+[`CausalTopologicalQuantumFieldTheory.tex`](../papers/CausalTopologicalQuantumFieldTheory.tex).
+P1, P2, P3 and P4 locations refer to the versions of 21 November 2026.
 
 All Lean names are in the namespace `SRFormal`. Every listed result builds with no `sorry`
 and depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`

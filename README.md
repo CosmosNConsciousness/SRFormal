@@ -32,6 +32,9 @@ monoidal category V and an object D in place of the base topos and the formal di
 All proofs build with **no `sorry`** and depend only on the standard axioms **`propext`,
 `Classical.choice` and `Quot.sound`** (checked by `scripts/Axioms.lean`).
 
+- [`papers/`](papers) holds P1, P2 and P3 (versions of 21 November 2026), the sources the
+  formalization works from.
+- [`docs/Roadmap.md`](docs/Roadmap.md) is the plan of stages, with what is in and out of reach.
 - [`docs/PaperMap.md`](docs/PaperMap.md) maps each paper statement to its Lean names, and lists
   what is *not* formalized.
 - [`cards/`](cards) holds one signed statement card per result: the paper statement in plain
