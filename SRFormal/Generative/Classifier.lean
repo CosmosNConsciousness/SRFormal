@@ -6,8 +6,8 @@ each letter of the classifier alphabet. The classifier of a word `ω` is the pro
 its letters. This defines a strong monoidal functor `Discrete (FreeMonoid C) ⥤ V` whose
 comparison `μ_{ω₁,ω₂} : cls ω₁ ⊗ cls ω₂ ⟶ cls (ω₁ ω₂)` is an isomorphism.
 
-On top of it: the classifier `active k` of the run `0 ≤ k`, the compatibility predicate
-for a step specification, and the validity interface (definition only).
+On top of it: the classifier `active k` of the run `0 ≤ k`, compatible steps (a map from `D`
+into `active k` for each `k`), and the validity interface (definition only).
 -/
 import SRFormal.Generative.Runs
 import SRFormal.Generative.Step
@@ -155,10 +155,37 @@ def activeSuccIso (k : ℕ) :
   clsMu a (word entry 0 k) (entry (k + 1)) ≪≫ eqToIso (by
     rw [active_eq, word_trans entry (Nat.zero_le k) (Nat.le_succ k), word_succ])
 
-/-- A step specification is *compatible* at step `k` if its step map lands in the classifier
-active at step `k`. -/
-def StepCompatible {D : V} (step : StepSpec D) (k : ℕ) : Prop :=
-  (step k).1 = active a entry k
+/-- **Compatible steps**: the input chooses, at each step `k`, one map from `D` into the
+classifier `active k` in force at that step. -/
+def CompatibleSteps (D : V) : Type v := ∀ k, D ⟶ active a entry k
+
+variable {a entry}
+
+/-- Compatible steps are in particular a step specification (each step lands in `active k`). -/
+def CompatibleSteps.toStepSpec {D : V} (s : CompatibleSteps a entry D) : StepSpec D :=
+  fun k => ⟨active a entry k, s k⟩
+
+@[simp] lemma CompatibleSteps.toStepSpec_fst {D : V} (s : CompatibleSteps a entry D) (k : ℕ) :
+    (s.toStepSpec k).1 = active a entry k := rfl
+
+@[simp] lemma CompatibleSteps.toStepSpec_snd {D : V} (s : CompatibleSteps a entry D) (k : ℕ) :
+    (s.toStepSpec k).2 = s k := rfl
+
+/-- A step specification together with isomorphisms `(step k).1 ≅ active k` gives compatible
+steps: compose each step map with the isomorphism. -/
+def StepSpec.toCompatibleSteps {D : V} (step : StepSpec D)
+    (e : ∀ k, (step k).1 ≅ active a entry k) : CompatibleSteps a entry D :=
+  fun k => (step k).2 ≫ (e k).hom
+
+/-- Going from compatible steps to a step specification and back (with identity isomorphisms)
+recovers the compatible steps. -/
+@[simp] lemma CompatibleSteps.toStepSpec_toCompatibleSteps {D : V}
+    (s : CompatibleSteps a entry D) :
+    s.toStepSpec.toCompatibleSteps (fun _ => Iso.refl _) = s := by
+  funext k
+  simp [StepSpec.toCompatibleSteps]
+
+variable (a entry)
 
 /-- **Validity interface** (definition only): an obstruction at step `k` forces an entry at
 step `k + 1`. Entries may also be silent: an entry is allowed without an obstruction. The

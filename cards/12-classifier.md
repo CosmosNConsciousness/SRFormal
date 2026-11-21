@@ -1,4 +1,4 @@
-# Card 12 — The classifier of a word; active classifier; compatibility; validity
+# Card 12 — The classifier of a word; active classifier; compatible steps; validity
 
 **Status:** proved / defined. No `sorry`. Axioms: `propext, Classical.choice, Quot.sound`
 (`Valid` uses none).
@@ -31,7 +31,12 @@ def active (k : ℕ) : V := (cls a).obj ⟨runIndex entry (homOfLE (Nat.zero_le 
 lemma active_eq (k : ℕ) : active a entry k = clsList a (word entry 0 k)
 def activeSuccIso (k : ℕ) : active a entry k ⊗ clsList a (entry (k + 1)) ≅ active a entry (k + 1)
 
-def StepCompatible {D : V} (step : StepSpec D) (k : ℕ) : Prop := (step k).1 = active a entry k
+def CompatibleSteps (D : V) : Type v := ∀ k, D ⟶ active a entry k
+def CompatibleSteps.toStepSpec (s : CompatibleSteps a entry D) : StepSpec D   -- k ↦ ⟨active k, s k⟩
+def StepSpec.toCompatibleSteps (step : StepSpec D) (e : ∀ k, (step k).1 ≅ active a entry k) :
+    CompatibleSteps a entry D                                                 -- k ↦ (step k).2 ≫ e k
+lemma CompatibleSteps.toStepSpec_toCompatibleSteps (s : CompatibleSteps a entry D) :
+    s.toStepSpec.toCompatibleSteps (fun _ => Iso.refl _) = s
 def Valid (obstructed : ℕ → Prop) : Prop := ∀ k, obstructed k → entry (k + 1) ≠ []
 ```
 
@@ -41,6 +46,11 @@ def Valid (obstructed : ℕ → Prop) : Prop := ∀ k, obstructed k → entry (k
   isomorphism. This is the "μ is an equivalence" of P1 Def 2.4, on classifier words.
 * `activeSuccIso` is the step-by-step form of P4 Thm 8.1 (first part). The classifier at step
   k+1 is the product of the classifier at step k and the classifiers entering at step k+1.
+* `CompatibleSteps D` is the input: at each step k it chooses one map from D into the
+  classifier `active k` in force at that step. It converts to a `StepSpec` (each step lands in
+  `active k`). Conversely, a `StepSpec` whose objects come with isomorphisms
+  (step k).1 ≅ active k gives compatible steps, by composing each step map with the
+  isomorphism. The round trip with identity isomorphisms recovers the original.
 * `Valid` is a definition only: an obstruction at step k forces a nonempty entry at step k+1.
   Entries may also be silent (an entry without an obstruction is allowed).
 
@@ -51,13 +61,13 @@ def Valid (obstructed : ℕ → Prop) : Prop := ∀ k, obstructed k → entry (k
    arbitrary predicate), as the brief specifies.
 2. **"Equivalence" becomes "isomorphism".** In a 1-category the laxator being an equivalence
    means being an isomorphism. That is what `cls_μ_isIso` proves.
-3. **Compatibility is an equality of objects (please confirm).** `StepCompatible` is
-   `(step k).1 = active k`, as in the brief. Equality of objects is stricter than isomorphism:
-   a step map into an object merely isomorphic to the active classifier does not count. If you
-   want "lands in the active classifier up to isomorphism", the natural replacement is a chosen
-   isomorphism (step k).1 ≅ active k, or the step map composed into active k.
+3. **Compatibility is data, not a property.** As decided on PR #3, the earlier equality
+   predicate `(step k).1 = active k` is replaced by `CompatibleSteps`: a choice of a map
+   D ⟶ active k at each step. A `StepSpec` landing in objects merely isomorphic to the active
+   classifiers is accepted through `StepSpec.toCompatibleSteps`, given the isomorphisms.
 4. **Cartesianness is not used in the proofs.** The construction and `cls_μ_isIso` work in any
    monoidal category. The cartesian assumption only fixes the reading of ⊗ as the product.
-5. **Step-0 entries** are not part of `active` (see card 11, difference 2).
+5. **State 0 is the base.** `active 0` is the classifier of the empty word, i.e. 𝟙. `entry 0` is
+   never read (see card 11, difference 2).
 
 **Sign-off:** ☐ approved ☐ changes requested

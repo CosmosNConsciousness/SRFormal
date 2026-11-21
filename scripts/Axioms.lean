@@ -57,5 +57,8 @@ open SRFormal BordDir
 #print axioms SRFormal.cls.monoidal
 #print axioms SRFormal.cls_μ_isIso
 #print axioms SRFormal.activeSuccIso
-#print axioms SRFormal.StepCompatible
+#print axioms SRFormal.CompatibleSteps
+#print axioms SRFormal.CompatibleSteps.toStepSpec
+#print axioms SRFormal.StepSpec.toCompatibleSteps
+#print axioms SRFormal.CompatibleSteps.toStepSpec_toCompatibleSteps
 #print axioms SRFormal.Valid

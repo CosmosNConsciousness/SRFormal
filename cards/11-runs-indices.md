@@ -48,10 +48,9 @@ words, not merely an isomorphism. `indexFunctor` packages it as a functor.
    functoriality would read "index(ω₁ then ω₂) = index ω₂ ++ index ω₁", the wrong order. With
    the reversed monoid, the functor laws say exactly index(ω₁ then ω₂) = index ω₁ ++ index ω₂.
    The plain statement `runIndex_comp`, in the free monoid itself, is the reading-order fact.
-2. **Step-0 entries never appear in an index (please confirm).** As the brief specifies, the
-   run k ≤ l collects entry (k+1), …, entry l. So entry 0 never appears in any index, and in
-   particular is not in the active classifier of card 12. If classifiers can enter at step 0,
-   one option is to collect entry k, …, entry (l−1) instead. That would be a one-line change.
+2. **State 0 is the base; `entry 0` is never read.** The run k ≤ l collects entry (k+1), …,
+   entry l. State 0 is the base: the empty word, before any pass. So the run 0 ≤ 0 has the
+   empty index, and `entry 0` appears in no index (decided on PR #3).
 3. **Lengths are equalities of objects of 𝒟.** `runLength_comp` says ⟨m−k⟩ = ⟨(l−k)+(m−l)⟩ in
    𝒟. Since 𝒟 is discrete this is the whole content. `runLength_comp_bord` transports it through
    𝒟 ≃ End(x) (card 6) to f^{m−k} = f^{l−k} ≫ f^{m−l} in Bord^dir_1.

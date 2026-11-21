@@ -48,8 +48,10 @@ How to read the Yoneda statements:
    not a topos.
 2. **"Into the classifier active at that step" is not part of `StepSpec`.** A step
    specification may land in any object. The requirement that step k lands in the active
-   classifier is the separate predicate `StepCompatible` (card 12). This keeps the input
-   independent of how classifiers are computed.
+   classifier is expressed separately by `CompatibleSteps` (card 12): a choice of a map
+   D ⟶ active k at each step. It converts to a `StepSpec`, and a `StepSpec` with isomorphisms
+   (step k).1 ≅ active k converts back. This keeps `StepSpec` independent of how classifiers
+   are computed.
 3. **"Possibly defined by a rule"** is modelled by `StepSpec.ofRule` (a function of k). Any Lean
    function ℕ → … is allowed. Nothing requires the rule to be computable or finite.
 
