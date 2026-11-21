@@ -34,6 +34,10 @@ matrix and Laplacians, cohomology and the Hodge decomposition, the spectrum of �
 continuum limit, the DEC action, lifted gauge transformations and their winding, holonomy, the
 large gauge exact sequence, and a computable winding number.
 
+It also formalizes the **DEC-level BV complex and its strong deformation retracts** (P2 §6.1–6.6)
+on any finite directed graph: the SDR structure, discrete Hodge theory and Green's operators, the
+antifield-doubled complex with its cohomology, the Hodge and forward SDRs, and the master action.
+
 All proofs build with **no `sorry`** and depend only on the standard axioms **`propext`,
 `Classical.choice` and `Quot.sound`** (checked by `scripts/Axioms.lean`).
 
@@ -98,3 +102,13 @@ All proofs build with **no `sorry`** and depend only on the standard axioms **`p
 | `SRFormal/U1/Gauge.lean` | Background field, holonomy, lifted gauge group and winding, P2 Props 6.10–6.12, Thm 6.13, Cor 6.14, pairing (i) |
 | `SRFormal/U1/Constructive.lean` | Computable winding with `#eval` examples (P3 Thm 4.9 at U(1)) |
 | `SRFormal/U1/Circle.lean` | π₁(U(1)) ≅ ℤ by the winding number (Mathlib), in encode–decode form |
+
+### Stage 4: the free BV complex and its SDRs (P2 §6.1–6.6)
+
+| File | Content |
+|---|---|
+| `SRFormal/SDR/Basic.lean` | The SDR structure (SDR1–SDR3) and gradings |
+| `SRFormal/SDR/Green.lean` | Green's operators for any T : X → Y and their commutation with T |
+| `SRFormal/SDR/TwoTerm.lean` | Two-term retracts: the un-doubled and doubled SDRs, gradings, cohomology, Q^GF, the Hamiltonian, linearity |
+| `SRFormal/SDR/Graph.lean` | Finite directed graphs: d, d*, Δ, ℋ, Ω⁰_red, G₀, G₁, curvature, the Hodge retract, C_N |
+| `SRFormal/SDR/Forward.lean` | The forward propagator on C_N: SDRs, causality, the background field |
