@@ -18,3 +18,8 @@ import SRFormal.U1.Action
 import SRFormal.U1.Gauge
 import SRFormal.U1.Constructive
 import SRFormal.U1.Circle
+import SRFormal.SDR.Basic
+import SRFormal.SDR.Green
+import SRFormal.SDR.TwoTerm
+import SRFormal.SDR.Graph
+import SRFormal.SDR.Forward
