@@ -40,26 +40,35 @@ the files given, relative to `agda/`, e.g. `agda/build.sh SRFormal/Feasibility.a
 run fetches cubical and checks the library modules that are imported. Later runs reuse the
 interface files.
 
-## Installing Agda 2.8.0 (as done in this environment)
+## Installing Agda 2.8.0: `agda/install.sh`
+
+Agda is **not** part of the cloud environment's setup script. Run the installer only in a session
+that needs Agda:
 
 ```bash
-apt-get install -y ghc cabal-install zlib1g-dev libncurses-dev
-cabal update
-cabal install Agda-2.8.0 --installdir=/opt/agda/bin --install-method=copy
+sudo agda/install.sh
 ```
 
-Ubuntu 24.04's cabal-install 3.8.1 needs two changes to `~/.cabal/config` before `cabal update`:
-- the Hackage URL must be `https://` (the default is `http://`);
-- the bootstrap root keys must be current. The built-in list predates Hackage's key rotation, so
-  set `root-keys` to the six key IDs in https://hackage.haskell.org/root.json, with
-  `key-threshold: 3`.
+```bash
+export PATH=/opt/agda/bin:$PATH
+```
 
-Newer cabal releases do not need the second change.
+It takes an optional install directory, defaulting to `/opt/agda/bin`. It does nothing if Agda
+2.8.0 is already there. It performs the steps that worked in this repository's sessions:
+1. GHC 9.4.7 and cabal-install 3.8.1 from apt (Ubuntu 24.04), with zlib and ncurses headers.
+2. Two fixes to `~/.cabal/config` for Ubuntu's cabal 3.8.1:
+   - the Hackage URL becomes `https://` (the default is `http://`, which the session proxy does
+     not serve);
+   - `root-keys` is set to the six key IDs that https://hackage.haskell.org/root.json lists, with
+     `key-threshold: 3`. The built-in list predates Hackage's key rotation, so cabal otherwise
+     rejects the signed index. Newer cabal releases do not need this.
+3. `cabal update`, then `cabal install Agda-2.8.0`. This takes about 20 minutes on 4 cores
+   (1243 s in this environment).
 
 ## Statement cards
 
 Agda results get statement cards in `agda/cards/`, numbered from **80** on, continuing the Lean
-cards 00–79. The format is that of the Lean cards (see `cards/TEMPLATE.md`):
+cards 00–79. Cards 80–87 are written; their sign-offs are open. The format is that of the Lean cards (see `cards/TEMPLATE.md`):
 - the paper statement in plain language;
 - the Agda statements;
 - the library results used;
@@ -70,8 +79,24 @@ cards 00–79. The format is that of the Lean cards (see `cards/TEMPLATE.md`):
 
 ## Contents
 
-| File | Content |
-|---|---|
-| `SRFormal/Feasibility.agda` | The feasibility check: the library's ΩS¹ ≃ ℤ, with winding and n ↦ loopⁿ |
-| `SURVEY.md` | Which statements of P1 and P3 the library makes provable, before any proof |
-| `cards/TEMPLATE.md` | The card format |
+| File | Content | Card |
+|---|---|---|
+| `SRFormal/All.agda` | Imports every module; `build.sh` checks it | — |
+| `SRFormal/Feasibility.agda` | The feasibility check: the library's ΩS¹ ≃ ℤ | — |
+| `SRFormal/Circle.agda` | P1 §4.1: ΩS¹ ≃ ℤ by encode–decode, decode n = loopⁿ | 80 |
+| `SRFormal/Suspension.agda` | P1 Lem two-Z: the suspension isomorphism, its naturality, charge n ↦ n, π₂(K(ℤ,2)) ≅ ℤ | 81 |
+| `SRFormal/LargeGauge.agda` | P1 Lem large-gauge-charge, homotopy form: π₀(S¹ → K(ℤ,1)) ≅ H¹(S¹) ≅ ℤ | 82 |
+| `SRFormal/Delooping.agda` | P3 Lem 3.1: E ≅ π_{k+1}(K(E,k+1)), generic over loop spectra | 83 |
+| `SRFormal/Witness.agda` | Generic lemmas on a group isomorphism G ≅ π_{k+1}(A) (classes, loops, inverses, cancellation) | 84–87 |
+| `SRFormal/Defect.agda` | P3 Prop 2.5: Ω²K(ℤ,2) ≅ ℤ, refl ↦ 0, −n cancels n | 84 |
+| `SRFormal/Bidirectional.agda` | P3 Thm 3.5 at U(1): the class equation, σ⁻¹, η̄ · σ⁻¹ = refl | 85 |
+| `SRFormal/ChargeWitness.agda` | P3 Thm 4.1 at U(1): Φ : ℤ ≅ π₂(K(ℤ,2)), 2-loops, Φ(−n) = −Φ(n) | 86 |
+| `SRFormal/ChargeWitnessGeneral.agda` | P3 Thm 4.6, EM part: any abelian E, every k | 87 |
+| `SURVEY.md` | Which statements of P1 and P3 the library makes provable (the accepted survey) | — |
+| `cards/` | Cards 80–87 and the template | — |
+| `install.sh`, `build.sh` | Install Agda 2.8.0; check everything | — |
+
+A note on elaboration. A few lemmas (in `Bidirectional.agda`, and `Φ-hom`) are stated with inferred
+types (`_`), and the instance files re-export the generic lemmas of `Witness.agda`. If
+their types are written out, Agda's conversion check evaluates the delooping isomorphism on
+concrete 2-loops, which takes too long. The cards display the inferred types.
