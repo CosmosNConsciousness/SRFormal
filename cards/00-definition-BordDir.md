@@ -56,8 +56,9 @@ covers the pentagon, the triangle, both hexagons, naturality, and β ∘ β = id
    objects mathematically, but Lean does not treat them as the same object by definition.
    The associator is therefore the identity bijection with all lengths 0 rather than literally
    the identity morphism. The same holds for the unitors. This is invisible mathematically.
-5. **Wreath product.** The brief notes that Hom(n, n) ≅ ℕ ≀ Sₙ. That is true of this
-   definition, but it is not stated as a separate Lean theorem.
+5. **Wreath product.** The brief notes that Hom(n, n) ≅ ℕ ≀ Sₙ. This is proved in Stage 11
+   (card 101): `endWreath : End ⟨n⟩ ≃* Wreath n`, together with the decomposition through
+   freeness.
 6. **x and f.** `x := ⟨1⟩`. `f : x ⟶ x` is the identity bijection of the single point with
    length 1. `xPow n` (written x^{⊗n}) is defined by x^{⊗0} = 𝟙 and x^{⊗(n+1)} = x^{⊗n} ⊗ x.
    Lean proves `xPow n = ⟨n⟩`, so every object is literally a tensor power of x.

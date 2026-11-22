@@ -530,3 +530,35 @@ open SRFormal BordDir
 #print axioms SRFormal.HDA.bch4
 #print axioms SRFormal.HDA.Precubical.holonomyExp
 #print axioms SRFormal.HDA.Precubical.bch_banach
+-- Stage 11: the hom-sets of Bord^dir_1 (card 101)
+#print axioms SRFormal.Wreath.instMonoid
+#print axioms SRFormal.Wreath.ofLen
+#print axioms SRFormal.Wreath.ofPerm
+#print axioms SRFormal.Wreath.eq_ofLen_mul_ofPerm
+#print axioms SRFormal.Wreath.toPerm
+#print axioms SRFormal.BordDir.endWreath
+#print axioms SRFormal.BordDir.endWreathPow
+#print axioms SRFormal.BordDir.endWreath_f
+#print axioms SRFormal.FreeSym.gen_eq_Zfun
+#print axioms SRFormal.FreeSym.Zfun_conj
+#print axioms SRFormal.FreeSym.gen_cmp
+#print axioms SRFormal.FreeSym.end_decomp
+#print axioms SRFormal.FreeSym.end_decomp_unique
+#print axioms SRFormal.FreeSym.endWreath_symm_eq
+-- Stage 11: the flat holonomy J(C_N) (card 102)
+#print axioms SRFormal.U1.incidence_partialSum
+#print axioms SRFormal.U1.range_d_eq_ker_sum
+#print axioms SRFormal.U1.sumR_surjective
+#print axioms SRFormal.U1.H1Equiv
+#print axioms SRFormal.U1.H1Equiv_mk
+#print axioms SRFormal.U1.H2_subsingleton
+#print axioms SRFormal.U1.H2_eq_zero
+#print axioms SRFormal.U1.H1Int
+#print axioms SRFormal.U1.H1Int_mk
+#print axioms SRFormal.U1.H1Equiv_H1Int
+#print axioms SRFormal.U1.map_range_H1Int
+#print axioms SRFormal.U1.JEquiv
+#print axioms SRFormal.U1.JEquiv_mk
+#print axioms SRFormal.U1.JEquivU1
+#print axioms SRFormal.U1.H1RealEquivHarmonic
+#print axioms SRFormal.U1.H1RealEquivHarmonic_mk

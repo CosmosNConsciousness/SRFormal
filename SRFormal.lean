@@ -3,6 +3,7 @@ import SRFormal.Bord.Theorems
 import SRFormal.Bord.Syntax
 import SRFormal.Bord.ClosedCurves
 import SRFormal.Bord.Dagger
+import SRFormal.Bord.Wreath
 import SRFormal.Free.Equivalence
 import SRFormal.Generative.Lambda
 import SRFormal.Generative.Step
@@ -16,6 +17,7 @@ import SRFormal.U1.Hodge
 import SRFormal.U1.Spectrum
 import SRFormal.U1.Action
 import SRFormal.U1.Gauge
+import SRFormal.U1.FlatHolonomy
 import SRFormal.U1.Constructive
 import SRFormal.U1.Circle
 import SRFormal.SDR.Basic
