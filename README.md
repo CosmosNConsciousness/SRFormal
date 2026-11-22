@@ -5,7 +5,7 @@ three papers of the *Spectral Realization* series:
 P1 (*Spectral Realization*), P2 (*Causal Factorization Algebras*) and P3 (*Causal Topological
 Quantum Field Theory*). The sources are in [`papers/`](papers), in their versions of 21 November
 2026. Every formalized statement has a statement card: Lean cards 00–79 in [`cards/`](cards), and
-Cubical Agda cards 80–88 in [`agda/cards/`](agda/cards).
+Cubical Agda cards 80–89 and 91–93 in [`agda/cards/`](agda/cards) (cards 90 and 94 are Lean).
 Each card gives the paper statement in plain language, the Lean or Agda statement, and every
 difference between them. [`docs/PaperMap.md`](docs/PaperMap.md) maps each paper statement to its
 Lean or Agda names and its card, and opens with a count per paper.
@@ -39,7 +39,8 @@ See the PaperMap tables
 
 **P2 — Causal Factorization Algebras.**
 - *Hodge theory and large gauge on C_N* (§6.2–6.3), including the exact sequence
-  0 → ℤ → ℋ¹⊗𝔲(1) → U(1) → 1.
+  0 → ℤ → ℋ¹⊗𝔲(1) → U(1) → 1. In Cubical Agda, the realization of C_N is the circle, so
+  π₁(C_N) ≅ ℤ, as Cor 6.14's flat moduli Hom(π₁(C_N), U(1)) uses.
 - *The DEC-level BV complex on any finite directed graph* (§2, §6.1–6.6): strong deformation
   retracts, Green's operators, the antifield-doubled complex and its cohomology, the Hodge and
   forward SDRs, and the master action.
@@ -50,9 +51,11 @@ See the PaperMap tables
   - the causal domain and no spacelike separation;
   - the causal factorization algebra in its discrete model k[G] (unit, associativity, local
     constancy, commutativity exactly for abelian G);
-  - precubical sets and products of pass graphs, and cubical chains with ∂² = 0;
+  - precubical sets and the product 𝒢₁ ⊗ ⋯ ⊗ 𝒢_r of r pass graphs, with its n-cubes described for
+    every r, and cubical chains with ∂² = 0;
   - the brackets ℓ₁, ℓ₂ and Thm "The brackets" (i)–(iii);
-  - the plaquette holonomy to second order, with its flatness, curvature and abelian corollaries.
+  - the plaquette holonomy to second order, with its flatness, curvature and abelian corollaries;
+    and, in a Banach algebra, with an O(t³) remainder along the scaling A ↦ tA.
 
 A table maps the parts of the Main Theorem to the cards that prove them. See the PaperMap tables
 [§6.2–6.3](docs/PaperMap.md#p2-6263--hodge-theory-and-large-gauge-on-c_n-stage-3),
@@ -72,13 +75,16 @@ A table maps the parts of the Main Theorem to the cards that prove them. See the
   Thm 4.9 at U(1) (a computable winding number).
 - *The identity-type theorems of §2–§4*, in Cubical Agda, with the shape corner modelled by
   K(ℤ,2), or K(E, k+1) in general:
-  - Lem 3.1: E ≅ π_{k+1}(K(E, k+1)) for abelian E, by iterated delooping;
+  - Lem 3.1: E ≅ π_{k+1}(K(E, k+1)) for abelian E, by iterated delooping, and E ≅ π₁(B E) at
+    k = 0 for any group;
   - Prop 2.5: Id_{Id(A,A)}(refl, refl) is a group ≅ ℤ, refl has class 0, and −n cancels n;
   - Thm 3.5 at U(1): the class equation [σ] = Σ(charge) = [η]_O, and the return 2-path σ⁻¹ whose
     composite with the obstruction is refl;
   - Thm 4.1 at U(1): Φ : ℤ ≅ π₂(K(ℤ,2)), with each Φ(n) a 2-loop;
-  - Thm 4.6: its Eilenberg–MacLane part for any abelian E, and its H-space form (free and based
-    classes agree for a connected H-space G, so the charge [S^k, G] is π_k(G)).
+  - Thm 4.6: its Eilenberg–MacLane part for any abelian E, and its H-space form. Free and based
+    classes agree for a connected H-space G, so the charge [S^k, G] is π_k(G); π_k(G) is abelian,
+    so E := π_k(G) needs no hypothesis; and at k = 1 the charge is a group under pointwise
+    multiplication, with Φ_G a group isomorphism.
 
 See the PaperMap tables [P3 §5](docs/PaperMap.md#p3--causal-topological-quantum-field-theory-5),
 [the roundtrip](docs/PaperMap.md#p1-33-and-p3-lem-roundtrip--spectral-realization-on-classes-stage-6),
@@ -87,8 +93,8 @@ See the PaperMap tables [P3 §5](docs/PaperMap.md#p3--causal-topological-quantum
 
 **The axiom guarantee.** Every Lean result builds with **no `sorry`** and no new axioms. Each one
 depends only on the standard axioms **`propext`, `Classical.choice` and `Quot.sound`**.
-`scripts/Axioms.lean` checks this for all **509** results (`lake env lean scripts/Axioms.lean`).
-Every Agda result (cards 80–88, in [`agda/`](agda)) is checked with
+`scripts/Axioms.lean` checks this for all **526** results (`lake env lean scripts/Axioms.lean`).
+Every Agda result (cards 80–89, 91–93, in [`agda/`](agda)) is checked with
 **`--cubical --safe --guardedness`**, which rejects postulates, unsafe pragmas and holes
 (`agda/build.sh`).
 
@@ -132,7 +138,8 @@ hypotheses. The ∞-level inputs rest on the published theory that the papers ci
 
 ## Stages
 
-Stages 1–7 are complete; Stage 8 (Cubical Agda) is in review. Each stage is one pull request.
+Stages 1–8 are complete; Stage 9 (closing the remaining in-reach items) is in review. Each stage is
+one pull request.
 
 1. **Stage 1 (with 1b):** Bord^dir_1, freeness, syntax, closed curves, dagger, the generative functor (P3 §5, P1 §2). Cards 00–12.
 2. **Stage 2:** the tower and the lax evaluation (P1 §2.2–2.4, P4 Thm 8.1). Cards 13–15.
@@ -143,6 +150,8 @@ Stages 1–7 are complete; Stage 8 (Cubical Agda) is in review. Each stage is on
 7. **Stage 7:** the causal factorization algebra and the HDA (P2 §3–§5). Cards 63–79.
 8. **Stage 8:** the homotopy layer in Cubical Agda (P1 §4.1, Lem two-Z, Lem large-gauge-charge;
    P3 Lem 3.1, Prop 2.5, Thm 3.5, Thm 4.1, Thm 4.6). Cards 80–88, in `agda/`.
+9. **Stage 9:** closing pass — Lem 3.1 at k = 0, the r-fold product of pass graphs, π₁(C_N) ≅ ℤ,
+   the charge group at k = 1, E := π_k(G), and the BCH remainder in a Banach algebra. Cards 89–94.
 
 The files of each stage:
 

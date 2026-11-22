@@ -28,6 +28,10 @@ Every file starts with `{-# OPTIONS --cubical --safe --guardedness #-}`, and
 
 `build.sh` also greps for `postulate` and for unsafe pragmas, as a second line of defence.
 
+`CycleGraph.agda` also passes `-WnoUnsupportedIndexedMatch`, as agda/cubical itself does. That
+silences a warning that indexed pattern matches on `Fin` do not compute along transports. The
+option is a warning setting, not an unsafe option.
+
 ## Building
 
 ```bash
@@ -68,7 +72,7 @@ It takes an optional install directory, defaulting to `/opt/agda/bin`. It does n
 ## Statement cards
 
 Agda results get statement cards in `agda/cards/`, numbered from **80** on, continuing the Lean
-cards 00–79. Cards 80–88 are written. The format is that of the Lean cards (see `cards/TEMPLATE.md`):
+cards 00–79. Cards 80–89 and 91–93 are Agda cards (90 and 94 are Lean, in the top-level `cards/`). The format is that of the Lean cards (see `cards/TEMPLATE.md`):
 - the paper statement in plain language;
 - the Agda statements;
 - the library results used;
@@ -93,8 +97,11 @@ cards 00–79. Cards 80–88 are written. The format is that of the Lean cards (
 | `SRFormal/ChargeWitness.agda` | P3 Thm 4.1 at U(1): Φ : ℤ ≅ π₂(K(ℤ,2)), 2-loops, Φ(−n) = −Φ(n) | 86 |
 | `SRFormal/ChargeWitnessGeneral.agda` | P3 Thm 4.6, EM part: any abelian E, every k | 87 |
 | `SRFormal/ChargeWitnessHSpace.agda` | P3 Thm 4.6, G a connected H-space: free = based, [S^k, G] ≅ π_k(G), Φ_G | 88 |
+| `SRFormal/DeloopingNonAbelian.agda` | P3 Lem 3.1 at k = 0: E ≅ π₁(B E) for any group E | 89 |
+| `SRFormal/CycleGraph.agda` | The realization of C_N is the circle; π₁(C_N) ≅ ℤ; π₀(\|C_N\| → S¹) ≅ ℤ | 91 |
+| `SRFormal/ChargeGroup.agda` | Eckmann–Hilton for H-spaces; the charge group at k = 1; E := π_k(G) | 92, 93 |
 | `SURVEY.md` | Which statements of P1 and P3 the library makes provable (the accepted survey) | — |
-| `cards/` | Cards 80–88 and the template | — |
+| `cards/` | Agda cards 80–89, 91–93, and the template (cards 90 and 94 are Lean, in `cards/`) | — |
 | `install.sh`, `build.sh` | Install Agda 2.8.0; check everything | — |
 
 A note on elaboration. The delooping isomorphisms (`πK`, `ΩK`, `πEM`, `ΩEM`), χ₂ and the
