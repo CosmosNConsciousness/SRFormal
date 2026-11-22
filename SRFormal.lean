@@ -34,3 +34,8 @@ import SRFormal.HPL.Tensor
 import SRFormal.Classes.Basic
 import SRFormal.Classes.U1
 import SRFormal.Classes.Roundtrip
+import SRFormal.CFA.Domain
+import SRFormal.CFA.Algebra
+import SRFormal.HDA.Precubical
+import SRFormal.HDA.Brackets
+import SRFormal.HDA.BCH

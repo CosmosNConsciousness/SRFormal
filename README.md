@@ -47,6 +47,12 @@ It also formalizes **Spectral Realization on classes** (P1 §3.3): Analysis retr
 residual, the split idempotent and the gauge-fixed sector, the additivity defect, the U(1)
 instance at C_N, and the Synthesis–Analysis roundtrip of P3 on classes.
 
+It also formalizes the **combinatorics of P2 §3–§5**: the causal domain and no spacelike
+separation, the causal factorization algebra in its discrete model k[G] (unit, associativity,
+local constancy, commutativity iff G is abelian), precubical sets and products of pass graphs,
+cubical chains with ∂² = 0, the brackets ℓ₁ and ℓ₂ with Thm "The brackets" (i)–(iii), and the
+plaquette holonomy to second order with its flatness, curvature and abelian corollaries.
+
 All proofs build with **no `sorry`** and depend only on the standard axioms **`propext`,
 `Classical.choice` and `Quot.sound`** (checked by `scripts/Axioms.lean`).
 
@@ -142,3 +148,13 @@ All proofs build with **no `sorry`** and depend only on the standard axioms **`p
 | `SRFormal/Classes/Basic.lean` | The class-level hexagon, Synthesis maps, Thms unit, counit, coreflection, the total space, Def_h, the section torsor |
 | `SRFormal/Classes/U1.lean` | The U(1) instance at X = C_N |
 | `SRFormal/Classes/Roundtrip.lean` | The roundtrip on classes |
+
+### Stage 7: the causal factorization algebra and the HDA (P2 §3–§5)
+
+| File | Content |
+|---|---|
+| `SRFormal/CFA/Domain.lean` | The causal domain, no spacelike separation, causal covers, finite causal covers |
+| `SRFormal/CFA/Algebra.lean` | F(I) = k[G], ι, ν; unit, associativity, local constancy, commutativity, the E₁ content |
+| `SRFormal/HDA/Precubical.lean` | Precubical sets, pass graphs, C_N, the tensor product, cubical chains, ∂² = 0 |
+| `SRFormal/HDA/Brackets.lean` | Cochains in degrees 0–2, the Serre-diagonal cup, ℓ₁, ℓ₂, Thm "The brackets" (i)–(iii) |
+| `SRFormal/HDA/BCH.lean` | Truncated exp/log, the plaquette formula, flatness, curvature, interaction vertices, abelian sector |

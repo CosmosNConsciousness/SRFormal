@@ -118,6 +118,39 @@ and depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`
 | P1 Rem "The choice of section" (U(1) at C_N) | Bc = 0, h = 0, ε ≡ 0, GF = Be = J ≅ (ℋ¹ ⊗ 𝔲(1))/ℤ ≅ U(1). | `u1Hexagon`, `u1Section`, `u1_Bc_trivial`, `u1_residual_zero`, `u1_GF_univ`, `u1_J_top`, `u1_ker_j`, `u1_J_equiv`, `u1_S_zero` — `Classes/U1.lean` | [61](../cards/61-u1-instance.md) | The groups are modelled, not derived. |
 | P3 Lem "Synthesis–Analysis Roundtrip"; P1 Rem "Why A is the shape unit" | For flat O = S(p), reg^intra(σ♭) = p. | `RegulatorData`, `S_flat_iff`, `roundtrip` — `Classes/Roundtrip.lean` | [62](../cards/62-roundtrip.md) | On classes; A = reg ∘ flat output is a hypothesis. |
 
+## P2 §3–§5 — the causal factorization algebra, HDAs and brackets (Stage 7)
+
+| Paper and location | Statement (plain) | Lean name(s) and file | Card | Difference from the paper |
+|---|---|---|---|---|
+| P2 Def "Directed Causal Domain"; Lem "No spacelike separation" | 𝓘 = ∅ and the open intervals, ordered by inclusion; disjoint nonempty intervals satisfy exactly one of I₁ ≺ I₂, I₂ ≺ I₁. | `Precedes`, `no_perp`, `no_perp_Ioo`, `CI`, `CI.toSet`, `CI.le_def`, `CI.le_refl'`, `CI.le_trans'`, `CI.Prec`, `CI.toSet_nonempty`, `CI.not_ioo_le_empty`, `CI.no_perp_CI` — `CFA/Domain.lean` | [63](../cards/63-causal-domain.md) | More general: any disjoint nonempty order-convex sets of a linear order; 𝓘 needs a dense order. |
+| P2 Def "Directed Causal Domain" (causal covers); Prop "Local-to-Global Axiom" | Causal (Weiss) covers; {(0,2),(1,3)} covers (0,3) but is not causal; the Čech map is a quasi-isomorphism. | `IsCausalCover`, `example_not_causal_cover`, `finite_causal_cover_mem` — `CFA/Domain.lean` | [64](../cards/64-causal-covers.md) | Čech/nerve statement not formalized; a finite causal cover of J contains J, so the finite case is trivial. |
+| P2 Defs "Local Observables", "Structure maps for inclusions", "Binary structure maps"; Prop "Unitality and Associativity" | F(∅) = k, F(I) = k[G]; ι the identity or the unit; ν(s₁, s₂) = ι s₁ · ι s₂; unit, functoriality of ι, associativity for I₁ ≺ I₂ ≺ I₃. | `F`, `instRing`, `instAlgebra`, `ι`, `ν`, `F_empty`, `ι_empty`, `ι_empty_one`, `ι_refl`, `ι_comp`, `ν_assoc` — `CFA/Algebra.lean` | [65](../cards/65-discrete-cfa.md) | Discrete model k[G] (as the brief says); the homotopy-level F(I) = C_•(ΩΓ(♭Ê\|_I)) is out of reach. |
+| P2 Prop "Local Constancy" | Each ι between nonempty intervals is an equivalence; it is ν with a unit factor. | `ι_bijective`, `ν_unit_right` — `CFA/Algebra.lean` | [66](../cards/66-cfa-local-constancy.md) | Isomorphism of algebras, in the discrete model. |
+| P2 Def "Binary structure maps" (commutativity sentence) | The product is commutative exactly when G is abelian. | `ν_comm_iff` — `CFA/Algebra.lean` | [67](../cards/67-cfa-commutativity.md) | Extra hypothesis: k nontrivial. |
+| P2 Prop "The causal slice is an E₁-algebra" | The structure on intervals is an E₁-algebra with product ν and unit F(∅) ≃ k. | `E1_discrete` — `CFA/Algebra.lean` | [68](../cards/68-e1-discrete.md) | Discrete content only: the associative unital algebra k[G]; Lurie's theorem out of reach. |
+| P2 Def "Higher-Dimensional Automaton", eq. (precubical-id) | Precubical sets; pass graphs are 1-dimensional; C_N has no cubes above dimension 1. | `Precubical`, `oneDim`, `oneDim_no_higher`, `cycle`, `cycle_no_higher`, `point` — `HDA/Precubical.lean` | [69](../cards/69-precubical-hda.md) | 0-indexed faces; the cubical completion X^Γ is not constructed. |
+| P2 Def "Higher-Dimensional Automaton" (𝒢₁ ⊗ ⋯ ⊗ 𝒢_r) | The HDA of concurrent processes is the product of their pass graphs; its n-cubes are passes of n processes with states of the others. | `TX`, `TX.vert`, `endpt`, `TX.face`, `TX.face_vert`, `TX.face_vert_vert`, `TX.face_last`, `TX.face_lt`, `tensorOne`, `tensor2`, `tensor2_cubes` — `HDA/Precubical.lean`; `Precubical.sq`, `Precubical.edge1`, `Precubical.edge2`, `Precubical.tensor2_square_edges` — `HDA/Brackets.lean` | [70](../cards/70-tensor-pass-graphs.md) | Product with one pass graph at a time; the cube description is proved for r = 2. |
+| P2 Def "Cubical Chain Complex", Lem "∂_□² = 0" | ∂_□ = Σ(−1)^{i−1}(∂¹_i − ∂⁰_i) on ℤ[X_n], and ∂_□² = 0. | `Precubical.C`, `Precubical.bdGen`, `Precubical.bd`, `Precubical.eps`, `Precubical.bdGen_eq`, `Precubical.bd_bdGen`, `Precubical.bd_bd` — `HDA/Precubical.lean` | [71](../cards/71-cubical-chains.md) | Cubical Dold–Kan (Brown–Higgins) is out of reach. |
+| P2 Def "The tangent L∞-algebra of the HDA"; Thm "The brackets" (i), eq. (brackets) | L = C^• ⊗ 𝔤; ℓ₁ = d_□; ℓ₂ by the Serre-diagonal cup; ℓ₁² = 0, ℓ₂ graded antisymmetric, ℓ₁ a derivation of ℓ₂. | `Precubical.src`, `tgt`, `ea`, `eb`, `ea'`, `eb'`, `v00`, `v11`, `src_ea`, `tgt_ea`, `tgt_eb`, `tgt_eb'`, `vertex_nf`, `d0`, `d1`, `d1_d0`, `cup00`…`cup20`, `l00`…`l20`, `l00_antisymm`, `l10_antisymm`, `l11_symm`, `l20_antisymm`, `leibniz00`, `leibniz01`, `leibniz10`, `pure`, `l01_pure`, `l11_pure` — `HDA/Brackets.lean` | [72](../cards/72-brackets-i.md) | Degrees 0–2 only; Leibniz in the degree-≤ 2 cases. |
+| P2 Thm "The brackets" (ii) | 𝔤 abelian ⇒ ℓ₂ = 0. | `Precubical.l2_abelian` — `HDA/Brackets.lean` | [73](../cards/73-brackets-ii.md) | No ℓ_k for k ≥ 3 are constructed. |
+| P2 Thm "The brackets" (iii) | The Jacobiator on an edge is ¼ α (d_□f)(d_□g) ⊗ [[Y,Z],X], non-zero when [[Y,Z],X] ≠ 0. | `Precubical.jacobiator`, `jacobiator_edge`, `jacobiator_ne_zero` — `HDA/Brackets.lean` | [74](../cards/74-brackets-iii.md) | 2 ≠ 0 in K; the example uses characteristic 0. |
+| P2 Prop "Plaquette holonomy and the discrete Maurer–Cartan expression", eqs. (bch), (discrete-MC) | log U_x = ℓ₁(A)(x) + ½ℓ₂(A,A)(x) + ½[A a + A b, ℓ₁(A)(x)] + O(A³). | `expT`, `logT`, `q4`, `expT_four`, `q4_mul`, `logT_one_add`, `logT_four`, `Precubical.holonomy`, `Precubical.mc`, `Precubical.l11_self`, `Precubical.bch` — `HDA/BCH.lean` | [75](../cards/75-plaquette-bch.md) | Proved exactly where triple products of edge values vanish (truncated exp/log); no BCH series in Mathlib. |
+| P2 Prop "Flatness ⇔ Vanishing Bracket" | If ℓ₁(A)(x) = 0, log U_x = ½ℓ₂(A,A)(x), and U_x = 1 iff ℓ₂(A,A)(x) = 0. | `Precubical.flat_log`, `Precubical.flat_square` — `HDA/BCH.lean` | [76](../cards/76-flat-square.md) | In the truncated setting; U_x = 1 itself, not only log U_x = 0. |
+| P2 Prop "Obstruction ⇔ Curvature" | log U_x = F(x) + ½[A a + A b, ℓ₁(A)(x)], F = ℓ₁(A) + ½ℓ₂(A,A). | `Precubical.curvature` — `HDA/BCH.lean` | [77](../cards/77-curvature.md) | In the truncated setting. |
+| P2 Cor "The interaction vertices" | Q_free = ℓ₁, δ = Σ_{k≥2} ℓ_k. | `Precubical.mc_split` — `HDA/BCH.lean` | [78](../cards/78-interaction-vertices.md) | Through second order: δ(A) = ½ℓ₂(A,A); no ℓ_k, k ≥ 3. |
+| P2 Cor "The abelian sector" | 𝔤 abelian ⇒ ℓ_k = 0 for k ≥ 2, δ = 0, curvature = ℓ₁(A)(x). | `Precubical.abelian_sector` — `HDA/BCH.lean`; `Precubical.l2_abelian` | [79](../cards/79-abelian-sector.md) | Curvature statement in the truncated setting with R commutative. |
+
+Names in the HDA rows are in `SRFormal.HDA`; the CFA rows are in `SRFormal.CFA`.
+
+## P2 Main Theorem (thm:main): where its parts are formalized
+
+| Part | What is formalized (cards) | What remains out of reach |
+|---|---|---|
+| (i) Causal factorization structure | The discrete model F(I) = k[G]. The causal domain and no spacelike separation (63); unit, functoriality, associativity (65); local constancy (66); commutativity iff G abelian (67); the E₁ content on intervals (68); finite causal covers contain J (64). | The homotopy-level F(I) = C_•(ΩΓ(♭Ê\|_I); k), with ι as the inverse of a restriction; Prop CFA-ltg for infinite causal covers (Čech complex, nerve theorem); the extension to finite disjoint unions; Lurie's theorem. |
+| (ii) Cubical cochains and their brackets | Precubical sets, products of pass graphs, ∂_□² = 0 (69–71); ℓ₁, ℓ₂ and Thm "The brackets" (i)–(iii) (72–74); the plaquette formula to second order, flatness ⇔ ℓ₂(A,A)(x) = 0, the curvature, the interaction vertices, and the abelian sector (75–79). | The cubical completion with connections and cubical Dold–Kan; the general-degree cup and Leibniz rule; ℓ_k for k ≥ 3 and the extending L∞-structure; the full BCH series (the statements are proved where O(A³) = 0). |
+| (iii) The regulator after rationalization | Only the U(1) ingredients: the exact sequence 0 → ℤ → ℋ¹⊗𝔲(1) → U(1) → 1 with ker Hol ≅ ℤ (27); the discretization ℋ¹⊗𝔲(1)/ℤ ≅ U(1) (28); the class-level U(1) instance (61) and the roundtrip on classes (62). | The rational model 𝓜(Π Ê) and the factorization through ℚ (P4); the null-homotopy of reg^intra composed with K(ℤ,2) → K(ℚ,2); the suspension isomorphism. These need EM spaces, the shape modality and rational homotopy. |
+| (iv) The HPL identification | The SDR and DEC-level BV complex (32–43); the HPL, its series, the interaction filtration, the pass chain and its convergence (44–50); causality (51); the dictionary i_δ = ι_int, p_δ = π_int and "SR is the geometric HPL" (52); the lift to tensor powers (53); δ = ½ℓ₂(A,A) through second order (78). | Lie differentiation of the cohesive data (the tangent complexes as Lie derivatives of the stacks); the quantum BV pushforward; the symmetric coalgebra and the k ≥ 3 terms of δ. |
+
 ## P3 Thm 4.9 at U(1) (Stage 3)
 
 | Paper and location | Statement (plain) | Lean name(s) and file | Card | Difference from the paper |
@@ -167,8 +200,7 @@ Further items that the cards mark as not formalized or out of scope:
 - A lax monoidal functor into Cat in Mathlib's strict sense (card 15). It does not exist here.
   The coherence is given in the total category instead.
 - Parallel instances above cosmology (out of scope in the Stage 1b brief).
-- The remaining stage (the combinatorics of P2 §3–§4) and the items out of reach are listed in
-  [`Roadmap.md`](Roadmap.md). Also not started: the Higgs doublet (P5 Prop 6.1) and the Agda
+- The items out of reach are listed in [`Roadmap.md`](Roadmap.md). Also not started: the Higgs doublet (P5 Prop 6.1) and the Agda
   track (P1 Prop 2.2, P3 Lemma 3.2, Thm 3.5, P5 Lemma 2.2, Thm 5.1, Prop 4.1, Thm 6.7).
 - In the U(1) cards (16–31): strong resolvent convergence of a⁻²Δ₀ (card 20), the general
   P1 Lem large-gauge-charge (card 24), π₁(C_N) ≅ ℤ for the graph (card 28), and the
@@ -183,3 +215,6 @@ Further items that the cards mark as not formalized or out of scope:
 - In the class-level cards (54–62): the ∞-categorical inputs (exactness from the fracture squares,
   the homotopy-level roundtrip, Cor "Constructive Sufficiency") and the cohomology of C_N and S²
   (cards 54, 61, 62).
+- In the Stage 7 cards (63–79): the homotopy-level F(I), Prop CFA-ltg for infinite causal covers,
+  Lurie's theorem (cards 64, 65, 68); the cubical completion and cubical Dold–Kan (cards 69, 71);
+  the general-degree cup, ℓ_k for k ≥ 3, and the full BCH series (cards 72, 75, 78).

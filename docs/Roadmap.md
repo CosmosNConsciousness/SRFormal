@@ -69,8 +69,8 @@ Not formalized from Stage 5, and left for later or out of reach:
   symmetric coalgebra, Koszul-signed symmetrizers π_m, ι_m in characteristic 0, and coderivations.
   None of these is in Mathlib.
 - **The perturbation δ = Σ_{k≥2} κ^{k−1} ℓ_k(x, …, x)/k!** built from multilinear brackets on V⟦κ⟧
-  (multiple Cauchy products). Only the κℓ₂ term is constructed (card 48). The brackets themselves are
-  Stage 7.
+  (multiple Cauchy products). Only the κℓ₂ term is constructed (card 48). Stage 7 constructs ℓ₂ on
+  cubical cochains through degree 2 (cards 72, 78); ℓ_k for k ≥ 3 remains out of reach.
 - **The construction of the Koszul sign ε from a grading** (card 53 takes ε as data).
 - **The quantum pushforward** (δ + ħΔ_BV) and the tree formulas of Cattaneo–Mnev.
 
@@ -105,13 +105,44 @@ Out of reach from Stage 6:
 - **The cohomology computations** π₀Becoming(C_N) = H²(S¹; ℤ) = 0, J(X) = Hⁿ(X; ℝ)/Hⁿ(X; ℤ), and the
   X = S² case.
 
-## Stage 7: the combinatorics of P2 §3–§4. Formalizable
+## Stage 7: P2 §3–§5, the causal factorization algebra and the HDA. Done (cards 63–79)
 
-- The causal domain; no spacelike separation; the prefactorization structure on intervals
-  (structure maps, unitality, associativity); local-to-global for interval covers; local
-  constancy; F(I) a group algebra.
-- HDAs, cubical chains and ∂² = 0.
-- Thm 4.7's brackets and the abelian-sector corollaries.
+Files are under `SRFormal/CFA/` and `SRFormal/HDA/`. The CFA is the discrete model F(I) = k[G]; the
+HDA results hold for every precubical set, with cochains in degrees 0–2.
+
+| Item | Paper | Status |
+|---|---|---|
+| a. The causal domain; Lem no-perp | P2 Def "Directed Causal Domain", Lem "No spacelike separation" | done (card 63); proved for order-convex sets of any linear order |
+| b. F(I) = k[G], ι, ν; Prop CFA-unit-assoc | P2 Defs 3.2–3.4, Prop "Unitality and Associativity" | done (card 65) |
+| b. Prop CFA-lc | P2 Prop "Local Constancy" | done (card 66) |
+| b. ν commutative iff G abelian | P2 Def "Binary structure maps" | done (card 67); needs k nontrivial |
+| b. Prop CFA-ltg | P2 Prop "Local-to-Global Axiom" | partial (card 64): a finite causal cover of J contains J, so the finite case is trivial; the general Čech statement is out of reach (below) |
+| b. The discrete content of the E₁ proposition | P2 Prop "The causal slice is an E₁-algebra" | done (card 68) |
+| c. Precubical sets, pass graphs, C_N, products | P2 Def "Higher-Dimensional Automaton" | done (cards 69–70); the cube description proved for two factors |
+| d. Cubical chains, ∂_□² = 0 | P2 Def "Cubical Chain Complex", Lem "∂_□² = 0" | done (card 71) |
+| e. ℓ₁, ℓ₂, the Serre-diagonal cup; Thm brackets (i)–(iii) | P2 Def "Linf-HDA", Thm "The brackets" | done (cards 72–74); degrees 0–2; 2 ≠ 0 in K |
+| f. Prop bch, flat-square, curvature; Cors interaction vertices, abelian sector | P2 §4.4–4.5 | done (cards 75–79) where triple products of edge values vanish (truncated exp/log) |
+| g. P2 Main Theorem (i)–(iv) mapped to cards | P2 thm:main | done (`docs/PaperMap.md`) |
+
+Out of reach from Stage 7:
+
+- **Prop CFA-ltg for infinite causal covers.** It needs the Čech complex of a factorization algebra
+  and the nerve theorem (Hatcher Cor. 4G.3). Neither is in Mathlib. For finite covers it is not
+  needed (card 64).
+- **The homotopy-level local observables** F(I) = C_•(ΩΓ(♭Ê|_I); k), with ι as the inverse of
+  a restriction proved to be an equivalence. They need the flat moduli stack, based loop spaces
+  and singular chains as E₁-algebras.
+- **Lurie's theorem** (locally constant factorization algebras on ℝ ≃ E₁-algebras), the A∞
+  structure, and the extension of F to finite disjoint unions of intervals.
+- **The cubical completion with connections and cubical Dold–Kan** (Brown–Higgins). Mathlib has
+  no cubical sets.
+- **The general-degree cup product and its Leibniz rule**; ℓ_k for k ≥ 3 and the L∞-structure
+  extending ℓ₁ (P2 §6.6).
+- **The Baker–Campbell–Hausdorff series.** Mathlib does not have it. The plaquette statements are
+  proved where O(A³) vanishes identically. The remainder bound in a Banach Lie algebra and the
+  lattice-spacing scaling A = εA_μ are not formalized.
+- **The r-fold cube description** of 𝒢₁ ⊗ ⋯ ⊗ 𝒢_r for r ≥ 3, as a theorem. It follows from the
+  definition by induction.
 
 ## Out of reach
 
@@ -126,6 +157,8 @@ Mathlib lacks the theory for these. They are listed here and not attempted.
 | π₀(Gau(P)) ≅ [ΠX, K(ℤ,1)] ≅ H¹(ΠX; ℤ) for general X | P1 Lem large-gauge-charge | shape, EM spaces, gauge groups of bundles. Done only at X = C_N (Stage 3). |
 | Lurie's theorem (E₁-algebras as locally constant factorization algebras on ℝ) | P2 §5 | ∞-operads, factorization algebras |
 | Cubical Dold–Kan | P2 §4 | cubical sets with connections, their Dold–Kan correspondence |
+| The nerve theorem and Čech complexes of factorization algebras | P2 Prop CFA-ltg | nerves of covers, Čech descent for factorization algebras |
+| The Baker–Campbell–Hausdorff series | P2 Prop bch | the BCH series in a Lie algebra or Banach algebra |
 | The identity-type and homotopy-group theorems | P3 §3–§4 (Bidirectional Stability, Charge-as-Witness, Type Evaluation) | identity types of ∞-toposes, π_{k+1} of the shape |
 | Directed HoTT comparison | P3 §6 | directed type theory, Rezk completeness |
 | The Atiyah algebroid and BRST | P1 §5 | Lie algebroids, Lie differentiation of groupoids, BRST complexes |
