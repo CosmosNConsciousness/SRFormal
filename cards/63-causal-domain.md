@@ -50,4 +50,4 @@ theorem CI.no_perp_CI [DenselyOrdered α] (h₁ : a₁ < b₁) (h₂ : a₂ < b�
 3. **Dense order.** For `CI α`, nonemptiness of (a, b) needs α densely ordered (true for ℝ_{>0}).
    On a discrete order such as ℤ, (a, a+1) is empty.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

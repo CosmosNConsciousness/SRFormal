@@ -57,4 +57,4 @@ theorem ν_assoc (I₁ I₂ I₃ U V J) (h₁₂ : Prec I₁ I₂) (h₂₃ : Pr
 3. **Prefactorization axioms on the interval poset only.** The extension to finite disjoint unions
    of intervals (P2 §5) and the ∞-categorical coherence are not formalized.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

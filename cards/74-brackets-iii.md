@@ -38,4 +38,4 @@ theorem jacobiator_ne_zero [CharZero K] (X Y Z : L) (h : ⁅⁅Y, Z⁆, X⁆ ≠
    K of characteristic 0: the one-edge graph, α = 1, and f = g the indicator of the target, giving
    ¼[[Y, Z], X].
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

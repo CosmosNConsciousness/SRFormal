@@ -37,4 +37,4 @@ theorem mc_split [NeZero (2 : K)] (A : P.X 1 → R) :
    theorem.
 3. The statement is close to definitional. Its content is the homogeneity of ℓ₂(A,A).
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

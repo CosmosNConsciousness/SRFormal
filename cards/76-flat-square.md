@@ -41,4 +41,4 @@ theorem flat_square [NeZero (2 : K)] (A) (hA : ∀ e, A e ∈ N) (x) (hd : P.d1 
 3. "The processes along a and b then do not interact to that order" is the physical reading and is
    not formalized.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

@@ -49,4 +49,4 @@ theorem tensor2_square_edges (e₁ e₂) :
    reverse. So the Serre-diagonal cup of card 72 is the standard cubical cup on
    𝒢₁ ⊗ 𝒢₂: (α ⌣ β)(e₁ × e₂) = α(e₁ × s e₂) β(t e₁ × e₂) − α(s e₁ × e₂) β(e₁ × t e₂).
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

@@ -41,4 +41,4 @@ For the abelian case see card 79 (`abelian_sector`).
 2. **Not formalized:** the continuum comparison with the Atiyah algebroid connection (P1
    Thm 5.1) and BRST.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

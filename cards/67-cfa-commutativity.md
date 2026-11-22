@@ -34,4 +34,4 @@ theorem ν_comm_iff [Nontrivial k] (h₁ : a₁ < b₁) (h₂ : a₂ < b₂) (h 
 2. **Extra hypothesis: k nontrivial.** If k = 0 then k[G] = 0 and ν is commutative for every G, so
    "only if" fails. This is a needed hypothesis the paper leaves implicit (k is a field there).
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

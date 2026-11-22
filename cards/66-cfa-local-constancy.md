@@ -33,4 +33,4 @@ theorem ν_unit_right (I J) (h : CI.Prec I CI.empty) (h₁ : I ≤ J) (h₂ : CI
 2. The "equivalently" clause is `ν_unit_right`: ν with the unit 1 ∈ F(∅) = k in the second slot is
    ι. Note that `CI.Prec I CI.empty` holds vacuously.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

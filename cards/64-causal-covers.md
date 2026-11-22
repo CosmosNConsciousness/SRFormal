@@ -47,4 +47,4 @@ theorem finite_causal_cover_mem [Finite ι] (h : IsCausalCover U J) : ∃ i, U i
 4. "Every directed causal path through J meets a member" and the second example
    {(0,1), (1,3)} are not formalized.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

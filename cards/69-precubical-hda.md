@@ -44,4 +44,4 @@ def point : Precubical
    constructed. Mathlib has no cubical sets with connections (`docs/Roadmap.md`). All results in
    cards 69–79 are about the precubical set itself, which is what P2 computes with.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

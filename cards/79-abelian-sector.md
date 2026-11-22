@@ -37,4 +37,4 @@ theorem abelian_sector [NeZero (2 : K)] {R} [CommRing R] [Algebra K R] {N : Subm
 3. Rem "Physical Summary" (the U(1) level is exactly solvable, and the SDR is unperturbed) is
    consistent with the U(1) cards 16–31, but is not a separate theorem.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

@@ -31,4 +31,4 @@ theorem l2_abelian [IsLieAbelian L] :
    card 72). Brackets ℓ_k for k ≥ 3 are not constructed, so "ℓ_k = 0 for k ≥ 3" is read as
    "there are none". See card 78.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

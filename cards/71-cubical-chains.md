@@ -39,4 +39,4 @@ theorem bd_bd (n : ℕ) : P.bd n ∘ₗ P.bd (n + 1) = 0
    groups with connections (`docs/Roadmap.md`). The claim that (C_•, ∂_□) is the normalized complex
    of the free completion is also not formalized.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

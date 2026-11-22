@@ -36,4 +36,4 @@ product of k[G], and the unit is ι_{∅,J}(1) = 1.
 2. The statement holds by definition (`rfl`) in the discrete model. Its content is the
    identification itself, together with associativity and unitality (card 65).
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

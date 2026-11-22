@@ -62,4 +62,4 @@ theorem bch [NeZero (2 : K)] (A) (hA : ∀ e, A e ∈ N) (x) :
 5. The remark that the correction is of third order in the lattice spacing under A = εA_μ, with
    ℓ₁(A)(x) = O(ε²), is not formalized.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21

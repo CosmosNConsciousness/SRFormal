@@ -65,4 +65,4 @@ theorem l11_pure : l11 (α⊗X) (β⊗Y) x =
 4. **Precubical cochains.** These are cochains of X itself, not of the completion X^Γ (card 69,
    item 3).
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-21
