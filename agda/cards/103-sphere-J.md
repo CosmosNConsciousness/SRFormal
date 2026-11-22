@@ -57,4 +57,4 @@ card 81 (`χ₁`, `χ₂`, `Σ-GroupIso`, `Σ-charge`); card 95 (`isConnected→
    from J(S²) = 0 by Lean card 57 (`mutually_inverse_iff`), stated abstractly there. The link
    between the two is not formalized, because π₀Becoming_ω(S²) is out of reach.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-22

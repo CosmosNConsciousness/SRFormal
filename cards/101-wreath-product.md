@@ -59,4 +59,4 @@ free extension, card 4), `Zfun_map`, `E`, `P`, `Pc_perm`.
 3. **ℕ ≀ Sₙ is defined here.** Mathlib has semidirect products of groups but not this monoid.
    ℕ is a monoid, not a group, so `Wreath n` is defined directly with its monoid laws.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-22

@@ -69,4 +69,4 @@ Stage 3: `incidence_mulVec`, `sum_incidence_mulVec` (card 16); `isCompl_range_ke
    proves Bc = 0, GF = J and J ≅ (ℋ¹ ⊗ 𝔲(1))/ℤ ≅ U(1) there. This card computes the
    cohomological side, J(C_N) = H¹(C_N; ℝ)/H¹(C_N; ℤ), from the cochains of C_N.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-22
