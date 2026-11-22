@@ -5,7 +5,8 @@ three papers of the *Spectral Realization* series:
 P1 (*Spectral Realization*), P2 (*Causal Factorization Algebras*) and P3 (*Causal Topological
 Quantum Field Theory*). The sources are in [`papers/`](papers), in their versions of 21 November
 2026. Every formalized statement has a statement card: Lean cards 00–79 in [`cards/`](cards), and
-Cubical Agda cards 80–89, 91–93 and 95–100 in [`agda/cards/`](agda/cards) (cards 90 and 94 are Lean).
+Cubical Agda cards 80–89, 91–93, 95–100 and 103 in [`agda/cards/`](agda/cards) (cards 90, 94, 101 and
+102 are Lean, in `cards/`).
 Each card gives the paper statement in plain language, the Lean or Agda statement, and every
 difference between them. [`docs/PaperMap.md`](docs/PaperMap.md) maps each paper statement to its
 Lean or Agda names and its card, and opens with a count per paper.
@@ -24,6 +25,9 @@ Lean or Agda names and its card, and opens with a count per paper.
   Synthesis, the residual, the split idempotent and the gauge-fixed sector, the additivity defect,
   and the U(1) instance. Also Prop 2.5, the convergence of the intra-node chain, through its twin
   in P2.
+- *The flat holonomy on its cohomology side*: at C_N, H¹(C_N; ℝ) ≅ ℝ, H¹(C_N; ℤ) ≅ ℤ,
+  J(C_N) = H¹(ℝ)/H¹(ℤ) ≅ ℝ/ℤ ≅ U(1), H¹(C_N; ℝ) ≅ ℋ¹ and H²(C_N; ℤ) = 0; at S², in Cubical
+  Agda, H¹(S²; G) = 0 for every abelian G, so J(S²) = 0.
 - *The homotopy layer at U(1)*, in Cubical Agda (§4.1, Lem two-Z, Lem large-gauge-charge), with
   U(1) modelled by its homotopy type S¹:
   - ΩS¹ ≃ ℤ by encode–decode;
@@ -75,7 +79,8 @@ A table maps the parts of the Main Theorem to the cards that prove them. See the
 - It is not closed under orientation reversal (Cor 5.5(iv)). The Lean states the combinatorial
   content: a dagger exists, but every dagger fixes f, so none reverses the causal step.
 - It is the free symmetric monoidal category on one object with one endomorphism. Evaluation at
-  (x, f) is an equivalence of categories.
+  (x, f) is an equivalence of categories. Its hom-sets are wreath products:
+  End(x^{⊗n}) ≅ ℕ ≀ Sₙ, each endomorphism being a tuple of powers of f followed by a permutation.
 - *Also from P3*: the Synthesis–Analysis roundtrip on classes, and the computational content of
   Thm 4.9 at U(1) (a computable winding number).
 - *The identity-type theorems of §2–§4*, in Cubical Agda, with the shape corner modelled by
@@ -99,8 +104,8 @@ See the PaperMap tables [P3 §5](docs/PaperMap.md#p3--causal-topological-quantum
 
 **The axiom guarantee.** Every Lean result builds with **no `sorry`** and no new axioms. Each one
 depends only on the standard axioms **`propext`, `Classical.choice` and `Quot.sound`**.
-`scripts/Axioms.lean` checks this for all **526** results (`lake env lean scripts/Axioms.lean`).
-Every Agda result (cards 80–89, 91–93, 95–100, in [`agda/`](agda)) is checked with
+`scripts/Axioms.lean` checks this for all **556** results (`lake env lean scripts/Axioms.lean`).
+Every Agda result (cards 80–89, 91–93, 95–100, 103, in [`agda/`](agda)) is checked with
 **`--cubical --safe --guardedness`**, which rejects postulates, unsafe pragmas and holes
 (`agda/build.sh`).
 
@@ -146,7 +151,7 @@ hypotheses. The ∞-level inputs rest on the published theory that the papers ci
 
 ## Stages
 
-Stages 1–10 are complete. Each stage is
+Stages 1–11 are complete. Each stage is
 one pull request.
 
 1. **Stage 1 (with 1b):** Bord^dir_1, freeness, syntax, closed curves, dagger, the generative functor (P3 §5, P1 §2). Cards 00–12.
@@ -162,6 +167,8 @@ one pull request.
    the charge group at k = 1, E := π_k(G), and the BCH remainder in a Banach algebra. Cards 89–94.
 10. **Stage 10:** Eilenberg–MacLane recognition in Cubical Agda, with the halting form, the
     Postnikov map and the U(1) corollaries; the charge group for every k. Cards 95–100.
+11. **Stage 11:** End(x^{⊗n}) ≅ ℕ ≀ Sₙ (Lean), J(C_N) ≅ U(1) on its cohomology side (Lean), and
+    H¹(S²; G) = 0, J(S²) = 0 (Agda). Cards 101–103.
 
 The files of each stage:
 
@@ -172,6 +179,7 @@ The files of each stage:
 | `SRFormal/Bord/Basic.lean`, `Monoidal.lean` | Definition 5.1 (skeletal), symmetric monoidal structure |
 | `SRFormal/Bord/Theorems.lean` | Theorems 1, 2, 3, 5 |
 | `SRFormal/Free/*.lean` | Theorem 4 (freeness): existence, uniqueness, and the equivalence `StrongSymFun C ≌ EndoPair C` |
+| `SRFormal/Bord/Wreath.lean` | Stage 11: End(x^{⊗n}) ≅ ℕ ≀ Sₙ, the decomposition through freeness (card 101) |
 
 ### Stage 1b, part A: syntax, closed curves, dagger
 
@@ -210,6 +218,7 @@ The files of each stage:
 | `SRFormal/U1/Gauge.lean` | Background field, holonomy, lifted gauge group and winding, P2 Props 6.10–6.12, Thm 6.13, Cor 6.14, pairing (i) |
 | `SRFormal/U1/Constructive.lean` | Computable winding with `#eval` examples (P3 Thm 4.9 at U(1)) |
 | `SRFormal/U1/Circle.lean` | π₁(U(1)) ≅ ℤ by the winding number (Mathlib), in encode–decode form |
+| `SRFormal/U1/FlatHolonomy.lean` | Stage 11: H¹(C_N; ℝ) ≅ ℝ, H¹(C_N; ℤ) ≅ ℤ, J(C_N) ≅ ℝ/ℤ ≅ U(1), H¹(ℝ) ≅ ℋ¹, H² = 0 (card 102) |
 
 ### Stage 4: the free BV complex and its SDRs (P2 §6.1–6.6)
 

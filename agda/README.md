@@ -72,7 +72,7 @@ It takes an optional install directory, defaulting to `/opt/agda/bin`. It does n
 ## Statement cards
 
 Agda results get statement cards in `agda/cards/`, numbered from **80** on, continuing the Lean
-cards 00–79. Cards 80–89, 91–93 and 95–100 are Agda cards (90 and 94 are Lean, in the top-level `cards/`). The format is that of the Lean cards (see `cards/TEMPLATE.md`):
+cards 00–79. Cards 80–89, 91–93, 95–100 and 103 are Agda cards (90, 94, 101 and 102 are Lean, in the top-level `cards/`). The format is that of the Lean cards (see `cards/TEMPLATE.md`):
 - the paper statement in plain language;
 - the Agda statements;
 - the library results used;
@@ -103,8 +103,9 @@ cards 00–79. Cards 80–89, 91–93 and 95–100 are Agda cards (90 and 94 are
 | `SRFormal/EMRecognition.agda` | Eilenberg–MacLane recognition: K(G,1) for any G, K(G,n) for abelian G and every n | 95, 96 |
 | `SRFormal/EMCorollaries.agda` | P1 eq. (halting) with the shape as a parameter; the Postnikov map; S¹ ≃∙ K(ℤ,1), coHomK 2 ≃∙ K(ℤ,2), τ≤2 S² ≃∙ K(ℤ,2) | 97–99 |
 | `SRFormal/ChargeGroupAll.agda` | Eckmann–Hilton at level k; the charge group [S^k, G] for every k; Φ_G a group isomorphism | 100 |
+| `SRFormal/SphereJ.agda` | P1, the X = S² case: H¹(S²; G) = 0 for every abelian G, J(S²) = 0, the charge in H²(S²) ≅ ℤ | 103 |
 | `SURVEY.md` | Which statements of P1 and P3 the library makes provable (the accepted survey) | — |
-| `cards/` | Agda cards 80–89, 91–93, 95–100, and the template (cards 90 and 94 are Lean, in `cards/`) | — |
+| `cards/` | Agda cards 80–89, 91–93, 95–100, 103, and the template (cards 90, 94, 101, 102 are Lean, in `cards/`) | — |
 | `install.sh`, `build.sh` | Install Agda 2.8.0; check everything | — |
 
 A note on elaboration. The delooping isomorphisms (`πK`, `ΩK`, `πEM`, `ΩEM`), χ₂ and the

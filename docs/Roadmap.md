@@ -6,7 +6,8 @@ Each stage is one pull request with one statement card per theorem.
 **Status: Stages 1–7 are complete** (cards 00–79, release v1.0). **Stage 8** (the homotopy layer
 in Cubical Agda, cards 80–88) is complete. **Stage 9** (closing the remaining in-reach items,
 cards 89–94) is complete. **Stage 10** (Eilenberg–MacLane recognition and the charge group for
-every k, cards 95–100) is complete. Every planned item is done, possibly
+every k, cards 95–100) is complete. **Stage 11** (three partial upgrades from the final
+out-of-reach list, cards 101–103) is complete. Every planned item is done, possibly
 with an extra hypothesis or in a restricted form, which its card records. The items **out of
 reach** are those for which Mathlib (or the cubical library) lacks the theory. They are listed
 per stage, in the final list after Stage 10 and in the final table, and were not attempted.
@@ -229,11 +230,22 @@ Both items are done, with no blocker. Each milestone was committed when it check
 
 No paper findings: every statement held as written, under the models already in use (cards 83, 88).
 
-## Final list: P1–P3 statements out of reach after Stage 10
+## Stage 11: three partial upgrades from the final list. Complete (cards 101–103)
 
-These are the 19 statements counted as out of reach in [`PaperMap.md`](PaperMap.md) (P1 7, P2 7,
-P3 5), each with the theory that is missing. Apart from the wreath product, the missing theory is
-in neither Mathlib nor agda/cubical v0.9.
+| Item | Paper statement and row | Result |
+|---|---|---|
+| 1. The hom-sets of Bord^dir_1 | P3 Prop bord-free (Prop 5.4), proof: "a general morphism is therefore a permutation of the factors composed with a tuple of powers of f"; row "P3 Prop 5.4" | done (Lean card 101): ℕ ≀ Sₙ := (Fin n → ℕ) × Perm (Fin n) with the twisted product; End(x^{⊗n}) ≃* ℕ ≀ Sₙ; through Stage 1's freeness, each endomorphism is uniquely (f^{a₀} ⊗ ⋯ ⊗ f^{a_{n−1}}) ≫ P σ. Leaves the out-of-reach list; the row stays "as stated" |
+| 2. J(C_N) at the U(1) level | P1 §3.3, after Thm coreflection: "J(X) = Hⁿ(X; ℝ)/Hⁿ(X; ℤ)", "π₀Becoming_ω(C_N) = H²(S¹; ℤ) = 0", "J(C_N) = H¹(C_N; ℝ)/H¹(C_N; ℤ) ≅ (ℋ¹⊗𝔲(1))/ℤ ≅ U(1)"; two new rows | done (Lean card 102), restricted: H¹(C_N; ℝ) ≅ ℝ and H¹(C_N; ℤ) ≅ ℤ by the total holonomy, J(C_N) ≅ ℝ/ℤ ≅ U(1), H¹(C_N; ℝ) ≅ ℋ¹ (cards 17–18), H²(C_N; ℤ) = 0. The identifications with J(X) = im(left corner) and π₀Becoming stay out of reach |
+| 3. The X = S² case | P1 §3.3: "At X = S², … J(S²) = 0"; new row | done (Agda card 103), restricted: H¹(S²; G) = 0 for every abelian G; J(S²) = 0 with ℝ and ℤ as parameters; the charge is H²(S²; ℤ) ≅ ℤ by Lem two-Z (card 81) |
+
+No paper findings.
+
+## Final list: P1–P3 statements out of reach after Stage 11
+
+These are the 15 statements counted as out of reach in [`PaperMap.md`](PaperMap.md) (P1 4, P2 7,
+P3 4), each with the theory that is missing. The missing theory is in neither Mathlib nor
+agda/cubical v0.9. Stage 11 removed three P1 items (J(C_N), π₀Becoming(C_N) = 0, the X = S² case:
+cards 102, 103) and one P3 item (the wreath product: card 101).
 
 | Paper | Statement | Missing theory |
 |---|---|---|
@@ -241,9 +253,6 @@ in neither Mathlib nor agda/cubical v0.9.
 | P1 | Thm 5.1 (the Atiyah algebroid connection) | Lie algebroids, Lie differentiation of smooth groupoids, BRST complexes |
 | P1 | the exactness of the class sequences from the fracture squares | the differential cohomology hexagon in a cohesive ∞-topos (stable ∞-categories, fracture squares); used as a hypothesis (`Hexagon`, Stage 6) |
 | P1 | the non-existence of a section h as a morphism (§3.3.2) | mapping spaces in the hexagon, Γ♭_dR Ê ≃ 0 (cohesive ∞-toposes) |
-| P1 | π₀Becoming(C_N) = H²(S¹; ℤ) = 0 | Becoming as a subcategory of Stab(𝓔_ω) (stable ∞-categories); singular cohomology of spaces in Mathlib |
-| P1 | J(X) = Hⁿ(X; ℝ)/Hⁿ(X; ℤ) | real and integral singular or de Rham cohomology of manifolds, and their comparison |
-| P1 | the X = S² case | the same cohomology, with the smooth gauge theory on S² |
 | P2 | Thm "Lurie" (E₁-algebras = locally constant factorization algebras on ℝ) | ∞-operads, factorization algebras |
 | P2 | Thm "Cubical Dold–Kan" | cubical sets with connections and their Dold–Kan correspondence (Brown–Higgins) |
 | P2 | Main Theorem (iii) (the regulator after rationalization) | rational homotopy theory, the rational model 𝓜(Π Ê), the shape modality |
@@ -254,8 +263,15 @@ in neither Mathlib nor agda/cubical v0.9.
 | P3 | Cor "Constructive Sufficiency" | the ∞-topos reading of Bidirectional Stability (identity types of ∞-toposes); its U(1) homotopy content is card 85 |
 | P3 | Cor "Structural Verification of the Tower" (Cor 4.8) | the tower of slice ∞-toposes; the halting condition at each level is card 97 with the shape as a parameter, and the per-level content is card 87 |
 | P3 | the directed HoTT comparison (§6) | directed type theory, Rezk completeness |
-| P3 | the wreath-product description Hom(x^{⊗n}, x^{⊗n}) ≅ ℕ ≀ Sₙ | wreath products of monoids (Mathlib has semidirect products of groups only); not attempted, as card 0 records |
 | P3 | "the Cobordism Hypothesis does not determine Z_CTQFT" | the cobordism hypothesis (fully extended (∞,n)-TQFTs) |
+
+Parts of restricted rows that remain out of reach (not counted separately):
+
+| Paper | Part | Missing theory |
+|---|---|---|
+| P1 | J(X) := im(π₀𝓔_ω(X, left corner) → π₀Being_ω(X)) equals Hⁿ(X; ℝ)/Hⁿ(X; ℤ) (cards 102, 103 compute the right-hand side at C_N and S²) | the differential-cohomology hexagon in a cohesive ∞-topos |
+| P1 | π₀Becoming_ω(C_N) = H²(S¹; ℤ) and π₀Becoming_ω(S²) = ℤ (cards 102, 103 compute the cohomology) | Becoming as a subcategory of Stab(𝓔_ω) (stable ∞-categories) |
+| P1 | J(X) for general X, and the comparison of real and integral cohomology of manifolds | singular or de Rham cohomology of manifolds in Mathlib |
 
 ## Out of reach
 

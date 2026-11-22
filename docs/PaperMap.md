@@ -13,20 +13,20 @@ P1, P2, P3 and P4 locations refer to the versions of 21 November 2026.
 
 All Lean names are in the namespace `SRFormal`. Every listed Lean result builds with no `sorry`
 and depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`
-(`lake env lean scripts/Axioms.lean`). Every Agda result (Stages 8–10, cards 80–89, 91–93, 95–100) is checked with
+(`lake env lean scripts/Axioms.lean`). Every Agda result (Stages 8–11, cards 80–89, 91–93, 95–100, 103) is checked with
 `--cubical --safe --guardedness`, which forbids postulates and unsafe pragmas (`agda/build.sh`).
 
 ## Summary
 
 | Paper | Statements formalized (rows below) | proved as stated | with an extra hypothesis or in a restricted form | out of reach |
 |---|---|---|---|---|
-| P1 — Spectral Realization | 31 (27 Lean, 4 Agda) | 15 | 16 | 7 |
+| P1 — Spectral Realization | 34 (29 Lean, 5 Agda) | 15 | 19 | 4 |
 | P2 — Causal Factorization Algebras | 48 (47 Lean, 1 Agda) | 25 | 23 | 7 |
-| P3 — Causal Topological Quantum Field Theory | 19 (13 Lean, 6 Agda) | 10 | 9 | 5 |
+| P3 — Causal Topological Quantum Field Theory | 19 (13 Lean, 6 Agda) | 10 | 9 | 4 |
 
-The total is 98 statements formalized across P1–P3: 87 in Lean, where 526 results are checked in
-`scripts/Axioms.lean`, and 11 in Cubical Agda, checked with `--cubical --safe --guardedness` by
-`agda/build.sh` (Agda cards 80–89, 91–93, 95–100). Three further rows are from P4 Thm 8.1 and are not counted above.
+The total is 101 statements formalized across P1–P3: 89 in Lean, where 556 results are checked in
+`scripts/Axioms.lean`, and 12 in Cubical Agda, checked with `--cubical --safe --guardedness` by
+`agda/build.sh` (Agda cards 80–89, 91–93, 95–100, 103). Three further rows are from P4 Thm 8.1 and are not counted above.
 
 **How the rows are counted.**
 - Each table row below counts once, under the paper named first in its location. Three rows are
@@ -48,7 +48,7 @@ The total is 98 statements formalized across P1–P3: 87 in Lean, where 526 resu
     BCH series);
   - only part of the statement;
   - in Agda, a homotopy-type model of a smooth object (S¹ for U(1), K(ℤ,2) for the shape corner);
-    ten of the eleven Agda rows are in this column (the exception is π₁(C_N) ≅ ℤ, card 91);
+    eleven of the twelve Agda rows are in this column (the exception is π₁(C_N) ≅ ℤ, card 91);
   - P3 Cor 5.5(iv): stated geometrically (orientation reversal of bordisms); the Lean states its combinatorial content, that every dagger fixes f.
   Each such row's card says which, under "Differences from the paper".
 - **Out of reach** counts the named paper statements with no formalized form at all, restricted or
@@ -58,10 +58,7 @@ The total is 98 statements formalized across P1–P3: 87 in Lean, where 526 resu
     - eq. u1-shape (Ω^∞Π Ê_ω ≃ K(ℤ,2), Π Ê_ω ≃ Σ²Hℤ: the shape modality and spectra);
     - Thm 5.1 (the Atiyah algebroid connection);
     - the exactness of the class sequences from the fracture squares;
-    - the non-existence of a section h as a morphism (§3.3.2);
-    - π₀Becoming(C_N) = H²(S¹; ℤ) = 0;
-    - J(X) = Hⁿ(X; ℝ)/Hⁿ(X; ℤ);
-    - the X = S² case.
+    - the non-existence of a section h as a morphism (§3.3.2).
   - **P2:**
     - Thm "Lurie";
     - Thm "Cubical Dold–Kan";
@@ -74,7 +71,6 @@ The total is 98 statements formalized across P1–P3: 87 in Lean, where 526 resu
     - Cor "Constructive Sufficiency";
     - Cor "Structural Verification of the Tower" (Cor 4.8);
     - the directed HoTT comparison (§6);
-    - the wreath-product description Hom(x^{⊗n}, x^{⊗n}) ≅ ℕ ≀ Sₙ;
     - "the Cobordism Hypothesis does not determine Z_CTQFT".
 - Foundational theories that run through a paper without being a single statement (the shape
   modality, Eilenberg–MacLane spaces) are not counted separately.
@@ -105,6 +101,15 @@ The total is 98 statements formalized across P1–P3: 87 in Lean, where 526 resu
       (card 98), and Φ_G is a group isomorphism for every k (card 100).
   - P1 Lem large-gauge-charge (homotopy form): U(1) ≃ K(ℤ,1) is now derived by recognition, and
     the coHomK and EM models of K(ℤ,2) are shown to agree (card 99).
+- **Changes with Stage 11.**
+  - Three P1 statements left the out-of-reach list for restricted rows: J(X) = Hⁿ(X; ℝ)/Hⁿ(X; ℤ)
+    at X = C_N (Lean card 102), π₀Becoming(C_N) = H²(S¹; ℤ) = 0 on its cohomology side
+    (card 102), and the X = S² case (Agda card 103). Each computes the cohomology side. The
+    identifications J(X) = im(π₀𝓔_ω(X, left corner) → π₀Being_ω(X)) and π₀Becoming_ω = H²
+    remain out of reach, and the cards say so.
+  - The wreath-product description End(x^{⊗n}) ≅ ℕ ≀ Sₙ is the hom-set content of P3 Prop 5.4
+    (prop:bord-free, its proof). It is now proved (Lean card 101) and added to that row, which
+    stays "as stated", so it left the out-of-reach list without adding a row.
 
 ## P3 — Causal Topological Quantum Field Theory (§5)
 
@@ -119,7 +124,7 @@ The total is 98 statements formalized across P1–P3: 87 in Lean, where 526 resu
 | P3 Cor 5.5(iii) | Hom(𝟙, y ⊗ x) is empty for every y, so there is no coevaluation and x has no left or right dual. | `BordDir.isEmpty_hom_unit_tensor_x`, `BordDir.isEmpty_hom_unit_x_tensor`, `BordDir.isEmpty_exactPairing_left`, `BordDir.isEmpty_exactPairing_right`, `BordDir.isEmpty_hasLeftDual_x`, `BordDir.isEmpty_hasRightDual_x` — `Bord/Theorems.lean` | [3](../cards/03-no-duals.md) | "Dual" is Mathlib's `ExactPairing`; both left and right duals are excluded. |
 | P3 Cor 5.5(ii) | There is no closed causal curve: End(𝟙) is the identity alone, and nothing creates points from, or annihilates them into, the empty set. | `BordDir.end_unit_eq_id`, `BordDir.isEmpty_hom_unit_xPow`, `BordDir.isEmpty_hom_xPow_unit` — `Bord/ClosedCurves.lean` | [7](../cards/07-no-closed-curves.md) | Immediate from the combinatorial definition, which has no components without endpoints. |
 | P3 Cor 5.5(iv) | Bord^dir_1 carries a dagger with f† = f and σ† = σ⁻¹, and every dagger fixes f (and each fⁿ). | `DaggerStructure`, `BordDir.dagger`, `BordDir.dagger_f`, `BordDir.dagger_perm`, `BordDir.dagger_tensor`, `BordDir.dagger_braiding`, `BordDir.endDagger_f`, `DaggerStructure.dag_f`, `DaggerStructure.dag_f_pow` — `Bord/Dagger.lean` | [8](../cards/08-dagger.md) | Stated geometrically (orientation reversal of bordisms); the Lean states its combinatorial content, that every dagger fixes f. |
-| P3 Prop 5.4; Cor 5.6, first sentence | Bord^dir_1 is free: evaluation at (x, f) is an equivalence between strong symmetric monoidal functors Bord^dir_1 → 𝒞 and pairs (X, e : X → X). Each pair extends, uniquely up to monoidal isomorphism compatible with the given F(x) ≅ X. | `StrongSymFun`, `EndoPair`, `ev`, `ev_isEquivalence`, `freenessEquivalence`, `extension_unique_at_x` — `Free/Equivalence.lean`; `extension_exists`, `extension_unique`, `extensions_iso` — `Free/Theorem4.lean` | [4](../cards/04-freeness.md) | Z(x) is 𝟙 ⊗ X, so existence and compatibility with j go through the left unitor. |
+| P3 Prop 5.4; Cor 5.6, first sentence | Bord^dir_1 is free: evaluation at (x, f) is an equivalence between strong symmetric monoidal functors Bord^dir_1 → 𝒞 and pairs (X, e : X → X). Each pair extends, uniquely up to monoidal isomorphism compatible with the given F(x) ≅ X. | `StrongSymFun`, `EndoPair`, `ev`, `ev_isEquivalence`, `freenessEquivalence`, `extension_unique_at_x` — `Free/Equivalence.lean`; `extension_exists`, `extension_unique`, `extensions_iso` — `Free/Theorem4.lean`; hom-sets End(x^{⊗n}) ≅ ℕ ≀ Sₙ: `Wreath`, `endWreath`, `endWreathPow`, `FreeSym.gen`, `FreeSym.end_decomp`, `FreeSym.end_decomp_unique` — `Bord/Wreath.lean` | [4](../cards/04-freeness.md), [101](../cards/101-wreath-product.md) | Z(x) is 𝟙 ⊗ X, so existence and compatibility with j go through the left unitor. The wreath law is (a, σ)(b, τ) = (b + a ∘ τ, στ), for Mathlib's End convention. |
 | P3 Cor 5.6, eq. (automaton) | For every such functor Z, Z(fⁿ) = Z(f)ⁿ. | `BordDir.map_f_pow` — `Bord/Theorems.lean` | [5](../cards/05-Z-f-pow.md) | Holds for every functor, not only strong symmetric monoidal ones. |
 
 ## P1 — the generative functor, runs, classifiers and the tower
@@ -207,6 +212,8 @@ The total is 98 statements formalized across P1–P3: 87 in Lean, where 526 resu
 | P1 Def "additivity defect", Lem "Landing", Thm "Additivity in the stable sector" | Def_h ∈ ker q; for additive h, ε is a homomorphism and GF = ker ε. | `addDefect`, `addDefect_mem`, `delta_vanishes` | [59](../cards/59-additivity-defect.md) | Additive Synthesis maps need J divisible. |
 | P1 Rem "The choice of section" (torsor) | Sections of q form a torsor over maps P → ker q vanishing at 0; additive ones over Hom(P, ker q). | `Section.add`, `section_torsor`, `section_torsor_free`, `additive_section_torsor` | [60](../cards/60-section-torsor.md) | Torsor given by its properties. |
 | P1 Rem "The choice of section" (U(1) at C_N) | Bc = 0, h = 0, ε ≡ 0, GF = Be = J ≅ (ℋ¹ ⊗ 𝔲(1))/ℤ ≅ U(1). | `u1Hexagon`, `u1Section`, `u1_Bc_trivial`, `u1_residual_zero`, `u1_GF_univ`, `u1_J_top`, `u1_ker_j`, `u1_J_equiv`, `u1_S_zero` — `Classes/U1.lean` | [61](../cards/61-u1-instance.md) | The groups are modelled, not derived. |
+| P1 §3.3 (after Thm coreflection), J(X) = Hⁿ(X; ℝ)/Hⁿ(X; ℤ) at X = C_N | H¹(C_N; ℝ) ≅ ℝ and H¹(C_N; ℤ) ≅ ℤ by the total holonomy; J(C_N) = H¹(ℝ)/im H¹(ℤ) ≅ ℝ/ℤ ≅ U(1); H¹(C_N; ℝ) ≅ ℋ¹ by the harmonic projection. | `sumR`, `range_d_eq_ker_sum`, `H1`, `H1Equiv`, `H1Int`, `H1Equiv_H1Int`, `J`, `map_range_H1Int`, `JEquiv`, `JEquiv_mk`, `JEquivU1`, `H1RealEquivHarmonic`, `H1RealEquivHarmonic_mk` — `U1/FlatHolonomy.lean` | [102](../cards/102-flat-holonomy-CN.md) | Cohomology side only: J(X) as the image of the left corner is out of reach. |
+| P1 §3.3 (after Thm coreflection), π₀Becoming_ω(C_N) = H²(S¹; ℤ) = 0 | H²(C_N; ℤ) = 0: C_N has no 2-cells. | `C2`, `d1`, `H2`, `H2_subsingleton`, `H2_eq_zero` — `U1/FlatHolonomy.lean` | [102](../cards/102-flat-holonomy-CN.md) | The H² side only: π₀Becoming_ω(C_N) = H² is out of reach. |
 | P3 Lem "Synthesis–Analysis Roundtrip"; P1 Rem "Why A is the shape unit" | For flat O = S(p), reg^intra(σ♭) = p. | `RegulatorData`, `S_flat_iff`, `roundtrip` — `Classes/Roundtrip.lean` | [62](../cards/62-roundtrip.md) | On classes; A = reg ∘ flat output is a hypothesis. |
 
 ## P2 §3–§5 — the causal factorization algebra, HDAs and brackets (Stage 7)
@@ -248,6 +255,7 @@ the shape corner is K(ℤ,2) (or K(E, k+1)).
 | P1 Lem two-Z | H̃¹(S¹; ℤ) ≅ H̃²(S²; ℤ) by suspension, with naturality; Σ sends charge n to n; π₂(K(ℤ,2)) ≅ ℤ. | `susp-H̃`, `susp-H̃-natural`, `Σ₁`, `suspΩ`, `Σ₁-explicit`, `Σ₁-natural`, `χ₁`, `χ₂`, `Σ-charge`, `Σ-GroupIso`, `π₂K₂`, `H²S²≅π₂K₂`, `two-Z`, `two-Z-charge` — `Suspension.agda` | [81](../agda/cards/81-two-Z.md) | π₀(Gau(P)) ≅ H̃¹(S¹) needs the smooth gauge group; H²(S²) ≅ π₂ goes through ℤ. | yes |
 | P1 Lem large-gauge-charge (homotopy form, X = S¹); eq. u1-shape (U(1) ≃ K(ℤ,1)) | π₀(S¹ → K(ℤ,1)) = H¹(S¹; ℤ) ≅ ℤ; the class of the winding-along-ℓ map is winding ℓ; θ⁽ⁿ⁾ has charge n. | `K₁≃S¹`, `H¹-is-π₀Map`, `π₀Map-S¹≅H¹`, `charge`, `windAlong`, `θ`, `charge-winding`, `charge-θ`, `π₀Map-S¹≅ℤ`, `θ-surj` — `LargeGauge.agda`; `S¹≃∙K₁`, `K₂-models` — `EMCorollaries.agda` | [82](../agda/cards/82-large-gauge-homotopy.md), [99](../agda/cards/99-u1-em.md); X = \|C_N\|: [91](../agda/cards/91-cycle-graph-pi1.md) | U(1) replaced by S¹; general X and Gau(P) out of reach. | yes |
 | P1 eq. (halting), §2.4.4 | 𝐁^{k+1}E ≃ τ_{≤k+1} Π Ê_ω: for a pointed k-connected X with π_{k+1} X ≅ E (abelian for k ≥ 1), τ_{≤k+1} X ≃∙ K(E, k+1); at k = 0 for any group; the U(1) instance τ_{≤2} S² ≃∙ K(ℤ,2). Rests on EM recognition for every n. | `halting`, `τ₂S²≃∙K₂`, `postnikov₁` — `EMCorollaries.agda`; `Conn`, `connected-ΩEquiv→Equiv`, `EM₁-recognition`, `F`, `cong-F`, `F-Ω`, `EM-recognition` — `EMRecognition.agda` | [95](../agda/cards/95-em1-recognition.md), [96](../agda/cards/96-em-recognition.md), [97](../agda/cards/97-halting-form.md) | The shape is a parameter: X stands for Π Ê_ω; its k-connectedness is a hypothesis; the stable form Σ^{k+1}HE is out of reach. | yes |
+| P1 §3.3 (after Thm coreflection), the X = S² case | H¹(S²; G) = 0 for every abelian G (S² simply connected, K(G,1) a 1-type); J(S²) = H¹(S²; A)/H¹(S²; B) = 0 for any coefficient map B → A (ℤ → ℝ in the paper); the charge in H²(S²; ℤ) ≅ ℤ is the suspended charge (Lem two-Z). | `S²→K₁-const`, `H¹S²≡0`, `isContr-H¹S²`, `H¹S²≅0`, `ι`, `J-S²`, `isContr-J-S²`, `isContr-J-S²-ℤ`, `charge-S²`, `charge-S²-suspension` — `SphereJ.agda` | [103](../agda/cards/103-sphere-J.md) | Cohomology side only; ℝ and ℤ are parameters (no reals in Cubical Agda); π₀Becoming_ω(S²) and J as the image of the left corner are out of reach. | yes |
 | P2 Cor 6.14 / P1 §4.6 (π₁(C_N) in Hom(π₁(C_N), U(1))) | The realization of the pass graph C_N is the circle; π₁(C_N) ≅ ℤ as groups, generated by the cycle; π₀(\|C_N\| → S¹) ≅ ℤ. | `Cyc`, `pathTo`, `pathTo-suc`, `pathTo-cong`, `pathTo-refl`, `φ`, `ψ`, `Cyc≅S¹`, `Cyc≃S¹`, `π₁Cyc≃ΩS¹`, `π₁Cyc≃ℤ`, `π₁Cyc-hom`, `π₁Cyc-generator`, `π₀Map-Cyc≅ℤ` — `CycleGraph.agda` | [91](../agda/cards/91-cycle-graph-pi1.md) | As stated (every N ≥ 1); closes the gap noted in Lean cards 24, 28. | yes |
 | P3 Lem 3.1 (lem:delooping-id) | E ≅ π_{k+1}(K(E, k+1)) for abelian E and every k, by iterating the loop isomorphism; Ω^{k+1}K(E,k+1) ≃ E. | `πDeloop`, `ΩDeloop`, `EM≃∙ΩEM+1`, `π₁EM`, `πEM`, `ΩEM`, `Kn≃∙ΩKn+1`, `π₁K`, `πK`, `π₂K₂≅ℤ`, `ΩK` — `Delooping.agda`; `BE`, `ΩBE≅E`, `π₁BE` — `DeloopingNonAbelian.agda` | [83](../agda/cards/83-delooping-iso.md), [89](../agda/cards/89-delooping-nonabelian.md) | E abelian for k ≥ 1 (any group at k = 0, card 89); the halting condition is the condition that the corner is k-connected with π_{k+1} ≅ E (card 97). | yes |
 | P3 Prop 2.5 (prop:defect) | Ω²K(ℤ,2) ≃ ℤ, a group ≅ ℤ; refl_refl has class 0; the class cancelling n is −n. | `Id²`, `Id²≃ℤ`, `isSetId²`, `class`, `class-of`, `refl-has-class-0`, `cancelling-class`, `twoPath`, `twoPath-class`, `twoPath-inv` — `Defect.agda`, `Witness.agda` | [84](../agda/cards/84-identity-type-defect.md) | Type-theoretic content only; "no term from the tower data" is Lean card 1. | yes |
@@ -303,7 +311,6 @@ Further items that the cards mark as not formalized or out of scope:
 - The causal-geometry readings in P3 (caps and cups running from future to past, monotonicity),
   and the sentence "the Cobordism Hypothesis does not determine Z_CTQFT" (cards 3, 7). The
   corresponding facts are proved combinatorially.
-- The wreath-product description Hom(x^{⊗n}, x^{⊗n}) ≅ ℕ ≀ Sₙ (card 0).
 - The O(2)-dagger of Mueller [Def 3.7, Thm 4.2] (card 8). Also not claimed: that the dagger of
   card 8 is the only dagger on all of Bord^dir_1.
 - An equivalence of categories "strong monoidal functors 𝒟 → V ≃ objects of V", and the
@@ -327,12 +334,13 @@ Further items that the cards mark as not formalized or out of scope:
   the Koszul sign from a grading, the quantum pushforward, and the tree formulas (cards 48, 50,
   52, 53).
 - In the class-level cards (54–62): the ∞-categorical inputs (exactness from the fracture squares,
-  the homotopy-level roundtrip, Cor "Constructive Sufficiency") and the cohomology of C_N and S²
-  (cards 54, 61, 62).
+  the homotopy-level roundtrip, Cor "Constructive Sufficiency"), and the identifications of J(X)
+  and π₀Becoming with cohomology (cards 54, 61, 62, 102, 103). The cohomology of C_N and S² is
+  computed in cards 102 and 103.
 - In the Stage 7 cards (63–79): the homotopy-level F(I), Prop CFA-ltg for infinite causal covers,
   Lurie's theorem (cards 64, 65, 68); the cubical completion and cubical Dold–Kan (cards 69, 71);
   the general-degree cup, ℓ_k for k ≥ 3, and the full BCH series (cards 72, 75, 78).
-- In the Agda cards (80–100): the shape modality (eq. u1-shape, and the halting condition for
+- In the Agda cards (80–103): the shape modality (eq. u1-shape, and the halting condition for
   Π Ê_ω itself, card 97), U(1) as a Lie group and the smooth gauge group Gau(P), D^cpt ≅ S² for
   the causal diamond, P3 Cor 4.8, the reading of [η] as the Beck–Chevalley 2-cell of the tower,
   Thm 4.6 with G a Lie group (its H-space form is cards 88, 92, 93, 98, 100), and the naturality
