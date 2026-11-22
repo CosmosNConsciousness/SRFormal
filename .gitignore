@@ -1,1 +1,3 @@
 /.lake
+/agda/.deps
+/agda/_build
