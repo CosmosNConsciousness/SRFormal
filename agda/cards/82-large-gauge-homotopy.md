@@ -48,6 +48,7 @@ charge-θ : (n : ℤ) → Iso.fun (fst charge) (Iso.fun π₀Map-S¹≅H¹ ∣ �
    the real numbers and the shape modality (`docs/Roadmap.md`).
 2. **The winding reading is definitional.** The charge of the class of `windAlong ℓ` is the
    winding of ℓ, by `refl`. The winding-n transformation θ⁽ⁿ⁾ has charge n, and every class is
-   that of some θ⁽ⁿ⁾. The cellular version at X = C_N (finite N) is Lean card 24.
+   that of some θ⁽ⁿ⁾. The cellular version at X = C_N (finite N) is Lean card 24. The homotopy
+   form at X = |C_N| itself is Agda card 91 (`π₀Map-Cyc≅ℤ`).
 
 **Sign-off:** ☒ approved — 2026-11-22

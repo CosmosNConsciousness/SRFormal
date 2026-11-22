@@ -51,7 +51,7 @@ Kn≃∙ΩKn+1 : (n : ℕ) → coHomK-ptd n ≃∙ Ω (coHomK-ptd (suc n))
 
 ## Differences from the paper
 
-1. **Stated for abelian E,** as the brief specifies. For k ≥ 1, B^{k+1}E exists only for abelian E,
+1. **Stated for abelian E,** as the brief specifies. The k = 0 case for any group E is card 89. For k ≥ 1, B^{k+1}E exists only for abelian E,
    and every E in the series is abelian. The library's EM spaces `EM E n` take an `AbGroup`.
 2. **The halting condition is a hypothesis.** The lemma's first claim,
    τ_{≤k+1} Π Ê_ω ≃ B^{k+1}E, is a condition on Ê_ω in an ∞-topos (P1 §2.4.4). Here the shape

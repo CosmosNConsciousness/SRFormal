@@ -34,6 +34,7 @@ noncomputable def flatModuliEquiv : (Multiplicative ℤ →* Circle) ≃ Circle
    harmonic connections are in the same orbit iff they have the same holonomy, and
    `harmonicQuotientEquiv` is the resulting isomorphism with U(1).
 2. **The flat moduli.** The Lean gives Hom(ℤ, U(1)) ≅ U(1) (Mathlib's `zpowersHom`). It does
-   not formalize π₁(C_N) ≅ ℤ for the graph C_N. The classical π₁(S¹) ≅ ℤ is card 31.
+   not formalize π₁(C_N) ≅ ℤ for the graph C_N. The classical π₁(S¹) ≅ ℤ is card 31. **Closed in
+   Cubical Agda:** Agda card 91 proves |C_N| ≃ S¹, so π₁(C_N) ≅ ℤ (Stage 9).
 
 **Sign-off:** ☒ approved — 2026-11-21

@@ -39,3 +39,5 @@ import SRFormal.CFA.Algebra
 import SRFormal.HDA.Precubical
 import SRFormal.HDA.Brackets
 import SRFormal.HDA.BCH
+import SRFormal.HDA.Product
+import SRFormal.HDA.BCHBanach

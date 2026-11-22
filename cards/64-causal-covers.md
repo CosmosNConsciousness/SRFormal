@@ -40,6 +40,8 @@ theorem finite_causal_cover_mem [Finite ι] (h : IsCausalCover U J) : ∃ i, U i
    finite causal covers the local-to-global map is a quasi-isomorphism for a trivial reason, and
    the nerve is not needed. That last step (contractibility of the augmented Čech complex) is
    stated here and not formalized. The content of Prop CFA-ltg is in infinite causal covers.
+   (Stage 9, item 6: a combinatorial finite-cover proof in Lean would only restate this, since
+   every finite causal cover contains J. So it is folded into this card and adds no row.)
 3. **Observation on the paper's proof.** The proof ends "The argument uses only that 𝔘 covers J
    by intervals." The example {(0,2), (1,3)} shows that this condition is strictly weaker than
    the causal-cover condition the proposition assumes. So the proof covers more than the

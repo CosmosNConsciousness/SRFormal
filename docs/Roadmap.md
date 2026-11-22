@@ -4,7 +4,8 @@ This is the plan for formalizing P1–P3 (the versions of 21 November 2026 in [`
 Each stage is one pull request with one statement card per theorem.
 
 **Status: Stages 1–7 are complete** (cards 00–79, release v1.0). **Stage 8** (the homotopy layer
-in Cubical Agda, cards 80–88) is in review. Every planned item is done, possibly
+in Cubical Agda, cards 80–88) is complete. **Stage 9** (closing the remaining in-reach items,
+cards 89–94) is in review. Every planned item is done, possibly
 with an extra hypothesis or in a restricted form, which its card records. The items **out of
 reach** are those for which Mathlib lacks the theory. They are listed per stage and in the final
 table, and were not attempted.
@@ -149,7 +150,7 @@ Out of reach from Stage 7:
 - **The r-fold cube description** of 𝒢₁ ⊗ ⋯ ⊗ 𝒢_r for r ≥ 3, as a theorem. It follows from the
   definition by induction.
 
-## Stage 8: the homotopy layer in Cubical Agda (P1 §4.1, Lem two-Z, Lem large-gauge-charge; P3 §2–§4). In review (cards 80–88)
+## Stage 8: the homotopy layer in Cubical Agda (P1 §4.1, Lem two-Z, Lem large-gauge-charge; P3 §2–§4). Complete (cards 80–88)
 
 Files are under `agda/SRFormal/`, checked with `--cubical --safe --guardedness` (Agda 2.8.0,
 agda/cubical v0.9) by `agda/build.sh`. Agda is installed only in a session that needs it, by
@@ -185,8 +186,33 @@ Out of reach from Stage 8:
   take [η]_O := (ε ∘ Σg)*ι as a definition.
 - **The Postnikov-stage map G → K(E, k)** for a (k−1)-connected G, and the group structure on
   [S^k, G] (the pointwise H-space product versus the π_k group law, Eckmann–Hilton). Card 88 takes
-  π_k(G) ≅ E as a hypothesis and proves the charge bijection. Both are formalizable, but neither
-  is attempted.
+  π_k(G) ≅ E as a hypothesis and proves the charge bijection. Stage 9 does the group structure at
+  k = 1 and removes the hypothesis by taking E := π_k(G) (cards 92, 93); see below.
+
+## Stage 9: closing the remaining in-reach items. In review (cards 89–94)
+
+Each item names its paper statement and PaperMap row, and says what it changes.
+
+| Item | Paper statement and row | Result |
+|---|---|---|
+| 1. Lem 3.1 at k = 0 for non-abelian G | P3 Lem 3.1 at k = 0, which P1 eq. (halting) allows for non-abelian E; row "P3 Lem 3.1" | done (Agda card 89): removes the abelian hypothesis at k = 0 |
+| 2. The r-fold cube description | P2 Def HDA, "n-cubes are the n-tuples of passes of n distinct processes…"; row "P2 Def HDA (𝒢₁ ⊗ ⋯ ⊗ 𝒢_r)" | done (Lean card 90): row moves from restricted to as stated |
+| 3. π₁(C_N) ≅ ℤ | P2 Cor 6.14 / P1 §4.6, Hom(π₁(C_N), U(1)); the gap in Lean cards 24, 28 | done (Agda card 91): adds a row, as stated; also π₀(\|C_N\| → S¹) ≅ ℤ |
+| 4. The group structure on [S^k, G], Φ_G a group iso | P3 Thm 4.6, "both are isomorphisms of groups … so Φ is one too"; row "P3 Thm 4.6, G a connected H-space" | partial (Agda card 92): done at k = 1; k ≥ 2 not done |
+| 5. The cubical cup in every degree, with its Leibniz rule | P2 Def Linf-HDA, Thm brackets (i) | dropped: P2 uses only L⁰, L¹, L² (no C³ or L³ occurs), all covered by card 72 |
+| 6. CFA-ltg for finite covers, combinatorially | P2 Prop CFA-ltg; row "P2 … Local-to-Global" (card 64) | folded into card 64: a finite causal cover contains J, so a combinatorial proof would only restate it |
+| 7. The Postnikov map G → K(π_k G, k) | P3 Thm 4.6, "the map G → K(E, k) that the Postnikov stage supplies"; row "P3 Thm 4.6, G a connected H-space" | partial (Agda card 93): E := π_k(G), proved abelian, removes the π_k(G) ≅ E hypothesis; the Postnikov map itself is blocked (no EM recognition, uniqueness or torsor theory in agda/cubical v0.9) |
+| 8. Second-order BCH with a remainder in a Banach algebra | P2 Prop bch, "+ O(A³)" and "third order in the lattice spacing under A = εA_μ" | done (Lean card 94): adds a row (exponential form, along the scaling) |
+
+Still out of reach after Stage 9:
+
+- **The Postnikov map G → K(π_k G, k)** (the EM recognition theorem). This is formalizable in
+  principle but is a multi-day development.
+- **The charge group at k ≥ 2.** The pointwise product on [S^k, G] versus the π_k group law
+  through k-fold loops.
+- **The general-degree cubical cup and Leibniz rule**, which P2 does not use.
+- **The full BCH series and a logarithm on Banach algebras.**
+- Everything in the table below.
 
 ## Out of reach
 
@@ -204,7 +230,7 @@ Cubical Agda, the row says so.
 | Lurie's theorem (E₁-algebras as locally constant factorization algebras on ℝ) | P2 §5 | ∞-operads, factorization algebras |
 | Cubical Dold–Kan | P2 §4 | cubical sets with connections, their Dold–Kan correspondence |
 | The nerve theorem and Čech complexes of factorization algebras | P2 Prop CFA-ltg | nerves of covers, Čech descent for factorization algebras |
-| The Baker–Campbell–Hausdorff series | P2 Prop bch | the BCH series in a Lie algebra or Banach algebra |
+| The Baker–Campbell–Hausdorff series | P2 Prop bch | the BCH series in a Lie algebra or Banach algebra. Second order is done exactly in the truncated setting (card 75) and with an O(t³) remainder in a Banach algebra (card 94). |
 | The identity-type and homotopy-group theorems | P3 §3–§4 (Bidirectional Stability, Charge-as-Witness, Type Evaluation) | identity types of ∞-toposes, π_{k+1} of the shape. Their homotopy content at U(1), and the EM part of Thm 4.6, are done in Cubical Agda (Stage 8, cards 84–88); the ∞-topos readings remain out of reach. |
 | Directed HoTT comparison | P3 §6 | directed type theory, Rezk completeness |
 | The Atiyah algebroid and BRST | P1 §5 | Lie algebroids, Lie differentiation of groupoids, BRST complexes |

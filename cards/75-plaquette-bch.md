@@ -52,8 +52,8 @@ theorem bch [NeZero (2 : K)] (A) (hA : ∀ e, A e ∈ N) (x) :
 1. **No BCH series in Mathlib.** The statement "exactly through second order … + O(A³)" is
    formalized where the O(A³) remainder is identically zero: the truncated setting above. In that
    setting eq. (bch) holds exactly, with exp and log the second-order truncations. The full BCH
-   series, and the bound on the remainder in a Banach Lie algebra, are not formalized
-   (`docs/Roadmap.md`).
+   series is not formalized (`docs/Roadmap.md`). The O(A³) remainder bound in a Banach algebra,
+   along the paper's scaling, is card 94 (Stage 9).
 2. **𝔤 is the commutator Lie algebra of R.** For a matrix Lie algebra 𝔤 ⊆ 𝔤𝔩_n take
    R = M_n(K)[ε]/(ε³) and N = ε·M_n(K) ⊕ ε²·M_n(K).
 3. **ℓ₂ on A is the general bracket-valued ℓ₂ of card 72.** `l11_self` checks the paper's formula
