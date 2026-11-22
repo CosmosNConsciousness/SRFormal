@@ -1,0 +1,103 @@
+# SRFormal — the homotopy layer in Cubical Agda (Stage 8)
+
+This directory holds the homotopy-theoretic statements of P1 and P3 that Mathlib cannot reach:
+- loop spaces of the circle, Eilenberg–MacLane spaces and their deloopings;
+- the suspension isomorphism;
+- identity types read as 2-loops.
+
+They are proved in Cubical Agda on top of the agda/cubical library. The Lean development in the
+rest of the repository is unaffected.
+
+## Versions
+
+| Component | Version | Notes |
+|---|---|---|
+| Agda | 2.8.0 | The version cubical v0.9's CI uses. Built from Hackage with GHC 9.4.7. |
+| agda/cubical | v0.9 (tag) | Fetched by `build.sh` into `agda/.deps/cubical` (git-ignored). |
+
+## The guarantee: `--cubical --safe --guardedness`
+
+Every file starts with `{-# OPTIONS --cubical --safe --guardedness #-}`, and
+`srformal.agda-lib` sets the same flags.
+- **`--safe` is the analogue of the Lean axiom check.** It rejects `postulate`, unsafe pragmas
+  (`TERMINATING`, `NO_POSITIVITY_CHECK`, …) and every other unsafe option, in the file and in
+  everything it imports. agda/cubical v0.9 is itself compiled with `--safe`.
+- **Holes are errors** in batch mode, so a file that checks has no unfinished goals.
+- **`--guardedness`** is required because cubical v0.9 is compiled with it. It is a safe option:
+  it permits guarded coinduction, checked by Agda.
+
+`build.sh` also greps for `postulate` and for unsafe pragmas, as a second line of defence.
+
+## Building
+
+```bash
+export PATH=/path/to/agda-2.8.0/bin:$PATH
+agda/build.sh
+```
+
+With no arguments the script checks every file under `agda/SRFormal`. With arguments it checks
+the files given, relative to `agda/`, e.g. `agda/build.sh SRFormal/Feasibility.agda`. The first
+run fetches cubical and checks the library modules that are imported. Later runs reuse the
+interface files.
+
+## Installing Agda 2.8.0: `agda/install.sh`
+
+Agda is **not** part of the cloud environment's setup script. Run the installer only in a session
+that needs Agda:
+
+```bash
+sudo agda/install.sh
+```
+
+```bash
+export PATH=/opt/agda/bin:$PATH
+```
+
+It takes an optional install directory, defaulting to `/opt/agda/bin`. It does nothing if Agda
+2.8.0 is already there. It performs the steps that worked in this repository's sessions:
+1. GHC 9.4.7 and cabal-install 3.8.1 from apt (Ubuntu 24.04), with zlib and ncurses headers.
+2. Two fixes to `~/.cabal/config` for Ubuntu's cabal 3.8.1:
+   - the Hackage URL becomes `https://` (the default is `http://`, which the session proxy does
+     not serve);
+   - `root-keys` is set to the six key IDs that https://hackage.haskell.org/root.json lists, with
+     `key-threshold: 3`. The built-in list predates Hackage's key rotation, so cabal otherwise
+     rejects the signed index. Newer cabal releases do not need this.
+3. `cabal update`, then `cabal install Agda-2.8.0`. This takes about 20 minutes on 4 cores
+   (1243 s in this environment).
+
+## Statement cards
+
+Agda results get statement cards in `agda/cards/`, numbered from **80** on, continuing the Lean
+cards 00–79. Cards 80–88 are written. The format is that of the Lean cards (see `cards/TEMPLATE.md`):
+- the paper statement in plain language;
+- the Agda statements;
+- the library results used;
+- "Differences from the paper";
+- the sign-off line.
+
+"Checked with `--cubical --safe --guardedness`" takes the place of the axiom line.
+
+## Contents
+
+| File | Content | Card |
+|---|---|---|
+| `SRFormal/All.agda` | Imports every module; `build.sh` checks it | — |
+| `SRFormal/Feasibility.agda` | The feasibility check: the library's ΩS¹ ≃ ℤ | — |
+| `SRFormal/Circle.agda` | P1 §4.1: ΩS¹ ≃ ℤ by encode–decode, decode n = loopⁿ | 80 |
+| `SRFormal/Suspension.agda` | P1 Lem two-Z: the suspension isomorphism, its naturality, charge n ↦ n, π₂(K(ℤ,2)) ≅ ℤ | 81 |
+| `SRFormal/LargeGauge.agda` | P1 Lem large-gauge-charge, homotopy form: π₀(S¹ → K(ℤ,1)) ≅ H¹(S¹) ≅ ℤ | 82 |
+| `SRFormal/Delooping.agda` | P3 Lem 3.1: E ≅ π_{k+1}(K(E,k+1)), generic over loop spectra | 83 |
+| `SRFormal/Witness.agda` | Generic lemmas on a group isomorphism G ≅ π_{k+1}(A) (classes, loops, inverses, cancellation) | 84–87 |
+| `SRFormal/Defect.agda` | P3 Prop 2.5: Ω²K(ℤ,2) ≅ ℤ, refl ↦ 0, −n cancels n | 84 |
+| `SRFormal/Bidirectional.agda` | P3 Thm 3.5 at U(1): the class equation, σ⁻¹, η̄ · σ⁻¹ = refl | 85 |
+| `SRFormal/ChargeWitness.agda` | P3 Thm 4.1 at U(1): Φ : ℤ ≅ π₂(K(ℤ,2)), 2-loops, Φ(−n) = −Φ(n) | 86 |
+| `SRFormal/ChargeWitnessGeneral.agda` | P3 Thm 4.6, EM part: any abelian E, every k | 87 |
+| `SRFormal/ChargeWitnessHSpace.agda` | P3 Thm 4.6, G a connected H-space: free = based, [S^k, G] ≅ π_k(G), Φ_G | 88 |
+| `SURVEY.md` | Which statements of P1 and P3 the library makes provable (the accepted survey) | — |
+| `cards/` | Cards 80–88 and the template | — |
+| `install.sh`, `build.sh` | Install Agda 2.8.0; check everything | — |
+
+A note on elaboration. The delooping isomorphisms (`πK`, `ΩK`, `πEM`, `ΩEM`), χ₂ and the
+abbreviations [σ], η̄ and σ are `opaque`. Comparing a stated type with a proof's type is then
+syntactic, and nothing is evaluated on concrete 2-loops. The abbreviations are unfolded only in the
+lemmas that need them (`unfolding`). Every lemma has its type written out and checked.

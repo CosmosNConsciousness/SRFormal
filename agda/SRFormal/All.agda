@@ -1,0 +1,15 @@
+{-# OPTIONS --cubical --safe --guardedness #-}
+-- Every Stage 8 module; `agda/build.sh` checks this file.
+module SRFormal.All where
+
+import SRFormal.Feasibility
+import SRFormal.Circle
+import SRFormal.Delooping
+import SRFormal.Witness
+import SRFormal.Suspension
+import SRFormal.LargeGauge
+import SRFormal.Defect
+import SRFormal.Bidirectional
+import SRFormal.ChargeWitness
+import SRFormal.ChargeWitnessGeneral
+import SRFormal.ChargeWitnessHSpace

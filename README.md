@@ -1,12 +1,14 @@
 # SRFormal
 
-A Lean 4 / Mathlib formalization of the first three papers of the *Spectral Realization* series:
+A Lean 4 / Mathlib formalization, with a Cubical Agda layer for the homotopy theory, of the first
+three papers of the *Spectral Realization* series:
 P1 (*Spectral Realization*), P2 (*Causal Factorization Algebras*) and P3 (*Causal Topological
 Quantum Field Theory*). The sources are in [`papers/`](papers), in their versions of 21 November
-2026. Every formalized statement has a signed statement card in [`cards/`](cards) (cards 00–79).
-Each card gives the paper statement in plain language, the Lean statement, and every difference
-between them. [`docs/PaperMap.md`](docs/PaperMap.md) maps each paper statement to its Lean names
-and its card, and opens with a count per paper.
+2026. Every formalized statement has a statement card: Lean cards 00–79 in [`cards/`](cards), and
+Cubical Agda cards 80–88 in [`agda/cards/`](agda/cards).
+Each card gives the paper statement in plain language, the Lean or Agda statement, and every
+difference between them. [`docs/PaperMap.md`](docs/PaperMap.md) maps each paper statement to its
+Lean or Agda names and its card, and opens with a count per paper.
 
 ## What is formalized
 
@@ -22,11 +24,18 @@ and its card, and opens with a count per paper.
   Synthesis, the residual, the split idempotent and the gauge-fixed sector, the additivity defect,
   and the U(1) instance. Also Prop 2.5, the convergence of the intra-node chain, through its twin
   in P2.
+- *The homotopy layer at U(1)*, in Cubical Agda (§4.1, Lem two-Z, Lem large-gauge-charge), with
+  U(1) modelled by its homotopy type S¹:
+  - ΩS¹ ≃ ℤ by encode–decode;
+  - the suspension isomorphism H̃¹(S¹; ℤ) ≅ H̃²(S²; ℤ) with its naturality, sending charge n to n;
+  - π₂(K(ℤ,2)) ≅ ℤ;
+  - π₀(S¹ → K(ℤ,1)) ≅ H¹(S¹; ℤ) ≅ ℤ with the winding reading.
 
 See the PaperMap tables
 [P1 §2](docs/PaperMap.md#p1--the-generative-functor-runs-classifiers-and-the-tower),
-[P1 §4](docs/PaperMap.md#p1-4--the-u1-level-on-the-pass-graph-c_n-stage-3) and
-[P1 §3.3](docs/PaperMap.md#p1-33-and-p3-lem-roundtrip--spectral-realization-on-classes-stage-6).
+[P1 §4](docs/PaperMap.md#p1-4--the-u1-level-on-the-pass-graph-c_n-stage-3),
+[P1 §3.3](docs/PaperMap.md#p1-33-and-p3-lem-roundtrip--spectral-realization-on-classes-stage-6) and
+[the Agda layer](docs/PaperMap.md#p1-and-p3--the-homotopy-layer-in-cubical-agda-stage-8).
 
 **P2 — Causal Factorization Algebras.**
 - *Hodge theory and large gauge on C_N* (§6.2–6.3), including the exact sequence
@@ -61,25 +70,42 @@ A table maps the parts of the Main Theorem to the cards that prove them. See the
   (x, f) is an equivalence of categories.
 - *Also from P3*: the Synthesis–Analysis roundtrip on classes, and the computational content of
   Thm 4.9 at U(1) (a computable winding number).
+- *The identity-type theorems of §2–§4*, in Cubical Agda, with the shape corner modelled by
+  K(ℤ,2), or K(E, k+1) in general:
+  - Lem 3.1: E ≅ π_{k+1}(K(E, k+1)) for abelian E, by iterated delooping;
+  - Prop 2.5: Id_{Id(A,A)}(refl, refl) is a group ≅ ℤ, refl has class 0, and −n cancels n;
+  - Thm 3.5 at U(1): the class equation [σ] = Σ(charge) = [η]_O, and the return 2-path σ⁻¹ whose
+    composite with the obstruction is refl;
+  - Thm 4.1 at U(1): Φ : ℤ ≅ π₂(K(ℤ,2)), with each Φ(n) a 2-loop;
+  - Thm 4.6: its Eilenberg–MacLane part for any abelian E, and its H-space form (free and based
+    classes agree for a connected H-space G, so the charge [S^k, G] is π_k(G)).
 
 See the PaperMap tables [P3 §5](docs/PaperMap.md#p3--causal-topological-quantum-field-theory-5),
-[the roundtrip](docs/PaperMap.md#p1-33-and-p3-lem-roundtrip--spectral-realization-on-classes-stage-6) and
-[Thm 4.9](docs/PaperMap.md#p3-thm-49-at-u1-stage-3).
+[the roundtrip](docs/PaperMap.md#p1-33-and-p3-lem-roundtrip--spectral-realization-on-classes-stage-6),
+[Thm 4.9](docs/PaperMap.md#p3-thm-49-at-u1-stage-3) and
+[the Agda layer](docs/PaperMap.md#p1-and-p3--the-homotopy-layer-in-cubical-agda-stage-8).
 
-**The axiom guarantee.** Every result builds with **no `sorry`** and no new axioms. Each one
+**The axiom guarantee.** Every Lean result builds with **no `sorry`** and no new axioms. Each one
 depends only on the standard axioms **`propext`, `Classical.choice` and `Quot.sound`**.
 `scripts/Axioms.lean` checks this for all **509** results (`lake env lean scripts/Axioms.lean`).
+Every Agda result (cards 80–88, in [`agda/`](agda)) is checked with
+**`--cubical --safe --guardedness`**, which rejects postulates, unsafe pragmas and holes
+(`agda/build.sh`).
 
 ## What is not formalized
 
-Some statements need theory that Mathlib does not have, for example:
+Some statements need theory that neither Mathlib nor the cubical library has, for example:
 - the shape modality and cohesive ∞-toposes;
-- Eilenberg–MacLane spaces as homotopy types;
-- HoTT encode–decode;
+- U(1) as a Lie group, and smooth gauge groups;
 - Lurie's theorem on factorization algebras and E₁-algebras;
 - cubical Dold–Kan and the nerve theorem;
 - the Baker–Campbell–Hausdorff series;
-- the identity-type theorems of P3.
+- the ∞-topos readings of P3's identity-type theorems (the Beck–Chevalley 2-cell of the tower,
+  the compactified causal diamond).
+
+Eilenberg–MacLane spaces, the HoTT encode–decode proof and the second-order identity types are
+not in Mathlib, but the cubical library has them. Stage 8 proves the corresponding statements in
+Cubical Agda, with the smooth objects modelled by their homotopy types.
 
 These are listed in [`docs/Roadmap.md`](docs/Roadmap.md) under "Out of reach", and per stage.
 Where a statement is proved only with an extra hypothesis or in a restricted form, its card says
@@ -106,7 +132,7 @@ hypotheses. The ∞-level inputs rest on the published theory that the papers ci
 
 ## Stages
 
-All seven stages are complete. Each stage was one pull request.
+Stages 1–7 are complete; Stage 8 (Cubical Agda) is in review. Each stage is one pull request.
 
 1. **Stage 1 (with 1b):** Bord^dir_1, freeness, syntax, closed curves, dagger, the generative functor (P3 §5, P1 §2). Cards 00–12.
 2. **Stage 2:** the tower and the lax evaluation (P1 §2.2–2.4, P4 Thm 8.1). Cards 13–15.
@@ -115,6 +141,8 @@ All seven stages are complete. Each stage was one pull request.
 5. **Stage 5:** the HPL and the pass chain (P2 §2.3, §6.6–6.8, P1 Prop 2.5). Cards 44–53.
 6. **Stage 6:** Spectral Realization on classes (P1 §3.3, P3 Lem roundtrip). Cards 54–62.
 7. **Stage 7:** the causal factorization algebra and the HDA (P2 §3–§5). Cards 63–79.
+8. **Stage 8:** the homotopy layer in Cubical Agda (P1 §4.1, Lem two-Z, Lem large-gauge-charge;
+   P3 Lem 3.1, Prop 2.5, Thm 3.5, Thm 4.1, Thm 4.6). Cards 80–88, in `agda/`.
 
 The files of each stage:
 

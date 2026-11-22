@@ -3,7 +3,8 @@
 This is the plan for formalizing P1–P3 (the versions of 21 November 2026 in [`papers/`](../papers)).
 Each stage is one pull request with one statement card per theorem.
 
-**Status: Stages 1–7 are complete** (cards 00–79, release v1.0). Every planned item is done, possibly
+**Status: Stages 1–7 are complete** (cards 00–79, release v1.0). **Stage 8** (the homotopy layer
+in Cubical Agda, cards 80–88) is in review. Every planned item is done, possibly
 with an extra hypothesis or in a restricted form, which its card records. The items **out of
 reach** are those for which Mathlib lacks the theory. They are listed per stage and in the final
 table, and were not attempted.
@@ -148,21 +149,66 @@ Out of reach from Stage 7:
 - **The r-fold cube description** of 𝒢₁ ⊗ ⋯ ⊗ 𝒢_r for r ≥ 3, as a theorem. It follows from the
   definition by induction.
 
+## Stage 8: the homotopy layer in Cubical Agda (P1 §4.1, Lem two-Z, Lem large-gauge-charge; P3 §2–§4). In review (cards 80–88)
+
+Files are under `agda/SRFormal/`, checked with `--cubical --safe --guardedness` (Agda 2.8.0,
+agda/cubical v0.9) by `agda/build.sh`. Agda is installed only in a session that needs it, by
+`agda/install.sh`; it is not part of the environment setup. The models: U(1) is its homotopy type
+S¹ ≃ K(ℤ,1), and the shape corner is K(ℤ,2), or K(E, k+1) in general.
+
+| Item | Paper | Status |
+|---|---|---|
+| 1. ΩS¹ ≃ ℤ by encode–decode | P1 §4.1 | done (card 80); the cover is the library's ℤ-fibred family |
+| 2. H̃¹(S¹) ≅ H̃²(S²) by suspension, with naturality; π₂(K(ℤ,2)) ≅ ℤ | P1 Lem two-Z | done (card 81) |
+| 3. π₀(S¹ → K(ℤ,1)) ≅ H¹(S¹) ≅ ℤ with the winding reading | P1 Lem large-gauge-charge (homotopy form) | done (card 82) |
+| 4. E ≅ π_{k+1}(K(E,k+1)), abelian E, every k | P3 Lem 3.1 | done (card 83) |
+| 5. Ω²K(ℤ,2) ≅ ℤ, refl ↦ 0, −n cancels n | P3 Prop 2.5 | done (card 84); "no term from the tower data" is Lean card 1 |
+| 6. The class equation [σ] = Σ(charge) = [η]_O; σ ∙ σ⁻¹-composite = refl | P3 Thm 3.5 at U(1) | done (card 85) |
+| 7. Φ : ℤ ≅ π₂(K(ℤ,2)), 2-loops, Φ(−n) = −Φ(n) | P3 Thm 4.1 at U(1) | done (card 86) |
+| 8. The Eilenberg–MacLane part for any abelian E | P3 Thm 4.6 | done (card 87) |
+| 9. G a connected H-space: free = based classes, [S^k, G] ≅ π_k(G), Φ_G | P3 Thm 4.6 | done (card 88); π_k(G) ≅ E a hypothesis |
+
+Out of reach from Stage 8:
+
+- **The shape modality.** It is needed for eq. u1-shape (Ω^∞Π Ê_ω ≃ B(Π U(1)) ≃ K(ℤ,2),
+  Π Ê_ω ≃ Σ²Hℤ), for U(1) ≃ K(ℤ,1) read as the shape of the Lie group, and for the halting
+  condition τ_{≤k+1} Π Ê_ω ≃ B^{k+1}E (a hypothesis in card 83).
+- **U(1) as a Lie group, and the smooth gauge group Gau(P).** These are needed for
+  π₀(Gau(P)) ≅ H¹(Π X; ℤ) for general X, and for G a connected Lie group in Thm 4.6. Cubical Agda
+  has no real numbers with their topology.
+- **D^cpt ≅ S².** The compactly supported maps on the open causal diamond D ≅ ℝ² and its one-point
+  compactification (Thm 4.1, eqs. PT and continuum-limit), which are point-set topology of ℝ².
+- **P3 Cor 4.8** (Structural Verification of the Tower). It quantifies over every level and uses
+  the halting condition. Its per-level content is card 87.
+- **Reading [η] as the Beck–Chevalley cell.** That [η]_O is the 2-cell the causal transition
+  produces, the tautological class of the tower, is a statement about ∞-toposes. Cards 84 and 85
+  take [η]_O := (ε ∘ Σg)*ι as a definition.
+- **The Postnikov-stage map G → K(E, k)** for a (k−1)-connected G, and the group structure on
+  [S^k, G] (the pointwise H-space product versus the π_k group law, Eckmann–Hilton). Card 88 takes
+  π_k(G) ≅ E as a hypothesis and proves the charge bijection. Both are formalizable, but neither
+  is attempted.
+
 ## Out of reach
 
-Mathlib lacks the theory for these. They are listed here and not attempted.
+Mathlib lacks the theory for these, and so does the cubical library for those marked "(in Cubical
+Agda)". They are listed here and not attempted. Where Stage 8 proves the homotopy content in
+Cubical Agda, the row says so.
 
-| Item | Paper | Missing from Mathlib |
+| Item | Paper | Missing |
 |---|---|---|
 | The shape modality Π and cohesion | P1 throughout, P3 | cohesive ∞-toposes |
-| Eilenberg–MacLane spaces as homotopy types K(ℤ, n) | P1 §2.4.4, §4.1; P3 §4 | EM spaces as ∞-groupoids or homotopy types |
-| The suspension identification | P1 Lem two-Z | stable homotopy, suspension isomorphisms |
-| The encode–decode proof of ΩS¹ ≃ ℤ | P1 §4.1 | HoTT (univalence, higher inductive types). The classical π₁(S¹) ≅ ℤ *is* in Mathlib; see Stage 3. |
-| π₀(Gau(P)) ≅ [ΠX, K(ℤ,1)] ≅ H¹(ΠX; ℤ) for general X | P1 Lem large-gauge-charge | shape, EM spaces, gauge groups of bundles. Done only at X = C_N (Stage 3). |
+| Eilenberg–MacLane spaces as homotopy types K(ℤ, n) | P1 §2.4.4, §4.1; P3 §4 | EM spaces as ∞-groupoids or homotopy types. In Cubical Agda the library has them; Stage 8 uses them (cards 81–87). |
+| The suspension identification | P1 Lem two-Z | stable homotopy, suspension isomorphisms. Done in Cubical Agda (Stage 8, card 81), with the shape corner modelled by K(ℤ,2). |
+| The encode–decode proof of ΩS¹ ≃ ℤ in Lean | P1 §4.1 | HoTT (univalence, higher inductive types). The classical π₁(S¹) ≅ ℤ *is* in Mathlib; see Stage 3. Done in Cubical Agda (Stage 8, card 80). |
+| π₀(Gau(P)) ≅ [ΠX, K(ℤ,1)] ≅ H¹(ΠX; ℤ) for general X | P1 Lem large-gauge-charge | shape, EM spaces, gauge groups of bundles. Done only at X = C_N (Stage 3), and in homotopy form at X = S¹ in Cubical Agda (Stage 8, card 82). |
 | Lurie's theorem (E₁-algebras as locally constant factorization algebras on ℝ) | P2 §5 | ∞-operads, factorization algebras |
 | Cubical Dold–Kan | P2 §4 | cubical sets with connections, their Dold–Kan correspondence |
 | The nerve theorem and Čech complexes of factorization algebras | P2 Prop CFA-ltg | nerves of covers, Čech descent for factorization algebras |
 | The Baker–Campbell–Hausdorff series | P2 Prop bch | the BCH series in a Lie algebra or Banach algebra |
-| The identity-type and homotopy-group theorems | P3 §3–§4 (Bidirectional Stability, Charge-as-Witness, Type Evaluation) | identity types of ∞-toposes, π_{k+1} of the shape |
+| The identity-type and homotopy-group theorems | P3 §3–§4 (Bidirectional Stability, Charge-as-Witness, Type Evaluation) | identity types of ∞-toposes, π_{k+1} of the shape. Their homotopy content at U(1), and the EM part of Thm 4.6, are done in Cubical Agda (Stage 8, cards 84–88); the ∞-topos readings remain out of reach. |
 | Directed HoTT comparison | P3 §6 | directed type theory, Rezk completeness |
 | The Atiyah algebroid and BRST | P1 §5 | Lie algebroids, Lie differentiation of groupoids, BRST complexes |
+| U(1) as a Lie group; smooth gauge groups Gau(P) | P1 Lem large-gauge-charge, P3 Def "charge", Thm 4.6 | real numbers with their topology, Lie groups (in Cubical Agda) |
+| D^cpt ≅ S² for the open causal diamond | P3 Thm 4.1 | point-set topology of ℝ², one-point compactification, compactly supported maps |
+| P3 Cor 4.8 (Structural Verification of the Tower) | P3 §4.3 | the tower of slice ∞-toposes and the halting condition |
+| [η] as the Beck–Chevalley 2-cell of the tower | P3 Prop 2.5, Thm 3.5, Lem 3.1 | ∞-toposes, base change, Beck–Chevalley cells |
