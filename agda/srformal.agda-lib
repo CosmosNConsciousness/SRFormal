@@ -1,4 +1,4 @@
 name: srformal
 include: .
 depend: cubical-0.9
-flags: --cubical --safe
+flags: --cubical --safe --guardedness

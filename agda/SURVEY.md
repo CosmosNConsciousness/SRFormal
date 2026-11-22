@@ -1,7 +1,7 @@
 # Stage 8 survey: what the cubical library makes provable
 
 This survey takes the exact statements in `papers/` and agda/cubical **v0.9**, checked with Agda
-**2.8.0**. For each item it gives a verdict:
+**2.8.0** under `--cubical --safe --guardedness`. For each item it gives a verdict:
 - **from the library**: the library has the result, and only a restatement is needed;
 - **new work**: provable here, with an estimate;
 - **out of reach**, with the reason.

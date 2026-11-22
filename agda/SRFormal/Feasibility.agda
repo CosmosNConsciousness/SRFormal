@@ -1,10 +1,10 @@
-{-# OPTIONS --cubical --safe #-}
+{-# OPTIONS --cubical --safe --guardedness #-}
 {-
   Feasibility check for Stage 8.
 
   This file only imports Cubical.HITs.S1 and restates the library's ΩS¹ ≃ ℤ. It proves nothing
-  new. It checks with --cubical --safe, so no postulate and no unsafe pragma is used here or in
-  anything it imports.
+  new. It checks with --cubical --safe --guardedness, so no postulate and no unsafe pragma is
+  used here or in anything it imports.
 -}
 module SRFormal.Feasibility where
 

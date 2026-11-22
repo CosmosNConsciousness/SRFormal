@@ -10,6 +10,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 AGDA="${AGDA:-agda}"
+export LC_ALL="${LC_ALL:-C.UTF-8}"
 CUBICAL_TAG=v0.9
 DEPS=.deps
 mkdir -p "$DEPS"
@@ -28,4 +29,4 @@ for f in "${files[@]}"; do
   echo "== checking $f"
   "$AGDA" --library-file="$DEPS/libraries" "$f"
 done
-echo "all files checked with --cubical --safe"
+echo "all files checked with --cubical --safe --guardedness"

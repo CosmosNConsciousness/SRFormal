@@ -1,6 +1,6 @@
 # Card NN — Title
 
-**Status:** proved. Checked with `--cubical --safe` (Agda 2.8.0, agda/cubical v0.9): no
+**Status:** proved. Checked with `--cubical --safe --guardedness` (Agda 2.8.0, agda/cubical v0.9): no
 postulates, no unsafe pragmas, no holes.
 
 **Paper reference:** P?, §? / Thm/Lem/Prop "…" (`label`). Stage 8 brief, item ?.
