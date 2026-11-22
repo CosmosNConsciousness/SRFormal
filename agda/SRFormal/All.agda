@@ -16,3 +16,4 @@ import SRFormal.ChargeWitnessHSpace
 import SRFormal.DeloopingNonAbelian
 import SRFormal.CycleGraph
 import SRFormal.EMRecognition
+import SRFormal.EMCorollaries
