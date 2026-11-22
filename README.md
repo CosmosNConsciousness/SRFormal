@@ -85,6 +85,19 @@ These are listed in [`docs/Roadmap.md`](docs/Roadmap.md) under "Out of reach", a
 Where a statement is proved only with an extra hypothesis or in a restricted form, its card says
 so under "Differences from the paper". The PaperMap counts these per paper.
 
+**The higher category theory is not formalized.** The following are not formalized:
+- ∞-toposes (𝓔_dSt, its slices, 𝒱);
+- the cohesive and differential-cohesive modalities;
+- stable ∞-categories, and the hexagon as a diagram of homotopy pullbacks;
+- Λ as a map of ∞-operads;
+- mates and Beck–Chevalley cells;
+- homotopy fibres and Postnikov towers;
+- E₁-algebras and factorization algebras in the ∞-sense.
+
+The Lean works with the 1-categorical skeleton: ordinary monoidal categories and `Over`-slices.
+It also works with classes (π₀), and takes the exact sequences of the fracture squares as
+hypotheses. The ∞-level inputs rest on the published theory that the papers cite.
+
 ## Building
 
 - Lean `v4.36.0`, Mathlib `v4.36.0` (pinned in `lakefile.toml` / `lake-manifest.json`).
