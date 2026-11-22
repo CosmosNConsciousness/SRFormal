@@ -55,8 +55,8 @@ A table maps the parts of the Main Theorem to the cards that prove them. See the
 **P3 — Causal Topological Quantum Field Theory.**
 - *The directed bordism category Bord^dir_1* (§5). It is symmetric monoidal, End(x) ≅ (ℕ, +, 0),
   the causal step f is not invertible, x has no duals, and there are no closed causal curves.
-- It carries a dagger, and every dagger fixes f. This is a re-posed form: the literal "no dagger"
-  is false.
+- It is not closed under orientation reversal (Cor 5.5(iv)). The Lean states the combinatorial
+  content: a dagger exists, but every dagger fixes f, so none reverses the causal step.
 - It is the free symmetric monoidal category on one object with one endomorphism. Evaluation at
   (x, f) is an equivalence of categories.
 - *Also from P3*: the Synthesis–Analysis roundtrip on classes, and the computational content of
@@ -119,7 +119,7 @@ The files of each stage:
 |---|---|
 | `SRFormal/Bord/Syntax.lean` | The syntax category 𝒟 and the monoidal equivalence 𝒟 ≃ End(x) (P3 Prop 5.3(i)) |
 | `SRFormal/Bord/ClosedCurves.lean` | No closed causal curves (P3 Cor 5.5(ii)) |
-| `SRFormal/Bord/Dagger.lean` | The dagger exists, and every dagger fixes f (P3 Cor 5.5(iv), re-posed) |
+| `SRFormal/Bord/Dagger.lean` | The dagger exists, and every dagger fixes f (the combinatorial content of P3 Cor 5.5(iv)) |
 
 ### Stage 1b, part B: the generative functor and its input
 
