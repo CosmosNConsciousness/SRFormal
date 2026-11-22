@@ -54,12 +54,10 @@ charge≅π : (j : ℕ) → Iso ∥ (S₊ (suc j) → typ G) ∥₂ (π (suc j) 
    equivalence is a proposition and μ(pt) ≃ id, so it is homogeneous. This is proved here.
 2. **π_k(G) ≅ E is a hypothesis** (`e`), as in the paper. Card 93 removes it by taking
    E := π_k(G), which is abelian for a connected H-space. The map G → K(E, k) that the Postnikov
-   stage supplies is not constructed.
-3. **Φ_G is a bijection; its π_k(G) part is a group isomorphism.** At k = 1, card 92 shows that
-   the charge identification is a group isomorphism for the pointwise product, and hence so is Φ_G. [S^k, G] is not given the
-   pointwise group structure of the H-space. Showing that it matches the π_k group law
-   (Eckmann–Hilton) is not done. The isomorphism from π_k(G) on (`Φ-G-hom`) is a group
-   isomorphism.
+   stage supplies is constructed in card 98 (`postnikov-map`, `postnikov-map₁`).
+3. **Φ_G is a group isomorphism for every k** (card 100, `Φ-G-grp`). This card proves the
+   bijection. Card 92 makes it a group isomorphism at k = 1, and card 100 does every k: the
+   pointwise H-space product on [S^k, G] matches the π_k group law by Eckmann–Hilton at level k.
 4. **X = S^k and P trivial.** The base is the sphere itself and the charge is [S^k, G]. The
    smooth gauge group Gau(P) and Π X ≃ S^k for a general X are out of reach (`docs/Roadmap.md`).
 5. **The U(1) check** (`Φ-U1`) applies the theorem to S¹ with its H-space structure. It recovers
