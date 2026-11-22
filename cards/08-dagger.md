@@ -2,7 +2,7 @@
 
 **Status:** proved. No `sorry`. Axioms: `propext, Classical.choice, Quot.sound`.
 
-**Paper reference:** P3, Corollary 5.5(iv) (`cor:no-inverse`), as re-posed in the Stage 1b brief.
+**Paper reference:** P3, Corollary 5.5(iv) (`cor:no-inverse`).
 
 **Lean file:** `SRFormal/Bord/Dagger.lean`
 
@@ -54,9 +54,11 @@ causal step.
 
 ## Differences from the paper
 
-1. **Re-posed, as the brief instructs.** The literal reading of Cor 5.5(iv) as "Bord^dir_1 has no
-   dagger" is false for this category: part (a) constructs one. The Lean statements are (a) and
-   (b) above, not a non-existence theorem.
+1. **Stated geometrically in the paper; the Lean states its combinatorial content.** Cor 5.5(iv)
+   says that Bord^dir_1 is not closed under the orientation reversal of bordisms, which is true:
+   reversal would send f to the interval traversed from future to past. The Lean states the
+   combinatorial content of this: every dagger fixes f (and each fⁿ), so no dagger reverses f.
+   A dagger does exist (part (a)), but it cannot reverse the causal step (part (b)).
 2. **"Dagger structure" is defined in this project.** Mathlib v4.36.0 has no dagger categories.
    `DaggerStructure` is the bare notion above. Part (a) also proves that `dagger` respects ⊗
    and makes the symmetry unitary (β† = β⁻¹), as a symmetric monoidal dagger would. Unitarity of
