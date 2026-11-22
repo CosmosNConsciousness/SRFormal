@@ -241,7 +241,7 @@ def edge2 (v₁ : V₁) (e₂ : E₂) : (tensor2 V₁ E₁ s₁ t₁ V₂ E₂ s
 
 /-- **The edges of the product square**: `a = e₁ × {s e₂}`, `b = {t e₁} × e₂`,
 `a' = e₁ × {t e₂}`, `b' = {s e₁} × e₂`. So the two causal paths run first along process 1 and
-then along process 2, or the other way round, and the cup of card 68 is the standard cubical cup
+then along process 2, or the other way round, and the cup of card 72 is the standard cubical cup
 `(α ⌣ β)(e₁ × e₂) = α(e₁ × s e₂) β(t e₁ × e₂) − α(s e₁ × e₂) β(e₁ × t e₂)`. -/
 theorem tensor2_square_edges (e₁ : E₁) (e₂ : E₂) :
     let P := tensor2 V₁ E₁ s₁ t₁ V₂ E₂ s₂ t₂
