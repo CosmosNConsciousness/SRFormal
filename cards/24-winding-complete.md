@@ -38,7 +38,8 @@ theorem gaugeQuotientEquiv_thetaHom (n) : gaugeQuotientEquiv N ⟦θ⁽ⁿ⁾⟧
 
 ## Differences from the paper
 
-1. **P1 Lem large-gauge-charge only at X = C_N.** The general statement
+1. **P1 Lem large-gauge-charge only at X = C_N.** (Its homotopy form at X = |C_N|,
+   π₀(|C_N| → U(1)) ≅ ℤ with U(1) modelled by S¹, is Agda card 91, Stage 9.) The general statement
    π₀(Gau(P)) ≅ [ΠX, K(ℤ,1)] ≅ H¹(ΠX; ℤ) needs the shape modality and Eilenberg–MacLane spaces,
    which are out of reach (docs/Roadmap.md). At X = C_N, on the lifted cellular data, it is the
    isomorphism `gaugeQuotientEquiv`, with the class of θ⁽ⁿ⁾ going to n.

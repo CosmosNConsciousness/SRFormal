@@ -41,7 +41,7 @@ theorem tensor2_square_edges (e₁ e₂) :
    precubical set with a 1-dimensional one, and r-fold products are iterates from `point`. The
    (n+1)-cubes are (an (n+1)-cube of X, a state of 𝒢) or (an n-cube of X, a pass of 𝒢). The
    general product of two arbitrary precubical sets is not constructed.
-2. **The cube description is proved for r = 2.** For two pass graphs: 2-cubes are pairs of passes,
+2. **The cube description is proved for r = 2** here; for every r it is card 90 (Stage 9). For two pass graphs: 2-cubes are pairs of passes,
    1-cubes a pass of one process with a state of the other, 0-cubes pairs of states, nothing in
    dimension ≥ 3. The `Empty × …` summands are empty. The r-fold description follows by induction
    from the definition of `TX` but is not stated as a theorem.

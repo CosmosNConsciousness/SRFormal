@@ -52,9 +52,11 @@ charge≅π : (j : ℕ) → Iso ∥ (S₊ (suc j) → typ G) ∥₂ (π (suc j) 
    ∥ pt ≡ x ∥₁ for all x. That is what the free = based argument uses. The (k−1)-connectedness of
    G and the Lie structure are not used. A connected H-space is left-invertible, since being an
    equivalence is a proposition and μ(pt) ≃ id, so it is homogeneous. This is proved here.
-2. **π_k(G) ≅ E is a hypothesis** (`e`), as in the paper. The map G → K(E, k) that the Postnikov
+2. **π_k(G) ≅ E is a hypothesis** (`e`), as in the paper. Card 93 removes it by taking
+   E := π_k(G), which is abelian for a connected H-space. The map G → K(E, k) that the Postnikov
    stage supplies is not constructed.
-3. **Φ_G is a bijection; its π_k(G) part is a group isomorphism.** [S^k, G] is not given the
+3. **Φ_G is a bijection; its π_k(G) part is a group isomorphism.** At k = 1, card 92 shows that
+   the charge identification is a group isomorphism for the pointwise product, and hence so is Φ_G. [S^k, G] is not given the
    pointwise group structure of the H-space. Showing that it matches the π_k group law
    (Eckmann–Hilton) is not done. The isomorphism from π_k(G) on (`Φ-G-hom`) is a group
    isomorphism.
