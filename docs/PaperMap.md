@@ -15,6 +15,65 @@ All Lean names are in the namespace `SRFormal`. Every listed result builds with 
 and depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`
 (`lake env lean scripts/Axioms.lean`).
 
+## Summary
+
+| Paper | Statements formalized (rows below) | proved as stated | with an extra hypothesis or in a restricted form | out of reach |
+|---|---|---|---|---|
+| P1 — Spectral Realization | 27 | 15 | 12 | 7 |
+| P2 — Causal Factorization Algebras | 46 | 23 | 23 | 7 |
+| P3 — Causal Topological Quantum Field Theory | 13 | 10 | 3 | 7 |
+
+The total is 86 statements formalized across P1–P3, and 509 results are checked in
+`scripts/Axioms.lean`. Three further rows are from P4 Thm 8.1 and are not counted above.
+
+**How the rows are counted.**
+- Each table row below counts once, under the paper named first in its location. Three rows are
+  cross-listed:
+  - P2 Prop "Convergence" = P1 Prop 2.5 is counted under P2;
+  - P2 §6.2 (pr_ℋ¹) with P1 §4.4 is counted under P2;
+  - P2 Cor "valuation" with P3 Cor 5.6 is counted under P2.
+- **Proved as stated** means the Lean statement is the paper's, up to encoding. That covers
+  Mathlib's representation of an object, 0-indexing, an equivalent presentation (e.g. skeletal),
+  a different proof, or a more general statement.
+- **With an extra hypothesis or in a restricted form** means one of the following:
+  - an added hypothesis (e.g. k nontrivial, J divisible, K(0) = 0, 2 ≠ 0);
+  - a special case or model (e.g. only at X = C_N, the discrete model k[G], abstract groups with
+    exactness as hypotheses);
+  - a truncation (cochain degrees ≤ 2; edge values with vanishing triple products in place of the
+    BCH series);
+  - only part of the statement;
+  - a re-posed form of a statement that is false as written (P3 Cor 5.5(iv), the dagger).
+  Each such row's card says which, under "Differences from the paper".
+- **Out of reach** counts the named paper statements with no formalized form at all, restricted or
+  otherwise. Each is recorded in [`Roadmap.md`](Roadmap.md), in the Main Theorem table, or under
+  "What is not formalized" below:
+  - **P1:**
+    - Lem two-Z (the suspension identification);
+    - Thm 5.1 (the Atiyah algebroid connection);
+    - the exactness of the class sequences from the fracture squares;
+    - the non-existence of a section h as a morphism (§3.3.2);
+    - π₀Becoming(C_N) = H²(S¹; ℤ) = 0;
+    - J(X) = Hⁿ(X; ℝ)/Hⁿ(X; ℤ);
+    - the X = S² case.
+  - **P2:**
+    - Thm "Lurie";
+    - Thm "Cubical Dold–Kan";
+    - Main Theorem (iii) (the regulator after rationalization);
+    - the HPL on the cofree coalgebra Ŝ(A[1]) (§6.6);
+    - the brackets ℓ_k for k ≥ 3 and the L∞-structure extending ℓ₁ (§6.6);
+    - the quantum BV pushforward;
+    - the equivalence of the master equation with Q_BV² = 0.
+  - **P3:**
+    - Thm "Bidirectional Stability";
+    - Thm "Charge-as-Witness";
+    - Thm "Type Evaluation";
+    - Cor "Constructive Sufficiency";
+    - the directed HoTT comparison (§6);
+    - the wreath-product description Hom(x^{⊗n}, x^{⊗n}) ≅ ℕ ≀ Sₙ;
+    - "the Cobordism Hypothesis does not determine Z_CTQFT".
+- Foundational theories that run through a paper without being a single statement (the shape
+  modality, Eilenberg–MacLane spaces) are not counted separately.
+
 ## P3 — Causal Topological Quantum Field Theory (§5)
 
 | Paper and location | Statement (plain) | Lean name(s) and file | Card | Difference from the paper |

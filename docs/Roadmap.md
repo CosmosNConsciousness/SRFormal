@@ -1,36 +1,40 @@
 # Roadmap
 
 This is the plan for formalizing P1–P3 (the versions of 21 November 2026 in [`papers/`](../papers)).
-Each stage is one pull request with one statement card per theorem. Every item is marked
-**formalizable** (planned) or **out of reach** (Mathlib lacks the theory; listed, not attempted).
+Each stage is one pull request with one statement card per theorem.
+
+**Status: Stages 1–7 are complete** (cards 00–79, release v1.0). Every planned item is done, possibly
+with an extra hypothesis or in a restricted form, which its card records. The items **out of
+reach** are those for which Mathlib lacks the theory. They are listed per stage and in the final
+table, and were not attempted.
 
 The rules are the same as before. Work from the papers' exact statements. Where a statement is
 false or needs an extra hypothesis, prove the corrected version and record it in the card's
 "Differences" section. No `sorry`, no new axioms, and `#print axioms` shows only `propext`,
 `Classical.choice` and `Quot.sound`.
 
-## Done (Stages 1–2)
+## Stages 1–2: Bord^dir_1, the syntax of P1 §2, the tower. Complete (cards 00–15)
 
 P3 §5 (Bord^dir_1, freeness, 𝒟, closed curves, dagger) and the syntax of P1 §2 (Λ, runs, classifiers,
 the tower, slices, the lax evaluation). See [`PaperMap.md`](PaperMap.md).
 
-## Stage 3: U(1) on the pass graph C_N (P1 §4.3, P2 §6.1–6.3). Done (cards 16–31)
+## Stage 3: U(1) on the pass graph C_N (P1 §4.3, P2 §6.1–6.3). Complete (cards 16–31)
 
 Files go under `SRFormal/U1/`, with `0 < N` throughout.
 
 | Item | Paper | Status |
 |---|---|---|
-| a. The incidence matrix d, (dφ)_j = φ_{j+1} − φ_j; Δ₀ = dᵀd with the explicit formula; Δ₁ = d dᵀ | P1 eq. incidence-CN, LCN, LCN-explicit | formalizable |
-| b. ker d = constants, ker dᵀ = constants; the orthogonal Hodge decomposition Ω¹ = im d ⊕ ker dᵀ; harmonic projection = the mean (Coulomb gauge) | P1 §4.3, P2 §6.2 | formalizable |
-| c. The spectrum Δ₀ψ_k = 4 sin²(πk/N) ψ_k; the ψ_k orthonormal; eigenvalues real, in [0, 4]; the continuum limit (N/2π)²·4 sin²(πk/N) → k² | P1 eq. LCN-eigenvalues, continuum-limit-spectrum | formalizable |
-| d. The action S_DEC[φ] = ½ φᵀΔ₀φ; S[A⁽ⁿ⁾ + i dφ] = ½‖A⁽ⁿ⁾‖² + S_DEC[φ]; ½‖A⁽ⁿ⁾‖² = 2π²n²/N | P1 eq. DEC-action, Lem pairing (ii) | formalizable |
-| e. The background field φ⁽ⁿ⁾_j = 2πnj/N; Hol(A⁽ⁿ⁾) = 1; holonomy is gauge invariant | P1 eq. background-field, holonomy; P2 Prop 6.12 | formalizable |
-| f. Lifted gauge transformations and their winding; winding is a complete invariant; harmonic-preserving gauge transformations; the large gauge exact sequence 0 → ℤ → ℋ¹⊗𝔲(1) → U(1) → 1; discretization by large gauge equivalence; P1 Lem large-gauge-charge at X = C_N | P2 Def 6.9, Props 6.10–6.12, Thm 6.13, Cor 6.14; P1 Lem large-gauge-charge | formalizable (at X = C_N only; the general statement π₀(Gau(P)) ≅ [ΠX, K(ℤ,1)] is out of reach) |
-| g. g⁽ᵐ⁾ = √N ψ_m, depending on m only mod N | P1 Lem pairing (i) | formalizable |
-| h. Constructivity at U(1): the winding of a lift is an integer and is computable, with a `#eval` | P3 Thm 4.9 at U(1) | formalizable (the computational content only; the identity-type reading is out of reach) |
+| a. The incidence matrix d, (dφ)_j = φ_{j+1} − φ_j; Δ₀ = dᵀd with the explicit formula; Δ₁ = d dᵀ | P1 eq. incidence-CN, LCN, LCN-explicit | done |
+| b. ker d = constants, ker dᵀ = constants; the orthogonal Hodge decomposition Ω¹ = im d ⊕ ker dᵀ; harmonic projection = the mean (Coulomb gauge) | P1 §4.3, P2 §6.2 | done |
+| c. The spectrum Δ₀ψ_k = 4 sin²(πk/N) ψ_k; the ψ_k orthonormal; eigenvalues real, in [0, 4]; the continuum limit (N/2π)²·4 sin²(πk/N) → k² | P1 eq. LCN-eigenvalues, continuum-limit-spectrum | done |
+| d. The action S_DEC[φ] = ½ φᵀΔ₀φ; S[A⁽ⁿ⁾ + i dφ] = ½‖A⁽ⁿ⁾‖² + S_DEC[φ]; ½‖A⁽ⁿ⁾‖² = 2π²n²/N | P1 eq. DEC-action, Lem pairing (ii) | done |
+| e. The background field φ⁽ⁿ⁾_j = 2πnj/N; Hol(A⁽ⁿ⁾) = 1; holonomy is gauge invariant | P1 eq. background-field, holonomy; P2 Prop 6.12 | done |
+| f. Lifted gauge transformations and their winding; winding is a complete invariant; harmonic-preserving gauge transformations; the large gauge exact sequence 0 → ℤ → ℋ¹⊗𝔲(1) → U(1) → 1; discretization by large gauge equivalence; P1 Lem large-gauge-charge at X = C_N | P2 Def 6.9, Props 6.10–6.12, Thm 6.13, Cor 6.14; P1 Lem large-gauge-charge | done (at X = C_N only; the general statement π₀(Gau(P)) ≅ [ΠX, K(ℤ,1)] is out of reach) |
+| g. g⁽ᵐ⁾ = √N ψ_m, depending on m only mod N | P1 Lem pairing (i) | done |
+| h. Constructivity at U(1): the winding of a lift is an integer and is computable, with a `#eval` | P3 Thm 4.9 at U(1) | done (the computational content only; the identity-type reading is out of reach) |
 | π₁(S¹) ≅ ℤ by the winding number | P1 §4.1 | **cheap**: Mathlib has it (`AddCircle.windingNumberIso`, `AddCircle.windingNumber_eq_div`). Stage 3 restates it and links it to the winding of a lift. The HoTT encode–decode proof itself is out of reach. |
 
-## Stage 4: the free BV complex and its SDRs (P2 §6.1–6.6). Done (cards 32–43)
+## Stage 4: the free BV complex and its SDRs (P2 §6.1–6.6). Complete (cards 32–43)
 
 Files are under `SRFormal/SDR/`. Wherever the paper works on a finite directed graph, so does
 the Lean (`FinGraph`); C_N is `FinGraph.cycle N`.
@@ -46,7 +50,7 @@ the Lean (`FinGraph`); C_N is `FinGraph.cycle N`.
 | g. Q_BV is Hamiltonian for S_BV = ⟨A‡, dc⟩ | P2 Prop "Q_BV is Hamiltonian" | done with partial gradients; no super-vector-space formalism (card 42) |
 | h. Linearity of the inclusion; Def_h = 0 | P2 Rem "Linearity of the inclusion" | done (card 43) |
 
-## Stage 5: the pass chain (P2 §2.3, §6.6–6.8 = P1 Prop 2.5). Done (cards 44–53)
+## Stage 5: the pass chain (P2 §2.3, §6.6–6.8 = P1 Prop 2.5). Complete (cards 44–53)
 
 Files are under `SRFormal/HPL/`, built on the SDR structure of card 32. Mathlib has no HPL; it
 is proved here.
@@ -74,7 +78,7 @@ Not formalized from Stage 5, and left for later or out of reach:
 - **The construction of the Koszul sign ε from a grading** (card 53 takes ε as data).
 - **The quantum pushforward** (δ + ħΔ_BV) and the tree formulas of Cattaneo–Mnev.
 
-## Stage 6: Spectral Realization on classes (P1 §3.3, P3 Lem roundtrip). Done (cards 54–62)
+## Stage 6: Spectral Realization on classes (P1 §3.3, P3 Lem roundtrip). Complete (cards 54–62)
 
 Files are under `SRFormal/Classes/`. The setting is abstract abelian groups at a test object, with
 the exactness of the fracture squares and eq. (fibq) as hypotheses (`Hexagon`).
@@ -105,7 +109,7 @@ Out of reach from Stage 6:
 - **The cohomology computations** π₀Becoming(C_N) = H²(S¹; ℤ) = 0, J(X) = Hⁿ(X; ℝ)/Hⁿ(X; ℤ), and the
   X = S² case.
 
-## Stage 7: P2 §3–§5, the causal factorization algebra and the HDA. Done (cards 63–79)
+## Stage 7: P2 §3–§5, the causal factorization algebra and the HDA. Complete (cards 63–79)
 
 Files are under `SRFormal/CFA/` and `SRFormal/HDA/`. The CFA is the discrete model F(I) = k[G]; the
 HDA results hold for every precubical set, with cochains in degrees 0–2.
