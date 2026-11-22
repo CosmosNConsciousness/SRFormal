@@ -68,7 +68,7 @@ It takes an optional install directory, defaulting to `/opt/agda/bin`. It does n
 ## Statement cards
 
 Agda results get statement cards in `agda/cards/`, numbered from **80** on, continuing the Lean
-cards 00–79. Cards 80–87 are written; their sign-offs are open. The format is that of the Lean cards (see `cards/TEMPLATE.md`):
+cards 00–79. Cards 80–88 are written. The format is that of the Lean cards (see `cards/TEMPLATE.md`):
 - the paper statement in plain language;
 - the Agda statements;
 - the library results used;
@@ -92,11 +92,12 @@ cards 00–79. Cards 80–87 are written; their sign-offs are open. The format i
 | `SRFormal/Bidirectional.agda` | P3 Thm 3.5 at U(1): the class equation, σ⁻¹, η̄ · σ⁻¹ = refl | 85 |
 | `SRFormal/ChargeWitness.agda` | P3 Thm 4.1 at U(1): Φ : ℤ ≅ π₂(K(ℤ,2)), 2-loops, Φ(−n) = −Φ(n) | 86 |
 | `SRFormal/ChargeWitnessGeneral.agda` | P3 Thm 4.6, EM part: any abelian E, every k | 87 |
+| `SRFormal/ChargeWitnessHSpace.agda` | P3 Thm 4.6, G a connected H-space: free = based, [S^k, G] ≅ π_k(G), Φ_G | 88 |
 | `SURVEY.md` | Which statements of P1 and P3 the library makes provable (the accepted survey) | — |
-| `cards/` | Cards 80–87 and the template | — |
+| `cards/` | Cards 80–88 and the template | — |
 | `install.sh`, `build.sh` | Install Agda 2.8.0; check everything | — |
 
-A note on elaboration. A few lemmas (in `Bidirectional.agda`, and `Φ-hom`) are stated with inferred
-types (`_`), and the instance files re-export the generic lemmas of `Witness.agda`. If
-their types are written out, Agda's conversion check evaluates the delooping isomorphism on
-concrete 2-loops, which takes too long. The cards display the inferred types.
+A note on elaboration. The delooping isomorphisms (`πK`, `ΩK`, `πEM`, `ΩEM`), χ₂ and the
+abbreviations [σ], η̄ and σ are `opaque`. Comparing a stated type with a proof's type is then
+syntactic, and nothing is evaluated on concrete 2-loops. The abbreviations are unfolded only in the
+lemmas that need them (`unfolding`). Every lemma has its type written out and checked.

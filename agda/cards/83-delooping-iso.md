@@ -8,7 +8,7 @@ Stage 8 brief, item 4.
 
 **Agda file:** `agda/SRFormal/Delooping.agda`
 
-Models used throughout cards 80–87:
+Models used throughout cards 80–88:
 - U(1) is replaced by its homotopy type S¹, which is K(ℤ,1) (`coHomK 1 = ∥S¹∥₃ ≃ S¹`).
 - The shape corner Π Ê_ω is K(ℤ,2) (`coHomK 2`), or K(E, k+1) (`EM E (k+1)`) in general.
 - The second-order identity type Id_{Id_Y(A,A)}(refl, refl) is the type `refl ≡ refl` of 2-loops,
@@ -60,7 +60,10 @@ Kn≃∙ΩKn+1 : (n : ℕ) → coHomK-ptd n ≃∙ Ω (coHomK-ptd (suc n))
    down to π₁(K(E,1)) ≅ E. It is proved once for any loop spectrum and instantiated twice: for
    `EM E` (any abelian E), and for `coHomK` (E = ℤ, the model of K(ℤ,n) used in the cohomology
    cards).
-4. **[η] is not formalized as the Beck–Chevalley class.** The iso places any element of E. That E
+4. **Opaque.** `πK`, `ΩK`, `πEM` and `ΩEM` are `opaque`. No statement needs to compute them, and
+   keeping them opaque stops Agda's conversion checker from evaluating them on concrete loops
+   (card 85).
+5. **[η] is not formalized as the Beck–Chevalley class.** The iso places any element of E. That E
    is π₀ hofib(Γη^cov_X) is out of reach (`docs/Roadmap.md`).
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-22

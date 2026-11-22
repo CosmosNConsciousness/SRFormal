@@ -8,7 +8,7 @@ encode–decode identification ΩS¹ ≃ ℤ through the universal cover ℝ →
 
 **Agda file:** `agda/SRFormal/Circle.agda`
 
-Models used throughout cards 80–87:
+Models used throughout cards 80–88:
 - U(1) is replaced by its homotopy type S¹, which is K(ℤ,1) (`coHomK 1 = ∥S¹∥₃ ≃ S¹`).
 - The shape corner Π Ê_ω is K(ℤ,2) (`coHomK 2`), or K(E, k+1) (`EM E (k+1)`) in general.
 - The second-order identity type Id_{Id_Y(A,A)}(refl, refl) is the type `refl ≡ refl` of 2-loops,
@@ -41,6 +41,11 @@ decode-encode : (p : ΩS¹) → decode-ℤ (encode-ℤ p) ≡ p
 ΩS¹≃ℤ : ΩS¹ ≃ ℤ
 decode-hom : (a b : ℤ) → decode-ℤ a ∙ decode-ℤ b ≡ decode-ℤ (a + b)
 encode-hom : (p q : ΩS¹) → encode-ℤ (p ∙ q) ≡ encode-ℤ p + encode-ℤ q
+-- the total space of the cover is contractible (it stands in for ℝ)
+isSetCover : (x : S¹) → isSet (cover x)
+encodeDecode : (x : S¹) (y : cover x) → encode x (decode x y) ≡ y      -- over every point
+pathsFrom-base≃cover : (x : S¹) → (base ≡ x) ≃ cover x
+isContrTotalCover : isContr (Σ S¹ cover)
 ```
 
 ## Library results used
@@ -52,11 +57,17 @@ encode-hom : (p q : ΩS¹) → encode-ℤ (p ∙ q) ≡ encode-ℤ p + encode-�
 
 1. **The cover is the library's ℤ-fibred family, not ℝ → U(1).** The universal cover is the type
    family `helix` over the circle HIT, with fibre ℤ and the loop acting by successor. The real line
-   with its covering map onto U(1) is not available in Cubical Agda. Its role in the argument, a
-   total space over S¹ whose fibre is ℤ, is played by `helix`.
+   with its covering map onto U(1) is not available in Cubical Agda.
+   - **The contractible total space stands in for ℝ.** `isContrTotalCover` proves that the total
+     space Σ S¹ helix is contractible. This is the homotopy content of "ℝ → U(1) is the universal
+     cover": a cover with contractible total space and fibre ℤ.
+   - The proof extends encode–decode from the base point to every point of S¹ (`encodeDecode`).
+     That gives a fibrewise equivalence (base ≡ x) ≃ helix x. So the total space is equivalent to
+     the singleton Σ S¹ (base ≡ _), which is contractible.
+   - The library has no ready-made lemma for this.
 2. **U(1) is S¹,** the homotopy type of U(1).
 3. **"Synthesis" and "Analysis" are readings.** encode ∘ decode = id is identified with Thm unit's
    A ∘ S_h = id at U(1) as the paper says. The class-level theorem itself is Lean card 55. The
    Agda statement is the loop-space equation.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-22

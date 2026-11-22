@@ -8,7 +8,7 @@ obstruction class" (rem:inhabited-vs-null). Stage 8 brief, item 5.
 
 **Agda files:** `agda/SRFormal/Defect.agda`; generic lemmas in `agda/SRFormal/Witness.agda`
 
-Models used throughout cards 80–87:
+Models used throughout cards 80–88:
 - U(1) is replaced by its homotopy type S¹, which is K(ℤ,1) (`coHomK 1 = ∥S¹∥₃ ≃ S¹`).
 - The shape corner Π Ê_ω is K(ℤ,2) (`coHomK 2`), or K(E, k+1) (`EM E (k+1)`) in general.
 - The second-order identity type Id_{Id_Y(A,A)}(refl, refl) is the type `refl ≡ refl` of 2-loops,
@@ -64,4 +64,4 @@ and the group structure of `πGr` (`Cubical.Homotopy.Group.Base`).
 4. **The shape corner is K(ℤ,2),** and the basepoint A is the basepoint of K(ℤ,2). The paper notes
    that the choice is immaterial because the corner is a simple space.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-22

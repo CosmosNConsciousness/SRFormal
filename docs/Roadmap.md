@@ -4,7 +4,7 @@ This is the plan for formalizing P1–P3 (the versions of 21 November 2026 in [`
 Each stage is one pull request with one statement card per theorem.
 
 **Status: Stages 1–7 are complete** (cards 00–79, release v1.0). **Stage 8** (the homotopy layer
-in Cubical Agda, cards 80–87) is in review. Every planned item is done, possibly
+in Cubical Agda, cards 80–88) is in review. Every planned item is done, possibly
 with an extra hypothesis or in a restricted form, which its card records. The items **out of
 reach** are those for which Mathlib lacks the theory. They are listed per stage and in the final
 table, and were not attempted.
@@ -149,7 +149,7 @@ Out of reach from Stage 7:
 - **The r-fold cube description** of 𝒢₁ ⊗ ⋯ ⊗ 𝒢_r for r ≥ 3, as a theorem. It follows from the
   definition by induction.
 
-## Stage 8: the homotopy layer in Cubical Agda (P1 §4.1, Lem two-Z, Lem large-gauge-charge; P3 §2–§4). In review (cards 80–87)
+## Stage 8: the homotopy layer in Cubical Agda (P1 §4.1, Lem two-Z, Lem large-gauge-charge; P3 §2–§4). In review (cards 80–88)
 
 Files are under `agda/SRFormal/`, checked with `--cubical --safe --guardedness` (Agda 2.8.0,
 agda/cubical v0.9) by `agda/build.sh`. Agda is installed only in a session that needs it, by
@@ -165,7 +165,8 @@ S¹ ≃ K(ℤ,1), and the shape corner is K(ℤ,2), or K(E, k+1) in general.
 | 5. Ω²K(ℤ,2) ≅ ℤ, refl ↦ 0, −n cancels n | P3 Prop 2.5 | done (card 84); "no term from the tower data" is Lean card 1 |
 | 6. The class equation [σ] = Σ(charge) = [η]_O; σ ∙ σ⁻¹-composite = refl | P3 Thm 3.5 at U(1) | done (card 85) |
 | 7. Φ : ℤ ≅ π₂(K(ℤ,2)), 2-loops, Φ(−n) = −Φ(n) | P3 Thm 4.1 at U(1) | done (card 86) |
-| 8. The Eilenberg–MacLane part for any abelian E | P3 Thm 4.6 | done (card 87); the H-space version of G skipped |
+| 8. The Eilenberg–MacLane part for any abelian E | P3 Thm 4.6 | done (card 87) |
+| 9. G a connected H-space: free = based classes, [S^k, G] ≅ π_k(G), Φ_G | P3 Thm 4.6 | done (card 88); π_k(G) ≅ E a hypothesis |
 
 Out of reach from Stage 8:
 
@@ -182,8 +183,10 @@ Out of reach from Stage 8:
 - **Reading [η] as the Beck–Chevalley cell.** That [η]_O is the 2-cell the causal transition
   produces, the tautological class of the tower, is a statement about ∞-toposes. Cards 84 and 85
   take [η]_O := (ε ∘ Σg)*ι as a definition.
-- **Thm 4.6 with G an abstract connected H-space** (the charge [X, G] ≅ π_k(G) and the Postnikov
-  stage G → K(E,k)). This one is formalizable but large, about 1–2 weeks, and is not attempted.
+- **The Postnikov-stage map G → K(E, k)** for a (k−1)-connected G, and the group structure on
+  [S^k, G] (the pointwise H-space product versus the π_k group law, Eckmann–Hilton). Card 88 takes
+  π_k(G) ≅ E as a hypothesis and proves the charge bijection. Both are formalizable, but neither
+  is attempted.
 
 ## Out of reach
 
@@ -202,7 +205,7 @@ Cubical Agda, the row says so.
 | Cubical Dold–Kan | P2 §4 | cubical sets with connections, their Dold–Kan correspondence |
 | The nerve theorem and Čech complexes of factorization algebras | P2 Prop CFA-ltg | nerves of covers, Čech descent for factorization algebras |
 | The Baker–Campbell–Hausdorff series | P2 Prop bch | the BCH series in a Lie algebra or Banach algebra |
-| The identity-type and homotopy-group theorems | P3 §3–§4 (Bidirectional Stability, Charge-as-Witness, Type Evaluation) | identity types of ∞-toposes, π_{k+1} of the shape. Their homotopy content at U(1), and the EM part of Thm 4.6, are done in Cubical Agda (Stage 8, cards 84–87); the ∞-topos readings remain out of reach. |
+| The identity-type and homotopy-group theorems | P3 §3–§4 (Bidirectional Stability, Charge-as-Witness, Type Evaluation) | identity types of ∞-toposes, π_{k+1} of the shape. Their homotopy content at U(1), and the EM part of Thm 4.6, are done in Cubical Agda (Stage 8, cards 84–88); the ∞-topos readings remain out of reach. |
 | Directed HoTT comparison | P3 §6 | directed type theory, Rezk completeness |
 | The Atiyah algebroid and BRST | P1 §5 | Lie algebroids, Lie differentiation of groupoids, BRST complexes |
 | U(1) as a Lie group; smooth gauge groups Gau(P) | P1 Lem large-gauge-charge, P3 Def "charge", Thm 4.6 | real numbers with their topology, Lie groups (in Cubical Agda) |

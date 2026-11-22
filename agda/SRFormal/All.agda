@@ -12,3 +12,4 @@ import SRFormal.Defect
 import SRFormal.Bidirectional
 import SRFormal.ChargeWitness
 import SRFormal.ChargeWitnessGeneral
+import SRFormal.ChargeWitnessHSpace

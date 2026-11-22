@@ -8,7 +8,7 @@ v0.9): no postulates, no unsafe pragmas, no holes.
 
 **Agda files:** `agda/SRFormal/ChargeWitness.agda`; generic lemmas in `agda/SRFormal/Witness.agda`
 
-Models used throughout cards 80–87:
+Models used throughout cards 80–88:
 - U(1) is replaced by its homotopy type S¹, which is K(ℤ,1) (`coHomK 1 = ∥S¹∥₃ ≃ S¹`).
 - The shape corner Π Ê_ω is K(ℤ,2) (`coHomK 2`), or K(E, k+1) (`EM E (k+1)`) in general.
 - The second-order identity type Id_{Id_Y(A,A)}(refl, refl) is the type `refl ≡ refl` of 2-loops,
@@ -29,7 +29,8 @@ the open causal diamond D ≅ ℝ².
 Φ : GroupIso ℤGroup (πGr 1 K₂)                         -- πK 1
 Φ-maps : GroupIso ℤGroup (π'Gr 1 K₂)                   -- the same, as classes of pointed maps
 Φ-maps-type : π' 2 K₂ ≡ ∥ (S₊∙ 2 →∙ K₂) ∥₂
-Φ-hom : Φf (n + m) ≡ Φf n · Φf m                       -- group homomorphism
+Φ-hom : (n m : ℤ) → Iso.fun (fst (πK 1)) (n + m)
+                   ≡ ·π 1 (Iso.fun (fst (πK 1)) n) (Iso.fun (fst (πK 1)) m)   -- group homomorphism
 -- re-exported from SRFormal.Witness with Φ = πK 1:
 Φf : ℤ → π 2 K₂
 Φ-loop : ℤ → Id²                                       -- a 2-loop, a term of refl ≡ refl
@@ -58,4 +59,4 @@ classes of pointed maps from spheres and classes of iterated loops.
 4. **Not formalized:** the remarks on MU(1) and moduli of submanifolds (Rem "A moduli-of-submanifolds
    reading") and on compactness as searchability.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-22

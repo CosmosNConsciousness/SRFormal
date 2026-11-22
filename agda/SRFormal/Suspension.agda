@@ -99,8 +99,10 @@ suspΩ f (merid a i) = Kn→ΩKn+1 1 (f a) i
 χ₁ : GroupIso (coHomGr 1 (S₊ 1)) ℤGroup
 χ₁ = H¹-S¹≅ℤ
 
-χ₂ : GroupIso (coHomGr 2 (S₊ 2)) ℤGroup
-χ₂ = Hⁿ-Sⁿ≅ℤ 1
+-- χ₂ is opaque; χ₂-def is the one place it is unfolded
+opaque
+  χ₂ : GroupIso (coHomGr 2 (S₊ 2)) ℤGroup
+  χ₂ = Hⁿ-Sⁿ≅ℤ 1
 
 -- the library's H²(S²) ≅ H¹(S¹) for spheres is inverse to Σ
 Σ≡suspAx⁻ : (c : coHom 1 (S₊ 1)) → Σ₁ (S₊∙ 1) c ≡ Iso.inv (fst (suspensionAx-Sn 0 0)) c
@@ -109,8 +111,10 @@ suspΩ f (merid a i) = Kn→ΩKn+1 1 (f a) i
 
 
 -- the library's H²(S²) ≅ ℤ is H¹(S¹) ≅ ℤ after its suspension isomorphism for spheres
-χ₂-def : (x : coHom 2 (S₊ 2)) → Iso.fun (fst χ₂) x ≡ Iso.fun (fst χ₁) (Iso.fun (fst (suspensionAx-Sn 0 0)) x)
-χ₂-def x = refl
+opaque
+  unfolding χ₂
+  χ₂-def : (x : coHom 2 (S₊ 2)) → Iso.fun (fst χ₂) x ≡ Iso.fun (fst χ₁) (Iso.fun (fst (suspensionAx-Sn 0 0)) x)
+  χ₂-def x = refl
 
 -- the suspension isomorphism sends charge n to n:  χ₂ ∘ Σ = χ₁
 Σ-charge : (c : coHom 1 (S₊ 1)) → Iso.fun (fst χ₂) (Σ₁ (S₊∙ 1) c) ≡ Iso.fun (fst χ₁) c

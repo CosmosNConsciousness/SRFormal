@@ -8,7 +8,7 @@ homotopy form at X = S¹; P1 eq. u1-shape (U(1) ≃ K(ℤ,1)). Stage 8 brief, it
 
 **Agda file:** `agda/SRFormal/LargeGauge.agda`
 
-Models used throughout cards 80–87:
+Models used throughout cards 80–88:
 - U(1) is replaced by its homotopy type S¹, which is K(ℤ,1) (`coHomK 1 = ∥S¹∥₃ ≃ S¹`).
 - The shape corner Π Ê_ω is K(ℤ,2) (`coHomK 2`), or K(E, k+1) (`EM E (k+1)`) in general.
 - The second-order identity type Id_{Id_Y(A,A)}(refl, refl) is the type `refl ≡ refl` of 2-loops,
@@ -50,4 +50,4 @@ charge-θ : (n : ℤ) → Iso.fun (fst charge) (Iso.fun π₀Map-S¹≅H¹ ∣ �
    winding of ℓ, by `refl`. The winding-n transformation θ⁽ⁿ⁾ has charge n, and every class is
    that of some θ⁽ⁿ⁾. The cellular version at X = C_N (finite N) is Lean card 24.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-22

@@ -8,7 +8,7 @@ Stage 8 brief, item 2.
 
 **Agda files:** `agda/SRFormal/Suspension.agda`; `agda/SRFormal/Delooping.agda` for π₂(K(ℤ,2)) ≅ ℤ
 
-Models used throughout cards 80–87:
+Models used throughout cards 80–88:
 - U(1) is replaced by its homotopy type S¹, which is K(ℤ,1) (`coHomK 1 = ∥S¹∥₃ ≃ S¹`).
 - The shape corner Π Ê_ω is K(ℤ,2) (`coHomK 2`), or K(E, k+1) (`EM E (k+1)`) in general.
 - The second-order identity type Id_{Id_Y(A,A)}(refl, refl) is the type `refl ≡ refl` of 2-loops,
@@ -65,7 +65,8 @@ two-Z-charge : (c) → Iso.fun (fst π₂K₂) (Iso.fun (fst two-Z) c) ≡ Iso.f
      positive degree. There Σ[f] = [suspΩ f], and its naturality (Σ₁-natural) is proved directly.
    - The library's own H²(S²) ≅ H¹(S¹) is shown to be the inverse of Σ (`Σ≡suspAx⁻`).
 2. **"Σ sends n to n" is proved, not assumed.** `Σ-charge` says the composite
-   ℤ ≅ H¹(S¹) →Σ H²(S²) ≅ ℤ is the identity, for the library's χ₁ and χ₂.
+   ℤ ≅ H¹(S¹) →Σ H²(S²) ≅ ℤ is the identity, for the library's χ₁ and χ₂. χ₂ is `opaque`, and
+   `χ₂-def` is the one lemma that unfolds it.
 3. **π₂(Π Ê_ω) is π₂(K(ℤ,2)),** with the shape corner modelled by K(ℤ,2). The identification
    H²(S²) ≅ π₂(K(ℤ,2)) goes through ℤ (`H²S²≅π₂K₂`), not through the paper's
    [S², K(ℤ,2)]_* ≅ H̃²(S²) (the defining property of K(ℤ,2)). Both are isomorphisms with ℤ.
@@ -74,4 +75,4 @@ two-Z-charge : (c) → Iso.fun (fst π₂K₂) (Iso.fun (fst two-Z) c) ≡ Iso.f
      homotopy form at X = S¹ is card 82.
    - eq. u1-shape (Π Ê_ω ≃ Σ²Hℤ), which needs the shape modality (`docs/Roadmap.md`).
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-22

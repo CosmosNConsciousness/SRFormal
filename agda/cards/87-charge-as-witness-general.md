@@ -8,7 +8,7 @@ v0.9): no postulates, no unsafe pragmas, no holes.
 
 **Agda files:** `agda/SRFormal/ChargeWitnessGeneral.agda`; uses cards 83 and 86's generic lemmas
 
-Models used throughout cards 80–87:
+Models used throughout cards 80–88:
 - U(1) is replaced by its homotopy type S¹, which is K(ℤ,1) (`coHomK 1 = ∥S¹∥₃ ≃ S¹`).
 - The shape corner Π Ê_ω is K(ℤ,2) (`coHomK 2`), or K(E, k+1) (`EM E (k+1)`) in general.
 - The second-order identity type Id_{Id_Y(A,A)}(refl, refl) is the type `refl ≡ refl` of 2-loops,
@@ -57,9 +57,9 @@ Card 83 (`πEM`, `ΩEM`), on `Cubical.Homotopy.EilenbergMacLane`.
    - the triviality of P;
    - the open (k+1)-region D_{k+1} compactifying to S^{k+1}.
 
-   The H-space version of G is not attempted.
+   The H-space version of G (the charge [S^k, G] ≅ π_k(G) for a connected H-space G) is card 88.
 3. **P3 Cor "Structural Verification of the Tower" (Cor 4.8) is out of reach.** It quantifies over
    every level of the tower and uses the halting condition. Its per-level content is this card
    (`docs/Roadmap.md`).
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-22

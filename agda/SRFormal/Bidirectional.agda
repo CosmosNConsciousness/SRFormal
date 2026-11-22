@@ -22,7 +22,7 @@ open import Cubical.Foundations.Prelude
 open import Cubical.Foundations.Isomorphism
 open import Cubical.Foundations.Pointed
 open import Cubical.Foundations.Function using (idfun ; _∘_)
-open import Cubical.Data.Int using (ℤ)
+open import Cubical.Data.Int using (ℤ ; -_)
 open import Cubical.Algebra.Group
 open import Cubical.Algebra.Group.Morphisms
 open import Cubical.Algebra.Group.MorphismProperties
@@ -62,9 +62,10 @@ module _ (g : S₊∙ 1 →∙ coHomK-ptd 1) where
   g*u : coHom 1 (S₊ 1)
   g*u = _* {n = 1} (fst g) u
 
-  -- the class of the extracted 2-loop: the suspension of the charge
-  [σ] : coHom 2 (S₊ 2)
-  [σ] = Σ₁ (S₊∙ 1) g*u
+  -- the class of the extracted 2-loop: the suspension of the charge (opaque abbreviation)
+  opaque
+    [σ] : coHom 2 (S₊ 2)
+    [σ] = Σ₁ (S₊∙ 1) g*u
 
   -- Σg : S² = ΣS¹ → ΣK(ℤ,1)
   Σg : S₊ 2 → Susp (coHomK 1)
@@ -74,15 +75,18 @@ module _ (g : S₊∙ 1 →∙ coHomK-ptd 1) where
   [η]O : coHom 2 (S₊ 2)
   [η]O = _* {n = 2} (ε ∘ Σg) ι
 
-  -- Step 2: the class equation  [σ] = Σ(g*u) = (Σg)*Σu = (Σg)*ε*ι = [η]_O
-  class-equation : [σ] ≡ [η]O
-  class-equation =
-      sym (Σ₁-natural {A = S₊∙ 1} {B = coHomK-ptd 1} (fst g) u)
-    ∙ cong (_* {n = 2} Σg) (sym ε*ι≡Σu)
+  opaque
+    unfolding [σ]
 
-  -- under H²(S²) ≅ ℤ the class is the charge:  χ₂[η]_O = χ₂[σ] = χ₁(g*u)
-  class-is-charge : Iso.fun (fst χ₂) [η]O ≡ Iso.fun (fst χ₁) g*u
-  class-is-charge = cong (Iso.fun (fst χ₂)) (sym class-equation) ∙ Σ-charge g*u
+    -- Step 2: the class equation  [σ] = Σ(g*u) = (Σg)*Σu = (Σg)*ε*ι = [η]_O
+    class-equation : [σ] ≡ [η]O
+    class-equation =
+        sym (Σ₁-natural {A = S₊∙ 1} {B = coHomK-ptd 1} (fst g) u)
+      ∙ cong (_* {n = 2} Σg) (sym ε*ι≡Σu)
+
+    -- under H²(S²) ≅ ℤ the class is the charge:  χ₂[η]_O = χ₂[σ] = χ₁(g*u)
+    class-is-charge : Iso.fun (fst χ₂) [η]O ≡ Iso.fun (fst χ₁) g*u
+    class-is-charge = cong (Iso.fun (fst χ₂)) (sym class-equation) ∙ Σ-charge g*u
 
 -- the winding-n gauge transformation θ⁽ⁿ⁾ as a based map S¹ → K(ℤ,1)
 θ∙ : ℤ → S₊∙ 1 →∙ coHomK-ptd 1
@@ -102,22 +106,24 @@ module Steps = Witness ℤGroup (coHomK-ptd 2) 1 (invGroupIso π₂K₂) isSetId
 
 module _ (g : S₊∙ 1 →∙ coHomK-ptd 1) where
 
-  -- The obstruction 2-loop is η̄ := Steps.loopOf (χ₂ [η]_O) and the extracted 2-loop is
-  -- σ := Steps.loopOf (χ₂ [σ]), both 2-paths refl ≡ refl at the base point of K(ℤ,2).
-  -- The types below are inferred (`_`) from the generic lemmas of SRFormal.Witness, to keep
-  -- Agda from evaluating the delooping isomorphism on concrete 2-loops; they are:
+  -- the obstruction 2-loop η̄ and the extracted 2-loop σ, 2-paths refl ≡ refl at the base point
+  -- of K(ℤ,2) (opaque abbreviations)
+  opaque
+    η̄ σ : Path (Path (coHomK 2) (0ₖ 2) (0ₖ 2)) refl refl
+    η̄ = Steps.loopOf (Iso.fun (fst χ₂) ([η]O g))
+    σ = Steps.loopOf (Iso.fun (fst χ₂) ([σ] g))
 
-  -- σ has class n, the charge of the state:
-  --   Steps.Ψf ∣ σ ∣₂ ≡ χ₂ [σ]
-  σ-class : _
-  σ-class = Steps.loopOf-has-class (Iso.fun (fst χ₂) ([σ] g))
+  opaque
+    unfolding η̄ σ
 
-  -- Step 2′: the return 2-path σ⁻¹ has class −n:
-  --   Steps.Ψf ∣ sym σ ∣₂ ≡ − χ₂ [σ]
-  σ⁻¹-class : _
-  σ⁻¹-class = Steps.sym-loop-class (Iso.fun (fst χ₂) ([σ] g))
+    -- σ has class n, the charge of the state
+    σ-class : Steps.Ψf ∣ σ ∣₂ ≡ Iso.fun (fst χ₂) ([σ] g)
+    σ-class = Steps.loopOf-has-class (Iso.fun (fst χ₂) ([σ] g))
 
-  -- Step 3: the vertical composite η̄ · σ⁻¹ is the identity 2-path refl_refl:
-  --   η̄ ∙ sym σ ≡ refl
-  bidirectional : _
-  bidirectional = Steps.loop-sym-cancel (cong (Iso.fun (fst χ₂)) (sym (class-equation g)))
+    -- Step 2′: the return 2-path σ⁻¹ has class −n
+    σ⁻¹-class : Steps.Ψf ∣ sym σ ∣₂ ≡ - (Iso.fun (fst χ₂) ([σ] g))
+    σ⁻¹-class = Steps.sym-loop-class (Iso.fun (fst χ₂) ([σ] g))
+
+    -- Step 3: the vertical composite η̄ · σ⁻¹ is the identity 2-path refl_refl
+    bidirectional : η̄ ∙ sym σ ≡ refl
+    bidirectional = Steps.loop-sym-cancel (cong (Iso.fun (fst χ₂)) (sym (class-equation g)))

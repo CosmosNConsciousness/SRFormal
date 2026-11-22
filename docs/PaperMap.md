@@ -13,7 +13,7 @@ P1, P2, P3 and P4 locations refer to the versions of 21 November 2026.
 
 All Lean names are in the namespace `SRFormal`. Every listed Lean result builds with no `sorry`
 and depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`
-(`lake env lean scripts/Axioms.lean`). Every Agda result (Stage 8, cards 80–87) is checked with
+(`lake env lean scripts/Axioms.lean`). Every Agda result (Stage 8, cards 80–88) is checked with
 `--cubical --safe --guardedness`, which forbids postulates and unsafe pragmas (`agda/build.sh`).
 
 ## Summary
@@ -22,11 +22,11 @@ and depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`
 |---|---|---|---|---|
 | P1 — Spectral Realization | 30 (27 Lean, 3 Agda) | 15 | 15 | 7 |
 | P2 — Causal Factorization Algebras | 46 (Lean) | 23 | 23 | 7 |
-| P3 — Causal Topological Quantum Field Theory | 18 (13 Lean, 5 Agda) | 10 | 8 | 5 |
+| P3 — Causal Topological Quantum Field Theory | 19 (13 Lean, 6 Agda) | 10 | 9 | 5 |
 
-The total is 94 statements formalized across P1–P3: 86 in Lean, where 509 results are checked in
-`scripts/Axioms.lean`, and 8 in Cubical Agda, checked with `--cubical --safe --guardedness` by
-`agda/build.sh` (cards 80–87). Three further rows are from P4 Thm 8.1 and are not counted above.
+The total is 95 statements formalized across P1–P3: 86 in Lean, where 509 results are checked in
+`scripts/Axioms.lean`, and 9 in Cubical Agda, checked with `--cubical --safe --guardedness` by
+`agda/build.sh` (cards 80–88). Three further rows are from P4 Thm 8.1 and are not counted above.
 
 **How the rows are counted.**
 - Each table row below counts once, under the paper named first in its location. Three rows are
@@ -48,7 +48,7 @@ The total is 94 statements formalized across P1–P3: 86 in Lean, where 509 resu
     BCH series);
   - only part of the statement;
   - in Agda, a homotopy-type model of a smooth object (S¹ for U(1), K(ℤ,2) for the shape corner);
-    all eight Agda rows are in this column;
+    all nine Agda rows are in this column;
   - P3 Cor 5.5(iv): stated geometrically (orientation reversal of bordisms); the Lean states its combinatorial content, that every dagger fixes f.
   Each such row's card says which, under "Differences from the paper".
 - **Out of reach** counts the named paper statements with no formalized form at all, restricted or
@@ -82,6 +82,8 @@ The total is 94 statements formalized across P1–P3: 86 in Lean, where 509 resu
   - P1 Lem two-Z, P3 Thm "Bidirectional Stability" and P3 Thm "Charge-as-Witness" now have
     formalized (restricted) forms (cards 81, 85, 86), so they left the out-of-reach list.
   - Eq. u1-shape and P3 Cor 4.8 were added to it.
+  - P3 Thm 4.6 has two Agda rows: its Eilenberg–MacLane part (card 87) and its H-space form
+    (card 88).
   - P3 Thm "Type Evaluation" (Thm 4.9) was removed from the list. Its U(1) computational content
     was already a Lean row (card 30), so listing it as out of reach counted it twice.
 
@@ -230,6 +232,7 @@ the shape corner is K(ℤ,2) (or K(E, k+1)).
 | P3 Thm 3.5 (thm:bidirectional) at U(1) | [σ] = Σ(g*u) = (Σg)*Σu = (Σg)*ε*ι = [η]_O, equal to the charge in H²(S²) ≅ ℤ; σ⁻¹ has class −n; η̄ · σ⁻¹ = refl_refl. | `u`, `ι`, `ε`, `ε*ι≡Σu`, `g*u`, `[σ]`, `Σg`, `[η]O`, `class-equation`, `class-is-charge`, `θ∙`, `class-θ`, `σ-class`, `σ⁻¹-class`, `bidirectional` — `Bidirectional.agda` | [85](../agda/cards/85-bidirectional-stability.md) | [η]_O defined as (ε ∘ Σg)*ι; its reading as the Beck–Chevalley cell is out of reach. | yes |
 | P3 Thm 4.1 (thm:charge-witness) at U(1) | Φ : ℤ ≅ π₂(K(ℤ,2)), each Φ(n) a 2-loop and a class of pointed maps S² → K(ℤ,2); Φ(−n) = −Φ(n); trivial composite. | `Φ`, `Φ-maps`, `Φ-hom`, `Φf`, `Φ-loop`, `Φ-loop-class`, `Φ-neg`, `Φ-cancel`, `Φ-loop-neg`, `Φ-loop-composite` — `ChargeWitness.agda` | [86](../agda/cards/86-charge-as-witness.md) | D^cpt ≅ S² (compactifying the causal diamond) out of reach. | yes |
 | P3 Thm 4.6 (thm:charge-witness-general), EM part | For abelian E and every k: Φ : E ≅ π_{k+1}(K(E,k+1)), Ω^{k+1}K(E,k+1) ≃ E, (k+1)-loop representatives, trivial bidirectionality composite. | `ΩK≃E`, `isSetΩK`, `Φ`, `Φf`, `Φ-loop`, `Φ-loop-class`, `Φ-neg`, `Φ-cancel`, `Φ-loop-neg`, `Φ-loop-composite`, `cancelling-class` — `ChargeWitnessGeneral.agda` | [87](../agda/cards/87-charge-as-witness-general.md) | G as a Lie group, its Postnikov stage, and Cor 4.8 out of reach. | yes |
+| P3 Thm 4.6, G a connected H-space | Free = based homotopy classes into a connected H-space; the charge [S^k, G] ≅ π_k(G); Φ_G : [S^k, G] ≅ π_{k+1}(K(E,k+1)) given π_k(G) ≅ E; the U(1) instance. | `leftInv`, `rebase`, `free≅based`, `charge≅π`, `Φ-G`, `Φ-G-hom`, `Φ-U1` — `ChargeWitnessHSpace.agda` | [88](../agda/cards/88-charge-as-witness-hspace.md) | H-space for the Lie group; π_k(G) ≅ E is a hypothesis (no Postnikov map); bijection, group iso from π_k(G) on. | yes |
 
 ## P2 Main Theorem (thm:main): where its parts are formalized
 
@@ -307,6 +310,7 @@ Further items that the cards mark as not formalized or out of scope:
 - In the Stage 7 cards (63–79): the homotopy-level F(I), Prop CFA-ltg for infinite causal covers,
   Lurie's theorem (cards 64, 65, 68); the cubical completion and cubical Dold–Kan (cards 69, 71);
   the general-degree cup, ℓ_k for k ≥ 3, and the full BCH series (cards 72, 75, 78).
-- In the Agda cards (80–87): the shape modality (eq. u1-shape), U(1) as a Lie group and the
+- In the Agda cards (80–88): the shape modality (eq. u1-shape), U(1) as a Lie group and the
   smooth gauge group Gau(P), D^cpt ≅ S² for the causal diamond, P3 Cor 4.8, the reading of [η] as
-  the Beck–Chevalley 2-cell of the tower, and Thm 4.6 with G a Lie group or H-space.
+  the Beck–Chevalley 2-cell of the tower, Thm 4.6 with G a Lie group (its H-space form is card 88),
+  the Postnikov-stage map G → K(E,k), and the group structure on [S^k, G].

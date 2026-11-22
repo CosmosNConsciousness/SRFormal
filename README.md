@@ -5,7 +5,7 @@ three papers of the *Spectral Realization* series:
 P1 (*Spectral Realization*), P2 (*Causal Factorization Algebras*) and P3 (*Causal Topological
 Quantum Field Theory*). The sources are in [`papers/`](papers), in their versions of 21 November
 2026. Every formalized statement has a statement card: Lean cards 00–79 in [`cards/`](cards), and
-Cubical Agda cards 80–87 in [`agda/cards/`](agda/cards).
+Cubical Agda cards 80–88 in [`agda/cards/`](agda/cards).
 Each card gives the paper statement in plain language, the Lean or Agda statement, and every
 difference between them. [`docs/PaperMap.md`](docs/PaperMap.md) maps each paper statement to its
 Lean or Agda names and its card, and opens with a count per paper.
@@ -77,7 +77,8 @@ A table maps the parts of the Main Theorem to the cards that prove them. See the
   - Thm 3.5 at U(1): the class equation [σ] = Σ(charge) = [η]_O, and the return 2-path σ⁻¹ whose
     composite with the obstruction is refl;
   - Thm 4.1 at U(1): Φ : ℤ ≅ π₂(K(ℤ,2)), with each Φ(n) a 2-loop;
-  - the Eilenberg–MacLane part of Thm 4.6, for any abelian E.
+  - Thm 4.6: its Eilenberg–MacLane part for any abelian E, and its H-space form (free and based
+    classes agree for a connected H-space G, so the charge [S^k, G] is π_k(G)).
 
 See the PaperMap tables [P3 §5](docs/PaperMap.md#p3--causal-topological-quantum-field-theory-5),
 [the roundtrip](docs/PaperMap.md#p1-33-and-p3-lem-roundtrip--spectral-realization-on-classes-stage-6),
@@ -87,7 +88,7 @@ See the PaperMap tables [P3 §5](docs/PaperMap.md#p3--causal-topological-quantum
 **The axiom guarantee.** Every Lean result builds with **no `sorry`** and no new axioms. Each one
 depends only on the standard axioms **`propext`, `Classical.choice` and `Quot.sound`**.
 `scripts/Axioms.lean` checks this for all **509** results (`lake env lean scripts/Axioms.lean`).
-Every Agda result (cards 80–87, in [`agda/`](agda)) is checked with
+Every Agda result (cards 80–88, in [`agda/`](agda)) is checked with
 **`--cubical --safe --guardedness`**, which rejects postulates, unsafe pragmas and holes
 (`agda/build.sh`).
 
@@ -141,7 +142,7 @@ Stages 1–7 are complete; Stage 8 (Cubical Agda) is in review. Each stage is on
 6. **Stage 6:** Spectral Realization on classes (P1 §3.3, P3 Lem roundtrip). Cards 54–62.
 7. **Stage 7:** the causal factorization algebra and the HDA (P2 §3–§5). Cards 63–79.
 8. **Stage 8:** the homotopy layer in Cubical Agda (P1 §4.1, Lem two-Z, Lem large-gauge-charge;
-   P3 Lem 3.1, Prop 2.5, Thm 3.5, Thm 4.1, Thm 4.6). Cards 80–87, in `agda/`.
+   P3 Lem 3.1, Prop 2.5, Thm 3.5, Thm 4.1, Thm 4.6). Cards 80–88, in `agda/`.
 
 The files of each stage:
 

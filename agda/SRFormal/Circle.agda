@@ -15,8 +15,10 @@ open import Cubical.Foundations.Prelude
 open import Cubical.Foundations.Isomorphism
 open import Cubical.Foundations.Equiv
 open import Cubical.Foundations.Univalence using (uaβ)
+open import Cubical.Foundations.HLevels
+open import Cubical.Data.Sigma using (Σ-cong-equiv-snd)
 open import Cubical.Data.Nat using (ℕ ; zero ; suc)
-open import Cubical.Data.Int using (ℤ ; pos ; negsuc ; _+_ ; sucℤ ; predℤ ; sucPred ; predSuc)
+open import Cubical.Data.Int using (ℤ ; pos ; negsuc ; _+_ ; sucℤ ; predℤ ; sucPred ; predSuc ; isSetℤ)
 open import Cubical.HITs.S1
 
 -- the universal cover: a family of types over S¹ with fibre ℤ, the loop acting by successor
@@ -70,3 +72,23 @@ decode-hom = intLoop-hom
 
 encode-hom : (p q : ΩS¹) → encode-ℤ (p ∙ q) ≡ encode-ℤ p + encode-ℤ q
 encode-hom = winding-hom
+
+------------------------------------------------------------------------
+-- The total space of the cover is contractible: the homotopy content of "ℝ → U(1) is the
+-- universal cover". The contractible total space Σ S¹ helix stands in for ℝ.
+
+isSetCover : (x : S¹) → isSet (cover x)
+isSetCover = toPropElim (λ _ → isPropIsSet) isSetℤ
+
+-- encode–decode over every point of S¹, not only at the base point
+encodeDecode : (x : S¹) (y : cover x) → encode x (decode x y) ≡ y
+encodeDecode = toPropElim (λ x → isPropΠ λ y → isSetCover x _ _) windingℤLoop
+
+-- the fibrewise equivalence (base ≡ x) ≃ cover x
+pathsFrom-base≃cover : (x : S¹) → (base ≡ x) ≃ cover x
+pathsFrom-base≃cover x = isoToEquiv (iso (encode x) (decode x) (encodeDecode x) (decodeEncode x))
+
+-- the total space Σ S¹ cover is contractible (it is equivalent to the singleton of base)
+isContrTotalCover : isContr (Σ S¹ cover)
+isContrTotalCover =
+  isOfHLevelRespectEquiv 0 (Σ-cong-equiv-snd pathsFrom-base≃cover) (isContrSingl base)

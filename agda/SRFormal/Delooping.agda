@@ -83,12 +83,14 @@ module _ (E : AbGroup ℓ) where
   snd π₁EM = makeIsGroupHom λ x y → cong ∣_∣₂ (EM→ΩEM+1-hom {G = E} 0 x y)
 
   -- P3 Lem 3.1 for abelian E, every k:  E ≅ π_{k+1}(K(E, k+1))
-  πEM : (k : ℕ) → GroupIso (AbGroup→Group E) (πGr k (EM∙ E (suc k)))
-  πEM k = compGroupIso π₁EM (πDeloop (EM∙ E) EM≃∙ΩEM+1 k)
+  opaque
+    πEM : (k : ℕ) → GroupIso (AbGroup→Group E) (πGr k (EM∙ E (suc k)))
+    πEM k = compGroupIso π₁EM (πDeloop (EM∙ E) EM≃∙ΩEM+1 k)
 
   -- Ω^{k+1} K(E, k+1) ≃ E
-  ΩEM : (k : ℕ) → typ ((Ω^ (suc k)) (EM∙ E (suc k))) ≃ fst E
-  ΩEM k = ΩDeloop (EM∙ E) EM≃∙ΩEM+1 k
+  opaque
+    ΩEM : (k : ℕ) → typ ((Ω^ (suc k)) (EM∙ E (suc k))) ≃ fst E
+    ΩEM k = ΩDeloop (EM∙ E) EM≃∙ΩEM+1 k
 
 ------------------------------------------------------------------------
 -- K(ℤ, n) as the library's coHomK n
@@ -110,13 +112,17 @@ Iso.rightInv (fst π₁K) =
 Iso.leftInv (fst π₁K) x = Iso.leftInv (Iso-Kn-ΩKn+1 0) x
 snd π₁K = makeIsGroupHom λ x y → cong ∣_∣₂ (Kn→ΩKn+1-hom 0 x y)
 
--- ℤ ≅ π_{k+1}(K(ℤ, k+1)), and in particular π₂(K(ℤ,2)) ≅ ℤ
-πK : (k : ℕ) → GroupIso ℤGroup (πGr k (coHomK-ptd (suc k)))
-πK k = compGroupIso π₁K (πDeloop coHomK-ptd Kn≃∙ΩKn+1 k)
+-- ℤ ≅ π_{k+1}(K(ℤ, k+1)), and in particular π₂(K(ℤ,2)) ≅ ℤ.
+-- The isomorphisms are opaque: no statement needs to compute them, and keeping them opaque stops
+-- Agda's conversion checker from evaluating them on concrete loops.
+opaque
+  πK : (k : ℕ) → GroupIso ℤGroup (πGr k (coHomK-ptd (suc k)))
+  πK k = compGroupIso π₁K (πDeloop coHomK-ptd Kn≃∙ΩKn+1 k)
 
 π₂K₂≅ℤ : GroupIso (πGr 1 (coHomK-ptd 2)) ℤGroup
 π₂K₂≅ℤ = invGroupIso (πK 1)
 
 -- Ω^{k+1} K(ℤ, k+1) ≃ ℤ, and in particular Ω²K(ℤ,2) ≃ ℤ
-ΩK : (k : ℕ) → typ ((Ω^ (suc k)) (coHomK-ptd (suc k))) ≃ ℤ
-ΩK k = ΩDeloop coHomK-ptd Kn≃∙ΩKn+1 k
+opaque
+  ΩK : (k : ℕ) → typ ((Ω^ (suc k)) (coHomK-ptd (suc k))) ≃ ℤ
+  ΩK k = ΩDeloop coHomK-ptd Kn≃∙ΩKn+1 k

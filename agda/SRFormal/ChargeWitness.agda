@@ -43,7 +43,8 @@ open import SRFormal.Witness using (module Witness)
 Φ-maps-type = refl
 
 -- group isomorphism: Φ(n + m) = Φ(n) · Φ(m)
-Φ-hom : _
+Φ-hom : (n m : ℤ) → Iso.fun (fst (πK 1)) (n + m)
+                   ≡ ·π 1 (Iso.fun (fst (πK 1)) n) (Iso.fun (fst (πK 1)) m)
 Φ-hom = IsGroupHom.pres· (snd (πK 1))
 
 -- Re-exported from SRFormal.Witness with Φ = πK 1:

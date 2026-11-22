@@ -9,7 +9,7 @@ proof, eq. (sigma-equals-eta) and eq. (bidirectional-composite). Stage 8 brief, 
 **Agda files:** `agda/SRFormal/Bidirectional.agda`; uses cards 81, 82, 84 and
 `agda/SRFormal/Witness.agda`
 
-Models used throughout cards 80–87:
+Models used throughout cards 80–88:
 - U(1) is replaced by its homotopy type S¹, which is K(ℤ,1) (`coHomK 1 = ∥S¹∥₃ ≃ S¹`).
 - The shape corner Π Ê_ω is K(ℤ,2) (`coHomK 2`), or K(E, k+1) (`EM E (k+1)`) in general.
 - The second-order identity type Id_{Id_Y(A,A)}(refl, refl) is the type `refl ≡ refl` of 2-loops,
@@ -46,15 +46,23 @@ class-equation : [σ] ≡ [η]O     -- Step 2
 class-is-charge : Iso.fun (fst χ₂) [η]O ≡ Iso.fun (fst χ₁) g*u
 θ∙ : ℤ → S₊∙ 1 →∙ coHomK-ptd 1  -- the winding-n gauge transformation
 class-θ : (n : ℤ) → Iso.fun (fst χ₂) ([η]O (θ∙ n)) ≡ n
--- Steps 2′ and 3, in π₂(K(ℤ,2)) ≅ ℤ (module Steps = Witness ℤGroup K₂ 1 (invGroupIso π₂K₂) …),
--- with η̄ = Steps.loopOf (χ₂ [η]O) and σ = Steps.loopOf (χ₂ [σ]):
-σ-class : Steps.Ψf ∣ σ ∣₂ ≡ χ₂ [σ]                -- σ has class n
-σ⁻¹-class : Steps.Ψf ∣ sym σ ∣₂ ≡ − χ₂ [σ]        -- Step 2′: σ⁻¹ has class −n
-bidirectional : η̄ ∙ sym σ ≡ refl                  -- Step 3: η̄ · σ⁻¹ = refl_refl
+-- Steps 2′ and 3, in π₂(K(ℤ,2)) ≅ ℤ (module Steps = Witness ℤGroup K₂ 1 (invGroupIso π₂K₂) …):
+η̄ σ : Path (Path (coHomK 2) (0ₖ 2) (0ₖ 2)) refl refl   -- opaque:
+                                  -- η̄ = Steps.loopOf (Iso.fun (fst χ₂) ([η]O g))
+                                  -- σ = Steps.loopOf (Iso.fun (fst χ₂) ([σ] g))
+σ-class : Steps.Ψf ∣ σ ∣₂ ≡ Iso.fun (fst χ₂) ([σ] g)              -- σ has class n
+σ⁻¹-class : Steps.Ψf ∣ sym σ ∣₂ ≡ - (Iso.fun (fst χ₂) ([σ] g))    -- Step 2′: σ⁻¹ has class −n
+bidirectional : η̄ ∙ sym σ ≡ refl                                  -- Step 3: η̄ · σ⁻¹ = refl_refl
 ```
 
-(In the file the last three have inferred types, `_`, which are exactly the displayed ones. Writing
-them out makes Agda evaluate the delooping isomorphism on concrete 2-loops.)
+All of these types are written out in the file and checked by Agda. Two kinds of definition are
+`opaque`:
+- the delooping isomorphisms of card 83, and χ₂ (card 81);
+- the abbreviations [σ], η̄ and σ.
+
+Comparing a stated type with a proof's type is then syntactic. The abbreviations are unfolded only
+in the lemmas that need them (`unfolding [σ]` for the class equation, `unfolding η̄ σ` for
+Steps 2′ and 3).
 
 ## Library results used
 
@@ -80,4 +88,4 @@ and the generic lemmas `loopOf-has-class`, `sym-loop-class`, `loop-sym-cancel` o
 5. **Not formalized:** the general stage (Thm 4.6's Postnikov reading) and P3 Cor "Constructive
    Sufficiency".
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-22
