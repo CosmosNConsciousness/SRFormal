@@ -13,20 +13,20 @@ P1, P2, P3 and P4 locations refer to the versions of 21 November 2026.
 
 All Lean names are in the namespace `SRFormal`. Every listed Lean result builds with no `sorry`
 and depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`
-(`lake env lean scripts/Axioms.lean`). Every Agda result (Stage 8, cards 80–88) is checked with
+(`lake env lean scripts/Axioms.lean`). Every Agda result (Stages 8–10, cards 80–89, 91–93, 95–100) is checked with
 `--cubical --safe --guardedness`, which forbids postulates and unsafe pragmas (`agda/build.sh`).
 
 ## Summary
 
 | Paper | Statements formalized (rows below) | proved as stated | with an extra hypothesis or in a restricted form | out of reach |
 |---|---|---|---|---|
-| P1 — Spectral Realization | 30 (27 Lean, 3 Agda) | 15 | 15 | 7 |
+| P1 — Spectral Realization | 31 (27 Lean, 4 Agda) | 15 | 16 | 7 |
 | P2 — Causal Factorization Algebras | 48 (47 Lean, 1 Agda) | 25 | 23 | 7 |
 | P3 — Causal Topological Quantum Field Theory | 19 (13 Lean, 6 Agda) | 10 | 9 | 5 |
 
-The total is 97 statements formalized across P1–P3: 87 in Lean, where 526 results are checked in
-`scripts/Axioms.lean`, and 10 in Cubical Agda, checked with `--cubical --safe --guardedness` by
-`agda/build.sh` (Agda cards 80–89, 91–93). Three further rows are from P4 Thm 8.1 and are not counted above.
+The total is 98 statements formalized across P1–P3: 87 in Lean, where 526 results are checked in
+`scripts/Axioms.lean`, and 11 in Cubical Agda, checked with `--cubical --safe --guardedness` by
+`agda/build.sh` (Agda cards 80–89, 91–93, 95–100). Three further rows are from P4 Thm 8.1 and are not counted above.
 
 **How the rows are counted.**
 - Each table row below counts once, under the paper named first in its location. Three rows are
@@ -48,7 +48,7 @@ The total is 97 statements formalized across P1–P3: 87 in Lean, where 526 resu
     BCH series);
   - only part of the statement;
   - in Agda, a homotopy-type model of a smooth object (S¹ for U(1), K(ℤ,2) for the shape corner);
-    nine of the ten Agda rows are in this column (the exception is π₁(C_N) ≅ ℤ, card 91);
+    ten of the eleven Agda rows are in this column (the exception is π₁(C_N) ≅ ℤ, card 91);
   - P3 Cor 5.5(iv): stated geometrically (orientation reversal of bordisms); the Lean states its combinatorial content, that every dagger fixes f.
   Each such row's card says which, under "Differences from the paper".
 - **Out of reach** counts the named paper statements with no formalized form at all, restricted or
@@ -94,6 +94,17 @@ The total is 97 statements formalized across P1–P3: 87 in Lean, where 526 resu
     - P3 Thm 4.6, where E := π_k(G) removes π_k(G) ≅ E (card 93), and Φ_G is a group
       isomorphism at k = 1 (card 92). Its U(1) computational content
     was already a Lean row (card 30), so listing it as out of reach counted it twice.
+- **Changes with Stage 10.**
+  - One row was added: P1 eq. (halting), with the shape as a parameter (Agda card 97,
+    restricted). It rests on Eilenberg–MacLane recognition (cards 95, 96), which is a theorem of
+    homotopy theory, not a paper statement, so it is not counted separately.
+  - Hypotheses were removed without changing a row's column:
+    - P3 Lem 3.1: the halting hypothesis "corner = K(E, k+1)" becomes "the corner is k-connected
+      with π_{k+1} ≅ E" (card 97);
+    - P3 Thm 4.6, G a connected H-space: the Postnikov map G → K(π_k G, k) is constructed
+      (card 98), and Φ_G is a group isomorphism for every k (card 100).
+  - P1 Lem large-gauge-charge (homotopy form): U(1) ≃ K(ℤ,1) is now derived by recognition, and
+    the coHomK and EM models of K(ℤ,2) are shown to agree (card 99).
 
 ## P3 — Causal Topological Quantum Field Theory (§5)
 
@@ -235,14 +246,15 @@ the shape corner is K(ℤ,2) (or K(E, k+1)).
 |---|---|---|---|---|---|
 | P1 §4.1 (encode–decode) | ΩS¹ ≃ ℤ: decode n = loopⁿ, encode reads the winding off the cover, encode ∘ decode = id (A ∘ S_h = id at U(1)). | `cover`, `cover-loop`, `decode-ℤ`, `decode-pos`, `decode-neg`, `encode-ℤ`, `encode-is-transport`, `encode-decode`, `decode-encode`, `ΩS¹≃ℤ`, `decode-hom`, `encode-hom` — `Circle.agda` | [80](../agda/cards/80-circle-encode-decode.md) | The cover is the library's ℤ-fibred family `helix`, not ℝ → U(1). | yes |
 | P1 Lem two-Z | H̃¹(S¹; ℤ) ≅ H̃²(S²; ℤ) by suspension, with naturality; Σ sends charge n to n; π₂(K(ℤ,2)) ≅ ℤ. | `susp-H̃`, `susp-H̃-natural`, `Σ₁`, `suspΩ`, `Σ₁-explicit`, `Σ₁-natural`, `χ₁`, `χ₂`, `Σ-charge`, `Σ-GroupIso`, `π₂K₂`, `H²S²≅π₂K₂`, `two-Z`, `two-Z-charge` — `Suspension.agda` | [81](../agda/cards/81-two-Z.md) | π₀(Gau(P)) ≅ H̃¹(S¹) needs the smooth gauge group; H²(S²) ≅ π₂ goes through ℤ. | yes |
-| P1 Lem large-gauge-charge (homotopy form, X = S¹); eq. u1-shape (U(1) ≃ K(ℤ,1)) | π₀(S¹ → K(ℤ,1)) = H¹(S¹; ℤ) ≅ ℤ; the class of the winding-along-ℓ map is winding ℓ; θ⁽ⁿ⁾ has charge n. | `K₁≃S¹`, `H¹-is-π₀Map`, `π₀Map-S¹≅H¹`, `charge`, `windAlong`, `θ`, `charge-winding`, `charge-θ`, `π₀Map-S¹≅ℤ`, `θ-surj` — `LargeGauge.agda` | [82](../agda/cards/82-large-gauge-homotopy.md); X = \|C_N\|: [91](../agda/cards/91-cycle-graph-pi1.md) | U(1) replaced by S¹; general X and Gau(P) out of reach. | yes |
+| P1 Lem large-gauge-charge (homotopy form, X = S¹); eq. u1-shape (U(1) ≃ K(ℤ,1)) | π₀(S¹ → K(ℤ,1)) = H¹(S¹; ℤ) ≅ ℤ; the class of the winding-along-ℓ map is winding ℓ; θ⁽ⁿ⁾ has charge n. | `K₁≃S¹`, `H¹-is-π₀Map`, `π₀Map-S¹≅H¹`, `charge`, `windAlong`, `θ`, `charge-winding`, `charge-θ`, `π₀Map-S¹≅ℤ`, `θ-surj` — `LargeGauge.agda`; `S¹≃∙K₁`, `K₂-models` — `EMCorollaries.agda` | [82](../agda/cards/82-large-gauge-homotopy.md), [99](../agda/cards/99-u1-em.md); X = \|C_N\|: [91](../agda/cards/91-cycle-graph-pi1.md) | U(1) replaced by S¹; general X and Gau(P) out of reach. | yes |
+| P1 eq. (halting), §2.4.4 | 𝐁^{k+1}E ≃ τ_{≤k+1} Π Ê_ω: for a pointed k-connected X with π_{k+1} X ≅ E (abelian for k ≥ 1), τ_{≤k+1} X ≃∙ K(E, k+1); at k = 0 for any group; the U(1) instance τ_{≤2} S² ≃∙ K(ℤ,2). Rests on EM recognition for every n. | `halting`, `τ₂S²≃∙K₂`, `postnikov₁` — `EMCorollaries.agda`; `Conn`, `connected-ΩEquiv→Equiv`, `EM₁-recognition`, `F`, `cong-F`, `F-Ω`, `EM-recognition` — `EMRecognition.agda` | [95](../agda/cards/95-em1-recognition.md), [96](../agda/cards/96-em-recognition.md), [97](../agda/cards/97-halting-form.md) | The shape is a parameter: X stands for Π Ê_ω; its k-connectedness is a hypothesis; the stable form Σ^{k+1}HE is out of reach. | yes |
 | P2 Cor 6.14 / P1 §4.6 (π₁(C_N) in Hom(π₁(C_N), U(1))) | The realization of the pass graph C_N is the circle; π₁(C_N) ≅ ℤ as groups, generated by the cycle; π₀(\|C_N\| → S¹) ≅ ℤ. | `Cyc`, `pathTo`, `pathTo-suc`, `pathTo-cong`, `pathTo-refl`, `φ`, `ψ`, `Cyc≅S¹`, `Cyc≃S¹`, `π₁Cyc≃ΩS¹`, `π₁Cyc≃ℤ`, `π₁Cyc-hom`, `π₁Cyc-generator`, `π₀Map-Cyc≅ℤ` — `CycleGraph.agda` | [91](../agda/cards/91-cycle-graph-pi1.md) | As stated (every N ≥ 1); closes the gap noted in Lean cards 24, 28. | yes |
-| P3 Lem 3.1 (lem:delooping-id) | E ≅ π_{k+1}(K(E, k+1)) for abelian E and every k, by iterating the loop isomorphism; Ω^{k+1}K(E,k+1) ≃ E. | `πDeloop`, `ΩDeloop`, `EM≃∙ΩEM+1`, `π₁EM`, `πEM`, `ΩEM`, `Kn≃∙ΩKn+1`, `π₁K`, `πK`, `π₂K₂≅ℤ`, `ΩK` — `Delooping.agda`; `BE`, `ΩBE≅E`, `π₁BE` — `DeloopingNonAbelian.agda` | [83](../agda/cards/83-delooping-iso.md), [89](../agda/cards/89-delooping-nonabelian.md) | E abelian for k ≥ 1 (any group at k = 0, card 89); the halting condition (corner = K(E,k+1)) is a hypothesis. | yes |
+| P3 Lem 3.1 (lem:delooping-id) | E ≅ π_{k+1}(K(E, k+1)) for abelian E and every k, by iterating the loop isomorphism; Ω^{k+1}K(E,k+1) ≃ E. | `πDeloop`, `ΩDeloop`, `EM≃∙ΩEM+1`, `π₁EM`, `πEM`, `ΩEM`, `Kn≃∙ΩKn+1`, `π₁K`, `πK`, `π₂K₂≅ℤ`, `ΩK` — `Delooping.agda`; `BE`, `ΩBE≅E`, `π₁BE` — `DeloopingNonAbelian.agda` | [83](../agda/cards/83-delooping-iso.md), [89](../agda/cards/89-delooping-nonabelian.md) | E abelian for k ≥ 1 (any group at k = 0, card 89); the halting condition is the condition that the corner is k-connected with π_{k+1} ≅ E (card 97). | yes |
 | P3 Prop 2.5 (prop:defect) | Ω²K(ℤ,2) ≃ ℤ, a group ≅ ℤ; refl_refl has class 0; the class cancelling n is −n. | `Id²`, `Id²≃ℤ`, `isSetId²`, `class`, `class-of`, `refl-has-class-0`, `cancelling-class`, `twoPath`, `twoPath-class`, `twoPath-inv` — `Defect.agda`, `Witness.agda` | [84](../agda/cards/84-identity-type-defect.md) | Type-theoretic content only; "no term from the tower data" is Lean card 1. | yes |
 | P3 Thm 3.5 (thm:bidirectional) at U(1) | [σ] = Σ(g*u) = (Σg)*Σu = (Σg)*ε*ι = [η]_O, equal to the charge in H²(S²) ≅ ℤ; σ⁻¹ has class −n; η̄ · σ⁻¹ = refl_refl. | `u`, `ι`, `ε`, `ε*ι≡Σu`, `g*u`, `[σ]`, `Σg`, `[η]O`, `class-equation`, `class-is-charge`, `θ∙`, `class-θ`, `σ-class`, `σ⁻¹-class`, `bidirectional` — `Bidirectional.agda` | [85](../agda/cards/85-bidirectional-stability.md) | [η]_O defined as (ε ∘ Σg)*ι; its reading as the Beck–Chevalley cell is out of reach. | yes |
 | P3 Thm 4.1 (thm:charge-witness) at U(1) | Φ : ℤ ≅ π₂(K(ℤ,2)), each Φ(n) a 2-loop and a class of pointed maps S² → K(ℤ,2); Φ(−n) = −Φ(n); trivial composite. | `Φ`, `Φ-maps`, `Φ-hom`, `Φf`, `Φ-loop`, `Φ-loop-class`, `Φ-neg`, `Φ-cancel`, `Φ-loop-neg`, `Φ-loop-composite` — `ChargeWitness.agda` | [86](../agda/cards/86-charge-as-witness.md) | D^cpt ≅ S² (compactifying the causal diamond) out of reach. | yes |
 | P3 Thm 4.6 (thm:charge-witness-general), EM part | For abelian E and every k: Φ : E ≅ π_{k+1}(K(E,k+1)), Ω^{k+1}K(E,k+1) ≃ E, (k+1)-loop representatives, trivial bidirectionality composite. | `ΩK≃E`, `isSetΩK`, `Φ`, `Φf`, `Φ-loop`, `Φ-loop-class`, `Φ-neg`, `Φ-cancel`, `Φ-loop-neg`, `Φ-loop-composite`, `cancelling-class` — `ChargeWitnessGeneral.agda` | [87](../agda/cards/87-charge-as-witness-general.md) | G as a Lie group, its Postnikov stage, and Cor 4.8 out of reach. | yes |
-| P3 Thm 4.6, G a connected H-space | Free = based homotopy classes into a connected H-space; the charge [S^k, G] ≅ π_k(G); Φ_G : [S^k, G] ≅ π_{k+1}(K(E,k+1)) given π_k(G) ≅ E; the U(1) instance. | `leftInv`, `rebase`, `free≅based`, `charge≅π`, `Φ-G`, `Φ-G-hom`, `Φ-U1` — `ChargeWitnessHSpace.agda`; `EH-H`, `EH-H'`, `loop-comm`, `_⋆_`, `χ`, `χ-based`, `χ-hom`, `Φ-G-hom₁`, `π-ab`, `π-ab-iso`, `Φ-G-π` — `ChargeGroup.agda` | [88](../agda/cards/88-charge-as-witness-hspace.md), [92](../agda/cards/92-charge-group.md), [93](../agda/cards/93-charge-without-hypothesis.md) | H-space for the Lie group; E := π_k(G) (card 93), no Postnikov map; group iso at k = 1 (card 92), bijection for k ≥ 2. | yes |
+| P3 Thm 4.6, G a connected H-space | Free = based homotopy classes into a connected H-space; the charge [S^k, G] ≅ π_k(G); Φ_G : [S^k, G] ≅ π_{k+1}(K(E,k+1)) given π_k(G) ≅ E; the U(1) instance. | `leftInv`, `rebase`, `free≅based`, `charge≅π`, `Φ-G`, `Φ-G-hom`, `Φ-U1` — `ChargeWitnessHSpace.agda`; `EH-H`, `EH-H'`, `loop-comm`, `_⋆_`, `χ`, `χ-based`, `χ-hom`, `Φ-G-hom₁`, `π-ab`, `π-ab-iso`, `Φ-G-π` — `ChargeGroup.agda`; `postnikov`, `postnikov-map`, `postnikov-map₁`, `πAb` — `EMCorollaries.agda`; `Ωμ`, `Ωμ∙`, `nat`, `pointwise`, `χ-hom`, `chargeGr`, `chargeGr≅π`, `Φ-G-hom-all`, `Φ-G-grp`, `Φ-U1-grp` — `ChargeGroupAll.agda` | [88](../agda/cards/88-charge-as-witness-hspace.md), [92](../agda/cards/92-charge-group.md), [93](../agda/cards/93-charge-without-hypothesis.md), [98](../agda/cards/98-postnikov-map.md), [100](../agda/cards/100-charge-group-all-k.md) | H-space for the Lie group; X = S^k, P trivial; E := π_k(G) (card 93); Postnikov map (card 98); Φ_G a group iso for every k (card 100). | yes |
 
 ## P2 Main Theorem (thm:main): where its parts are formalized
 
@@ -320,7 +332,8 @@ Further items that the cards mark as not formalized or out of scope:
 - In the Stage 7 cards (63–79): the homotopy-level F(I), Prop CFA-ltg for infinite causal covers,
   Lurie's theorem (cards 64, 65, 68); the cubical completion and cubical Dold–Kan (cards 69, 71);
   the general-degree cup, ℓ_k for k ≥ 3, and the full BCH series (cards 72, 75, 78).
-- In the Agda cards (80–88): the shape modality (eq. u1-shape), U(1) as a Lie group and the
-  smooth gauge group Gau(P), D^cpt ≅ S² for the causal diamond, P3 Cor 4.8, the reading of [η] as
-  the Beck–Chevalley 2-cell of the tower, Thm 4.6 with G a Lie group (its H-space form is card 88),
-  the Postnikov-stage map G → K(E,k), and the group structure on [S^k, G].
+- In the Agda cards (80–100): the shape modality (eq. u1-shape, and the halting condition for
+  Π Ê_ω itself, card 97), U(1) as a Lie group and the smooth gauge group Gau(P), D^cpt ≅ S² for
+  the causal diamond, P3 Cor 4.8, the reading of [η] as the Beck–Chevalley 2-cell of the tower,
+  Thm 4.6 with G a Lie group (its H-space form is cards 88, 92, 93, 98, 100), and the naturality
+  argument for the class of the charge beyond U(1).

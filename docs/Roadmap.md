@@ -5,10 +5,11 @@ Each stage is one pull request with one statement card per theorem.
 
 **Status: Stages 1–7 are complete** (cards 00–79, release v1.0). **Stage 8** (the homotopy layer
 in Cubical Agda, cards 80–88) is complete. **Stage 9** (closing the remaining in-reach items,
-cards 89–94) is in review. Every planned item is done, possibly
+cards 89–94) is complete. **Stage 10** (Eilenberg–MacLane recognition and the charge group for
+every k, cards 95–100) is complete. Every planned item is done, possibly
 with an extra hypothesis or in a restricted form, which its card records. The items **out of
-reach** are those for which Mathlib lacks the theory. They are listed per stage and in the final
-table, and were not attempted.
+reach** are those for which Mathlib (or the cubical library) lacks the theory. They are listed
+per stage, in the final list after Stage 10 and in the final table, and were not attempted.
 
 The rules are the same as before. Work from the papers' exact statements. Where a statement is
 false or needs an extra hypothesis, prove the corrected version and record it in the card's
@@ -187,9 +188,10 @@ Out of reach from Stage 8:
 - **The Postnikov-stage map G → K(E, k)** for a (k−1)-connected G, and the group structure on
   [S^k, G] (the pointwise H-space product versus the π_k group law, Eckmann–Hilton). Card 88 takes
   π_k(G) ≅ E as a hypothesis and proves the charge bijection. Stage 9 does the group structure at
-  k = 1 and removes the hypothesis by taking E := π_k(G) (cards 92, 93); see below.
+  k = 1 and removes the hypothesis by taking E := π_k(G) (cards 92, 93). Stage 10 constructs the
+  Postnikov map (card 98) and does the group structure for every k (card 100).
 
-## Stage 9: closing the remaining in-reach items. In review (cards 89–94)
+## Stage 9: closing the remaining in-reach items. Complete (cards 89–94)
 
 Each item names its paper statement and PaperMap row, and says what it changes.
 
@@ -206,13 +208,54 @@ Each item names its paper statement and PaperMap row, and says what it changes.
 
 Still out of reach after Stage 9:
 
-- **The Postnikov map G → K(π_k G, k)** (the EM recognition theorem). This is formalizable in
-  principle but is a multi-day development.
-- **The charge group at k ≥ 2.** The pointwise product on [S^k, G] versus the π_k group law
-  through k-fold loops.
+- ~~The Postnikov map G → K(π_k G, k)~~ (the EM recognition theorem): done in Stage 10 (cards 95–98).
+- ~~The charge group at k ≥ 2~~: done in Stage 10 (card 100).
 - **The general-degree cubical cup and Leibniz rule**, which P2 does not use.
 - **The full BCH series and a logarithm on Banach algebras.**
 - Everything in the table below.
+
+## Stage 10: Eilenberg–MacLane recognition and the charge group for every k. Complete (cards 95–100)
+
+Both items are done, with no blocker. Each milestone was committed when it checked.
+
+| Item | Paper statement and row | Result |
+|---|---|---|
+| 1a. EM recognition at n = 1 | behind P1 eq. (halting) at k = 0 (any group); row "P1 eq. (halting)" | done (Agda card 95): a pointed connected 1-type with π₁ ≅ G is K(G,1), any G |
+| 1b. EM recognition for every n | behind P1 eq. (halting) for k ≥ 1; row "P1 eq. (halting)" | done (Agda card 96): a pointed (n−1)-connected n-truncated X with π_n ≅ G (abelian for n ≥ 2) is K(G,n) |
+| 1c. The halting form | P1 eq. (halting), "𝐁^{k+1}E ≃ τ_{≤k+1} Π Ê_ω", shape as a parameter; rows "P1 eq. (halting)" (new) and "P3 Lem 3.1" | done (Agda card 97): adds a row (restricted: X stands for Π Ê_ω). Card 83's halting hypothesis becomes "the corner is k-connected with π_{k+1} ≅ E" |
+| 1c. The Postnikov map | P3 Thm 4.6, "the map G → K(E, k) that the Postnikov stage supplies"; row "P3 Thm 4.6, G a connected H-space" | done (Agda card 98): G → τ_{≤k} G ≃∙ K(π_k G, k) for (k−1)-connected G; completes card 93 |
+| 1c. At U(1) | P1 eq. (u1-shape), "Π U(1) ≃ K(ℤ,1)", "K(ℤ,2)"; row "P1 Lem large-gauge-charge (homotopy form)" | done (Agda card 99): S¹ ≃∙ K(ℤ,1); coHomK 2 ≃∙ K(ℤ,2) (cards 80–86 and 83/87 use the same space); τ_{≤2} S² ≃∙ K(ℤ,2) |
+| 2. The charge group for every k | P3 Thm 4.6, "both are isomorphisms of groups … so Φ is one too"; row "P3 Thm 4.6, G a connected H-space" | done (Agda card 100): Eckmann–Hilton at level k for an H-space; [S^k, G] with the pointwise product is a group ≅ π_k(G), and Φ_G is a group isomorphism for every k; completes card 92 |
+
+No paper findings: every statement held as written, under the models already in use (cards 83, 88).
+
+## Final list: P1–P3 statements out of reach after Stage 10
+
+These are the 19 statements counted as out of reach in [`PaperMap.md`](PaperMap.md) (P1 7, P2 7,
+P3 5), each with the theory that is missing. Apart from the wreath product, the missing theory is
+in neither Mathlib nor agda/cubical v0.9.
+
+| Paper | Statement | Missing theory |
+|---|---|---|
+| P1 | eq. u1-shape: Ω^∞Π Ê_ω ≃ K(ℤ,2), Π Ê_ω ≃ Σ²Hℤ | the shape modality (cohesive ∞-toposes) and spectra. U(1) ≃ K(ℤ,1) for the homotopy type S¹ is done (card 99); the halting form with the shape as a parameter is card 97 |
+| P1 | Thm 5.1 (the Atiyah algebroid connection) | Lie algebroids, Lie differentiation of smooth groupoids, BRST complexes |
+| P1 | the exactness of the class sequences from the fracture squares | the differential cohomology hexagon in a cohesive ∞-topos (stable ∞-categories, fracture squares); used as a hypothesis (`Hexagon`, Stage 6) |
+| P1 | the non-existence of a section h as a morphism (§3.3.2) | mapping spaces in the hexagon, Γ♭_dR Ê ≃ 0 (cohesive ∞-toposes) |
+| P1 | π₀Becoming(C_N) = H²(S¹; ℤ) = 0 | Becoming as a subcategory of Stab(𝓔_ω) (stable ∞-categories); singular cohomology of spaces in Mathlib |
+| P1 | J(X) = Hⁿ(X; ℝ)/Hⁿ(X; ℤ) | real and integral singular or de Rham cohomology of manifolds, and their comparison |
+| P1 | the X = S² case | the same cohomology, with the smooth gauge theory on S² |
+| P2 | Thm "Lurie" (E₁-algebras = locally constant factorization algebras on ℝ) | ∞-operads, factorization algebras |
+| P2 | Thm "Cubical Dold–Kan" | cubical sets with connections and their Dold–Kan correspondence (Brown–Higgins) |
+| P2 | Main Theorem (iii) (the regulator after rationalization) | rational homotopy theory, the rational model 𝓜(Π Ê), the shape modality |
+| P2 | the HPL on the cofree coalgebra Ŝ(A[1]) (§6.6) | completed symmetric coalgebras and coderivations |
+| P2 | the brackets ℓ_k for k ≥ 3 and the L∞-structure extending ℓ₁ (§6.6) | L∞-algebras and the homotopy transfer theorem |
+| P2 | the quantum BV pushforward | the quantum BV formalism (BV Laplacian, effective action, Feynman expansion) |
+| P2 | the equivalence of the master equation with Q_BV² = 0 | super vector spaces with graded odd-symplectic structure |
+| P3 | Cor "Constructive Sufficiency" | the ∞-topos reading of Bidirectional Stability (identity types of ∞-toposes); its U(1) homotopy content is card 85 |
+| P3 | Cor "Structural Verification of the Tower" (Cor 4.8) | the tower of slice ∞-toposes; the halting condition at each level is card 97 with the shape as a parameter, and the per-level content is card 87 |
+| P3 | the directed HoTT comparison (§6) | directed type theory, Rezk completeness |
+| P3 | the wreath-product description Hom(x^{⊗n}, x^{⊗n}) ≅ ℕ ≀ Sₙ | wreath products of monoids (Mathlib has semidirect products of groups only); not attempted, as card 0 records |
+| P3 | "the Cobordism Hypothesis does not determine Z_CTQFT" | the cobordism hypothesis (fully extended (∞,n)-TQFTs) |
 
 ## Out of reach
 
@@ -223,7 +266,7 @@ Cubical Agda, the row says so.
 | Item | Paper | Missing |
 |---|---|---|
 | The shape modality Π and cohesion | P1 throughout, P3 | cohesive ∞-toposes |
-| Eilenberg–MacLane spaces as homotopy types K(ℤ, n) | P1 §2.4.4, §4.1; P3 §4 | EM spaces as ∞-groupoids or homotopy types. In Cubical Agda the library has them; Stage 8 uses them (cards 81–87). |
+| Eilenberg–MacLane spaces as homotopy types K(ℤ, n) | P1 §2.4.4, §4.1; P3 §4 | EM spaces as ∞-groupoids or homotopy types. In Cubical Agda the library has them; Stage 8 uses them (cards 81–87), and Stage 10 proves their recognition theorem (cards 95–96). |
 | The suspension identification | P1 Lem two-Z | stable homotopy, suspension isomorphisms. Done in Cubical Agda (Stage 8, card 81), with the shape corner modelled by K(ℤ,2). |
 | The encode–decode proof of ΩS¹ ≃ ℤ in Lean | P1 §4.1 | HoTT (univalence, higher inductive types). The classical π₁(S¹) ≅ ℤ *is* in Mathlib; see Stage 3. Done in Cubical Agda (Stage 8, card 80). |
 | π₀(Gau(P)) ≅ [ΠX, K(ℤ,1)] ≅ H¹(ΠX; ℤ) for general X | P1 Lem large-gauge-charge | shape, EM spaces, gauge groups of bundles. Done only at X = C_N (Stage 3), and in homotopy form at X = S¹ in Cubical Agda (Stage 8, card 82). |
@@ -236,5 +279,5 @@ Cubical Agda, the row says so.
 | The Atiyah algebroid and BRST | P1 §5 | Lie algebroids, Lie differentiation of groupoids, BRST complexes |
 | U(1) as a Lie group; smooth gauge groups Gau(P) | P1 Lem large-gauge-charge, P3 Def "charge", Thm 4.6 | real numbers with their topology, Lie groups (in Cubical Agda) |
 | D^cpt ≅ S² for the open causal diamond | P3 Thm 4.1 | point-set topology of ℝ², one-point compactification, compactly supported maps |
-| P3 Cor 4.8 (Structural Verification of the Tower) | P3 §4.3 | the tower of slice ∞-toposes and the halting condition |
+| P3 Cor 4.8 (Structural Verification of the Tower) | P3 §4.3 | the tower of slice ∞-toposes. The halting condition with the shape as a parameter is done (Stage 10, card 97). |
 | [η] as the Beck–Chevalley 2-cell of the tower | P3 Prop 2.5, Thm 3.5, Lem 3.1 | ∞-toposes, base change, Beck–Chevalley cells |

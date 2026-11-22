@@ -37,9 +37,10 @@ _⋆_ : ∥ (S¹ → typ G) ∥₂ → ∥ (S¹ → typ G) ∥₂ → ∥ (S¹ �
 
 ## Differences from the paper
 
-1. **k = 1 only**: the one-dimensional causal base, where the series evaluates its foundational
-   levels. For general k, the pointwise product of maps S^k → G would have to be matched with the
-   π_k group law through k-fold loops. That is not done, and card 88 remains a bijection for k ≥ 2.
+1. **k = 1 only here**: the one-dimensional causal base, where the series evaluates its
+   foundational levels. Card 100 (Stage 10) does every k. There the pointwise product of maps
+   S^k → G is matched with the π_k group law through k-fold loops, so Φ_G is a group isomorphism
+   for every k.
 2. **The group law on [S¹, G] is the pointwise H-space product.** This is the paper's
    multiplication of gauge transformations, with G an H-space in place of a Lie group (card 88).
 3. **Eckmann–Hilton for H-spaces** (`EH-H`) is proved here; the library has it only for iterated

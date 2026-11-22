@@ -5,7 +5,7 @@ three papers of the *Spectral Realization* series:
 P1 (*Spectral Realization*), P2 (*Causal Factorization Algebras*) and P3 (*Causal Topological
 Quantum Field Theory*). The sources are in [`papers/`](papers), in their versions of 21 November
 2026. Every formalized statement has a statement card: Lean cards 00–79 in [`cards/`](cards), and
-Cubical Agda cards 80–89 and 91–93 in [`agda/cards/`](agda/cards) (cards 90 and 94 are Lean).
+Cubical Agda cards 80–89, 91–93 and 95–100 in [`agda/cards/`](agda/cards) (cards 90 and 94 are Lean).
 Each card gives the paper statement in plain language, the Lean or Agda statement, and every
 difference between them. [`docs/PaperMap.md`](docs/PaperMap.md) maps each paper statement to its
 Lean or Agda names and its card, and opens with a count per paper.
@@ -29,7 +29,12 @@ Lean or Agda names and its card, and opens with a count per paper.
   - ΩS¹ ≃ ℤ by encode–decode;
   - the suspension isomorphism H̃¹(S¹; ℤ) ≅ H̃²(S²; ℤ) with its naturality, sending charge n to n;
   - π₂(K(ℤ,2)) ≅ ℤ;
-  - π₀(S¹ → K(ℤ,1)) ≅ H¹(S¹; ℤ) ≅ ℤ with the winding reading.
+  - π₀(S¹ → K(ℤ,1)) ≅ H¹(S¹; ℤ) ≅ ℤ with the winding reading;
+  - S¹ ≃∙ K(ℤ,1), derived by Eilenberg–MacLane recognition.
+- *The halting condition, eq. (halting), with the shape as a parameter*, in Cubical Agda: for a
+  pointed k-connected X with π_{k+1} X ≅ E, τ_{≤k+1} X ≃∙ K(E, k+1). It rests on the
+  Eilenberg–MacLane recognition theorem, proved for every n: a pointed (n−1)-connected
+  n-truncated type with π_n ≅ G is K(G, n).
 
 See the PaperMap tables
 [P1 §2](docs/PaperMap.md#p1--the-generative-functor-runs-classifiers-and-the-tower),
@@ -83,8 +88,9 @@ A table maps the parts of the Main Theorem to the cards that prove them. See the
   - Thm 4.1 at U(1): Φ : ℤ ≅ π₂(K(ℤ,2)), with each Φ(n) a 2-loop;
   - Thm 4.6: its Eilenberg–MacLane part for any abelian E, and its H-space form. Free and based
     classes agree for a connected H-space G, so the charge [S^k, G] is π_k(G); π_k(G) is abelian,
-    so E := π_k(G) needs no hypothesis; and at k = 1 the charge is a group under pointwise
-    multiplication, with Φ_G a group isomorphism.
+    so E := π_k(G) needs no hypothesis; the Postnikov map G → K(π_k G, k) is constructed; and
+    for every k the charge is a group under pointwise multiplication, with Φ_G a group
+    isomorphism.
 
 See the PaperMap tables [P3 §5](docs/PaperMap.md#p3--causal-topological-quantum-field-theory-5),
 [the roundtrip](docs/PaperMap.md#p1-33-and-p3-lem-roundtrip--spectral-realization-on-classes-stage-6),
@@ -94,7 +100,7 @@ See the PaperMap tables [P3 §5](docs/PaperMap.md#p3--causal-topological-quantum
 **The axiom guarantee.** Every Lean result builds with **no `sorry`** and no new axioms. Each one
 depends only on the standard axioms **`propext`, `Classical.choice` and `Quot.sound`**.
 `scripts/Axioms.lean` checks this for all **526** results (`lake env lean scripts/Axioms.lean`).
-Every Agda result (cards 80–89, 91–93, in [`agda/`](agda)) is checked with
+Every Agda result (cards 80–89, 91–93, 95–100, in [`agda/`](agda)) is checked with
 **`--cubical --safe --guardedness`**, which rejects postulates, unsafe pragmas and holes
 (`agda/build.sh`).
 
@@ -111,7 +117,8 @@ Some statements need theory that neither Mathlib nor the cubical library has, fo
 
 Eilenberg–MacLane spaces, the HoTT encode–decode proof and the second-order identity types are
 not in Mathlib, but the cubical library has them. Stage 8 proves the corresponding statements in
-Cubical Agda, with the smooth objects modelled by their homotopy types.
+Cubical Agda, with the smooth objects modelled by their homotopy types. The library lacks the
+Eilenberg–MacLane recognition theorem, so Stage 10 proves it.
 
 These are listed in [`docs/Roadmap.md`](docs/Roadmap.md) under "Out of reach", and per stage.
 Where a statement is proved only with an extra hypothesis or in a restricted form, its card says
@@ -123,7 +130,8 @@ so under "Differences from the paper". The PaperMap counts these per paper.
 - stable ∞-categories, and the hexagon as a diagram of homotopy pullbacks;
 - Λ as a map of ∞-operads;
 - mates and Beck–Chevalley cells;
-- homotopy fibres and Postnikov towers;
+- homotopy fibres and Postnikov towers in ∞-toposes (the first Postnikov stage of a pointed type
+  is done in Cubical Agda, card 98);
 - E₁-algebras and factorization algebras in the ∞-sense.
 
 The Lean works with the 1-categorical skeleton: ordinary monoidal categories and `Over`-slices.
@@ -138,7 +146,7 @@ hypotheses. The ∞-level inputs rest on the published theory that the papers ci
 
 ## Stages
 
-Stages 1–8 are complete; Stage 9 (closing the remaining in-reach items) is in review. Each stage is
+Stages 1–10 are complete. Each stage is
 one pull request.
 
 1. **Stage 1 (with 1b):** Bord^dir_1, freeness, syntax, closed curves, dagger, the generative functor (P3 §5, P1 §2). Cards 00–12.
@@ -152,6 +160,8 @@ one pull request.
    P3 Lem 3.1, Prop 2.5, Thm 3.5, Thm 4.1, Thm 4.6). Cards 80–88, in `agda/`.
 9. **Stage 9:** closing pass — Lem 3.1 at k = 0, the r-fold product of pass graphs, π₁(C_N) ≅ ℤ,
    the charge group at k = 1, E := π_k(G), and the BCH remainder in a Banach algebra. Cards 89–94.
+10. **Stage 10:** Eilenberg–MacLane recognition in Cubical Agda, with the halting form, the
+    Postnikov map and the U(1) corollaries; the charge group for every k. Cards 95–100.
 
 The files of each stage:
 
