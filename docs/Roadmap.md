@@ -273,6 +273,18 @@ Parts of restricted rows that remain out of reach (not counted separately):
 | P1 | π₀Becoming_ω(C_N) = H²(S¹; ℤ) and π₀Becoming_ω(S²) = ℤ (cards 102, 103 compute the cohomology) | Becoming as a subcategory of Stab(𝓔_ω) (stable ∞-categories) |
 | P1 | J(X) for general X, and the comparison of real and integral cohomology of manifolds | singular or de Rham cohomology of manifolds in Mathlib |
 
+## Stage 12: a synthetic cohesive layer. Survey in review
+
+Survey only: [`CohesivePlan.md`](CohesivePlan.md). It covers:
+- the system choice, with Agda's `--cohesion` / `--flat-split` tested under `--safe` and
+  `--cubical`;
+- the axioms;
+- targets (a)–(d) with estimates;
+- the risks.
+
+The Shulman 2018 and Myers 2021 items are marked "source pending": those papers could not be read
+from the session.
+
 ## Out of reach
 
 Mathlib lacks the theory for these, and so does the cubical library for those marked "(in Cubical
