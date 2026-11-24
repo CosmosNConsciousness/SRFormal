@@ -1,3 +1,4 @@
 /.lake
 /agda/.deps
 /agda/_build
+/agda/cohesion-test/_build

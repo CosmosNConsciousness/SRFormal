@@ -273,6 +273,19 @@ Parts of restricted rows that remain out of reach (not counted separately):
 | P1 | π₀Becoming_ω(C_N) = H²(S¹; ℤ) and π₀Becoming_ω(S²) = ℤ (cards 102, 103 compute the cohomology) | Becoming as a subcategory of Stab(𝓔_ω) (stable ∞-categories) |
 | P1 | J(X) for general X, and the comparison of real and integral cohomology of manifolds | singular or de Rham cohomology of manifolds in Mathlib |
 
+## Stage 12: a synthetic cohesive layer. Survey approved
+
+The plan is [`CohesivePlan.md`](CohesivePlan.md). Every item is now filled from Shulman 2018
+(arXiv:1509.07584v3) and Myers 2021 (arXiv:2106.15390v2). The plan covers:
+- the decisions: a Kock–Lawvere line R, ʃ := R-nullification, real cohesion for R;
+- the axiom record, with SynthDiff∞Grpd as a common model of every field;
+- the targets, with their source proofs;
+- the comparison of P1's seven hexagon entries with Myers, where none differs;
+- two paper findings (F1, F2): P1's uses of de Rham's theorem, which synthetically rest on
+  Myers' open Conjecture 3.3.8.
+
+Targets (a) and (b) follow as Stage 13.
+
 ## Out of reach
 
 Mathlib lacks the theory for these, and so does the cubical library for those marked "(in Cubical
