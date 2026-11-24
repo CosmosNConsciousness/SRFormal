@@ -243,45 +243,50 @@ type of 𝔤 is a delooping of ♭G̃: ʃ𝔤 = ♭BG̃." For B^k_∇U(1), this 
 
 **None of the seven entries is where [My] differs.** The differences are the de Rham
 identifications of the corner groups with differential forms. P1 relies on those in two places
-outside the seven entries. These are the findings of §5.
+outside the seven entries. §5 records them as a cited hypothesis.
 
 ---
 
-## 5. Paper findings (synthetic setting)
+## 5. De Rham's theorem: a cited hypothesis (not a paper finding)
 
-Both sentences are true classically, by de Rham's theorem on manifolds. In the synthetic setting
-of [My] they are not theorems: they are its open Conjecture 3.3.8, for crisp manifolds, and they
-fail for general types (Prop 3.3.6).
+*Stage 13 review decision 2:* "F1 and F2 are not paper findings. P1 states them in the model,
+where de Rham's theorem holds." The two sentences below were listed as findings F1 and F2 in the
+survey. They are true in the model, SynthDiff∞Grpd, by de Rham's theorem on manifolds. In the
+synthetic setting of [My], that theorem is not provable: it is [My]'s open Conjecture 3.3.8, for
+crisp manifolds, and it fails for general types (Prop 3.3.6). So the formalization takes it as a
+**cited hypothesis** (Phase E), in `agda/SRFormal/Cohesion/Cited.agda`. The reason, quoted there:
+"Conjecture 3.3.8. Let X be a crisp smooth manifold. Then H^{1,k}_∇(X; ℝ) vanishes for all k."
 
-**F1 (P1 §3.1.2, The Gauge-Fixing Lift).** P1: "On classes at a test object X it is surjective
-when X is a closed manifold, every real class having a closed representative (de~Rham's
-theorem), and when π₀𝓔_ω(X, Π♭_dR Ê_ω) = 0, as at the U(1) level over C_N, where this group is
-H²(S¹;ℝ) = 0."
+`Cited.agda` states it in two forms and proves the implication between them:
+- `DeRham`: P1's form. On closed manifolds, every class in H^{k+1}(X; ♭ℝ) has a closed
+  representative.
+- `Conj-3-3-8`: [My]'s form, that H^{1,k}_∇(X; ℝ) vanishes.
+- `conj→deRham`: [My]'s exact sequence (p. 39) turns the second into the first.
+
+The PaperMap rows for P1 §3.1.2 and §3.2.1 are marked as depending on it.
+
+**P1 §3.1.2 (The Gauge-Fixing Lift).** P1: "On classes at a test object X it is surjective when
+X is a closed manifold, every real class having a closed representative (de~Rham's theorem), and
+when π₀𝓔_ω(X, Π♭_dR Ê_ω) = 0, as at the U(1) level over C_N, where this group is H²(S¹;ℝ) = 0."
 - **Synthetic status.** The surjectivity of q_* is [My]'s map Λ^{k+1}_cl(X) → H^{k+1}(X;♭ℝ),
-  "controlled by the vanishing of the map H^{k+1}(X;♭ℝ) → H^{1,k}_∇(X;ℝ)" (p. 39). For a crisp
-  closed manifold it follows from Conj 3.3.8, which is open. For general types it is false, by
-  Prop 3.3.6 (X = ♭Bℝ).
-- **What is unaffected.** The second clause is fine synthetically, as the target group vanishes:
-  the U(1) level over C_N, and Stage 11's H²(C_N) = 0.
-- **What the formalization does.** P1's own statement is about closed manifolds, so it is not
-  false as written. The formalization would need Conj 3.3.8, or a de Rham axiom for the test
-  objects, as an explicit hypothesis.
+  "controlled by the vanishing of the map H^{k+1}(X;♭ℝ) → H^{1,k}_∇(X;ℝ)" (p. 39). It is
+  `DeRham`, which follows from `Conj-3-3-8`.
+- **Needs no hypothesis.** The second clause holds synthetically, since its target group vanishes.
+  This covers the U(1) level over C_N, and Stage 11's H²(C_N) = 0.
 
-**F2 (P1 §3.2.1, Extraction).** P1: "Physically, this isolates the connection forms on trivial
+**P1 §3.2.1 (Extraction).** P1: "Physically, this isolates the connection forms on trivial
 bundles. It extracts the local kinematics of 𝒪, the global gauge potential A, in the absence of
 any global topological background."
-- This reads classes in Π_dR Ê_ω as forms modulo exact forms (gauge potentials). That is the
-  classical top-left entry Λᵏ(X)/im(d). [My]'s synthetic hexagon has H^{0,k}_∇(X;ℝ) there
-  (difference 1). The two agree only when the obstructions in H^{1,k−1}_∇ and H^{1,k−2}_∇
-  vanish, which again is Conj 3.3.8 territory.
-- The sentence is interpretive ("Physically, …"), and Thm counit's use of the top sequence
-  needs only its exactness (row 3, same). So this matters only where P1 identifies Π_dR classes
-  with concrete gauge potentials.
+- This reads classes in Π_dR Ê_ω as forms modulo exact forms, the classical top-left entry
+  Λᵏ(X)/im(d). [My]'s synthetic hexagon has H^{0,k}_∇(X;ℝ) there (difference 1 of §4). The two
+  agree when H^{1,k−1}_∇ and H^{1,k−2}_∇ vanish, which is `Conj-3-3-8`.
+- The sentence is interpretive ("Physically, …"). Thm counit's use of the top sequence needs
+  only its exactness (row 3, same).
 
-**Not a finding: P1 §2.3's "this reads LeftCorner ≃ Hⁿ(X;ℝ) against Π♭_dR Ê_ω ≃ H^{n+1}(X;ℝ),
-reproducing the classical hexagon of [BNV13]".** The corners agree with [My]'s, Hᵏ(X;♭ℝ) and
-H^{k+1}(X;♭ℝ), which are discrete real cohomology. [My]'s differences sit in the top row, not at
-these corners.
+**Also not a finding: P1 §2.3's "this reads LeftCorner ≃ Hⁿ(X;ℝ) against Π♭_dR Ê_ω ≃
+H^{n+1}(X;ℝ), reproducing the classical hexagon of [BNV13]".** The corners agree with [My]'s,
+Hᵏ(X;♭ℝ) and H^{k+1}(X;♭ℝ), which are discrete real cohomology. [My]'s differences sit in the top
+row, not at these corners.
 
 ---
 

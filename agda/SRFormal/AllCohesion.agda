@@ -1,0 +1,18 @@
+{-# OPTIONS --cubical --safe --guardedness --cohesion #-}
+-- Every module of the synthetic cohesive layer (Stage 13). `agda/build.sh` checks this file
+-- after SRFormal/All.agda. --cohesion is infective, so these modules are not imported by All.agda.
+module SRFormal.AllCohesion where
+
+import SRFormal.Cohesion.Flat
+import SRFormal.Cohesion.Axioms
+import SRFormal.Cohesion.Discrete
+import SRFormal.Cohesion.ShapeCircle
+import SRFormal.Cohesion.NullLemmas
+import SRFormal.Cohesion.FlatPath
+import SRFormal.Cohesion.FlatConn
+import SRFormal.Cohesion.U1Group
+import SRFormal.Cohesion.U1Fibre
+import SRFormal.Cohesion.ShapeBU1
+import SRFormal.Cohesion.CoeqSet
+import SRFormal.Cohesion.CircleU1
+import SRFormal.Cohesion.Cited

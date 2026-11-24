@@ -5,11 +5,57 @@ three papers of the *Spectral Realization* series:
 P1 (*Spectral Realization*), P2 (*Causal Factorization Algebras*) and P3 (*Causal Topological
 Quantum Field Theory*). The sources are in [`papers/`](papers), in their versions of 21 November
 2026. Every formalized statement has a statement card: Lean cards 00–79 in [`cards/`](cards), and
-Cubical Agda cards 80–89, 91–93, 95–100 and 103 in [`agda/cards/`](agda/cards) (cards 90, 94, 101 and
+Cubical Agda cards 80–89, 91–93, 95–100 and 103–108 in [`agda/cards/`](agda/cards) (cards 90, 94, 101 and
 102 are Lean, in `cards/`).
 Each card gives the paper statement in plain language, the Lean or Agda statement, and every
 difference between them. [`docs/PaperMap.md`](docs/PaperMap.md) maps each paper statement to its
 Lean or Agda names and its card, and opens with a count per paper.
+
+## Foundations
+
+The Lean part uses Lean 4 and Mathlib with the standard axioms `propext`, `Classical.choice` and
+`Quot.sound`. The Agda homotopy layer (cards 80–103) uses Cubical Agda with
+`--cubical --safe --guardedness`; univalence is a theorem there, and nothing is assumed.
+
+The synthetic cohesive layer (Stage 13, cards 104–108, [`agda/SRFormal/Cohesion/`](agda/SRFormal/Cohesion))
+adds axioms. It follows Shulman's real-cohesive HoTT ([Sh] = arXiv:1509.07584v3) with Myers'
+smooth reals ([My] = arXiv:2106.15390v2).
+
+**How the axioms enter.** Each axiom is a *type* defined in `Cohesion/Axioms.agda`. A module that
+uses it takes an inhabitant as a module parameter (crisp, `@♭`, where the axiom mentions ♭), or,
+for the ring axioms, reads it as a field of the record `LineAxioms`. Nothing is postulated. Every
+module is checked with `--safe` (and `--cohesion`). So every result holds in any model of the
+axioms it takes as parameters. Agda 2.8 rejects record fields whose type mentions ♭, so those
+axioms are parameters, not fields (card 104).
+
+| Axiom | Source | How it enters | Used by |
+|---|---|---|---|
+| Crisp ♭-induction | [Sh] Lemma 5.1 | type `♭Crisp`; crisp module parameter | part of the layer; not used by cards 105–108 |
+| Crisp Id-induction | [Sh] Thm 5.6 | type `J♭Crisp`; crisp module parameter | cards 105–108 |
+| Crisp truncation-induction | [Sh] Thm 5.8 | type `∥∥Crisp`; crisp module parameter | cards 105, 108 |
+| Crisp S¹-induction | [Sh] Thm 5.7 and the remark after it | type `S¹Crisp`; crisp module parameter | cards 105, 106, 108 |
+| The line R | P1 eq. (formal-disk); [My] Assumption 1 | a commutative ring `Rring`; crisp module parameter | cards 104–108 |
+| R has characteristic 0 | [My] Assumption 1; used as in [Sh] Cor 9.4 | field `char0` of `LineAxioms`; cards 106–108 take its type as a crisp module parameter | cards 106–108 |
+| Kock–Lawvere for 𝔻 = {d : R \| d² = 0} | Kock, *SDG*, Part I §1; P1 eq. (formal-disk) | field `KL` of `LineAxioms` | part of the layer; not used by cards 105–108 |
+| Real cohesion (R♭): a crisp type is discrete iff it is R-null | [Sh] §8 Axiom R♭; [My] Axiom ℝ♭ | types `R♭→`, `R♭←`; crisp module parameters | `R♭→`: cards 106, 108; `R♭←`: card 108 |
+| Unity of Opposites | [My] Axiom 2 | not an axiom: it follows from R♭ once ʃ is R-nullification (card 104) | not used |
+
+The shape ʃ is *defined* as nullification at R (the library's `Null`), not assumed.
+
+**The common model.** Every axiom holds in the ∞-Cahiers (∞-Dubuc) topos of formal smooth
+∞-groupoids, SynthDiff∞Grpd (Schreiber, *Differential cohomology in a cohesive ∞-topos*,
+Def. 4.5.7 and Rem. 4.5.6, as cited in [My] p. 28). [`docs/CohesivePlan.md`](docs/CohesivePlan.md) §2
+gives the source and the model for each axiom.
+
+**The open point.** Soundness of crisp type theory with univalent universes in ∞-toposes is
+conjectural (Shulman Rem 7.5, Myers Rem 1.5.4). So "holds in SynthDiff∞Grpd" is the intended
+reading, not yet a theorem about the semantics.
+
+**Cited hypotheses.** Results that hold in the model but that the synthetic theory does not
+prove are types in `Cohesion/Cited.agda`, never assumed globally. The first is de Rham's theorem
+for closed manifolds. P1 §3.1.2 and §3.2.1 rest on it. It is a hypothesis because its synthetic
+form is Myers' open Conjecture 3.3.8: "Let X be a crisp smooth manifold. Then H^{1,k}_∇(X; ℝ)
+vanishes for all k."
 
 ## What is formalized
 
@@ -105,14 +151,16 @@ See the PaperMap tables [P3 §5](docs/PaperMap.md#p3--causal-topological-quantum
 **The axiom guarantee.** Every Lean result builds with **no `sorry`** and no new axioms. Each one
 depends only on the standard axioms **`propext`, `Classical.choice` and `Quot.sound`**.
 `scripts/Axioms.lean` checks this for all **556** results (`lake env lean scripts/Axioms.lean`).
-Every Agda result (cards 80–89, 91–93, 95–100, 103, in [`agda/`](agda)) is checked with
+Every Agda result (cards 80–89, 91–93, 95–100, 103–108, in [`agda/`](agda)) is checked with
 **`--cubical --safe --guardedness`**, which rejects postulates, unsafe pragmas and holes
-(`agda/build.sh`).
+(`agda/build.sh`). Cards 104–108 add `--cohesion` and take the axioms of Foundations as module
+parameters.
 
 ## What is not formalized
 
 Some statements need theory that neither Mathlib nor the cubical library has, for example:
-- the shape modality and cohesive ∞-toposes;
+- cohesive ∞-toposes themselves (the shape modality is formalized only synthetically, from the
+  axioms listed under Foundations, in Stage 13);
 - U(1) as a Lie group, and smooth gauge groups;
 - Lurie's theorem on factorization algebras and E₁-algebras;
 - cubical Dold–Kan and the nerve theorem;
@@ -151,8 +199,7 @@ hypotheses. The ∞-level inputs rest on the published theory that the papers ci
 
 ## Stages
 
-Stages 1–11 are complete. Each stage is
-one pull request.
+Stages 1–12 are complete; Stage 13 is in progress. Each stage is one pull request.
 
 1. **Stage 1 (with 1b):** Bord^dir_1, freeness, syntax, closed curves, dagger, the generative functor (P3 §5, P1 §2). Cards 00–12.
 2. **Stage 2:** the tower and the lax evaluation (P1 §2.2–2.4, P4 Thm 8.1). Cards 13–15.
@@ -169,6 +216,10 @@ one pull request.
     Postnikov map and the U(1) corollaries; the charge group for every k. Cards 95–100.
 11. **Stage 11:** End(x^{⊗n}) ≅ ℕ ≀ Sₙ (Lean), J(C_N) ≅ U(1) on its cohomology side (Lean), and
     H¹(S²; G) = 0, J(S²) = 0 (Agda). Cards 101–103.
+12. **Stage 12:** the plan for a synthetic cohesive layer ([`docs/CohesivePlan.md`](docs/CohesivePlan.md)).
+13. **Stage 13:** the synthetic cohesive layer (see Foundations): ♭ and the axioms; [Sh] Thm 9.2,
+    the coequalizer R/ℤ is the quotient group U(1); ʃU(1) ≃ S¹; ʃBU(1) ≃∙ K(ℤ,2) for the same
+    U(1); de Rham's theorem as a cited hypothesis. Cards 104–108, in `agda/`.
 
 The files of each stage:
 
