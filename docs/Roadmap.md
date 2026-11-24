@@ -286,6 +286,15 @@ The plan is [`CohesivePlan.md`](CohesivePlan.md). Every item is now filled from 
 
 Targets (a) and (b) follow as Stage 13.
 
+## Stage 13: targets (a) and (b) of the cohesive plan. In progress (cards 104–)
+
+| Target | Result |
+|---|---|
+| (a1) ʃ(R/ℤ) ≃ S¹ | done (Agda card 106), from the axioms ([Sh] Thm 9.17), with R/ℤ [Sh]'s coequalizer |
+| (a2) ʃBU(1) ≃∙ K(ℤ,2) | done (Agda card 108), synthetically: descent of the fibres of BR → BU(1) and EM recognition (card 96); cards 104, 105, 107 hold the axioms and lemmas |
+| bridge | [Sh] Thm 9.2 (coequalizer R/ℤ = quotient group R/ℤ, char 0): not yet formalized |
+| (b) re-basing cards 80–82, 85, 86, 91, 99, 103 on ʃU(1) | not started; waits for review of (a) |
+
 ## Out of reach
 
 Mathlib lacks the theory for these, and so does the cubical library for those marked "(in Cubical
