@@ -7,3 +7,9 @@ import SRFormal.Cohesion.Flat
 import SRFormal.Cohesion.Axioms
 import SRFormal.Cohesion.Discrete
 import SRFormal.Cohesion.ShapeCircle
+import SRFormal.Cohesion.NullLemmas
+import SRFormal.Cohesion.FlatPath
+import SRFormal.Cohesion.FlatConn
+import SRFormal.Cohesion.U1Group
+import SRFormal.Cohesion.U1Fibre
+import SRFormal.Cohesion.ShapeBU1

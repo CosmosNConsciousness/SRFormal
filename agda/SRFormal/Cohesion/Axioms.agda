@@ -24,11 +24,13 @@ module SRFormal.Cohesion.Axioms where
 open import Cubical.Foundations.Prelude
 open import Cubical.Foundations.Equiv
 open import Cubical.Foundations.HLevels
-open import Cubical.Data.Nat using (ℕ ; zero ; suc)
 open import Cubical.Data.Int using (ℤ ; pos ; negsuc)
 open import Cubical.Data.Sigma
 open import Cubical.Data.Unit
 open import Cubical.Algebra.CommRing
+open import Cubical.Algebra.AbGroup using (AbGroup→Group)
+open import Cubical.Algebra.Group using (Group)
+open import Cubical.Algebra.Group.ZAction using (_ℤ[_]·_)
 open import Cubical.HITs.S1 using (S¹ ; base ; loop)
 open import Cubical.HITs.Truncation using (hLevelTrunc ; ∣_∣ₕ)
 open import Cubical.HITs.Nullification using (isNull)
@@ -83,14 +85,12 @@ module _ (@♭ Rring : CommRing ℓ-zero) where
   𝔻 : Type
   𝔻 = Σ[ d ∈ R ] d · d ≡ 0r
 
-  -- the ring map ℤ → R
-  fromℕ : ℕ → R
-  fromℕ zero = 0r
-  fromℕ (suc n) = fromℕ n + 1r
+  -- the additive group of R, and the ring map ℤ → R (n ↦ n·1)
+  Radd : Group ℓ-zero
+  Radd = AbGroup→Group (CommRing→AbGroup Rring)
 
   fromℤ : ℤ → R
-  fromℤ (pos n) = fromℕ n
-  fromℤ (negsuc n) = - fromℕ (suc n)
+  fromℤ n = n ℤ[ Radd ]· 1r
 
   -- the family at which ʃ nullifies: the line itself
   Line : Unit → Type

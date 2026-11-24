@@ -1,9 +1,7 @@
 {-# OPTIONS --cubical --safe --guardedness --cohesion #-}
 {-
-  Discreteness and ♭ (Stage 13; card 105). [Sh] = Shulman, arXiv:1509.07584v3.
+  S¹ is crisply discrete (Stage 13; card 105). [Sh] = Shulman, arXiv:1509.07584v3.
 
-  • con≡ : (@♭ p : u ≡ v) → con u ≡ con v, the map p ↦ p^{=♭} of [Sh] Cor 6.3 (the decode of
-    [Sh] Thm 6.1), with its computation rule and "ap_(−)♭ (p^{=♭}) = p".
   • ♭S¹ ≃ S¹: the counit ε : ♭S¹ → S¹ is an equivalence ([Sh] Cor 6.5), i.e. S¹ is crisply
     discrete ([Sh] Thm 6.21).
 -}
@@ -21,25 +19,7 @@ module SRFormal.Cohesion.Discrete
   (@♭ S¹crisp : S¹Crisp J♭crisp)
   where
 
-------------------------------------------------------------------------
--- p ↦ p^{=♭}  ([Sh] Thm 6.1, Cor 6.3)
-
-con≡ : {@♭ ℓ : Level} {@♭ A : Type ℓ} {@♭ u v : A} (@♭ p : u ≡ v) → con u ≡ con v
-con≡ {A = A} {u} {v} p = fst (J♭crisp (λ u v _ → con u ≡ con v) (λ _ → refl)) u v p
-
--- (refl_u)^{=♭} = refl_{u♭}
-con≡-refl : {@♭ ℓ : Level} {@♭ A : Type ℓ} (@♭ u : A) → con≡ (refl {x = u}) ≡ refl
-con≡-refl {A = A} u = snd (J♭crisp (λ u v _ → con u ≡ con v) (λ _ → refl)) u
-
--- ap_(−)♭ (p^{=♭}) = p  ([Sh] Cor 6.3)
-ε-con≡ : {@♭ ℓ : Level} {@♭ A : Type ℓ} {@♭ u v : A} (@♭ p : u ≡ v) → cong ε (con≡ p) ≡ p
-ε-con≡ {A = A} {u} {v} p =
-  fst (J♭crisp (λ u v p → cong ε (con≡ p) ≡ p) (λ u → cong (cong ε) (con≡-refl u))) u v p
-
--- crisp transport is the identity on refl
-tr♭-refl : {@♭ ℓ ℓ' : Level} {@♭ B : Type ℓ} (@♭ C : (@♭ z : B) → Type ℓ') (@♭ u : B) (c : C u)
-  → tr♭ J♭crisp C (refl {x = u}) c ≡ c
-tr♭-refl C u c i = snd (J♭crisp (λ u v _ → C u → C v) (λ _ c → c)) u i c
+open import SRFormal.Cohesion.FlatPath J♭crisp using (con≡ ; con≡-refl ; ε-con≡ ; tr♭-refl)
 
 ------------------------------------------------------------------------
 -- ♭S¹ ≃ S¹  ([Sh] Cor 6.5, Thm 6.21)
