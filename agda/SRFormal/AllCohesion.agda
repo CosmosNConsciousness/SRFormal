@@ -16,3 +16,5 @@ import SRFormal.Cohesion.ShapeBU1
 import SRFormal.Cohesion.CoeqSet
 import SRFormal.Cohesion.CircleU1
 import SRFormal.Cohesion.Cited
+import SRFormal.Cohesion.ShapeCover
+import SRFormal.Cohesion.Rebase
