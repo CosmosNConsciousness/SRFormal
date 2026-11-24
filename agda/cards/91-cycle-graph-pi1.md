@@ -51,3 +51,18 @@ Cyc≅S¹ : Iso (Cyc M) S¹;  Cyc≃S¹ : Cyc M ≃ S¹                    -- |C
    large-gauge-charge at X = |C_N|, the paper's test object.
 
 **Sign-off:** ☒ approved — 2026-11-22
+
+## Re-based on ʃU(1) (Stage 13)
+
+**Agda file:** `agda/SRFormal/Cohesion/Rebase.agda` (with `--cohesion`)
+
+```agda
+π₀Map-Cyc-ʃU1≅ℤ : (M : ℕ) → Iso ∥ (Cyc M → ʃ U) ∥₂ ℤ      -- [|C_N|, ʃU(1)] ≅ ℤ
+```
+
+- The U(1) clause now uses ʃU(1), the shape of U(1) = R/ℤ, proved ≃ S¹ from the axioms
+  (card 106). π₁(C_N) ≅ ℤ itself uses no axioms.
+- **Axioms used** (for the U(1) clause only): crisp Id- and S¹-induction; the line R with
+  characteristic 0; real cohesion (discrete ⇒ R-null).
+
+**Sign-off (re-base):** ☐ approved ☐ changes requested

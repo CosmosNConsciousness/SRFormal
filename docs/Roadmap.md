@@ -288,7 +288,7 @@ The plan is [`CohesivePlan.md`](CohesivePlan.md). Every item is now filled from 
 
 Targets (a) and (b) follow as Stage 13.
 
-## Stage 13: targets (a) and (b) of the cohesive plan. In progress (cards 104–)
+## Stage 13: targets (a) and (b) of the cohesive plan. Done (cards 104–108; re-bases of 80–82, 85, 86, 91, 99, 103)
 
 | Target | Result |
 |---|---|
@@ -296,7 +296,7 @@ Targets (a) and (b) follow as Stage 13.
 | (a1) ʃU(1) ≃ S¹ | done (Agda card 106), from the axioms ([Sh] Thm 9.17), for the quotient group U(1) through the bridge |
 | (a2) ʃBU(1) ≃∙ K(ℤ,2) | done (Agda card 108), for the same U(1), synthetically: descent of the fibres of BR → BU(1) and EM recognition (card 96); cards 104, 105, 107 hold the axioms and lemmas. Restricted: unstable (not spectra), BU(1) not BU(1)_conn (target (c)), from the stated axioms |
 | cited hypothesis | de Rham's theorem for closed manifolds, `Cohesion/Cited.agda` (Phase E), with [My] Conj 3.3.8 as the reason; P1 §3.1.2 and §3.2.1 depend on it |
-| (b) re-basing cards 80–82, 85, 86, 91, 99, 103 on ʃU(1) | not started; waits for review of (a) |
+| (b) re-basing cards 80–82, 85, 86, 91, 99, 103 on ʃU(1) | done: card 80 through the cover R → U(1) itself (`ShapeCover.agda`), now as stated from the axioms; the others restated with ʃU(1) and ʃBU(1) (`Rebase.agda`), keeping their other restrictions |
 
 ## Out of reach
 

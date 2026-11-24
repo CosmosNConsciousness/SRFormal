@@ -52,3 +52,24 @@ charge-θ : (n : ℤ) → Iso.fun (fst charge) (Iso.fun π₀Map-S¹≅H¹ ∣ �
    form at X = |C_N| itself is Agda card 91 (`π₀Map-Cyc≅ℤ`).
 
 **Sign-off:** ☒ approved — 2026-11-22
+
+## Re-based on ʃU(1) (Stage 13)
+
+**Agda file:** `agda/SRFormal/Cohesion/Rebase.agda` (with `--cohesion`)
+
+```agda
+K₁≃∙ʃU1 : EM∙ ℤAbGroup 1 ≃∙ ʃU1∙                -- U(1) ≃ K(ℤ,1) for the shape of U(1)
+postʃ : (X : Type) → Iso ∥ (X → ʃ U) ∥₂ ∥ (X → S¹) ∥₂
+π₀Map-S¹-ʃU1≅ℤ : Iso ∥ (S¹ → ʃ U) ∥₂ ℤ
+θʃ : ℤ → S¹ → ʃ U          charge-θʃ : Iso.fun π₀Map-S¹-ʃU1≅ℤ ∣ θʃ n ∣₂ ≡ n
+θʃ-surj : ∣ θʃ (Iso.fun π₀Map-S¹-ʃU1≅ℤ c) ∣₂ ≡ c
+```
+
+- Gauge transformations land in ʃU(1), the shape of U(1) = R/ℤ, not in the model S¹. That
+  ʃU(1) ≃ K(ℤ,1) is now proved from the axioms (cards 106, 99).
+- **Still restricted:** X = S¹ (the shape of the test object), and Gau(P) = Map(X, U(1)) with its
+  π₀ for general X are out of reach. ʃ(X → U(1)) ≃ (ʃX → ʃU(1)) is not proved.
+- **Axioms used:** crisp Id- and S¹-induction; the line R with characteristic 0; real cohesion
+  (discrete ⇒ R-null). Kock–Lawvere is not used.
+
+**Sign-off (re-base):** ☐ approved ☐ changes requested
