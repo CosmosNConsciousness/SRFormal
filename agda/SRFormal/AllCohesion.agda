@@ -13,3 +13,6 @@ import SRFormal.Cohesion.FlatConn
 import SRFormal.Cohesion.U1Group
 import SRFormal.Cohesion.U1Fibre
 import SRFormal.Cohesion.ShapeBU1
+import SRFormal.Cohesion.CoeqSet
+import SRFormal.Cohesion.CircleU1
+import SRFormal.Cohesion.Cited

@@ -58,12 +58,13 @@ private
   ι-pres- : (a b : ℤ) → ι (a - b) ≡ ι a ⊕ neg (ι b)
   ι-pres- a b = IsGroupHom.pres· (snd ιhom) a (- b) ∙ cong (ι a ⊕_) (IsGroupHom.presinv (snd ιhom) b)
 
-  -- ι is injective (characteristic 0)
-  ι-inj : (a b : ℤ) → ι a ≡ ι b → a ≡ b
-  ι-inj a b p =
-    sym (ℤ.minusPlus b a)
-    ∙ cong (_+ b) (char0 (a - b) (ι-pres- a b ∙ cong (_⊕ neg (ι b)) p ∙ ·InvR (ι b)))
-    ∙ ℤ.+Comm (pos 0) b
+
+-- ι is injective (characteristic 0)
+ι-inj : (a b : ℤ) → fst ιhom a ≡ fst ιhom b → a ≡ b
+ι-inj a b p =
+  sym (ℤ.minusPlus b a)
+  ∙ cong (_+ b) (char0 (a - b) (ι-pres- a b ∙ cong (_⊕ neg (ι b)) p ∙ ·InvR (ι b)))
+  ∙ ℤ.+Comm (pos 0) b
 
 -- the normal subgroup ℤ·1 ⊆ R
 Z1 : NormalSubgroup G

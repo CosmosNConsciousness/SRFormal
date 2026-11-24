@@ -28,6 +28,7 @@ open import Cubical.HITs.Nullification
 
 open import SRFormal.Cohesion.Flat
 open import SRFormal.Cohesion.Axioms
+open import SRFormal.Cohesion.CoeqSet using (Coeq ; [_] ; shift)
 
 module SRFormal.Cohesion.ShapeCircle
   (@♭ J♭crisp : J♭Crisp)
@@ -66,9 +67,9 @@ S¹-discrete = r♭→ S¹ isEquiv-εS¹
 ------------------------------------------------------------------------
 -- The circle R/ℤ: the coequalizer of id, (+1) : R ⇉ R  ([Sh] Def 9.1)
 
-data R/ℤ : Type where
-  [_] : R → R/ℤ
-  shift : (r : R) → [ r ] ≡ [ r + 1r ]
+-- (the general coequalizer `Coeq` is in CoeqSet, which proves it a set: [Sh] Thm 9.2)
+R/ℤ : Type
+R/ℤ = Coeq (λ r → r + 1r)
 
 -- the map to the homotopical circle
 q : R/ℤ → S¹

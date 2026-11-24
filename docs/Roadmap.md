@@ -173,7 +173,7 @@ S¹ ≃ K(ℤ,1), and the shape corner is K(ℤ,2), or K(E, k+1) in general.
 
 Out of reach from Stage 8:
 
-- **The shape modality.** It is needed for eq. u1-shape (Ω^∞Π Ê_ω ≃ B(Π U(1)) ≃ K(ℤ,2),
+- **The shape modality.** (Stage 13 adds it synthetically, from axioms: cards 104–108.) It is needed for eq. u1-shape (Ω^∞Π Ê_ω ≃ B(Π U(1)) ≃ K(ℤ,2),
   Π Ê_ω ≃ Σ²Hℤ), for U(1) ≃ K(ℤ,1) read as the shape of the Lie group, and for the halting
   condition τ_{≤k+1} Π Ê_ω ≃ B^{k+1}E (a hypothesis in card 83).
 - **U(1) as a Lie group, and the smooth gauge group Gau(P).** These are needed for
@@ -249,7 +249,7 @@ cards 102, 103) and one P3 item (the wreath product: card 101).
 
 | Paper | Statement | Missing theory |
 |---|---|---|
-| P1 | eq. u1-shape: Ω^∞Π Ê_ω ≃ K(ℤ,2), Π Ê_ω ≃ Σ²Hℤ | the shape modality (cohesive ∞-toposes) and spectra. U(1) ≃ K(ℤ,1) for the homotopy type S¹ is done (card 99); the halting form with the shape as a parameter is card 97 |
+| P1 | eq. u1-shape as spectra: Π Ê_ω ≃ Σ²Hℤ, and with BU(1)_conn | spectra; [My]'s form classifiers (target (c)). The unstable ʃU(1) ≃ S¹ and ʃBU(1) ≃∙ K(ℤ,2) are done synthetically from the axioms (Stage 13, cards 106, 108); U(1) ≃ K(ℤ,1) for the homotopy type S¹ is card 99; the halting form with the shape as a parameter is card 97 |
 | P1 | Thm 5.1 (the Atiyah algebroid connection) | Lie algebroids, Lie differentiation of smooth groupoids, BRST complexes |
 | P1 | the exactness of the class sequences from the fracture squares | the differential cohomology hexagon in a cohesive ∞-topos (stable ∞-categories, fracture squares); used as a hypothesis (`Hexagon`, Stage 6) |
 | P1 | the non-existence of a section h as a morphism (§3.3.2) | mapping spaces in the hexagon, Γ♭_dR Ê ≃ 0 (cohesive ∞-toposes) |
@@ -281,8 +281,10 @@ The plan is [`CohesivePlan.md`](CohesivePlan.md). Every item is now filled from 
 - the axiom record, with SynthDiff∞Grpd as a common model of every field;
 - the targets, with their source proofs;
 - the comparison of P1's seven hexagon entries with Myers, where none differs;
-- two paper findings (F1, F2): P1's uses of de Rham's theorem, which synthetically rest on
-  Myers' open Conjecture 3.3.8.
+- P1's two uses of de Rham's theorem (§3.1.2, §3.2.1). The survey listed them as findings F1, F2.
+  The Stage 13 review ruled that they are not paper findings, since P1 states them in the model.
+  They enter as a cited hypothesis, because synthetically they rest on Myers' open
+  Conjecture 3.3.8 (CohesivePlan §5).
 
 Targets (a) and (b) follow as Stage 13.
 
@@ -290,9 +292,10 @@ Targets (a) and (b) follow as Stage 13.
 
 | Target | Result |
 |---|---|
-| (a1) ʃ(R/ℤ) ≃ S¹ | done (Agda card 106), from the axioms ([Sh] Thm 9.17), with R/ℤ [Sh]'s coequalizer |
-| (a2) ʃBU(1) ≃∙ K(ℤ,2) | done (Agda card 108), synthetically: descent of the fibres of BR → BU(1) and EM recognition (card 96); cards 104, 105, 107 hold the axioms and lemmas |
-| bridge | [Sh] Thm 9.2 (coequalizer R/ℤ = quotient group R/ℤ, char 0): not yet formalized |
+| bridge | done (card 106): [Sh] Thm 9.2 for any free ℤ-action on a set (`CoeqSet.agda`), Cor 9.4 (R/ℤ is a set, from char 0), and R/ℤ ≃ U(1), the quotient group of card 107 (`CircleU1.agda`) |
+| (a1) ʃU(1) ≃ S¹ | done (Agda card 106), from the axioms ([Sh] Thm 9.17), for the quotient group U(1) through the bridge |
+| (a2) ʃBU(1) ≃∙ K(ℤ,2) | done (Agda card 108), for the same U(1), synthetically: descent of the fibres of BR → BU(1) and EM recognition (card 96); cards 104, 105, 107 hold the axioms and lemmas. Restricted: unstable (not spectra), BU(1) not BU(1)_conn (target (c)), from the stated axioms |
+| cited hypothesis | de Rham's theorem for closed manifolds, `Cohesion/Cited.agda` (Phase E), with [My] Conj 3.3.8 as the reason; P1 §3.1.2 and §3.2.1 depend on it |
 | (b) re-basing cards 80–82, 85, 86, 91, 99, 103 on ʃU(1) | not started; waits for review of (a) |
 
 ## Out of reach

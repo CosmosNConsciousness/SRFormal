@@ -44,4 +44,4 @@ s : S¹ → ♭ S¹                ♭S¹≅S¹ : Iso (♭ S¹) S¹            i
    coequalizers): the inverse is built with p ↦ p^{=♭}, and crisp S¹-induction closes the round
    trip.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-24

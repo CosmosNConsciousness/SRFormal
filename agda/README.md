@@ -107,9 +107,12 @@ cards 00–79. Cards 80–89, 91–93, 95–100 and 103 are Agda cards (90, 94, 
 | `SRFormal/AllCohesion.agda` | Imports the cohesive layer (with `--cohesion`, which is infective); `build.sh` checks it | — |
 | `SRFormal/Cohesion/Flat.agda`, `Axioms.agda` | ♭; the axioms (crisp induction, the Kock–Lawvere line, real cohesion) | 104 |
 | `SRFormal/Cohesion/FlatPath.agda`, `FlatConn.agda`, `Discrete.agda` | (u♭ = v♭) ≃ ♭(u = v); connected crisp types with discrete loops are discrete; ♭S¹ ≃ S¹ | 105 |
-| `SRFormal/Cohesion/ShapeCircle.agda` | ʃ(R/ℤ) ≃ S¹ | 106 |
+| `SRFormal/Cohesion/CoeqSet.agda` | [Sh] Thm 9.2: the coequalizer of a free ℤ-action on a set is a set | 106 |
+| `SRFormal/Cohesion/ShapeCircle.agda` | ʃ(R/ℤ) ≃ S¹, R/ℤ the coequalizer | 106 |
+| `SRFormal/Cohesion/CircleU1.agda` | R/ℤ is a set ([Sh] Cor 9.4) and ≃ U(1); ʃU(1) ≃ S¹ and ʃBU(1) ≃∙ K(ℤ,2) for that one U(1) | 106, 108 |
 | `SRFormal/Cohesion/NullLemmas.agda`, `U1Group.agda`, `U1Fibre.agda` | nullification lemmas; U(1) = R/ℤ, ker ≅ ℤ; the fibre of BR → BU(1) is Bℤ | 107 |
 | `SRFormal/Cohesion/ShapeBU1.agda` | ʃBU(1) ≃∙ K(ℤ,2) | 108 |
+| `SRFormal/Cohesion/Cited.agda` | cited hypotheses (Phase E): de Rham's theorem for closed manifolds, and [My] Conj 3.3.8 implying it | — |
 | `SURVEY.md` | Which statements of P1 and P3 the library makes provable (the accepted survey) | — |
 | `cards/` | Agda cards 80–89, 91–93, 95–100, 103, and the template (cards 90, 94, 101, 102 are Lean, in `cards/`) | — |
 | `install.sh`, `build.sh` | Install Agda 2.8.0; check everything | — |

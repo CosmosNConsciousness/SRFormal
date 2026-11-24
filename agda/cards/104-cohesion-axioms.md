@@ -56,8 +56,12 @@ Agda's `--cohesion` (crisp variables); `Cubical.HITs.Nullification` (`isNull`, `
 4. **ʃ is defined, not assumed**: `Null Line`, the library's nullification HIT ([Sh] Def 9.6).
 5. **Unity of Opposites ([My] Axiom 2) is not an axiom.** It follows from R♭ once ʃ is
    R-nullification.
-6. **Semantics.** Every axiom holds in SynthDiff∞Grpd. Interpreting crisp (cubical) type theory
+6. **Which results use which axioms.** Crisp ♭-induction (`♭Crisp`) and Kock–Lawvere are part
+   of the layer but are not used by cards 105–108. Card 106 uses crisp Id- and S¹-induction,
+   characteristic 0 and R♭ (discrete ⇒ R-null). Card 108 also uses crisp truncation-induction
+   and the converse direction of R♭.
+7. **Semantics.** Every axiom holds in SynthDiff∞Grpd. Interpreting crisp (cubical) type theory
    with univalent universes there is an open problem ([Sh] Rem 7.5; [My] Rem 1.5.4); see
    CohesivePlan §2.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-24

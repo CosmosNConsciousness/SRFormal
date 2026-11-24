@@ -28,6 +28,7 @@ precomp-equiv : (f : X → Y) → ((y : Y) → isNullConn (fiber f y)) → isNul
 null-yoneda : … → isEquiv f            null-equiv : … → isEquiv (Null-map f)
 descent : Null S (Σ X (G ∘ ∣_∣)) ≃ Σ (Null S X) G                   -- G a family of null types
 ιhom : GroupHom ℤGroup G        Z1 : NormalSubgroup G        U1 : Group ℓ-zero    -- U1 = G / Z1
+ι-inj : (a b : ℤ) → fst ιhom a ≡ fst ιhom b → a ≡ b                  -- characteristic 0
 π : R → fst U1      πhom : GroupHom G U1      π-surj      ker≅ℤ : Iso ℤ ker
 BR = EM₁ G   BU = EM₁ U1   Bπ : BR → BU   Bι : EM₁ ℤGroup → BR
 F₀ = fiber Bπ embase       Φ : EM₁ ℤGroup → F₀
@@ -48,5 +49,7 @@ Bℤ≃∙F₀ : (EM₁ ℤGroup , embase) ≃∙ F₀∙
 2. **Opacity.** The loop decoders ΩBR → R, ΩBℤ → ℤ and ΩBU(1) → U(1) are `opaque`, together
    with the identification Ω F₀ ≅ ker π. Without that, Agda's conversion checker unfolds the
    transport-based `encode` over the ring structure and does not finish (it needed over 15 GB).
+3. **One U(1).** This U1 is the object of both card 106 (ʃU1 ≃ S¹, through [Sh] Thm 9.2) and
+   card 108 (ʃBU1 ≃∙ K(ℤ,2)).
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-24

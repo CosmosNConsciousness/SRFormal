@@ -13,20 +13,22 @@ P1, P2, P3 and P4 locations refer to the versions of 21 November 2026.
 
 All Lean names are in the namespace `SRFormal`. Every listed Lean result builds with no `sorry`
 and depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`
-(`lake env lean scripts/Axioms.lean`). Every Agda result (Stages 8–11, cards 80–89, 91–93, 95–100, 103) is checked with
+(`lake env lean scripts/Axioms.lean`). Every Agda result (Stages 8–13, cards 80–89, 91–93, 95–100, 103–108) is checked with
 `--cubical --safe --guardedness`, which forbids postulates and unsafe pragmas (`agda/build.sh`).
+Cards 104–108 also use `--cohesion` and take the axioms of the synthetic cohesive layer as module
+parameters (README, Foundations).
 
 ## Summary
 
 | Paper | Statements formalized (rows below) | proved as stated | with an extra hypothesis or in a restricted form | out of reach |
 |---|---|---|---|---|
-| P1 — Spectral Realization | 34 (29 Lean, 5 Agda) | 15 | 19 | 4 |
+| P1 — Spectral Realization | 35 (29 Lean, 6 Agda) | 15 | 20 | 3 |
 | P2 — Causal Factorization Algebras | 48 (47 Lean, 1 Agda) | 25 | 23 | 7 |
 | P3 — Causal Topological Quantum Field Theory | 19 (13 Lean, 6 Agda) | 10 | 9 | 4 |
 
-The total is 101 statements formalized across P1–P3: 89 in Lean, where 556 results are checked in
-`scripts/Axioms.lean`, and 12 in Cubical Agda, checked with `--cubical --safe --guardedness` by
-`agda/build.sh` (Agda cards 80–89, 91–93, 95–100, 103). Three further rows are from P4 Thm 8.1 and are not counted above.
+The total is 102 statements formalized across P1–P3: 89 in Lean, where 556 results are checked in
+`scripts/Axioms.lean`, and 13 in Cubical Agda, checked with `--cubical --safe --guardedness` by
+`agda/build.sh` (Agda cards 80–89, 91–93, 95–100, 103–108; cards 104–108 add `--cohesion`). Three further rows are from P4 Thm 8.1 and are not counted above.
 
 **How the rows are counted.**
 - Each table row below counts once, under the paper named first in its location. Three rows are
@@ -48,14 +50,16 @@ The total is 101 statements formalized across P1–P3: 89 in Lean, where 556 res
     BCH series);
   - only part of the statement;
   - in Agda, a homotopy-type model of a smooth object (S¹ for U(1), K(ℤ,2) for the shape corner);
-    eleven of the twelve Agda rows are in this column (the exception is π₁(C_N) ≅ ℤ, card 91);
+    eleven of the twelve Agda rows of Stages 8–11 are in this column (the exception is
+    π₁(C_N) ≅ ℤ, card 91);
+  - in the synthetic cohesive layer, a restricted form of the statement proved from the stated
+    axioms (eq. u1-shape, cards 106, 108);
   - P3 Cor 5.5(iv): stated geometrically (orientation reversal of bordisms); the Lean states its combinatorial content, that every dagger fixes f.
   Each such row's card says which, under "Differences from the paper".
 - **Out of reach** counts the named paper statements with no formalized form at all, restricted or
   otherwise. Each is recorded in [`Roadmap.md`](Roadmap.md), in the Main Theorem table, or under
   "What is not formalized" below:
   - **P1:**
-    - eq. u1-shape (Ω^∞Π Ê_ω ≃ K(ℤ,2), Π Ê_ω ≃ Σ²Hℤ: the shape modality and spectra);
     - Thm 5.1 (the Atiyah algebroid connection);
     - the exactness of the class sequences from the fracture squares;
     - the non-existence of a section h as a morphism (§3.3.2).
@@ -110,6 +114,12 @@ The total is 101 statements formalized across P1–P3: 89 in Lean, where 556 res
   - The wreath-product description End(x^{⊗n}) ≅ ℕ ≀ Sₙ is the hom-set content of P3 Prop 5.4
     (prop:bord-free, its proof). It is now proved (Lean card 101) and added to that row, which
     stays "as stated", so it left the out-of-reach list without adding a row.
+- **Changes with Stage 13.**
+  - P1 eq. u1-shape left the out-of-reach list for a restricted Agda row (cards 106, 108), proved
+    from the axioms of the synthetic cohesive layer: ʃU(1) ≃ S¹ and ʃBU(1) ≃∙ K(ℤ,2) for one
+    U(1). It stays restricted: unstable, not Π Ê_ω ≃ Σ²Hℤ as spectra; BU(1), not BU(1)_conn.
+  - Two P1 sentences are listed as depending on the cited hypothesis de Rham (§3.1.2, §3.2.1).
+    They are not counted, because only the hypothesis is formalized, not the sentences.
 
 ## P3 — Causal Topological Quantum Field Theory (§5)
 
@@ -264,6 +274,30 @@ the shape corner is K(ℤ,2) (or K(E, k+1)).
 | P3 Thm 4.6 (thm:charge-witness-general), EM part | For abelian E and every k: Φ : E ≅ π_{k+1}(K(E,k+1)), Ω^{k+1}K(E,k+1) ≃ E, (k+1)-loop representatives, trivial bidirectionality composite. | `ΩK≃E`, `isSetΩK`, `Φ`, `Φf`, `Φ-loop`, `Φ-loop-class`, `Φ-neg`, `Φ-cancel`, `Φ-loop-neg`, `Φ-loop-composite`, `cancelling-class` — `ChargeWitnessGeneral.agda` | [87](../agda/cards/87-charge-as-witness-general.md) | G as a Lie group, its Postnikov stage, and Cor 4.8 out of reach. | yes |
 | P3 Thm 4.6, G a connected H-space | Free = based homotopy classes into a connected H-space; the charge [S^k, G] ≅ π_k(G); Φ_G : [S^k, G] ≅ π_{k+1}(K(E,k+1)) given π_k(G) ≅ E; the U(1) instance. | `leftInv`, `rebase`, `free≅based`, `charge≅π`, `Φ-G`, `Φ-G-hom`, `Φ-U1` — `ChargeWitnessHSpace.agda`; `EH-H`, `EH-H'`, `loop-comm`, `_⋆_`, `χ`, `χ-based`, `χ-hom`, `Φ-G-hom₁`, `π-ab`, `π-ab-iso`, `Φ-G-π` — `ChargeGroup.agda`; `postnikov`, `postnikov-map`, `postnikov-map₁`, `πAb` — `EMCorollaries.agda`; `Ωμ`, `Ωμ∙`, `nat`, `pointwise`, `χ-hom`, `chargeGr`, `chargeGr≅π`, `Φ-G-hom-all`, `Φ-G-grp`, `Φ-U1-grp` — `ChargeGroupAll.agda` | [88](../agda/cards/88-charge-as-witness-hspace.md), [92](../agda/cards/92-charge-group.md), [93](../agda/cards/93-charge-without-hypothesis.md), [98](../agda/cards/98-postnikov-map.md), [100](../agda/cards/100-charge-group-all-k.md) | H-space for the Lie group; X = S^k, P trivial; E := π_k(G) (card 93); Postnikov map (card 98); Φ_G a group iso for every k (card 100). | yes |
 
+## P1 — the synthetic cohesive layer in Cubical Agda (Stage 13)
+
+These rows are checked with **`--cubical --safe --guardedness --cohesion`**. No postulates.
+The axioms are crisp module parameters (README, Foundations; card 104), with SynthDiff∞Grpd as
+their common model. The last column lists the axioms each row uses. [Sh] = Shulman,
+arXiv:1509.07584v3.
+
+| Paper and location | Statement (plain) | Agda name(s) and file | Card | Difference from the paper | Axioms used |
+|---|---|---|---|---|---|
+| P1 eq. (u1-shape) | Π U(1) ≃ 𝐁ℤ and Ω^∞Π Ê_ω ≃ 𝐁(ΠU(1)) ≃ 𝐁²ℤ ≃ K(ℤ,2): ʃU(1) ≃ S¹ and ʃBU(1) ≃∙ K(ℤ,2), for one U(1) = R/ℤ. The coequalizer R/ℤ is a set and is the quotient group ([Sh] Thm 9.2, Cor 9.4). | `isSetCoeq` — `CoeqSet.agda`; `ʃR/ℤ≃S¹` — `ShapeCircle.agda`; `ʃBU≃∙K₂` — `ShapeBU1.agda`; `isSetR/ℤ`, `R/ℤ≃U1`, `ʃU1≃S¹`, `ʃU1≃S¹-pt`, `ʃBU1≃∙K₂` — `CircleU1.agda`; lemmas in cards 104, 105, 107 | [106](../agda/cards/106-shape-circle.md), [108](../agda/cards/108-shape-BU1.md) | Restricted in three ways: unstable ʃBU(1) ≃∙ K(ℤ,2), not Π Ê ≃ Σ²Hℤ as spectra; BU(1), not BU(1)_conn (needs [My]'s form classifiers, target (c)); from the stated axioms. | crisp Id-, truncation- and S¹-induction; the line R with characteristic 0; real cohesion (both directions). Not Kock–Lawvere. |
+
+### Statements that depend on a cited hypothesis
+
+These P1 sentences hold in the model by de Rham's theorem. Synthetically that theorem is
+[My]'s open Conjecture 3.3.8, "Let X be a crisp smooth manifold. Then H^{1,k}_∇(X; ℝ) vanishes for
+all k." So it is a cited hypothesis (Phase E), `agda/SRFormal/Cohesion/Cited.agda`, and these rows
+**depend on it**. Only the hypothesis and the implication Conj 3.3.8 ⇒ de Rham are formalized, so
+the rows are not counted in the summary (docs/CohesivePlan.md §5).
+
+| Paper and location | Sentence | Agda name(s) and file | Depends on |
+|---|---|---|---|
+| P1 §3.1.2 (The Gauge-Fixing Lift) | "On classes at a test object X it is surjective when X is a closed manifold, every real class having a closed representative (de~Rham's theorem), …" | `DeRhamSetting`, `DeRham`, `Conj-3-3-8`, `conj→deRham` — `Cited.agda` | **de Rham's theorem for closed manifolds** (`DeRham`, implied by `Conj-3-3-8`). The clause "π₀𝓔_ω(X, Π♭_dR Ê_ω) = 0, as at the U(1) level over C_N" needs no hypothesis. |
+| P1 §3.2.1 (Extraction) | "Physically, this isolates the connection forms on trivial bundles." (Π_dR classes read as forms modulo exact forms) | `Conj-3-3-8` — `Cited.agda` | **de Rham's theorem**, in [My]'s form: H^{1,k−1}_∇ and H^{1,k−2}_∇ vanish (`Conj-3-3-8`). |
+
 ## P2 Main Theorem (thm:main): where its parts are formalized
 
 | Part | What is formalized (cards) | What remains out of reach |
@@ -340,8 +374,9 @@ Further items that the cards mark as not formalized or out of scope:
 - In the Stage 7 cards (63–79): the homotopy-level F(I), Prop CFA-ltg for infinite causal covers,
   Lurie's theorem (cards 64, 65, 68); the cubical completion and cubical Dold–Kan (cards 69, 71);
   the general-degree cup, ℓ_k for k ≥ 3, and the full BCH series (cards 72, 75, 78).
-- In the Agda cards (80–103): the shape modality (eq. u1-shape, and the halting condition for
-  Π Ê_ω itself, card 97), U(1) as a Lie group and the smooth gauge group Gau(P), D^cpt ≅ S² for
+- In the Agda cards (80–103): the shape modality (the halting condition for Π Ê_ω itself,
+  card 97; eq. u1-shape is proved synthetically in Stage 13, cards 106 and 108, in a restricted
+  form), U(1) as a Lie group and the smooth gauge group Gau(P), D^cpt ≅ S² for
   the causal diamond, P3 Cor 4.8, the reading of [η] as the Beck–Chevalley 2-cell of the tower,
   Thm 4.6 with G a Lie group (its H-space form is cards 88, 92, 93, 98, 100), and the naturality
   argument for the class of the charge beyond U(1).
