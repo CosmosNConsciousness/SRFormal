@@ -40,7 +40,10 @@ axioms are parameters, not fields (card 104).
 | Real cohesion (R♭): a crisp type is discrete iff it is R-null | [Sh] §8 Axiom R♭; [My] Axiom ℝ♭ | types `R♭→`, `R♭←`; crisp module parameters | `R♭→`: cards 106, 108; `R♭←`: card 108 |
 | Unity of Opposites | [My] Axiom 2 | not an axiom: it follows from R♭ once ʃ is R-nullification (card 104) | not used |
 
-The shape ʃ is *defined* as nullification at R (the library's `Null`), not assumed.
+The shape ʃ is *defined* as nullification at R (the library's `Null`), not assumed. Stage 13 (b)
+re-bases the U(1) cards of Stages 8–11 on ʃU(1) and ʃBU(1). Those cards modelled U(1) by S¹ and
+the shape corner by K(ℤ,2); the re-based statements are about the shapes themselves, which are
+proved from these axioms to be S¹ ≃ K(ℤ,1) and K(ℤ,2).
 
 **The common model.** Every axiom holds in the ∞-Cahiers (∞-Dubuc) topos of formal smooth
 ∞-groupoids, SynthDiff∞Grpd (Schreiber, *Differential cohomology in a cohesive ∞-topos*,
@@ -199,7 +202,7 @@ hypotheses. The ∞-level inputs rest on the published theory that the papers ci
 
 ## Stages
 
-Stages 1–12 are complete; Stage 13 is in progress. Each stage is one pull request.
+Stages 1–13 are complete. Each stage is one pull request (Stage 13 has two: (a) and (b)).
 
 1. **Stage 1 (with 1b):** Bord^dir_1, freeness, syntax, closed curves, dagger, the generative functor (P3 §5, P1 §2). Cards 00–12.
 2. **Stage 2:** the tower and the lax evaluation (P1 §2.2–2.4, P4 Thm 8.1). Cards 13–15.
@@ -219,7 +222,9 @@ Stages 1–12 are complete; Stage 13 is in progress. Each stage is one pull requ
 12. **Stage 12:** the plan for a synthetic cohesive layer ([`docs/CohesivePlan.md`](docs/CohesivePlan.md)).
 13. **Stage 13:** the synthetic cohesive layer (see Foundations): ♭ and the axioms; [Sh] Thm 9.2,
     the coequalizer R/ℤ is the quotient group U(1); ʃU(1) ≃ S¹; ʃBU(1) ≃∙ K(ℤ,2) for the same
-    U(1); de Rham's theorem as a cited hypothesis. Cards 104–108, in `agda/`.
+    U(1); de Rham's theorem as a cited hypothesis. Cards 104–108, in `agda/`. Part (b) re-bases
+    cards 80–82, 85, 86, 91, 99 and 103 on ʃU(1) and ʃBU(1). Card 80 now goes through the cover
+    R → U(1) itself and is proved as stated, from the axioms.
 
 The files of each stage:
 

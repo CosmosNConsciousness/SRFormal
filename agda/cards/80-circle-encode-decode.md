@@ -71,3 +71,33 @@ isContrTotalCover : isContr (Σ S¹ cover)
    Agda statement is the loop-space equation.
 
 **Sign-off:** ☒ approved — 2026-11-22
+
+## Re-based on ʃU(1) (Stage 13)
+
+**Agda file:** `agda/SRFormal/Cohesion/ShapeCover.agda` (with `--cohesion`)
+
+```agda
+𝒢 : ʃ U → Type                                  -- the cover R → U(1), descended to ʃU(1)
+total≃ʃR : Σ (ʃ U) 𝒢 ≃ ʃ R                      isContrTotal : isContr (Σ (ʃ U) 𝒢)
+y₀ = ∣ π 0r ∣      g₀ : 𝒢 y₀ = (0 , refl)        liftP p = subst 𝒢 p g₀   -- lift from 0
+liftP-is-transport : liftP p ≡ transport (cong 𝒢 p) g₀
+encode : y₀ ≡ y₀ → ℤ                            -- the coordinate of the lift: reads the winding off the cover
+Ωʃ≃ℤ : (y₀ ≡ y₀) ≃ ℤ        decode = invEq Ωʃ≃ℤ
+encode-decode : encode (decode n) ≡ n           decode-encode : decode (encode p) ≡ p
+lift-decode : fst (liftP (decode n)) ≡ ι n      -- the lift of decode n from 0 ends at n ∈ R
+encode-hom : encode (p ∙ q) ≡ encode p + encode q          decode-hom
+gen = decode (pos 1)        lift-gen : fst (liftP gen) ≡ ι (pos 1)
+decode-zero, decode-pos : decode (pos (suc n)) ≡ decode (pos n) ∙ gen, decode-neg, decode-negsuc-zero
+```
+
+- **The restriction is gone.** The cover is the quotient map π : R → U(1) itself, with R the
+  line and U(1) = R/ℤ (card 107). Its fibres are discrete ℤ-torsors, so they descend to a family
+  𝒢 over ʃU(1), as in card 108 one level down. The total space is ʃR, which is contractible. So
+  (y₀ ≡ y) ≃ 𝒢 y.
+- encode p is the end point of the lift of p from 0. It is a group isomorphism, because the
+  deck action of ℤ commutes with lifting. decode n is the n-fold loop of the generator, and the
+  lift of the generator from 0 ends at 1.
+- π₁(U(1)) is read as π₁(ʃU(1)), the fundamental group of the shape.
+- **Axioms used:** crisp Id-, truncation- and S¹-induction; the line R with characteristic 0; real cohesion in both directions (card 104). Kock–Lawvere is not used.
+
+**Sign-off (re-base):** ☐ approved ☐ changes requested

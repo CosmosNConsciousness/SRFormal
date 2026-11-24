@@ -60,3 +60,20 @@ classes of pointed maps from spheres and classes of iterated loops.
    reading") and on compactness as searchability.
 
 **Sign-off:** ☒ approved — 2026-11-22
+
+## Re-based on ʃU(1) (Stage 13)
+
+**Agda file:** `agda/SRFormal/Cohesion/Rebase.agda` (with `--cohesion`)
+
+```agda
+Φʃ : GroupIso ℤGroup (πGr 1 ʃBU1∙)                   -- ℤ ≅ π₂(ʃBU(1)) (opaque)
+isSetΩ²ʃBU1 : isSet (typ ((Ω^ 2) ʃBU1∙))
+module ChargeWitnessʃ = Witness ℤGroup ʃBU1∙ 1 Φʃ isSetΩ²ʃBU1
+-- loopOf (2-loop representatives), loopOf-class, Φ-inv, Φ-cancel, loopOf-inv, loopOf-cancel
+```
+
+- The shape corner is ʃBU(1), proved to be K(ℤ,2) from the axioms (card 108).
+- **Still restricted:** D^cpt ≅ S² is out of reach, and ʃBU(1) is BU(1), not Π Ê_ω.
+- **Axioms used:** crisp Id-, truncation- and S¹-induction; the line R with characteristic 0; real cohesion in both directions (card 104). Kock–Lawvere is not used.
+
+**Sign-off (re-base):** ☐ approved ☐ changes requested

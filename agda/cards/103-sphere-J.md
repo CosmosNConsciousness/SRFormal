@@ -58,3 +58,21 @@ card 81 (`χ₁`, `χ₂`, `Σ-GroupIso`, `Σ-charge`); card 95 (`isConnected→
    between the two is not formalized, because π₀Becoming_ω(S²) is out of reach.
 
 **Sign-off:** ☒ approved — 2026-11-22
+
+## Re-based on ʃU(1) (Stage 13)
+
+**Agda file:** `agda/SRFormal/Cohesion/Rebase.agda` (with `--cohesion`)
+
+```agda
+Rab = CommRing→AbGroup Rring        ιAb : AbGroupHom ℤAbGroup Rab      -- n ↦ n·1
+isContr-J-S²-line : isContr (J-S² Rab ℤAbGroup ιAb)     -- J(S²) = H¹(S²; R)/H¹(S²; ℤ) = 0
+```
+
+- The real coefficients are now the line R of the axioms, with ℤ → R the ring map n ↦ n·1 (no
+  longer arbitrary parameters).
+- **Still restricted:** the cohomology side only. J(S²) as the image of the left corner and
+  π₀Becoming_ω(S²) are out of reach.
+- **Axioms used:** the line R (a commutative ring). No cohesive axiom is needed for this
+  instance; the module takes them all as parameters.
+
+**Sign-off (re-base):** ☐ approved ☐ changes requested

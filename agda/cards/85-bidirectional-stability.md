@@ -89,3 +89,27 @@ and the generic lemmas `loopOf-has-class`, `sym-loop-class`, `loop-sym-cancel` o
    Sufficiency".
 
 **Sign-off:** ☒ approved — 2026-11-22
+
+## Re-based on ʃU(1) (Stage 13)
+
+**Agda file:** `agda/SRFormal/Cohesion/Rebase.agda` (with `--cohesion`)
+
+```agda
+module Stepsʃ = Witness ℤGroup ʃBU1∙ 1 ʃclass isSetΩ²ʃBU1
+-- for a based gauge transformation g : S₊∙ 1 →∙ ʃU1∙
+gK : S₊∙ 1 →∙ coHomK-ptd 1                      -- g through ʃU(1) ≃ S¹ ≃ K(ℤ,1)
+charge-gK : Iso.fun (fst χ₁) (g*u gK) ≡ Iso.fun π₀Map-S¹-ʃU1≅ℤ ∣ fst g ∣₂
+η̄ʃ σʃ : typ ((Ω^ 2) ʃBU1∙)                     -- 2-loops in ʃBU(1) (opaque)
+σʃ-class : Stepsʃ.Ψf ∣ σʃ ∣₂ ≡ Iso.fun π₀Map-S¹-ʃU1≅ℤ ∣ fst g ∣₂      -- σ has class n
+σʃ⁻¹-class : Stepsʃ.Ψf ∣ sym σʃ ∣₂ ≡ - (Iso.fun (fst χ₂) ([σ] gK))   -- Step 2′
+bidirectionalʃ : η̄ʃ ∙ sym σʃ ≡ refl                                     -- Step 3
+```
+
+- The gauge transformation lands in ʃU(1), and the 2-loops live in ʃBU(1). Both are proved from
+  the axioms to be K(ℤ,1) and K(ℤ,2) (cards 106, 108). The class of σ is the charge of g in
+  π₀(S¹ → ʃU(1)) ≅ ℤ.
+- **Still restricted:** P3 takes Π Ê_ω ≃ B²ℤ as given. ʃBU(1) is BU(1), not Π Ê_ω (card 108's
+  restrictions). X = S¹. The reading of [η] as the Beck–Chevalley cell is out of reach.
+- **Axioms used:** crisp Id-, truncation- and S¹-induction; the line R with characteristic 0; real cohesion in both directions (card 104). Kock–Lawvere is not used.
+
+**Sign-off (re-base):** ☐ approved ☐ changes requested
