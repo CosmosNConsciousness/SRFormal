@@ -114,7 +114,12 @@ cards 00–79. Cards 80–89, 91–93, 95–100 and 103 are Agda cards (90, 94, 
 | `SRFormal/Cohesion/ShapeBU1.agda` | ʃBU(1) ≃∙ K(ℤ,2) | 108 |
 | `SRFormal/Cohesion/ShapeCover.agda` | π₁(ʃU(1)) ≅ ℤ through the cover R → U(1): descent of its fibres, total space ʃR ≃ 1, encode a group isomorphism | 80 (re-base) |
 | `SRFormal/Cohesion/Rebase.agda` | cards 81, 82, 85, 86, 91, 99, 103 restated with ʃU(1) and ʃBU(1) in place of S¹ and K(ℤ,2) | 81, 82, 85, 86, 91, 99, 103 (re-base) |
-| `SRFormal/Cohesion/Cited.agda` | cited hypotheses (Phase E): de Rham's theorem for closed manifolds, and [My] Conj 3.3.8 implying it | — |
+| `SRFormal/Cohesion/Cited.agda` | cited hypotheses (Phase E): de Rham's theorem for closed manifolds, and [My] Conj 3.3.8 implying it; [My] Assumption 1, the form classifiers | 109 |
+| `SRFormal/Cohesion/Forms.agda` | [My] Lemma 3.1.5: the form classifiers are ʃ-contractible | 109 |
+| `SRFormal/Cohesion/FlatFib.agda`, `GoodFib.agda`, `Hexagon.agda` | ♭ preserves fibres; ♭♭ ≃ ♭; good fibrations; [My] Thm 2.4.2, the modal fracture hexagon; ♭g = ∗; no crisp section of q | 110, 112 |
+| `SRFormal/Cohesion/BU1Conn.agda` | BU(1)_conn := fib(Bd); BU(1)_conn → BU(1) is a ʃ-equivalence; ʃBU(1)_conn ≃∙ K(ℤ,2) | 111, 108 |
+| `SRFormal/Cohesion/HexagonU1.agda` | the hexagon at U(1); g is a set; q has no section | 112 |
+| `SRFormal/Cohesion/ClassSequences.agda` | Stage 6's four exactness conditions on π₀(X → −); J(X) as the image of the left corner | 113, 114 |
 | `SURVEY.md` | Which statements of P1 and P3 the library makes provable (the accepted survey) | — |
 | `cards/` | Agda cards 80–89, 91–93, 95–100, 103, and the template (cards 90, 94, 101, 102 are Lean, in `cards/`) | — |
 | `install.sh`, `build.sh` | Install Agda 2.8.0; check everything | — |

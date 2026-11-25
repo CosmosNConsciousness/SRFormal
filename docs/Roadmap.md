@@ -251,8 +251,7 @@ cards 102, 103) and one P3 item (the wreath product: card 101).
 |---|---|---|
 | P1 | eq. u1-shape as spectra: Π Ê_ω ≃ Σ²Hℤ, and with BU(1)_conn | spectra; [My]'s form classifiers (target (c)). The unstable ʃU(1) ≃ S¹ and ʃBU(1) ≃∙ K(ℤ,2) are done synthetically from the axioms (Stage 13, cards 106, 108); U(1) ≃ K(ℤ,1) for the homotopy type S¹ is card 99; the halting form with the shape as a parameter is card 97 |
 | P1 | Thm 5.1 (the Atiyah algebroid connection) | Lie algebroids, Lie differentiation of smooth groupoids, BRST complexes |
-| P1 | the exactness of the class sequences from the fracture squares | the differential cohomology hexagon in a cohesive ∞-topos (stable ∞-categories, fracture squares); used as a hypothesis (`Hexagon`, Stage 6) |
-| P1 | the non-existence of a section h as a morphism (§3.3.2) | mapping spaces in the hexagon, Γ♭_dR Ê ≃ 0 (cohesive ∞-toposes) |
+| P1 | the exactness of the class sequences from the fracture squares, as abelian groups | the delooped (stable) hexagon. On pointed sets it is card 113 (Stage 14); Stage 6 still takes the group version as hypotheses |
 | P2 | Thm "Lurie" (E₁-algebras = locally constant factorization algebras on ℝ) | ∞-operads, factorization algebras |
 | P2 | Thm "Cubical Dold–Kan" | cubical sets with connections and their Dold–Kan correspondence (Brown–Higgins) |
 | P2 | Main Theorem (iii) (the regulator after rationalization) | rational homotopy theory, the rational model 𝓜(Π Ê), the shape modality |
@@ -297,6 +296,16 @@ Targets (a) and (b) follow as Stage 13.
 | (a2) ʃBU(1) ≃∙ K(ℤ,2) | done (Agda card 108), for the same U(1), synthetically: descent of the fibres of BR → BU(1) and EM recognition (card 96); cards 104, 105, 107 hold the axioms and lemmas. Restricted: unstable (not spectra), BU(1) not BU(1)_conn (target (c)), from the stated axioms |
 | cited hypothesis | de Rham's theorem for closed manifolds, `Cohesion/Cited.agda` (Phase E), with [My] Conj 3.3.8 as the reason; P1 §3.1.2 and §3.2.1 depend on it |
 | (b) re-basing cards 80–82, 85, 86, 91, 99, 103 on ʃU(1) | done: card 80 through the cover R → U(1) itself (`ShapeCover.agda`), now as stated from the axioms; the others restated with ʃU(1) and ʃBU(1) (`Rebase.agda`), keeping their other restrictions |
+
+## Stage 14: phase (c), Myers' modal fracture hexagon. In review (cards 109–114)
+
+| Item | Result |
+|---|---|
+| c1 | Myers' Assumption 1, form classifiers, as a cited hypothesis (card 109); [My] Lemma 3.1.5 proved |
+| c2 | [My] Thm 2.4.2 for crisp higher groups: diagonals, squares, top and bottom sequences at the inner positions, ʃg ≃ ♭BG∞ (card 110) |
+| c3 | BU(1)_conn := fib(Bd : BU(1) → BΛ¹); BU(1)_conn → BU(1) is a ʃ-equivalence; ʃBU(1)_conn ≃∙ K(ℤ,2), removing card 108's second restriction (card 111). The comparison with [My] Def 3.2.1 (needs Thm 3.1.6, n = 2) is not formalized |
+| c4 | no section of q (P1 §3.3.2): generally for crisp sections, and at U(1) for all (card 112); Stage 6's class-sequence exactness on pointed sets (card 113); J(X) as the image of the left corner (card 114). **Flagged:** J(X) = Hⁿ(X; ℝ)/Hⁿ(X; ℤ) is not given by the synthetic hexagon |
+| assessment | deriving Assumption 1 from the KL line and real cohesion needs tiny infinitesimals (not addable in Agda 2.8 under `--safe`) and a principle of constancy; CohesivePlan §7 |
 
 ## Out of reach
 

@@ -22,13 +22,14 @@ parameters (README, Foundations).
 
 | Paper | Statements formalized (rows below) | proved as stated | with an extra hypothesis or in a restricted form | out of reach |
 |---|---|---|---|---|
-| P1 — Spectral Realization | 35 (29 Lean, 6 Agda) | 16 | 19 | 3 |
+| P1 — Spectral Realization | 39 (29 Lean, 10 Agda) | 16 | 23 | 1 |
 | P2 — Causal Factorization Algebras | 48 (47 Lean, 1 Agda) | 25 | 23 | 7 |
 | P3 — Causal Topological Quantum Field Theory | 19 (13 Lean, 6 Agda) | 10 | 9 | 4 |
 
-The total is 102 statements formalized across P1–P3: 89 in Lean, where 556 results are checked in
-`scripts/Axioms.lean`, and 13 in Cubical Agda, checked with `--cubical --safe --guardedness` by
-`agda/build.sh` (Agda cards 80–89, 91–93, 95–100, 103–108; cards 104–108 add `--cohesion`). Three further rows are from P4 Thm 8.1 and are not counted above.
+The total is 106 statements formalized across P1–P3: 89 in Lean, where 556 results are checked in
+`scripts/Axioms.lean`, and 17 in Cubical Agda, checked with `--cubical --safe --guardedness` by
+`agda/build.sh` (Agda cards 80–89, 91–93, 95–100, 103–114; cards 104–114 add `--cohesion`; card 109
+is a cited hypothesis). Three further rows are from P4 Thm 8.1 and are not counted above.
 
 **How the rows are counted.**
 - Each table row below counts once, under the paper named first in its location. Three rows are
@@ -61,8 +62,6 @@ The total is 102 statements formalized across P1–P3: 89 in Lean, where 556 res
   "What is not formalized" below:
   - **P1:**
     - Thm 5.1 (the Atiyah algebroid connection);
-    - the exactness of the class sequences from the fracture squares;
-    - the non-existence of a section h as a morphism (§3.3.2).
   - **P2:**
     - Thm "Lurie";
     - Thm "Cubical Dold–Kan";
@@ -126,6 +125,17 @@ The total is 102 statements formalized across P1–P3: 89 in Lean, where 556 res
     R → U(1) itself and moved to **as stated, from the axioms**. The others keep restrictions
     beyond the model (Gau(P), general X, D^cpt, the cohomology side, BU(1) ≠ Π Ê_ω), so they stay
     in the restricted column; card 91's row was already as stated.
+- **Changes with Stage 14.**
+  - Four P1 rows were added, all restricted to [My]'s unstable hexagon: the hexagon's exactness
+    and eq. (fibq) (card 110); the absence of a section of q (card 112); the exactness of the class
+    sequences (card 113); and J(X) as the image of the left corner (card 114).
+  - Two of these left the out-of-reach list: the exactness of the class sequences and the
+    non-existence of a section h (§3.3.2). P1's out-of-reach list is now Thm 5.1 alone.
+  - Eq. u1-shape now also covers BU(1)_conn (card 111), so its BU(1) ≠ BU(1)_conn restriction is
+    removed. It stays restricted (unstable).
+  - Myers' form classifiers (Assumption 1) are a second cited hypothesis (card 109). Cards 111 and
+    112 depend on it.
+  - Flagged as not given by the synthetic hexagon: "J(X) = Hⁿ(X; ℝ)/Hⁿ(X; ℤ)" (card 114, item 3).
 
 ## P3 — Causal Topological Quantum Field Theory (§5)
 
@@ -228,7 +238,7 @@ The total is 102 statements formalized across P1–P3: 89 in Lean, where 556 res
 | P1 Def "additivity defect", Lem "Landing", Thm "Additivity in the stable sector" | Def_h ∈ ker q; for additive h, ε is a homomorphism and GF = ker ε. | `addDefect`, `addDefect_mem`, `delta_vanishes` | [59](../cards/59-additivity-defect.md) | Additive Synthesis maps need J divisible. |
 | P1 Rem "The choice of section" (torsor) | Sections of q form a torsor over maps P → ker q vanishing at 0; additive ones over Hom(P, ker q). | `Section.add`, `section_torsor`, `section_torsor_free`, `additive_section_torsor` | [60](../cards/60-section-torsor.md) | Torsor given by its properties. |
 | P1 Rem "The choice of section" (U(1) at C_N) | Bc = 0, h = 0, ε ≡ 0, GF = Be = J ≅ (ℋ¹ ⊗ 𝔲(1))/ℤ ≅ U(1). | `u1Hexagon`, `u1Section`, `u1_Bc_trivial`, `u1_residual_zero`, `u1_GF_univ`, `u1_J_top`, `u1_ker_j`, `u1_J_equiv`, `u1_S_zero` — `Classes/U1.lean` | [61](../cards/61-u1-instance.md) | The groups are modelled, not derived. |
-| P1 §3.3 (after Thm coreflection), J(X) = Hⁿ(X; ℝ)/Hⁿ(X; ℤ) at X = C_N | H¹(C_N; ℝ) ≅ ℝ and H¹(C_N; ℤ) ≅ ℤ by the total holonomy; J(C_N) = H¹(ℝ)/im H¹(ℤ) ≅ ℝ/ℤ ≅ U(1); H¹(C_N; ℝ) ≅ ℋ¹ by the harmonic projection. | `sumR`, `range_d_eq_ker_sum`, `H1`, `H1Equiv`, `H1Int`, `H1Equiv_H1Int`, `J`, `map_range_H1Int`, `JEquiv`, `JEquiv_mk`, `JEquivU1`, `H1RealEquivHarmonic`, `H1RealEquivHarmonic_mk` — `U1/FlatHolonomy.lean` | [102](../cards/102-flat-holonomy-CN.md) | Cohomology side only: J(X) as the image of the left corner is out of reach. |
+| P1 §3.3 (after Thm coreflection), J(X) = Hⁿ(X; ℝ)/Hⁿ(X; ℤ) at X = C_N | H¹(C_N; ℝ) ≅ ℝ and H¹(C_N; ℤ) ≅ ℤ by the total holonomy; J(C_N) = H¹(ℝ)/im H¹(ℤ) ≅ ℝ/ℤ ≅ U(1); H¹(C_N; ℝ) ≅ ℋ¹ by the harmonic projection. | `sumR`, `range_d_eq_ker_sum`, `H1`, `H1Equiv`, `H1Int`, `H1Equiv_H1Int`, `J`, `map_range_H1Int`, `JEquiv`, `JEquiv_mk`, `JEquivU1`, `H1RealEquivHarmonic`, `H1RealEquivHarmonic_mk` — `U1/FlatHolonomy.lean` | [102](../cards/102-flat-holonomy-CN.md) | Cohomology side only. J(X) as the image of the left corner is now card 114 (synthetic, pointed sets); its identification with H¹(ℝ)/H¹(ℤ) is flagged there as not given by the synthetic hexagon. |
 | P1 §3.3 (after Thm coreflection), π₀Becoming_ω(C_N) = H²(S¹; ℤ) = 0 | H²(C_N; ℤ) = 0: C_N has no 2-cells. | `C2`, `d1`, `H2`, `H2_subsingleton`, `H2_eq_zero` — `U1/FlatHolonomy.lean` | [102](../cards/102-flat-holonomy-CN.md) | The H² side only: π₀Becoming_ω(C_N) = H² is out of reach. |
 | P3 Lem "Synthesis–Analysis Roundtrip"; P1 Rem "Why A is the shape unit" | For flat O = S(p), reg^intra(σ♭) = p. | `RegulatorData`, `S_flat_iff`, `roundtrip` — `Classes/Roundtrip.lean` | [62](../cards/62-roundtrip.md) | On classes; A = reg ∘ flat output is a hypothesis. |
 
@@ -283,7 +293,7 @@ row names the axioms it uses.
 | P3 Thm 4.6 (thm:charge-witness-general), EM part | For abelian E and every k: Φ : E ≅ π_{k+1}(K(E,k+1)), Ω^{k+1}K(E,k+1) ≃ E, (k+1)-loop representatives, trivial bidirectionality composite. | `ΩK≃E`, `isSetΩK`, `Φ`, `Φf`, `Φ-loop`, `Φ-loop-class`, `Φ-neg`, `Φ-cancel`, `Φ-loop-neg`, `Φ-loop-composite`, `cancelling-class` — `ChargeWitnessGeneral.agda` | [87](../agda/cards/87-charge-as-witness-general.md) | G as a Lie group, its Postnikov stage, and Cor 4.8 out of reach. | yes |
 | P3 Thm 4.6, G a connected H-space | Free = based homotopy classes into a connected H-space; the charge [S^k, G] ≅ π_k(G); Φ_G : [S^k, G] ≅ π_{k+1}(K(E,k+1)) given π_k(G) ≅ E; the U(1) instance. | `leftInv`, `rebase`, `free≅based`, `charge≅π`, `Φ-G`, `Φ-G-hom`, `Φ-U1` — `ChargeWitnessHSpace.agda`; `EH-H`, `EH-H'`, `loop-comm`, `_⋆_`, `χ`, `χ-based`, `χ-hom`, `Φ-G-hom₁`, `π-ab`, `π-ab-iso`, `Φ-G-π` — `ChargeGroup.agda`; `postnikov`, `postnikov-map`, `postnikov-map₁`, `πAb` — `EMCorollaries.agda`; `Ωμ`, `Ωμ∙`, `nat`, `pointwise`, `χ-hom`, `chargeGr`, `chargeGr≅π`, `Φ-G-hom-all`, `Φ-G-grp`, `Φ-U1-grp` — `ChargeGroupAll.agda` | [88](../agda/cards/88-charge-as-witness-hspace.md), [92](../agda/cards/92-charge-group.md), [93](../agda/cards/93-charge-without-hypothesis.md), [98](../agda/cards/98-postnikov-map.md), [100](../agda/cards/100-charge-group-all-k.md) | H-space for the Lie group; X = S^k, P trivial; E := π_k(G) (card 93); Postnikov map (card 98); Φ_G a group iso for every k (card 100). | yes |
 
-## P1 — the synthetic cohesive layer in Cubical Agda (Stage 13)
+## P1 — the synthetic cohesive layer in Cubical Agda (Stages 13–14)
 
 These rows are checked with **`--cubical --safe --guardedness --cohesion`**. No postulates.
 The axioms are crisp module parameters (README, Foundations; card 104), with SynthDiff∞Grpd as
@@ -292,9 +302,13 @@ arXiv:1509.07584v3.
 
 | Paper and location | Statement (plain) | Agda name(s) and file | Card | Difference from the paper | Axioms used |
 |---|---|---|---|---|---|
-| P1 eq. (u1-shape) | Π U(1) ≃ 𝐁ℤ and Ω^∞Π Ê_ω ≃ 𝐁(ΠU(1)) ≃ 𝐁²ℤ ≃ K(ℤ,2): ʃU(1) ≃ S¹ and ʃBU(1) ≃∙ K(ℤ,2), for one U(1) = R/ℤ. The coequalizer R/ℤ is a set and is the quotient group ([Sh] Thm 9.2, Cor 9.4). | `isSetCoeq` — `CoeqSet.agda`; `ʃR/ℤ≃S¹` — `ShapeCircle.agda`; `ʃBU≃∙K₂` — `ShapeBU1.agda`; `isSetR/ℤ`, `R/ℤ≃U1`, `ʃU1≃S¹`, `ʃU1≃S¹-pt`, `ʃBU1≃∙K₂` — `CircleU1.agda`; lemmas in cards 104, 105, 107 | [106](../agda/cards/106-shape-circle.md), [108](../agda/cards/108-shape-BU1.md) | Restricted in three ways: unstable ʃBU(1) ≃∙ K(ℤ,2), not Π Ê ≃ Σ²Hℤ as spectra; BU(1), not BU(1)_conn (needs [My]'s form classifiers, target (c)); from the stated axioms. | crisp Id-, truncation- and S¹-induction; the line R with characteristic 0; real cohesion (both directions). Not Kock–Lawvere. |
+| P1 eq. (u1-shape) | Π U(1) ≃ 𝐁ℤ and Ω^∞Π Ê_ω ≃ 𝐁(ΠU(1)) ≃ 𝐁²ℤ ≃ K(ℤ,2): ʃU(1) ≃ S¹ and ʃBU(1) ≃∙ K(ℤ,2), for one U(1) = R/ℤ. The coequalizer R/ℤ is a set and is the quotient group ([Sh] Thm 9.2, Cor 9.4). | `isSetCoeq` — `CoeqSet.agda`; `ʃR/ℤ≃S¹` — `ShapeCircle.agda`; `ʃBU≃∙K₂` — `ShapeBU1.agda`; `isSetR/ℤ`, `R/ℤ≃U1`, `ʃU1≃S¹`, `ʃU1≃S¹-pt`, `ʃBU1≃∙K₂` — `CircleU1.agda`; lemmas in cards 104, 105, 107; for BU(1)_conn := fib(Bd : BU(1) → BΛ¹): `ʃforget`, `ʃBU1conn≃∙K₂` — `BU1Conn.agda` | [106](../agda/cards/106-shape-circle.md), [108](../agda/cards/108-shape-BU1.md), [111](../agda/cards/111-BU1-conn.md) | Restricted: unstable ʃBU(1) ≃∙ K(ℤ,2), not Π Ê ≃ Σ²Hℤ as spectra. From the stated axioms. BU(1)_conn is covered since Stage 14 (card 111), with the form-classifier data (card 109, cited) and BU(1)_conn := fib(Bd); the comparison with [My] Def 3.2.1 is not formalized. | crisp Id-, truncation- and S¹-induction; the line R with characteristic 0; real cohesion (both directions). Not Kock–Lawvere. |
+| P1 §2.3 (the hexagon is homotopy exact); eq. (fibq) | "The hexagon is homotopy exact: its two interior squares are homotopy pullbacks, its two diagonals are homotopy fiber sequences …, and its top and bottom outer sequences are long homotopy fiber sequences"; fib(q) ≃ Π_dR Ê_ω, fib(reg^intra) ≃ LeftCorner. [My] Thm 2.4.2 for a crisp higher group G. | `flat-fib`, `flat-pullback`, `♭-discrete` — `FlatFib.agda`; `infCover`, `shape-fibre` — `GoodFib.agda`; `fibθ`, `fibθ-ε`, `left-square`, `right-square`, `top`, `top-ε`, `top-g`, `top-g-θ`, `bottom-♭G`, `bottom-♭π`, `bottom-ʃG`, `bottom-σε`, `ʃg≃♭BG∞` — `Hexagon.agda` | [110](../agda/cards/110-modal-fracture-hexagon.md) | Restricted: unstable (crisp higher groups, not spectra); sequences at the inner positions only; G not yet P1's Ê_ω. | crisp Id-, ♭- and truncation-induction; R♭ (both directions). No ring axiom. |
+| P1 §3.3.2 (no section h as a morphism); §3.1.2 ("admits no splitting as a morphism of objects") | "No such section exists as a morphism h : Π♭_dR Ê_ω → ♭_dR Ê_ω with q ∘ h ≃ id unless Π♭_dR Ê_ω ≃ 0." | `♭g-contr`, `no-crisp-section`, `Ωʃg≃♭G∞`, `isSet-g`, `no-section` — `Hexagon.agda`; `isSet-gU`, `♭G∞-not-prop`, `no-sectionU` — `HexagonU1.agda` | [112](../agda/cards/112-no-section.md) | Restricted: unstable. In general for crisp sections; at U(1), no section at all. | crisp Id-, ♭- and truncation-induction; R♭ (both directions). No ring axiom. At U(1) also crisp S¹-induction, char 0, and the form resolution's exactness at ♭U(1) (card 109). |
+| P1 §3.3 (exactness of the class sequences from the fracture squares; Stage 6's hypotheses) | exact_left, square, exact_right, ker_q on π₀(X → −), for every test type X. | `square`, `exact-right`, `ker-q→`, `ker-q←`, `exact-left→`, `exact-left←` — `ClassSequences.agda` | [113](../agda/cards/113-class-sequences.md) | Restricted: pointed sets, not abelian groups (Stage 6's Lean hypotheses are not yet discharged); unstable. | crisp Id-, ♭- and truncation-induction; R♭ (both directions). No ring axiom. |
+| P1 §3.3.1 (J(X) := im(π₀𝓔_ω(X, LeftCorner) → π₀Being_ω(X)); "equivalently … the image of the flat classes that the regulator sends to zero"); Thm unit (i) J(X) = ker θ_* ∩ ker 𝔸 | J(X) as the image of the left corner, characterized both ways. | `inJ`, `J-ker`, `ker-J`, `inFlatKer`, `J→flat`, `flat→J` — `ClassSequences.agda` | [114](../agda/cards/114-flat-holonomy-J.md) | Restricted: pointed sets; unstable. **Flagged:** "J(X) = Hⁿ(X; ℝ)/Hⁿ(X; ℤ)" is not given (needs the hexagon at a delooping of BⁿU(1)_conn, and de Rham). | crisp Id-, ♭- and truncation-induction; R♭ (both directions). No ring axiom. |
 
-### Statements that depend on a cited hypothesis
+### Statements that depend on a cited hypothesis (de Rham; form classifiers)
 
 These P1 sentences hold in the model by de Rham's theorem. Synthetically that theorem is
 [My]'s open Conjecture 3.3.8, "Let X be a crisp smooth manifold. Then H^{1,k}_∇(X; ℝ) vanishes for
@@ -306,6 +320,7 @@ the rows are not counted in the summary (docs/CohesivePlan.md §5).
 |---|---|---|---|
 | P1 §3.1.2 (The Gauge-Fixing Lift) | "On classes at a test object X it is surjective when X is a closed manifold, every real class having a closed representative (de~Rham's theorem), …" | `DeRhamSetting`, `DeRham`, `Conj-3-3-8`, `conj→deRham` — `Cited.agda` | **de Rham's theorem for closed manifolds** (`DeRham`, implied by `Conj-3-3-8`). The clause "π₀𝓔_ω(X, Π♭_dR Ê_ω) = 0, as at the U(1) level over C_N" needs no hypothesis. |
 | P1 §3.2.1 (Extraction) | "Physically, this isolates the connection forms on trivial bundles." (Π_dR classes read as forms modulo exact forms) | `Conj-3-3-8` — `Cited.agda` | **de Rham's theorem**, in [My]'s form: H^{1,k−1}_∇ and H^{1,k−2}_∇ vanish (`Conj-3-3-8`). |
+| P1 eq. (u1-shape) for BU(1)_conn (card 111); P1 §3.3.2 at U(1) (card 112) | the form classifiers Λᵏ and d : U(1) → Λ¹ | `FormClassifiers.FormData`, `FormResolution` — `Cited.agda`; [My] Lemma 3.1.5 `Λ-contractible` — `Forms.agda` (card 109) | **[My] Assumption 1, form classifiers** (cited because [My] Rem 3.1.2 defers its construction to future work; CohesivePlan §7). Card 111 uses only the data; card 112 also uses exactness at ♭U(1). These rows *are* counted (above): they are proved from the hypothesis. |
 
 ## P2 Main Theorem (thm:main): where its parts are formalized
 
