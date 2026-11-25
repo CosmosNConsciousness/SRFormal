@@ -281,3 +281,39 @@ top-ε (x , r) =
   compEquiv (invEquiv (shape-fibre (ε {A = BG}) pt conn))
   (compEquiv (invEquiv (Σ-cong-equiv-fst {B = λ z → ʃ-map (ε {A = BG}) z ≡ ∣ pt ∣} (∣∣-equiv (♭-null BG))))
              (invEquiv (flat-fib-discrete σBG nʃBG ∣ pt ∣)))
+
+-- the top sequence at g: G∞ → g → ʃg (P1 eq. (fibq), fib(q) ≃ Π_dR), from the right square:
+-- the vertical fibres of a pullback square agree
+σg : g → ʃ g
+σg = ∣_∣
+
+private
+  -- the gap map G → g ×_{ʃg} ʃG, as the total map of the fibrewise maps φ θ
+  P : Type
+  P = Σ[ b ∈ g ] fiber ʃθ ∣ b ∣
+
+  gap : G ≃ P
+  gap = compEquiv α (Σ-cong-equiv-snd (λ b → φ θ b , right-square b))
+    where
+    α : G ≃ Σ g (fiber θ)
+    α = isoToEquiv (iso (λ a → θ a , a , refl) (λ (b , a , q) → a)
+      (λ (b , a , q) → ΣPathP (q , ΣPathP (refl , λ i j → q (i ∧ j)))) (λ _ → refl))
+
+  proj : P → ʃ G
+  proj (b , c' , q) = c'
+
+  fiber-proj : (c : ʃ G) → fiber proj c ≃ fiber σg (ʃθ c)
+  fiber-proj c = isoToEquiv (iso
+    (λ ((b , c' , q) , r) → b , sym q ∙ cong ʃθ r)
+    (λ (b , s) → (b , c , sym s) , refl)
+    (λ (b , s) → ΣPathP (refl , sym (rUnit s)))
+    (λ ((b , c' , q) , r) → J (λ c r → Path (fiber proj c)
+                                          ((b , c , sym (sym q ∙ cong ʃθ r)) , refl) ((b , c' , q) , r))
+                              (λ i → (b , c' , sym (rUnit (sym q) (~ i))) , refl) r))
+
+-- **the top sequence at g**: fib((−)ʃ : g → ʃg) ≃ G∞, with the map θ ∘ π∞
+top-g : G∞ ≃ fiber σg ∣ g₀ ∣
+top-g = compEquiv (Σ-cong-equiv-fst {B = λ a → proj a ≡ ∣ refl ∣} gap) (fiber-proj ∣ refl ∣)
+
+top-g-θ : (x : G∞) → fst (equivFun top-g x) ≡ θ (π∞ x)
+top-g-θ x = refl
