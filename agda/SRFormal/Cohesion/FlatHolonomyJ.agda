@@ -128,8 +128,9 @@ private
   p-mere b = PT.map (compEquiv (fiber-p b)) (fib-mere (fst b))
 
 -- **BR_conn → BU(1)_conn is an ∞-cover** ([My] Prop 2.2.3)
-p-infCover : isInfCover p
-p-infCover = infCover F₀ F₀-isNull p p-mere
+opaque
+  p-infCover : isInfCover p
+  p-infCover = infCover F₀ F₀-isNull p p-mere
 
 -- ʃBR_conn = ∗: the projection to BR has ʃ-contractible fibres (forms, card 109), and ʃBR = ∗
 private
@@ -191,7 +192,7 @@ BRconn≃G∞-fst = cover≃fib-fst p p-infCover r₀ ʃBRconn-contr
 -- (B) ♭G∞ ≃ ♭BR_conn ≃ ♭BR ≃ K(♭ℝ, 1)
 
 open import SRFormal.Cohesion.FlatEM J♭crisp ♭crisp ∥∥crisp
-open import SRFormal.Cohesion.FlatPath J♭crisp using (cong-ε-isEquiv)
+open import SRFormal.Cohesion.FlatPath J♭crisp using (cong-ε-isEquiv ; con≡)
 open import SRFormal.Cohesion.FlatFib J♭crisp ♭crisp using (flat-fib ; ♭-discrete)
 
 private
@@ -291,8 +292,9 @@ private
   path-null u v = nullOfInh λ w → equivPreservesIsNull (invEquiv (compPathlEquiv (sym w))) (loop-null v)
 
 -- **(−)♭ : ♭BU(1)_conn → BU(1)_conn is an embedding**
-ε-emb : (x y : ♭ BU1conn) → isEquiv {A = x ≡ y} (cong (ε {A = BU1conn}))
-ε-emb = ♭-ind (λ x → (y : ♭ BU1conn) → isEquiv {A = x ≡ y} (cong (ε {A = BU1conn})))
+opaque
+ ε-emb : (x y : ♭ BU1conn) → isEquiv {A = x ≡ y} (cong (ε {A = BU1conn}))
+ ε-emb = ♭-ind (λ x → (y : ♭ BU1conn) → isEquiv {A = x ≡ y} (cong (ε {A = BU1conn})))
   λ u → ♭-ind (λ y → isEquiv {A = con u ≡ y} (cong (ε {A = BU1conn})))
     λ v → cong-ε-isEquiv u v (r♭← (u ≡ v) (path-null u v))
 
@@ -320,3 +322,192 @@ module _ {A B : Type} (f : A → B) (b : B) {X : Type} where
 
   lift→ker : (k : X → fiber f b) → ∣ (λ x → f (fst (k x))) ∣₂ ≡ ∣ (λ _ → b) ∣₂
   lift→ker k = cong ∣_∣₂ (funExt λ x → snd (k x))
+
+------------------------------------------------------------------------
+-- (D) J(X) ≅ H¹(X; ♭ℝ)/H¹(X; ℤ)
+
+open import Cubical.Cohomology.EilenbergMacLane.Base using (coHom ; coHomGr)
+open import Cubical.Homotopy.EilenbergMacLane.Properties using (inducedFun-EM ; inducedFun-EM-pres+ₖ)
+open import Cubical.Algebra.Group.IsomorphismTheorems using (isoThm1 ; kerNormalSubgroup)
+open import Cubical.Algebra.Group.Subgroup using (imGroup)
+open import Cubical.Algebra.Group.QuotientGroup using (_/_)
+
+-- ♭π : ♭ℝ → ♭U(1)
+♭π : AbGroupHom (♭Ab Rab) (♭Ab U1ab)
+♭π = ♭Hom πab
+
+-- K(♭π, 1) : K(♭ℝ,1) → K(♭U(1),1)
+f1 : K♭R → K♭U
+f1 = inducedFun-EM {G' = ♭Ab Rab} {H' = ♭Ab U1ab} ♭π 1
+
+private
+  L-R : K♭R → ♭ BR
+  L-R = ♭EM₁-map Rab
+
+  L-U : K♭U → ♭ BU
+  L-U = ♭EM₁-map U1ab
+
+  Bπ≡ : (y : BR) → Bπ y ≡ Bhom {Rab} {U1ab} πab y
+  Bπ≡ = EM₁.elimSet G (λ _ → emsquash _ _) refl (λ g i → refl)
+
+  ♭Bπ≡ : (v : ♭ BR) → ♭-map Bπ v ≡ ♭-map (Bhom {Rab} {U1ab} πab) v
+  ♭Bπ≡ = ♭-ind _ (λ y → con≡ (Bπ≡ y))
+
+  Bhom≡ind : (z : K♭R) → Bhom {♭Ab Rab} {♭Ab U1ab} ♭π z ≡ f1 z
+  Bhom≡ind = EM₁.elimSet (AbGroup→Group (♭Ab Rab))
+    {B = λ z → Bhom {♭Ab Rab} {♭Ab U1ab} ♭π z ≡ f1 z}
+    (λ _ → emsquash _ _) refl (λ g i → refl)
+
+  -- K(♭π,1) and ♭Bπ agree under [My] Lemma 2.1.4
+  nat : (z : K♭R) → L-U (f1 z) ≡ ♭-map Bπ (L-R z)
+  nat z = cong L-U (sym (Bhom≡ind z)) ∙ sym (♭EM₁-nat {A = Rab} {B = U1ab} πab z) ∙ sym (♭Bπ≡ (L-R z))
+
+-- K(♭U(1),1) → BU(1)_conn: the flat bundle with its flat connection
+Ψ : K♭U → BU1conn
+Ψ z = ε (invEq ♭fstU (L-U z))
+
+-- the flat ℝ-connection z, seen in ♭G∞
+η : K♭R → ♭ G∞
+η = equivFun K♭R≃♭G∞
+
+-- **j ∘ η = Ψ ∘ K(♭π,1)**
+key : (z : K♭R) → j (η z) ≡ Ψ (f1 z)
+key z = cong fst (ε-natural (equivFun BRconn≃G∞) w) ∙ BRconn≃G∞-fst (ε w) ∙ sym (ε-natural p w)
+      ∙ cong ε (sym (retEq ♭fstU (♭-map p w)) ∙ cong (invEq ♭fstU) (sq ∙ sym (nat z)))
+  where
+  w : ♭ BRconn
+  w = invEq ♭fstR (L-R z)
+  fstp : (w : ♭ BRconn) → ♭-map fst (♭-map p w) ≡ ♭-map Bπ (♭-map fst w)
+  fstp = ♭-ind _ (λ _ → refl)
+  sq : ♭-map fst (♭-map p w) ≡ ♭-map Bπ (L-R z)
+  sq = fstp w ∙ cong (♭-map Bπ) (secEq ♭fstR (L-R z))
+
+-- ST.map respects composition (generic, so that nothing is unfolded)
+map-map : {A B C : Type} (f : A → B) (g : B → C) (a : ∥ A ∥₂) → ST.map g (ST.map f a) ≡ ST.map (λ x → g (f x)) a
+map-map f g = ST.elim (λ _ → isProp→isSet (squash₂ _ _)) (λ _ → refl)
+
+-- post-composition with an equivalence followed by a map injective on classes is injective
+post-inj : {X A B C : Type} (e : A ≃ B) (g : B → C)
+  → ((k k' : X → B) → Path ∥ (X → C) ∥₂ ∣ (λ x → g (k x)) ∣₂ ∣ (λ x → g (k' x)) ∣₂ → Path ∥ (X → B) ∥₂ ∣ k ∣₂ ∣ k' ∣₂)
+  → (c c' : X → A)
+  → Path ∥ (X → C) ∥₂ ∣ (λ x → g (equivFun e (c x))) ∣₂ ∣ (λ x → g (equivFun e (c' x))) ∣₂
+  → Path ∥ (X → A) ∥₂ ∣ c ∣₂ ∣ c' ∣₂
+post-inj {X} {A} {B} {C} e g ginj c c' q =
+  sym (back c) ∙ cong (ST.map (λ (k : X → B) x → invEq e (k x)))
+    (ginj (λ x → equivFun e (c x)) (λ x → equivFun e (c' x)) q) ∙ back c'
+  where
+  back : (c : X → A) → ST.map (λ (k : X → B) x → invEq e (k x)) ∣ (λ x → equivFun e (c x)) ∣₂ ≡ ∣ c ∣₂
+  back c = cong ∣_∣₂ (funExt λ x → retEq e (c x))
+
+module _ (X : Type) where
+
+  H¹♭R H¹♭U : AbGroup ℓ-zero
+  H¹♭R = coHomGr 1 (♭Ab Rab) X
+  H¹♭U = coHomGr 1 (♭Ab U1ab) X
+
+  H¹ℤ : Type
+  H¹ℤ = ∥ (X → EM₁ ℤGroup) ∥₂
+
+  -- the change of coefficients ♭ℝ → ♭U(1), a homomorphism
+  fHom : AbGroupHom H¹♭R H¹♭U
+  fHom = ST.map (λ a x → f1 (a x)) , makeIsGroupHom
+    (ST.elim2 (λ _ _ → isProp→isSet (squash₂ _ _))
+      λ a b → cong ∣_∣₂ (funExt λ x → inducedFun-EM-pres+ₖ {G' = ♭Ab Rab} {H' = ♭Ab U1ab} ♭π 1 (a x) (b x)))
+
+  -- integral classes, through the fibre of ♭Bπ (≃ Bℤ)
+  gℤ : H¹ℤ → fst H¹♭R
+  gℤ = ST.map (λ k x → invEq (♭EM₁ Rab) (incℤ (k x)))
+
+  Being : Type
+  Being = ∥ (X → BU1conn) ∥₂
+
+  -- **card 114's J(X), for G = BU(1)_conn**: the image of j on classes
+  inJ : Being → Type
+  inJ O = ∥ Σ[ v ∈ ∥ (X → ♭ G∞) ∥₂ ] ST.map (λ k x → j (k x)) v ≡ O ∥₁
+
+  Φ : fst H¹♭R → Being
+  Φ = ST.map (λ a x → j (η (a x)))
+
+  Ψ₂ : fst H¹♭U → Being
+  Ψ₂ = ST.map (λ c x → Ψ (c x))
+
+  Φ≡Ψf : (a : fst H¹♭R) → Φ a ≡ Ψ₂ (fst fHom a)
+  Φ≡Ψf = ST.elim (λ _ → isProp→isSet (squash₂ _ _)) λ a → cong ∣_∣₂ (funExt λ x → key (a x))
+
+  -- (i) J(X) is the image of H¹(X; ♭ℝ)
+  J→Φ : (O : Being) → inJ O → ∥ Σ[ a ∈ fst H¹♭R ] Φ a ≡ O ∥₁
+  J→Φ O = PT.map λ (v , q) → ST.map (λ k x → invEq K♭R≃♭G∞ (k x)) v , lem v ∙ q
+    where
+    lem : (v : ∥ (X → ♭ G∞) ∥₂) → Φ (ST.map (λ k x → invEq K♭R≃♭G∞ (k x)) v) ≡ ST.map (λ k x → j (k x)) v
+    lem = ST.elim (λ _ → isProp→isSet (squash₂ _ _))
+      λ k → cong ∣_∣₂ (funExt λ x → cong j (secEq K♭R≃♭G∞ (k x)))
+
+  Φ→J : (a : fst H¹♭R) → inJ (Φ a)
+  Φ→J a = ∣ ST.map (λ k x → η (k x)) a , map-map (λ k x → η (k x)) (λ k x → j (k x)) a ∣₁
+
+  -- (ii) Ψ is injective on classes
+  Ψ₂-inj : (c c' : fst H¹♭U) → Ψ₂ c ≡ Ψ₂ c' → c ≡ c'
+  Ψ₂-inj = ST.elim2 (λ _ _ → isSetΠ λ _ → isProp→isSet (squash₂ _ _))
+    (post-inj (compEquiv (♭EM₁ U1ab) (invEquiv ♭fstU)) ε ε-inj₂)
+
+  -- (iii) **ker j = im H¹(X; ℤ)**, as ker(♭ℝ → ♭U(1)) = im H¹(X; ℤ)
+  private
+    q' : (a : X → K♭R) → Path ∥ (X → K♭U) ∥₂ ∣ (λ x → f1 (a x)) ∣₂ ∣ (λ _ → embase) ∣₂
+       → Path ∥ (X → ♭ BU) ∥₂ ∣ (λ x → ♭-map Bπ (L-R (a x))) ∣₂ ∣ (λ _ → con embase) ∣₂
+    q' a q = cong ∣_∣₂ (funExt λ x → sym (nat (a x))) ∙ cong (ST.map (λ (k : X → K♭U) x → L-U (k x))) q
+
+    lift-eq : (a : X → K♭R) (k : X → fiber (♭-map Bπ) (con embase))
+      → (λ x → fst (k x)) ≡ (λ x → L-R (a x))
+      → gℤ ∣ (λ x → equivFun fib♭π (k x)) ∣₂ ≡ ∣ a ∣₂
+    lift-eq a k r = cong ∣_∣₂ (funExt λ x →
+      cong (invEq (♭EM₁ Rab)) (cong fst (retEq fib♭π (k x)) ∙ funExt⁻ r x) ∙ retEq (♭EM₁ Rab) (a x))
+
+    ker⊂im-rep : (a : X → K♭R) → Path ∥ (X → K♭U) ∥₂ ∣ (λ x → f1 (a x)) ∣₂ ∣ (λ _ → embase) ∣₂
+      → ∥ Σ[ c ∈ H¹ℤ ] gℤ c ≡ ∣ a ∣₂ ∥₁
+    ker⊂im-rep a q = PT.map (λ (k , r) → ∣ (λ x → equivFun fib♭π (k x)) ∣₂ , lift-eq a k r)
+      (ker→lift (♭-map Bπ) (con embase) {X = X} (λ x → L-R (a x)) (q' a q))
+
+  ker⊂im : (a : fst H¹♭R) → fst fHom a ≡ AbGroupStr.0g (snd H¹♭U) → ∥ Σ[ c ∈ H¹ℤ ] gℤ c ≡ a ∥₁
+  ker⊂im = ST.elim (λ _ → isSetΠ λ _ → isProp→isSet PT.squash₁) ker⊂im-rep
+
+  im⊂ker : (c : H¹ℤ) → fst fHom (gℤ c) ≡ AbGroupStr.0g (snd H¹♭U)
+  im⊂ker = ST.elim (λ _ → isProp→isSet (squash₂ _ _)) λ k → cong ∣_∣₂ (funExt λ x → pt (k x))
+    where
+    pt : (z : EM₁ ℤGroup) → f1 (invEq (♭EM₁ Rab) (incℤ z)) ≡ embase
+    pt z = sym (retEq (♭EM₁ U1ab) _)
+      ∙ cong (invEq (♭EM₁ U1ab)) (nat (invEq (♭EM₁ Rab) (incℤ z))
+                                  ∙ cong (♭-map Bπ) (secEq (♭EM₁ Rab) (incℤ z)) ∙ snd (invEq fib♭π z))
+      ∙ retEq (♭EM₁ U1ab) embase
+
+  -- (iv) the image of the change of coefficients is H¹(X; ♭ℝ)/ker (first isomorphism theorem)
+  private
+    GR GU : Group ℓ-zero
+    GR = AbGroup→Group H¹♭R
+    GU = AbGroup→Group H¹♭U
+
+    fG : GroupHom GR GU
+    fG = fHom
+
+  im≅quotient : GroupIso (imGroup {G = GR} {H = GU} fG) (GR / kerNormalSubgroup {G = GR} {H = GU} fG)
+  im≅quotient = isoThm1 {G = GR} {H = GU} fG
+
+  -- (v) **J(X) ≃ im(H¹(X; ♭ℝ) → H¹(X; ♭U(1)))**, as sets
+  J≃im : (Σ[ O ∈ Being ] inJ O) ≃ (Σ[ c ∈ fst H¹♭U ] isInIm fHom c)
+  J≃im = isoToEquiv (iso to from sec ret)
+    where
+    U : Being → Type
+    U O = Σ[ c ∈ fst H¹♭U ] isInIm fHom c × (Ψ₂ c ≡ O)
+    U-prop : (O : Being) → isProp (U O)
+    U-prop O (c , i , p) (c' , i' , p') = Σ≡Prop (λ _ → isProp× PT.squash₁ (squash₂ _ _))
+      (Ψ₂-inj c c' (p ∙ sym p'))
+    pick : (O : Being) → inJ O → U O
+    pick O h = PT.rec (U-prop O) (λ (a , q) → fst fHom a , ∣ a , refl ∣₁ , sym (Φ≡Ψf a) ∙ q) (J→Φ O h)
+    to : (Σ[ O ∈ Being ] inJ O) → (Σ[ c ∈ fst H¹♭U ] isInIm fHom c)
+    to (O , h) = fst (pick O h) , fst (snd (pick O h))
+    from : (Σ[ c ∈ fst H¹♭U ] isInIm fHom c) → (Σ[ O ∈ Being ] inJ O)
+    from (c , i) = Ψ₂ c , PT.rec PT.squash₁ (λ (a , q) → subst inJ (Φ≡Ψf a ∙ cong Ψ₂ q) (Φ→J a)) i
+    sec : (w : Σ[ c ∈ fst H¹♭U ] isInIm fHom c) → to (from w) ≡ w
+    sec (c , i) = Σ≡Prop (λ _ → PT.squash₁)
+      (Ψ₂-inj _ c (snd (snd (pick (Ψ₂ c) (snd (from (c , i)))))))
+    ret : (w : Σ[ O ∈ Being ] inJ O) → from (to w) ≡ w
+    ret (O , h) = Σ≡Prop (λ _ → PT.squash₁) (snd (snd (pick O h)))

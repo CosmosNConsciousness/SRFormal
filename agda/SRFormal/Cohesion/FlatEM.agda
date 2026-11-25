@@ -147,10 +147,15 @@ module _ (@♭ A : AbGroup ℓ-zero) where
     map-Ω = subst isEquiv (sym (funExt cong-map))
       (snd (compEquiv (isoToEquiv (ΩEM₁Iso ♭G)) (φ , φ-isEquiv)))
 
+  -- (opaque: only that it is an equivalence is used)
+  opaque
+    ♭EM₁-isEquiv : isEquiv ♭EM₁-map
+    ♭EM₁-isEquiv = connected-ΩEquiv→Equiv ♭EM₁-map embase
+      (isConnected→Conn 0 (isConnectedEM₁ ♭G)) (♭-Conn (isConnected→Conn 0 (isConnectedEM₁ G))) map-Ω
+
   -- **[My] Lemma 2.1.4**
   ♭EM₁ : EM₁ ♭G ≃ ♭ (EM₁ G)
-  ♭EM₁ = ♭EM₁-map , connected-ΩEquiv→Equiv ♭EM₁-map embase
-    (isConnected→Conn 0 (isConnectedEM₁ ♭G)) (♭-Conn (isConnected→Conn 0 (isConnectedEM₁ G))) map-Ω
+  ♭EM₁ = ♭EM₁-map , ♭EM₁-isEquiv
 
 -- the delooping of a homomorphism, as in U1Fibre's Bπ
 Bhom : {A B : AbGroup ℓ-zero} → AbGroupHom A B → EM₁ (AbGroup→Group A) → EM₁ (AbGroup→Group B)
@@ -184,7 +189,8 @@ module _ {@♭ A : Type} (@♭ a₀ : A) (@♭ cA : Conn A) (@♭ P : A → Type
         (λ q → substRefl {B = P} q)
         (λ ((a' , q) , p) i → ((p (~ i)) , subst-filler P p q (~ i)) , λ j → p (~ i ∨ j)))
 
-  ♭fst-equiv : isEquiv (♭-map (fst {B = P}))
-  equiv-proof ♭fst-equiv z =
-    PT.rec isPropIsContr (λ q → subst (λ z → isContr (fiber (♭-map fst) z)) (sym q) fib₀)
-      (♭-Conn cA z (con a₀))
+  opaque
+    ♭fst-equiv : isEquiv (♭-map (fst {B = P}))
+    equiv-proof ♭fst-equiv z =
+      PT.rec isPropIsContr (λ q → subst (λ z → isContr (fiber (♭-map fst) z)) (sym q) fib₀)
+        (♭-Conn cA z (con a₀))
