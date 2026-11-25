@@ -255,3 +255,10 @@ F₀-isNull = F₀-null
 
 ʃBR-isContr : isContr (ʃ BR)
 ʃBR-isContr = ʃBR-contr
+
+-- the hypotheses of card 97's halting form for ʃBU(1) (Stage 16, card 125)
+ʃBU-isConnected : isConnected 3 (ʃ BU)
+ʃBU-isConnected = ʃBU-conn
+
+π₂ʃBU≅ℤ : GroupIso (πGr 1 ʃBU∙) (AbGroup→Group ℤAbGroup)
+π₂ʃBU≅ℤ = π₂ʃBU
