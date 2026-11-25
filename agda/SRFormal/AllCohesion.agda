@@ -23,3 +23,4 @@ import SRFormal.Cohesion.FlatFib
 import SRFormal.Cohesion.GoodFib
 import SRFormal.Cohesion.Hexagon
 import SRFormal.Cohesion.BU1Conn
+import SRFormal.Cohesion.HexagonU1

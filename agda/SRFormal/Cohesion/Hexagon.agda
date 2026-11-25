@@ -34,9 +34,10 @@ open import Cubical.Foundations.Equiv
 open import Cubical.Foundations.Equiv.Properties using (isEquivCong)
 open import Cubical.Foundations.HLevels
 open import Cubical.Foundations.Univalence using (pathToEquiv)
-open import Cubical.Foundations.Function using (_∘_)
+open import Cubical.Foundations.Function using (_∘_ ; homotopyNatural)
+open import Cubical.Relation.Nullary using (¬_)
 open import Cubical.Foundations.Path using (compPathlEquiv)
-open import Cubical.Foundations.GroupoidLaws using (lUnit ; rUnit)
+open import Cubical.Foundations.GroupoidLaws using (lUnit ; rUnit ; assoc ; lCancel)
 open import Cubical.Data.Sigma
 open import Cubical.Data.Unit
 open import Cubical.Algebra.CommRing
@@ -317,3 +318,56 @@ top-g = compEquiv (Σ-cong-equiv-fst {B = λ a → proj a ≡ ∣ refl ∣} gap)
 
 top-g-θ : (x : G∞) → fst (equivFun top-g x) ≡ θ (π∞ x)
 top-g-θ x = refl
+
+------------------------------------------------------------------------
+-- Consequences used at U(1) (card 112)
+
+-- Ω(ʃg) ≃ ♭G∞: the top sequence, looped once
+Ωʃg≃♭G∞ : Path (ʃ g) ∣ g₀ ∣ ∣ g₀ ∣ ≃ ♭ G∞
+Ωʃg≃♭G∞ =
+  compEquiv (invEquiv (fiberFst (λ t → σg t ≡ ∣ g₀ ∣) g₀))
+  (compEquiv (invEquiv (Σ-cong-equiv-fst {B = λ w → fst w ≡ g₀} top-g)) top)
+
+private
+  over' : {u : ♭ BG} (a : con pt ≡ u) {l : pt ≡ pt} {s : ε u ≡ pt}
+    → PathP (λ i → ε (a i) ≡ pt) l s → l ≡ cong ε a ∙ s
+  over' = J (λ u a → {l : pt ≡ pt} {s : ε u ≡ pt} → PathP (λ i → ε (a i) ≡ pt) l s → l ≡ cong ε a ∙ s)
+    (λ q → q ∙ lUnit _)
+
+  cancelR : {x y z : BG} {q q' : x ≡ y} (s : y ≡ z) → q ∙ s ≡ q' ∙ s → q ≡ q'
+  cancelR {q = q} {q'} s h = J (λ z s → (h : q ∙ s ≡ q' ∙ s) → q ≡ q') (λ h → rUnit q ∙ h ∙ sym (rUnit q')) s h
+
+-- if BG is a groupoid and (−)♭ : ♭G → G is injective, the infinitesimal remainder g is a set
+module _ (gpd : (x y : BG) → isSet (x ≡ y)) (ε-inj : (a b : ♭ G) → ε a ≡ ε b → a ≡ b) where
+
+  private
+    congε-inj : (a b : con pt ≡ con pt) → cong ε a ≡ cong ε b → a ≡ b
+    congε-inj a b p = isoFunInjective (flat-path pt pt) a b
+      (ε-inj _ _ (sym (cong-ε-is-ε pt pt a) ∙ p ∙ cong-ε-is-ε pt pt b))
+
+    base-prop : (p p' : pt ≡ pt) → isProp (Path g (con pt , p) (con pt , p'))
+    base-prop p p' = isOfHLevelRetractFromIso 1 (invIso ΣPathIsoPathΣ) λ (a , r) (b , r') →
+      Σ≡Prop (λ c → isOfHLevelPathP' 1 (gpd _ _) _ _)
+        (congε-inj a b (cancelR p' (sym (over' a r) ∙ over' b r')))
+
+  isSet-g : isSet g
+  isSet-g (T , p) (T' , p') = PT.rec2 isPropIsProp
+    (λ c c' → J (λ T c → (p : ε T ≡ pt) → isProp (Path g (T , p) (T' , p')))
+      (λ p → J (λ T' c' → (p' : ε T' ≡ pt) → isProp (Path g (con pt , p) (T' , p'))) (base-prop p) c' p')
+      c p)
+    (♭-Conn conn (con pt) T) (♭-Conn conn (con pt) T')
+
+  -- **q = (−)ʃ : g → ʃg has no section**, unless ♭G∞ is a proposition
+  no-section : ¬ isProp (♭ G∞) → ¬ (Σ[ s ∈ (ʃ g → g) ] ((y : ʃ g) → σg (s y) ≡ y))
+  no-section notProp (s , H) = notProp (isOfHLevelRespectEquiv 1 Ωʃg≃♭G∞ Ωprop)
+    where
+    y₀ : ʃ g
+    y₀ = ∣ g₀ ∣
+    all-refl : (ℓ : y₀ ≡ y₀) → ℓ ≡ refl
+    all-refl ℓ = lUnit ℓ ∙ cong (_∙ ℓ) (sym (lCancel (H y₀))) ∙ sym (assoc _ _ _)
+      ∙ cong (sym (H y₀) ∙_) (homotopyNatural H ℓ ∙ cong (_∙ H y₀) flat ∙ sym (lUnit _)) ∙ lCancel (H y₀)
+      where
+      flat : cong (σg ∘ s) ℓ ≡ refl
+      flat = cong (cong σg) (isSet-g _ _ (cong s ℓ) refl)
+    Ωprop : isProp (y₀ ≡ y₀)
+    Ωprop ℓ ℓ' = all-refl ℓ ∙ sym (all-refl ℓ')
