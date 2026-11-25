@@ -288,8 +288,8 @@ top-ε (x , r) =
 σg : g → ʃ g
 σg = ∣_∣
 
-private
-  -- the gap map G → g ×_{ʃg} ʃG, as the total map of the fibrewise maps φ θ
+module _ where
+  -- the gap map G → g ×_{ʃg} ʃG, as the total map of the fibrewise maps φ θ (public: card 115)
   P : Type
   P = Σ[ b ∈ g ] fiber ʃθ ∣ b ∣
 

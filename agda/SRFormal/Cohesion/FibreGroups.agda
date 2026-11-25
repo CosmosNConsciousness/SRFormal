@@ -23,6 +23,8 @@ open import Cubical.Data.Sigma
 open import Cubical.Data.Nat using (ℕ ; zero ; suc)
 open import Cubical.HITs.SetTruncation as ST using (∥_∥₂ ; ∣_∣₂ ; squash₂)
 open import Cubical.HITs.PropositionalTruncation as PT using (∥_∥₁ ; ∣_∣₁)
+open import Cubical.HITs.SetTruncation.Properties using (PathIdTrunc₀Iso)
+open import Cubical.HITs.Sn using (S₊∙)
 open import Cubical.Algebra.Group
 open import Cubical.Algebra.Group.Morphisms
 open import Cubical.Algebra.Group.MorphismProperties
@@ -135,3 +137,31 @@ module FibSeq (X : Type) {A B F : Pointed ℓ-zero} (f : A →∙ B) (e : F ≃�
     → isInIm (Post X n ι) x → isInKer (Post X n f) x
   im⊂ker n x = PT.rec (GroupStr.is-set (snd (Cl X n B)) _ _) λ (z , p) →
     L.Im-fib→A⊂Ker-A→B n x ∣ πFun n (≃∙map Ψ) z , sym (through n z) ∙ p ∣₁
+
+------------------------------------------------------------------------
+-- Loops and sphere maps: πFun is post-composition of sphere maps (library `Ω^→≈post∘∙`)
+
+-- the class of a sphere map
+⟦_⟧ : {A : Pointed ℓ-zero} {n : ℕ} → S₊∙ (suc n) →∙ A → π (suc n) A
+⟦_⟧ {n = n} F = ∣ SphereMap→Ω (suc n) F ∣₂
+
+module _ {A B : Pointed ℓ-zero} where
+
+  sphere-post : (n : ℕ) (f : A →∙ B) (F : S₊∙ (suc n) →∙ A) → πFun n f ⟦ F ⟧ ≡ ⟦ f ∘∙ F ⟧
+  sphere-post n f F = cong ∣_∣₂
+    ( sym (Iso.rightInv (IsoSphereMapΩ (suc n)) _)
+    ∙ cong (SphereMap→Ω (suc n)) (sym (funExt⁻ (cong fst (Ω^→≈post∘∙ n f)) (SphereMap→Ω (suc n) F)))
+    ∙ cong (λ F' → SphereMap→Ω (suc n) (f ∘∙ F')) (Iso.leftInv (IsoSphereMapΩ (suc n)) F))
+
+module _ {A : Pointed ℓ-zero} where
+
+  -- every class is the class of a sphere map
+  ⟦⟧-surj : {n : ℕ} (x : π (suc n) A) → ∥ Σ[ F ∈ S₊∙ (suc n) →∙ A ] ⟦ F ⟧ ≡ x ∥₁
+  ⟦⟧-surj {n} = ST.elim (λ _ → isProp→isSet PT.squash₁)
+    λ p → ∣ Ω→SphereMap (suc n) p , cong ∣_∣₂ (Iso.rightInv (IsoSphereMapΩ (suc n)) p) ∣₁
+
+  -- equal classes come from merely equal sphere maps
+  ⟦⟧-eq : {n : ℕ} (F F' : S₊∙ (suc n) →∙ A) → ⟦ F ⟧ ≡ ⟦ F' ⟧ → ∥ F ≡ F' ∥₁
+  ⟦⟧-eq {n} F F' p = PT.map (λ q → sym (Iso.leftInv (IsoSphereMapΩ (suc n)) F)
+                                    ∙ cong (Ω→SphereMap (suc n)) q ∙ Iso.leftInv (IsoSphereMapΩ (suc n)) F')
+                            (Iso.fun PathIdTrunc₀Iso p)
