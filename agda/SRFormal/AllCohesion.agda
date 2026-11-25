@@ -19,3 +19,5 @@ import SRFormal.Cohesion.Cited
 import SRFormal.Cohesion.ShapeCover
 import SRFormal.Cohesion.Rebase
 import SRFormal.Cohesion.Forms
+import SRFormal.Cohesion.FlatFib
+import SRFormal.Cohesion.GoodFib
