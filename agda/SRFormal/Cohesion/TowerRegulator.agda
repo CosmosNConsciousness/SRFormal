@@ -85,3 +85,15 @@ module _ {A₁ A₂ : Type} (a₂ : A₂) (X : Fam (A₁ × A₂)) where
     → GroupIso (πGr (Extraction.k ext) Ŝ) (AbGroup→Group (Extraction.E ext))
     → regInter σ ext ≃∙ hLevelTrunc∙ (3 + Extraction.k ext) Ŝ
   regInter-halts σ ext Ŝ conn e = halting (Extraction.E ext) (Extraction.k ext) Ŝ conn e
+
+------------------------------------------------------------------------
+-- The U(1) level as a halting datum (card 126)
+
+open import SRFormal.Cohesion.TowerVerification using (HaltingDatum)
+
+U1-level : HaltingDatum
+HaltingDatum.corner U1-level = ʃBU∙
+HaltingDatum.k U1-level = 1
+HaltingDatum.E U1-level = ℤAbGroup
+HaltingDatum.conn U1-level = ʃBU-isConnected
+HaltingDatum.π≅E U1-level = π₂ʃBU≅ℤ
