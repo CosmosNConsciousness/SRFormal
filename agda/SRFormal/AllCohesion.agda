@@ -21,3 +21,4 @@ import SRFormal.Cohesion.Rebase
 import SRFormal.Cohesion.Forms
 import SRFormal.Cohesion.FlatFib
 import SRFormal.Cohesion.GoodFib
+import SRFormal.Cohesion.Hexagon
