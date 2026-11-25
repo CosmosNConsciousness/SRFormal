@@ -18,12 +18,15 @@ open import Cubical.Foundations.Pointed
 open import Cubical.Foundations.Equiv
 open import Cubical.Foundations.Isomorphism
 open import Cubical.Foundations.HLevels
-open import Cubical.Foundations.GroupoidLaws using (rUnit ; lUnit)
+open import Cubical.Foundations.GroupoidLaws using (rUnit ; lUnit ; rCancel ; doubleCompPath-elim)
+open import Cubical.Foundations.Equiv.Properties using (congEquiv)
+open import Cubical.Foundations.Path using (compPathrEquiv ; compPathlEquiv)
+open import Cubical.Functions.FunExtEquiv using (funExtEquiv)
 open import Cubical.Data.Sigma
 open import Cubical.Data.Nat using (ℕ ; zero ; suc)
 open import Cubical.HITs.SetTruncation as ST using (∥_∥₂ ; ∣_∣₂ ; squash₂)
 open import Cubical.HITs.PropositionalTruncation as PT using (∥_∥₁ ; ∣_∣₁)
-open import Cubical.HITs.SetTruncation.Properties using (PathIdTrunc₀Iso)
+open import Cubical.HITs.SetTruncation.Properties using (PathIdTrunc₀Iso ; setTruncIso)
 open import Cubical.HITs.Sn using (S₊∙)
 open import Cubical.Algebra.Group
 open import Cubical.Algebra.Group.Morphisms
@@ -165,3 +168,83 @@ module _ {A : Pointed ℓ-zero} where
   ⟦⟧-eq {n} F F' p = PT.map (λ q → sym (Iso.leftInv (IsoSphereMapΩ (suc n)) F)
                                     ∙ cong (Ω→SphereMap (suc n)) q ∙ Iso.leftInv (IsoSphereMapΩ (suc n)) F')
                             (Iso.fun PathIdTrunc₀Iso p)
+
+------------------------------------------------------------------------
+-- Loops in a fibre, as transposed squares (used by Deloop and the U(1) tower)
+
+module _ {A B : Type} (F : A → B) (a : A) where
+
+  -- Ω(fib F (F a)) ≃ Σ (r : a ≡ a) (cong F r ≡ refl), by transposing the square
+  Ωfib : Iso (Σ[ r ∈ a ≡ a ] cong F r ≡ refl) (Path (fiber F (F a)) (a , refl) (a , refl))
+  Iso.fun Ωfib (r , t) i = r i , λ j → t j i
+  Iso.inv Ωfib p = (λ i → fst (p i)) , λ j i → snd (p i) j
+  Iso.rightInv Ωfib p = refl
+  Iso.leftInv Ωfib (r , t) = refl
+
+-- Ω commutes with fibres: if A and B deloop compatibly with f, fib(f) is a loop space
+module _ {A B A' B' : Type} (f : A → B) (f' : A' → B') (a : A) (a' : A')
+  (σA : A ≃ (a' ≡ a')) (σB : B ≃ (f' a' ≡ f' a')) (σB0 : equivFun σB (f a) ≡ refl)
+  (nat : (x : A) → equivFun σB (f x) ≡ cong f' (equivFun σA x)) where
+
+  Ωfib≃ : fiber f (f a) ≃ Path (fiber f' (f' a')) (a' , refl) (a' , refl)
+  Ωfib≃ = compEquiv
+    (Σ-cong-equiv-snd (λ x → compEquiv (congEquiv σB)
+      (compEquiv (compPathrEquiv σB0) (compPathlEquiv (sym (nat x))))))
+    (compEquiv (Σ-cong-equiv-fst {B = λ r → cong f' r ≡ refl} σA) (isoToEquiv (Ωfib f' a')))
+
+------------------------------------------------------------------------
+-- Classes of maps into a loop space are classes of loops of maps (Stage 15, c5.2)
+
+-- an equivalence onto a loop space can be re-based so that it is pointed (loop spaces are
+-- homogeneous)
+rebase : {T Z : Type} {z : Z} (t₀ : T) → T ≃ (z ≡ z) → Σ[ e ∈ T ≃ (z ≡ z) ] equivFun e t₀ ≡ refl
+rebase t₀ e = compEquiv e (compPathrEquiv (sym (equivFun e t₀))) , rCancel (equivFun e t₀)
+
+module LoopClasses (X : Type) {T : Type} {Z : Pointed ℓ-zero} (t₀ : T)
+                   (e : T ≃ (pt Z ≡ pt Z)) (e₀ : equivFun e t₀ ≡ refl) where
+
+  -- [X, T] ≅ π₁(X → Z) = Cl X 0 Z
+  β : ∥ (X → T) ∥₂ ≃ fst (Cl X 0 Z)
+  β = isoToEquiv (setTruncIso (equivToIso (compEquiv (equivΠCod (λ _ → e)) funExtEquiv)))
+
+  β-0 : equivFun β ∣ (λ _ → t₀) ∣₂ ≡ GroupStr.1g (snd (Cl X 0 Z))
+  β-0 = cong ∣_∣₂ (cong funExt (funExt λ _ → e₀))
+
+-- naturality: a map of T's that is, under e and e', the loop map of a map F
+module _ (X : Type) {T T' : Type} {Z : Pointed ℓ-zero} {B : Type} (F : typ Z → B)
+         (t₀ : T) (e : T ≃ (pt Z ≡ pt Z)) (e₀ : equivFun e t₀ ≡ refl)
+         (t₀' : T') (e' : T' ≃ (F (pt Z) ≡ F (pt Z))) (e₀' : equivFun e' t₀' ≡ refl)
+         (f : T → T') (c : (t : T) → equivFun e' (f t) ≡ cong F (equivFun e t)) where
+
+  private
+    module C = LoopClasses X t₀ e e₀
+    module C' = LoopClasses X {Z = B , F (pt Z)} t₀' e' e₀'
+
+    dc : {C : Type} {b : C} (q : b ≡ b) → q ≡ refl ∙∙ q ∙∙ refl
+    dc q = sym (doubleCompPath-elim refl q refl ∙ sym (rUnit _) ∙ sym (lUnit q))
+
+  β-nat : (h : ∥ (X → T) ∥₂)
+    → equivFun C'.β (ST.map (λ k x → f (k x)) h) ≡ Post X 0 (F , refl) .fst (equivFun C.β h)
+  β-nat = ST.elim (λ _ → isProp→isSet (squash₂ _ _))
+    λ h → cong ∣_∣₂ (cong funExt (funExt λ x → c (h x)) ∙ dc _)
+
+------------------------------------------------------------------------
+-- Classes into a loop space commute (Eckmann–Hilton, pointwise)
+
+Cl-Ω-comm : (X : Type) (Z : Pointed ℓ-zero) (a b : fst (Cl X 0 (Ω Z)))
+  → GroupStr._·_ (snd (Cl X 0 (Ω Z))) a b ≡ GroupStr._·_ (snd (Cl X 0 (Ω Z))) b a
+Cl-Ω-comm X Z = ST.elim2 (λ _ _ → isProp→isSet (squash₂ _ _))
+  λ p q → cong ∣_∣₂ (λ i j x → EH 0 (λ k → p k x) (λ k → q k x) i j)
+
+-- commutativity transfers along a group equivalence
+comm-transfer : {G H : Group ℓ-zero} → GroupEquiv G H
+  → ((a b : fst H) → GroupStr._·_ (snd H) a b ≡ GroupStr._·_ (snd H) b a)
+  → (a b : fst G) → GroupStr._·_ (snd G) a b ≡ GroupStr._·_ (snd G) b a
+comm-transfer φ c a b = invEq (congEquiv (fst φ))
+  (IsGroupHom.pres· (snd φ) a b ∙ c _ _ ∙ sym (IsGroupHom.pres· (snd φ) b a))
+
+-- **Cl X 0 A is abelian when A is (as a type) a loop space**
+Cl-loop-comm : (X : Type) (A : Pointed ℓ-zero) {Z : Type} {z : Z} → typ A ≃ (z ≡ z)
+  → (a b : fst (Cl X 0 A)) → GroupStr._·_ (snd (Cl X 0 A)) a b ≡ GroupStr._·_ (snd (Cl X 0 A)) b a
+Cl-loop-comm X A {Z} {z} e =
+  comm-transfer (πIso (post≃ X (fst (rebase (pt A) e) , snd (rebase (pt A) e))) 0) (Cl-Ω-comm X (Z , z))

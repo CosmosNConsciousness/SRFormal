@@ -27,3 +27,5 @@ import SRFormal.Cohesion.HexagonU1
 import SRFormal.Cohesion.ClassSequences
 import SRFormal.Cohesion.FibreGroups
 import SRFormal.Cohesion.ClassGroups
+import SRFormal.Cohesion.Deloop
+import SRFormal.Cohesion.DeloopU1
