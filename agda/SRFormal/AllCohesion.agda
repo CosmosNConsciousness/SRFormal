@@ -31,3 +31,4 @@ import SRFormal.Cohesion.Deloop
 import SRFormal.Cohesion.DeloopU1
 import SRFormal.Cohesion.HexagonRecord
 import SRFormal.Cohesion.ClassesU1
+import SRFormal.Cohesion.FlatHolonomyU1

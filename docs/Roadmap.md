@@ -251,7 +251,6 @@ cards 102, 103) and one P3 item (the wreath product: card 101).
 |---|---|---|
 | P1 | eq. u1-shape as spectra: Π Ê_ω ≃ Σ²Hℤ, and with BU(1)_conn | spectra; [My]'s form classifiers (target (c)). The unstable ʃU(1) ≃ S¹ and ʃBU(1) ≃∙ K(ℤ,2) are done synthetically from the axioms (Stage 13, cards 106, 108); U(1) ≃ K(ℤ,1) for the homotopy type S¹ is card 99; the halting form with the shape as a parameter is card 97 |
 | P1 | Thm 5.1 (the Atiyah algebroid connection) | Lie algebroids, Lie differentiation of smooth groupoids, BRST complexes |
-| P1 | the exactness of the class sequences from the fracture squares, as abelian groups | the delooped (stable) hexagon. On pointed sets it is card 113 (Stage 14); Stage 6 still takes the group version as hypotheses |
 | P2 | Thm "Lurie" (E₁-algebras = locally constant factorization algebras on ℝ) | ∞-operads, factorization algebras |
 | P2 | Thm "Cubical Dold–Kan" | cubical sets with connections and their Dold–Kan correspondence (Brown–Higgins) |
 | P2 | Main Theorem (iii) (the regulator after rationalization) | rational homotopy theory, the rational model 𝓜(Π Ê), the shape modality |
@@ -268,7 +267,7 @@ Parts of restricted rows that remain out of reach (not counted separately):
 
 | Paper | Part | Missing theory |
 |---|---|---|
-| P1 | J(X) := im(π₀𝓔_ω(X, left corner) → π₀Being_ω(X)) equals Hⁿ(X; ℝ)/Hⁿ(X; ℤ) (cards 102, 103 compute the right-hand side at C_N and S²) | the differential-cohomology hexagon in a cohesive ∞-topos |
+| P1 | J(X) := im(π₀𝓔_ω(X, left corner) → π₀Being_ω(X)) equals Hⁿ(X; ℝ)/Hⁿ(X; ℤ) (cards 102, 103 compute the right-hand side at C_N and S²) | at n = 1, steps 2–4 of card 117 (G∞ ≃ BR_conn, ♭G∞ ≃ B♭R, ker j = im H¹(X; ℤ)); step 1 is proved. For n ≥ 2, the Deligne objects B^n_∇U(1) |
 | P1 | π₀Becoming_ω(C_N) = H²(S¹; ℤ) and π₀Becoming_ω(S²) = ℤ (cards 102, 103 compute the cohomology) | Becoming as a subcategory of Stab(𝓔_ω) (stable ∞-categories) |
 | P1 | J(X) for general X, and the comparison of real and integral cohomology of manifolds | singular or de Rham cohomology of manifolds in Mathlib |
 
@@ -322,6 +321,22 @@ The form classifiers stay a cited hypothesis (card 109). The assessment (Cohesiv
   Λ¹ itself.
 - **Full derivation:** research-level, needing a type theory with a tiny interval or ♯ in a safe
   mode.
+
+## Stage 15: phase (c), continued: the delooped hexagon. Done (cards 115–117)
+
+| Item | Result |
+|---|---|
+| c5.1 | [My] Thm 2.4.2, last sentence, one step at a time: the hexagon of ΩBG is the loop space of the hexagon of BG, corner by corner and map by map; ʃ commutes with Ω on crisp connected types (`Deloop.agda`). Mapping a test type X in gives exact sequences of groups, abelian in degree ≥ 1 or when the target is a loop space (`FibreGroups.agda`, `ClassGroups.agda`). Card 115 |
+| c5.2 | At U(1): the tower Y k = fib(K(U(1),k) → K(Λ¹,k)) with Y 1 ≃ BU(1)_conn and ΩY(k+2) ≃ Y(k+1); B(BU(1)_conn) := Ω²Y₄. Card 113's sequences are exact sequences of abelian groups, Be ≃ Being(X), and `U1-hexagon X : Stage6Hexagon` for every X. This is a cross-system correspondence with Lean cards 54–60, not a formal discharge. Card 116 |
+| c5.3 | J(X) at n = 1: ΩBU(1)_conn ≃ ♭U(1) is proved. Three steps remain (G∞ ≃ BR_conn, ♭G∞ ≃ B♭R, ker j = im H¹(X; ℤ)); de Rham is not among them. Card 117 |
+
+**Flags for the author.**
+- "Abelian when G is 2-fold deloopable." With B²G, all six class sets are groups. Four corners
+  (G, ʃG, G∞, ♭G∞) are then abelian; g and ʃg use B³G (card 115, item 4). At U(1) every
+  delooping exists.
+- "B²U(1)_conn using Λ²." That is [My]'s B²_∇U(1), and it is not a delooping of BU(1)_conn:
+  ΩB²_∇U(1) = ♭BU(1) ([My] p. 33). The delooping used is fib(B²d), with Λ¹ only. The n = 2 object
+  B²_∇U(1), as P1's Ê for n = 2, would be a separate instance (card 116, item 2).
 
 ## Out of reach
 

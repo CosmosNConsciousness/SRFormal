@@ -13,9 +13,9 @@ P1, P2, P3 and P4 locations refer to the versions of 21 November 2026.
 
 All Lean names are in the namespace `SRFormal`. Every listed Lean result builds with no `sorry`
 and depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`
-(`lake env lean scripts/Axioms.lean`). Every Agda result (Stages 8–13, cards 80–89, 91–93, 95–100, 103–108) is checked with
+(`lake env lean scripts/Axioms.lean`). Every Agda result (Stages 8–15, cards 80–89, 91–93, 95–100, 103–117) is checked with
 `--cubical --safe --guardedness`, which forbids postulates and unsafe pragmas (`agda/build.sh`).
-Cards 104–108 also use `--cohesion` and take the axioms of the synthetic cohesive layer as module
+Cards 104–117 also use `--cohesion` and take the axioms of the synthetic cohesive layer as module
 parameters (README, Foundations).
 
 ## Summary
@@ -28,7 +28,7 @@ parameters (README, Foundations).
 
 The total is 106 statements formalized across P1–P3: 89 in Lean, where 556 results are checked in
 `scripts/Axioms.lean`, and 17 in Cubical Agda, checked with `--cubical --safe --guardedness` by
-`agda/build.sh` (Agda cards 80–89, 91–93, 95–100, 103–114; cards 104–114 add `--cohesion`; card 109
+`agda/build.sh` (Agda cards 80–89, 91–93, 95–100, 103–117; cards 104–117 add `--cohesion`; card 109
 is a cited hypothesis). Three further rows are from P4 Thm 8.1 and are not counted above.
 
 **How the rows are counted.**
@@ -136,6 +136,21 @@ is a cited hypothesis). Three further rows are from P4 Thm 8.1 and are not count
   - Myers' form classifiers (Assumption 1) are a second cited hypothesis (card 109). Cards 111 and
     112 depend on it.
   - Flagged as not given by the synthetic hexagon: "J(X) = Hⁿ(X; ℝ)/Hⁿ(X; ℤ)" (card 114, item 3).
+- **Changes with Stage 15.** No rows were added or moved between columns, so the counts are
+  unchanged: P1 39 (16 as stated, 23 restricted, 1 out of reach); total 106. Three rows changed
+  within their column.
+  - P1 §2.3 (card 110): the hexagon now continues one delooping at a time (card 115, [My] Thm 2.4.2,
+    last sentence), and the long sequences are those of class groups. The restriction "sequences
+    at the inner positions only" is removed. The row stays restricted (unstable).
+  - P1 §3.3, the class sequences (card 113): proved as exact sequences of groups (card 115), and
+    of abelian groups at G = BU(1)_conn with Be = Being(X) (card 116). An Agda instance of Stage 6's
+    `Hexagon` exists at U(1) for every X. This is a cross-system correspondence with Lean cards
+    54–60, not a discharge. The restriction "pointed sets" is removed; "unstable" remains.
+  - P1 §3.3.1, J(X) (card 114): the first step toward J(X) = H¹(X; ℝ)/H¹(X; ℤ) at n = 1 (card 117).
+    The rest stays flagged, with the three missing steps named. Card 114's claim that de Rham is
+    needed is corrected: it is needed only for smooth representatives.
+  - Flagged (card 116): the brief's "B²U(1)_conn using Λ²" is [My]'s B²_∇U(1), which is not a
+    delooping of BU(1)_conn ([My] p. 33). The delooping used is fib(B²d), which needs only Λ¹.
 
 ## P3 — Causal Topological Quantum Field Theory (§5)
 
@@ -303,10 +318,10 @@ arXiv:1509.07584v3.
 | Paper and location | Statement (plain) | Agda name(s) and file | Card | Difference from the paper | Axioms used |
 |---|---|---|---|---|---|
 | P1 eq. (u1-shape) | Π U(1) ≃ 𝐁ℤ and Ω^∞Π Ê_ω ≃ 𝐁(ΠU(1)) ≃ 𝐁²ℤ ≃ K(ℤ,2): ʃU(1) ≃ S¹ and ʃBU(1) ≃∙ K(ℤ,2), for one U(1) = R/ℤ. The coequalizer R/ℤ is a set and is the quotient group ([Sh] Thm 9.2, Cor 9.4). | `isSetCoeq` — `CoeqSet.agda`; `ʃR/ℤ≃S¹` — `ShapeCircle.agda`; `ʃBU≃∙K₂` — `ShapeBU1.agda`; `isSetR/ℤ`, `R/ℤ≃U1`, `ʃU1≃S¹`, `ʃU1≃S¹-pt`, `ʃBU1≃∙K₂` — `CircleU1.agda`; lemmas in cards 104, 105, 107; for BU(1)_conn := fib(Bd : BU(1) → BΛ¹): `ʃforget`, `ʃBU1conn≃∙K₂` — `BU1Conn.agda` | [106](../agda/cards/106-shape-circle.md), [108](../agda/cards/108-shape-BU1.md), [111](../agda/cards/111-BU1-conn.md) | Restricted: unstable ʃBU(1) ≃∙ K(ℤ,2), not Π Ê ≃ Σ²Hℤ as spectra. From the stated axioms. BU(1)_conn is covered since Stage 14 (card 111), with the form-classifier data (card 109, cited) and BU(1)_conn := fib(Bd); the comparison with [My] Def 3.2.1 is not formalized. | crisp Id-, truncation- and S¹-induction; the line R with characteristic 0; real cohesion (both directions). Not Kock–Lawvere. |
-| P1 §2.3 (the hexagon is homotopy exact); eq. (fibq) | "The hexagon is homotopy exact: its two interior squares are homotopy pullbacks, its two diagonals are homotopy fiber sequences …, and its top and bottom outer sequences are long homotopy fiber sequences"; fib(q) ≃ Π_dR Ê_ω, fib(reg^intra) ≃ LeftCorner. [My] Thm 2.4.2 for a crisp higher group G. | `flat-fib`, `flat-pullback`, `♭-discrete` — `FlatFib.agda`; `infCover`, `shape-fibre` — `GoodFib.agda`; `fibθ`, `fibθ-ε`, `left-square`, `right-square`, `top`, `top-ε`, `top-g`, `top-g-θ`, `bottom-♭G`, `bottom-♭π`, `bottom-ʃG`, `bottom-σε`, `ʃg≃♭BG∞` — `Hexagon.agda` | [110](../agda/cards/110-modal-fracture-hexagon.md) | Restricted: unstable (crisp higher groups, not spectra); sequences at the inner positions only; G not yet P1's Ê_ω. | crisp Id-, ♭- and truncation-induction; R♭ (both directions). No ring axiom. |
+| P1 §2.3 (the hexagon is homotopy exact); eq. (fibq) | "The hexagon is homotopy exact: its two interior squares are homotopy pullbacks, its two diagonals are homotopy fiber sequences …, and its top and bottom outer sequences are long homotopy fiber sequences"; fib(q) ≃ Π_dR Ê_ω, fib(reg^intra) ≃ LeftCorner. [My] Thm 2.4.2 for a crisp higher group G. | `flat-fib`, `flat-pullback`, `♭-discrete` — `FlatFib.agda`; `infCover`, `shape-fibre` — `GoodFib.agda`; `fibθ`, `fibθ-ε`, `left-square`, `right-square`, `top`, `top-ε`, `top-g`, `top-g-θ`, `bottom-♭G`, `bottom-♭π`, `bottom-ʃG`, `bottom-σε`, `ʃg≃♭BG∞` — `Hexagon.agda`; the continuation one step (Stage 15): `Ωʃ`, `eG`, `eʃG`, `eg`, `eʃg`, `eG∞`, `e♭G∞` and the six `…-compat` — `Deloop.agda`; long sequences on classes: `FibSeq`, `Cl`, `Post` — `FibreGroups.agda` | [110](../agda/cards/110-modal-fracture-hexagon.md), [115](../agda/cards/115-delooped-hexagon.md) | Restricted: unstable (crisp higher groups, not spectra); G not yet P1's Ê_ω. Since Stage 15 the hexagon continues one delooping at a time (card 115), and the long sequences are those of class groups. | crisp Id-, ♭- and truncation-induction; R♭ (both directions). No ring axiom. |
 | P1 §3.3.2 (no section h as a morphism); §3.1.2 ("admits no splitting as a morphism of objects") | "No such section exists as a morphism h : Π♭_dR Ê_ω → ♭_dR Ê_ω with q ∘ h ≃ id unless Π♭_dR Ê_ω ≃ 0." | `♭g-contr`, `no-crisp-section`, `Ωʃg≃♭G∞`, `isSet-g`, `no-section` — `Hexagon.agda`; `isSet-gU`, `♭G∞-not-prop`, `no-sectionU` — `HexagonU1.agda` | [112](../agda/cards/112-no-section.md) | Restricted: unstable. In general for crisp sections; at U(1), no section at all. | crisp Id-, ♭- and truncation-induction; R♭ (both directions). No ring axiom. At U(1) also crisp S¹-induction, char 0, and the form resolution's exactness at ♭U(1) (card 109). |
-| P1 §3.3 (exactness of the class sequences from the fracture squares; Stage 6's hypotheses) | exact_left, square, exact_right, ker_q on π₀(X → −), for every test type X. | `square`, `exact-right`, `ker-q→`, `ker-q←`, `exact-left→`, `exact-left←` — `ClassSequences.agda` | [113](../agda/cards/113-class-sequences.md) | Restricted: pointed sets, not abelian groups (Stage 6's Lean hypotheses are not yet discharged); unstable. | crisp Id-, ♭- and truncation-induction; R♭ (both directions). No ring axiom. |
-| P1 §3.3.1 (J(X) := im(π₀𝓔_ω(X, LeftCorner) → π₀Being_ω(X)); "equivalently … the image of the flat classes that the regulator sends to zero"); Thm unit (i) J(X) = ker θ_* ∩ ker 𝔸 | J(X) as the image of the left corner, characterized both ways. | `inJ`, `J-ker`, `ker-J`, `inFlatKer`, `J→flat`, `flat→J` — `ClassSequences.agda` | [114](../agda/cards/114-flat-holonomy-J.md) | Restricted: pointed sets; unstable. **Flagged:** "J(X) = Hⁿ(X; ℝ)/Hⁿ(X; ℤ)" is not given (needs the hexagon at a delooping of BⁿU(1)_conn, and de Rham). | crisp Id-, ♭- and truncation-induction; R♭ (both directions). No ring axiom. |
+| P1 §3.3 (exactness of the class sequences from the fracture squares; Stage 6's hypotheses) | exact_left, square, exact_right, ker_q on π₀(X → −), for every test type X; since Stage 15 as groups (generic, with B²G) and as abelian groups at G = BU(1)_conn, with Be = Being(X). | `square`, `exact-right`, `ker-q→`, `ker-q←`, `exact-left→`, `exact-left←` — `ClassSequences.agda` (pointed sets) and `ClassGroups.agda` (groups); `LoopClasses`, `β-nat`, `Cl-loop-comm` — `FibreGroups.agda`; `ΩY`, `Y₁≃BU1conn`, `Ω³Y₄≃BU1conn` — `DeloopU1.agda`; `U1-hexagon`, `Being≃Be`, `β-θ`, `β-A`, `β-q`, `β-ch`, `β-d`, `β-j` — `ClassesU1.agda`; `Stage6Hexagon` — `HexagonRecord.agda` | [113](../agda/cards/113-class-sequences.md), [115](../agda/cards/115-delooped-hexagon.md), [116](../agda/cards/116-class-groups-U1.md) | Restricted: unstable. Abelian groups at U(1) (card 116); the Agda instance of Stage 6's `Hexagon` is a cross-system correspondence with Lean cards 54–60, not a formal discharge of their hypotheses. | crisp Id-, ♭-, truncation- and S¹-induction; R♭ (both directions); at U(1) also the line R with char 0 and the form-classifier data (card 109, cited). |
+| P1 §3.3.1 (J(X) := im(π₀𝓔_ω(X, LeftCorner) → π₀Being_ω(X)); "equivalently … the image of the flat classes that the regulator sends to zero"); Thm unit (i) J(X) = ker θ_* ∩ ker 𝔸 | J(X) as the image of the left corner, characterized both ways. | `inJ`, `J-ker`, `ker-J`, `inFlatKer`, `J→flat`, `flat→J` — `ClassSequences.agda` | [114](../agda/cards/114-flat-holonomy-J.md), [117](../agda/cards/117-flat-holonomy-n1.md) | Restricted: unstable; a subgroup of the abelian group Being(X) at U(1) since Stage 15 (card 116). **Flagged:** "J(X) = Hⁿ(X; ℝ)/Hⁿ(X; ℤ)" is not given. At n = 1 card 117 proves the first step (ΩBU(1)_conn ≃ ♭U(1), `FlatHolonomyU1.agda`) and lists the three missing ones (G∞ ≃ BR_conn, ♭G∞ ≃ B♭R, ker j = im H¹(X; ℤ)); de Rham is not among them. | crisp Id-, ♭- and truncation-induction; R♭ (both directions). No ring axiom. |
 
 ### Statements that depend on a cited hypothesis (de Rham; form classifiers)
 
