@@ -1,4 +1,4 @@
-{-# OPTIONS --cubical --safe --guardedness #-}
+{-# OPTIONS --cubical --safe --guardedness --cohesion #-}
 {-
   Cited hypotheses (Phase E of docs/CohesivePlan.md). Each is a *type*: a result that holds in
   the model but that the synthetic theory does not prove. A development that needs one takes it
@@ -42,6 +42,16 @@ open import Cubical.Data.Sigma
 open import Cubical.Data.Nat using (ℕ ; suc)
 open import Cubical.Algebra.AbGroup
 open import Cubical.HITs.PropositionalTruncation using (∥_∥₁)
+open import Cubical.Foundations.Function using (_∘_)
+open import Cubical.Foundations.Equiv using (fiber)
+open import Cubical.Data.Int using (ℤ ; pos)
+open import Cubical.Algebra.Group using (Group ; GroupStr)
+open import Cubical.Algebra.Group.Morphisms using (GroupHom)
+open import Cubical.Algebra.CommRing
+open import Cubical.Algebra.Module
+
+open import SRFormal.Cohesion.Flat
+open import SRFormal.Cohesion.Axioms using (fromℤ)
 
 -- the part of [My]'s exact sequence at H^{k+1}(X; ♭ℝ):
 --   Λ^{k+1}_cl(X) --per--> H^{k+1}(X; ♭ℝ) --δ--> H^{1,k}_∇(X; ℝ)
@@ -83,3 +93,125 @@ record DeRhamSetting : Type₂ where
 
   conj→deRham : Conj-3-3-8 → DeRham
   conj→deRham c X m k = ExactAtH♭.vanishes→everyClassClosed (seq X k) (c X m k)
+
+------------------------------------------------------------------------
+-- Form classifiers ([My] Assumption 1, third item)
+{-
+  [My] §3.1, Assumption 1, verbatim:
+
+    "• (Form classifiers): We now come to the assumption which has a special differential
+     geometric character. We will assume the existence of a contractible and infinitesimal
+     resolution of U(1)
+                       0 → ♭U(1) → U(1) −d→ Λ¹ −d→ Λ² −d→ ···                     (3.1.1)
+     given by the differential k-form classifiers Λᵏ. That is:
+       – The Λᵏ are crisp R-vector spaces.
+       – The maps d :: Λᵏ → Λᵏ⁺¹ are crisply ♭R-linear (not R-linear!), and the sequence
+         Eq. (3.1.1) is crisply long exact.
+       – The Λᵏ are infinitesimal: ♭Λᵏ = ∗. Therefore the closed k-form classifiers
+         Λᵏ_cl :≡ ker(d : Λᵏ → Λᵏ⁺¹) are also infinitesimal.
+     Externally, the form classifier Λᵏ will be the sheaf of k-forms. We will not assume
+     anything in particular to make these Λᵏ actually classify forms (but see ??); we will only
+     assume what we need to construct ordinary differential cohomology. To say that Λᵏ is an
+     R-vector space means externally that the sheaf of k-forms is a C∞-module, and the existence
+     of this long exact sequence is essentially de Rham's theorem for Rⁿ."
+
+  Why it is a hypothesis. [My] Rem 3.1.2: "For reasons of space, we will not justify this
+  assumption in this paper. In forthcoming work, we will show how one can construct the form
+  classifiers and their long exact sequence … from the axioms of synthetic diffential geometry
+  with tiny infinitesimals and a principle of constancy." Our axioms have neither tiny
+  infinitesimals nor the principle of constancy (docs/CohesivePlan.md §7).
+
+  The model. The ∞-Cahiers topos SynthDiff∞Grpd ([My] p. 28, after Schreiber dcct Def 4.5.7,
+  Rem 4.5.6). There Λᵏ is the sheaf of k-forms, a module over C∞ = R; d is the de Rham
+  differential, linear over the locally constant functions ♭R; (3.1.1) is exact by the Poincaré
+  lemma on (infinitesimally extended) Euclidean spaces and by d log on U(1)-valued functions;
+  and ♭Λᵏ = Λᵏ(pt) = 0 for k ≥ 1.
+
+  How it enters. As the other axioms mentioning ♭: the data (Λᵏ, d) form the record `FormData`,
+  which mentions no ♭; the conditions that mention ♭ are the type `FormResolution D`, defined
+  for a crisp D. A development that uses form classifiers takes `(@♭ D : FormData)` and
+  `(@♭ res : FormResolution D)` as crisp module parameters. Nothing is postulated.
+
+  Deviations, stated on the card (109):
+  • U(1) is the quotient group R/ℤ of card 107. [My] takes the unit complex numbers
+    {z : C | z z̄ = 1}; in the model the two agree by exp(2πi −).
+  • Indexing: `Λ n` is Λⁿ⁺¹ (Λ¹, Λ², …); `d₀ : U(1) → Λ¹`, `d n : Λⁿ⁺¹ → Λⁿ⁺²`.
+  • "Contractible" (ʃΛᵏ = ∗) is not assumed: it follows from the R-vector-space structure
+    ([My] Lemma 3.1.5), proved in `SRFormal.Cohesion.Forms`.
+-}
+
+module FormClassifiers
+  (@♭ Rring : CommRing ℓ-zero)
+  (@♭ char0 : (n : ℤ) → fromℤ Rring n ≡ CommRingStr.0r (snd Rring) → n ≡ pos 0)
+  where
+
+  open import SRFormal.Cohesion.U1Group Rring char0 using (U1)
+
+  private
+    R : Type
+    R = fst Rring
+    U : Type
+    U = fst U1
+    0U : U
+    0U = GroupStr.1g (snd U1)
+
+  Vect : Type₁
+  Vect = LeftModule (CommRing→Ring Rring) ℓ-zero
+
+  -- the data of the resolution: the R-vector spaces Λᵏ and the differentials
+  record FormData : Type₁ where
+    field
+      Λ : ℕ → Vect                                     -- Λ n = Λⁿ⁺¹
+      d₀ : GroupHom U1 (LeftModule→Group (Λ 0))        -- d : U(1) → Λ¹
+      d : (n : ℕ) → GroupHom (LeftModule→Group (Λ n)) (LeftModule→Group (Λ (suc n)))
+
+  module _ (D : FormData) where
+    open FormData D
+
+    -- the underlying types and the zero forms
+    L : ℕ → Type
+    L n = fst (Λ n)
+
+    0L : (n : ℕ) → L n
+    0L n = LeftModuleStr.0m (snd (Λ n))
+
+    dfun : (n : ℕ) → L n → L (suc n)
+    dfun n = fst (d n)
+
+    d₀fun : U → L 0
+    d₀fun = fst d₀
+
+  -- the conditions that mention ♭, for a crisp D
+  module _ (@♭ D : FormData) where
+    open FormData D
+
+    private
+      _⋆_ : {n : ℕ} → R → L D n → L D n
+      _⋆_ {n} = LeftModuleStr._⋆_ (snd (Λ n))
+
+    -- d is crisply ♭R-linear (not R-linear)
+    ♭R-linear : Type
+    ♭R-linear = (@♭ n : ℕ) (c : ♭ R) (ω : L D n) → dfun D n (ε c ⋆ ω) ≡ ε c ⋆ dfun D n ω
+
+    -- (3.1.1) is long exact:  0 → ♭U(1) → U(1) → Λ¹ → Λ² → ⋯
+    LongExact : Type
+    LongExact =
+      -- at ♭U(1): the counit is injective
+        ((a b : ♭ U) → ε a ≡ ε b → a ≡ b)
+      -- at U(1): ker d₀ = im (−)♭
+      × ((a : ♭ U) → d₀fun D (ε a) ≡ 0L D 0)
+      × ((u : U) → d₀fun D u ≡ 0L D 0 → ∥ fiber ε u ∥₁)
+      -- at Λ¹: ker d = im d₀
+      × ((u : U) → dfun D 0 (d₀fun D u) ≡ 0L D 1)
+      × ((ω : L D 0) → dfun D 0 ω ≡ 0L D 1 → ∥ fiber (d₀fun D) ω ∥₁)
+      -- at Λⁿ⁺²: ker d = im d
+      × ((n : ℕ) (ω : L D n) → dfun D (suc n) (dfun D n ω) ≡ 0L D (suc (suc n)))
+      × ((n : ℕ) (ω : L D (suc n)) → dfun D (suc n) ω ≡ 0L D (suc (suc n)) → ∥ fiber (dfun D n) ω ∥₁)
+
+    -- the Λᵏ are infinitesimal: ♭Λᵏ = ∗
+    Infinitesimal : Type
+    Infinitesimal = (@♭ n : ℕ) → isContr (♭ (L D n))
+
+    -- **[My] Assumption 1, form classifiers**: (3.1.1) is a crisp, infinitesimal resolution
+    FormResolution : Type
+    FormResolution = ♭R-linear × LongExact × Infinitesimal

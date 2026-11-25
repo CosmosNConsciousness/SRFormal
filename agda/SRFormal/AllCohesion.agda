@@ -18,3 +18,4 @@ import SRFormal.Cohesion.CircleU1
 import SRFormal.Cohesion.Cited
 import SRFormal.Cohesion.ShapeCover
 import SRFormal.Cohesion.Rebase
+import SRFormal.Cohesion.Forms
