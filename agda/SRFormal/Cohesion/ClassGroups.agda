@@ -31,6 +31,7 @@ open import Cubical.Data.Nat using (ℕ ; zero ; suc)
 open import Cubical.Algebra.CommRing
 open import Cubical.Algebra.Group
 open import Cubical.Algebra.Group.Morphisms
+open import Cubical.Algebra.AbGroup using (Group→AbGroup)
 open import Cubical.HITs.SetTruncation as ST using (∥_∥₂ ; ∣_∣₂ ; squash₂)
 open import Cubical.HITs.PropositionalTruncation as PT using (∥_∥₁ ; ∣_∣₁)
 open import Cubical.HITs.Nullification using (∣_∣)
@@ -41,6 +42,7 @@ open import Cubical.Homotopy.Group.LES using (module ΩLES)
 open import SRFormal.Cohesion.Flat
 open import SRFormal.Cohesion.Axioms
 open import SRFormal.Cohesion.FibreGroups
+open import SRFormal.Cohesion.HexagonRecord
 open import SRFormal.EMRecognition using (Conn)
 
 module SRFormal.Cohesion.ClassGroups
@@ -271,3 +273,36 @@ module _ (X : Type) (n : ℕ) where
         l = liftP F B E
         O : S₊∙ (suc n) →∙ Map∙ X P∙
         O = fst l
+
+------------------------------------------------------------------------
+-- An instance of Stage 6's `Hexagon` (HexagonRecord), at n = 0, once the six class groups
+-- are known to be abelian (card 116 at U(1))
+
+module _ (X : Type)
+  (cG : (a b : fst (Cl X 0 G∙)) → GroupStr._·_ (snd (Cl X 0 G∙)) a b ≡ GroupStr._·_ (snd (Cl X 0 G∙)) b a)
+  (cʃG : (a b : fst (Cl X 0 ʃG∙)) → GroupStr._·_ (snd (Cl X 0 ʃG∙)) a b ≡ GroupStr._·_ (snd (Cl X 0 ʃG∙)) b a)
+  (cg : (a b : fst (Cl X 0 g∙)) → GroupStr._·_ (snd (Cl X 0 g∙)) a b ≡ GroupStr._·_ (snd (Cl X 0 g∙)) b a)
+  (cʃg : (a b : fst (Cl X 0 ʃg∙)) → GroupStr._·_ (snd (Cl X 0 ʃg∙)) a b ≡ GroupStr._·_ (snd (Cl X 0 ʃg∙)) b a)
+  (cL : (a b : fst (Cl X 0 L∙)) → GroupStr._·_ (snd (Cl X 0 L∙)) a b ≡ GroupStr._·_ (snd (Cl X 0 L∙)) b a)
+  (cD : (a b : fst (Cl X 0 G∞∙)) → GroupStr._·_ (snd (Cl X 0 G∞∙)) a b ≡ GroupStr._·_ (snd (Cl X 0 G∞∙)) b a)
+  where
+
+  stage6 : Stage6Hexagon
+  Stage6Hexagon.Be stage6 = Group→AbGroup (Cl X 0 G∙) cG
+  Stage6Hexagon.Bc stage6 = Group→AbGroup (Cl X 0 ʃG∙) cʃG
+  Stage6Hexagon.F stage6 = Group→AbGroup (Cl X 0 g∙) cg
+  Stage6Hexagon.P stage6 = Group→AbGroup (Cl X 0 ʃg∙) cʃg
+  Stage6Hexagon.L stage6 = Group→AbGroup (Cl X 0 L∙) cL
+  Stage6Hexagon.D stage6 = Group→AbGroup (Cl X 0 G∞∙) cD
+  Stage6Hexagon.θ stage6 = Post X 0 θ∙
+  Stage6Hexagon.A stage6 = Post X 0 σG∙
+  Stage6Hexagon.q stage6 = Post X 0 σg∙
+  Stage6Hexagon.ch stage6 = Post X 0 ʃθ∙
+  Stage6Hexagon.j stage6 = Post X 0 j∙
+  Stage6Hexagon.d stage6 = Post X 0 d∙
+  Stage6Hexagon.exact-left→ stage6 = exact-left→ X 0
+  Stage6Hexagon.exact-left← stage6 = exact-left← X 0
+  Stage6Hexagon.square stage6 = square X 0
+  Stage6Hexagon.exact-right stage6 = exact-right X 0
+  Stage6Hexagon.ker-q→ stage6 = ker-q→ X 0
+  Stage6Hexagon.ker-q← stage6 = ker-q← X 0
