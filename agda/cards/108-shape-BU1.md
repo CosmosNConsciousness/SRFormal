@@ -12,16 +12,19 @@ delooping of the integers". Stage 13 brief, target (a).
 **Agda files:** `agda/SRFormal/Cohesion/ShapeBU1.agda`; restated on the single U(1) in
 `agda/SRFormal/Cohesion/CircleU1.agda`
 
-## Restricted in three ways
+## Restrictions
 
-1. **Unstable, not spectra.** It proves the underlying unstable statement ʃBU(1) ≃∙ K(ℤ,2),
-   not Π Ê ≃ Σ²Hℤ as spectra (CohesivePlan risk R3).
-2. **BU(1), not BU(1)_conn.** P1's corner is 𝐁U(1)_conn. The comparison
-   ʃ𝐁U(1)_conn ≃ ʃ𝐁U(1) needs [My]'s form classifiers (Def 3.2.1, Lemma 3.2.2). That is
-   target (c).
+1. **Unstable, not spectra (remains).** It proves the underlying unstable statement
+   ʃBU(1) ≃∙ K(ℤ,2), not Π Ê ≃ Σ²Hℤ as spectra (CohesivePlan risk R3). This stays.
+2. ~~BU(1), not BU(1)_conn.~~ **Removed in Stage 14 (c3):** card 111 proves that
+   BU(1)_conn → BU(1) is a ʃ-equivalence and `ʃBU1conn≃∙K₂ : EM∙ ℤAbGroup 2 ≃∙ ʃBU1conn∙`. It uses
+   the data of [My]'s form classifiers (card 109, a cited hypothesis) and BU(1)_conn := fib(Bd),
+   the connection groupoid Λ¹ // U(1). The comparison with [My] Def 3.2.1 is not formalized
+   (card 111, item 1).
 3. **From the stated axioms.** It holds from the axioms of card 104, taken as crisp module
    parameters: crisp Id-induction, crisp truncation-induction, crisp S¹-induction, the line R with
-   characteristic 0, and real cohesion in both directions (R♭). Kock–Lawvere is not used.
+   characteristic 0, and real cohesion in both directions (R♭). Kock–Lawvere is not used. The
+   BU(1)_conn form adds the form-classifier data.
 
 ## Paper statement (plain language)
 
@@ -37,6 +40,10 @@ y₀ : ʃ BU                             ʃBU∙ : Pointed ℓ-zero
 
 -- CircleU1: the same U1 as card 106's ʃU1≃S¹
 ʃBU1≃∙K₂ : EM∙ ℤAbGroup 2 ≃∙ (ʃ (EM₁ U1) , snd ʃBU∙)
+
+-- BU1Conn (Stage 14, card 111): for BU(1)_conn
+ʃforget : ʃ BU1conn ≃ ʃ BU
+ʃBU1conn≃∙K₂ : EM∙ ℤAbGroup 2 ≃∙ ʃBU1conn∙
 ```
 
 The proof uses these private steps:
@@ -67,3 +74,5 @@ The three restrictions above, and:
    [Sh]'s coequalizer ([Sh] Thm 9.2, Cor 9.4), and proves ʃU(1) ≃ S¹ for the same object.
 
 **Sign-off:** ☒ approved — 2026-11-24
+
+**Sign-off (Stage 14 update, restriction 2 removed):** ☒ approved — 2026-11-25

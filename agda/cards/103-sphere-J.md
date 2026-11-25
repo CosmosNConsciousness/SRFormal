@@ -75,4 +75,4 @@ isContr-J-S²-line : isContr (J-S² Rab ℤAbGroup ιAb)     -- J(S²) = H¹(S²
 - **Axioms used:** the line R (a commutative ring). No cohesive axiom is needed for this
   instance; the module takes them all as parameters.
 
-**Sign-off (re-base):** ☐ approved ☐ changes requested
+**Sign-off (re-base):** ☒ approved — 2026-11-25

@@ -65,4 +65,4 @@ Cyc≅S¹ : Iso (Cyc M) S¹;  Cyc≃S¹ : Cyc M ≃ S¹                    -- |C
 - **Axioms used** (for the U(1) clause only): crisp Id- and S¹-induction; the line R with
   characteristic 0; real cohesion (discrete ⇒ R-null).
 
-**Sign-off (re-base):** ☐ approved ☐ changes requested
+**Sign-off (re-base):** ☒ approved — 2026-11-25

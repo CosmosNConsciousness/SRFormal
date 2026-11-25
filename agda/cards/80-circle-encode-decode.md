@@ -100,4 +100,4 @@ decode-zero, decode-pos : decode (pos (suc n)) ≡ decode (pos n) ∙ gen, decod
 - π₁(U(1)) is read as π₁(ʃU(1)), the fundamental group of the shape.
 - **Axioms used:** crisp Id-, truncation- and S¹-induction; the line R with characteristic 0; real cohesion in both directions (card 104). Kock–Lawvere is not used.
 
-**Sign-off (re-base):** ☐ approved ☐ changes requested
+**Sign-off (re-base):** ☒ approved — 2026-11-25
