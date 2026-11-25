@@ -5,7 +5,7 @@ three papers of the *Spectral Realization* series:
 P1 (*Spectral Realization*), P2 (*Causal Factorization Algebras*) and P3 (*Causal Topological
 Quantum Field Theory*). The sources are in [`papers/`](papers), in their versions of 21 November
 2026. Every formalized statement has a statement card: Lean cards 00–79 in [`cards/`](cards), and
-Cubical Agda cards 80–89, 91–93, 95–100 and 103–117 in [`agda/cards/`](agda/cards) (cards 90, 94, 101 and
+Cubical Agda cards 80–89, 91–93, 95–100 and 103–126 in [`agda/cards/`](agda/cards) (cards 90, 94, 101 and
 102 are Lean, in `cards/`).
 Each card gives the paper statement in plain language, the Lean or Agda statement, and every
 difference between them. [`docs/PaperMap.md`](docs/PaperMap.md) maps each paper statement to its
@@ -39,7 +39,7 @@ axioms are parameters, not fields (card 104).
 | Kock–Lawvere for 𝔻 = {d : R \| d² = 0} | Kock, *SDG*, Part I §1; P1 eq. (formal-disk) | field `KL` of `LineAxioms` | part of the layer; not used by cards 105–108 |
 | Real cohesion (R♭): a crisp type is discrete iff it is R-null | [Sh] §8 Axiom R♭; [My] Axiom ℝ♭ | types `R♭→`, `R♭←`; crisp module parameters | `R♭→`: cards 106, 108, 110–117; `R♭←`: cards 108, 110–117 |
 | The only crisp infinitesimal is 0: ♭𝔻 ≃ 1 | P1 §2.2 ("a map from an ordinary Cartesian space into D factors uniquely through its point"); model: global points of 𝔻 in the Cahiers topos are {0} | type `♭𝔻≃1`; crisp module parameter | Stage 16 |
-| R is a ℚ-algebra | standard in SDG; model: C^∞(ℝ) ⊇ ℚ | type `ℚAlgebra`; crisp module parameter | Stage 16 (card 118) |
+| R is a ℚ-algebra | standard in SDG; model: C^∞(ℝ) ⊇ ℚ | type `ℚAlgebra`; crisp module parameter | Stage 16 (card 119) |
 | Unity of Opposites | [My] Axiom 2 | not an axiom: it follows from R♭ once ʃ is R-nullification (card 104; `UoO` in `Hexagon.agda`) | derived, used by card 110 |
 
 The shape ʃ is *defined* as nullification at R (the library's `Null`), not assumed. Stage 13 (b)
@@ -160,9 +160,9 @@ See the PaperMap tables [P3 §5](docs/PaperMap.md#p3--causal-topological-quantum
 **The axiom guarantee.** Every Lean result builds with **no `sorry`** and no new axioms. Each one
 depends only on the standard axioms **`propext`, `Classical.choice` and `Quot.sound`**.
 `scripts/Axioms.lean` checks this for all **556** results (`lake env lean scripts/Axioms.lean`).
-Every Agda result (cards 80–89, 91–93, 95–100, 103–117, in [`agda/`](agda)) is checked with
+Every Agda result (cards 80–89, 91–93, 95–100, 103–126, in [`agda/`](agda)) is checked with
 **`--cubical --safe --guardedness`**, which rejects postulates, unsafe pragmas and holes
-(`agda/build.sh`). Cards 104–117 add `--cohesion` and take the axioms of Foundations as module
+(`agda/build.sh`). Cards 104–126 (except 121, 123, 126) add `--cohesion` and take the axioms of Foundations as module
 parameters.
 
 ## What is not formalized
@@ -208,7 +208,7 @@ hypotheses. The ∞-level inputs rest on the published theory that the papers ci
 
 ## Stages
 
-Stages 1–15 are complete; the phase (d) survey ([`docs/CohesivePlan.md`](docs/CohesivePlan.md) §8) is in review. Each stage is one pull request (Stage 13 has two: (a) and (b)).
+Stages 1–15 and the phase (d) survey are complete; Stage 16 is in review. Each stage is one pull request (Stage 13 has two: (a) and (b)).
 
 1. **Stage 1 (with 1b):** Bord^dir_1, freeness, syntax, closed curves, dagger, the generative functor (P3 §5, P1 §2). Cards 00–12.
 2. **Stage 2:** the tower and the lax evaluation (P1 §2.2–2.4, P4 Thm 8.1). Cards 13–15.
@@ -241,6 +241,12 @@ Stages 1–15 are complete; the phase (d) survey ([`docs/CohesivePlan.md`](docs/
     `Hexagon` for every test type X, a cross-system correspondence with Lean cards 54–60. Also
     the first step toward J(X) = H¹(X; ℝ)/H¹(X; ℤ), with the remaining steps listed. Cards
     115–117, in `agda/`.
+16. **Stage 16:** J(X) ≅ H¹(X; ♭ℝ)/H¹(X; ℤ) at n = 1 for every X; Stage 6's remaining hypotheses
+    at U(1): J divisible (with R a ℚ-algebra) and A_eq; two new axioms, ♭𝔻 ≃ 1 and "R is a
+    ℚ-algebra". Then phase (d), the tower stated internally: slices as contexts, Λ and the inputs
+    out of 𝔻, promotion and base-change cells, the intrinsic cell and E at U(1), halting on ʃ,
+    the inter-node regulator (flagged as a possible paper change), P3 Cor 4.8 and Constructive
+    Sufficiency. Cards 118–126, in `agda/`.
 
 The files of each stage:
 
