@@ -338,6 +338,23 @@ The form classifiers stay a cited hypothesis (card 109). The assessment (Cohesiv
   ΩB²_∇U(1) = ♭BU(1) ([My] p. 33). The delooping used is fib(B²d), with Λ¹ only. The n = 2 object
   B²_∇U(1), as P1's Ê for n = 2, would be a separate instance (card 116, item 2).
 
+## Deferred (author decisions)
+
+These are not out of reach; the author has deferred them.
+
+| Item | Decided | Note |
+|---|---|---|
+| Deriving Myers' Assumption 1 (form classifiers) from the KL line and real cohesion | Stage 14 review | stays the cited hypothesis of card 109; assessment in CohesivePlan §7 and the Stage 14 section above |
+| [My]'s B²_∇U(1) (the Deligne complex U(1) → Λ¹ → Λ²) as a separate instance | Stage 15 review | not needed for P1's U(1) level: it is not a delooping of BU(1)_conn ([My] p. 33, "ΩB^k_∇U(1) = ♭B^{k−1}U(1)"), and the delooping used is fib(B²d) (card 116, item 2). It would be the hexagon for P1's Ê at n = 2 |
+| ♯, and P1's slice stability condition ♯∅ ≃ ∅ (§2.3.1) | Stage 15 review | the layer has no ♯: Agda's `--cohesion` lacks it and `--flat-split` is not `--safe` (CohesivePlan §1.1, §7, §8) |
+
+**Recorded corrections (Stage 15 review, accepted).**
+- "Abelian when G is 2-fold deloopable" holds in part. With B²G all six class sets are groups,
+  and the corners G, ʃG, G∞ and ♭G∞ are abelian. For g and ʃg the argument uses B³G. At U(1)
+  every delooping exists, so card 116 is unaffected (card 115, item 4).
+- De Rham is not needed for J(X) = H¹(X; ♭ℝ)/H¹(X; ℤ). It is needed only for smooth
+  representatives (card 117, correcting card 114, item 3).
+
 ## Out of reach
 
 Mathlib lacks the theory for these, and so does the cubical library for those marked "(in Cubical

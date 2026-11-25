@@ -38,6 +38,8 @@ axioms are parameters, not fields (card 104).
 | R has characteristic 0 | [My] Assumption 1; used as in [Sh] Cor 9.4 | field `char0` of `LineAxioms`; cards 106–108 take its type as a crisp module parameter | cards 106–108 |
 | Kock–Lawvere for 𝔻 = {d : R \| d² = 0} | Kock, *SDG*, Part I §1; P1 eq. (formal-disk) | field `KL` of `LineAxioms` | part of the layer; not used by cards 105–108 |
 | Real cohesion (R♭): a crisp type is discrete iff it is R-null | [Sh] §8 Axiom R♭; [My] Axiom ℝ♭ | types `R♭→`, `R♭←`; crisp module parameters | `R♭→`: cards 106, 108, 110–117; `R♭←`: cards 108, 110–117 |
+| The only crisp infinitesimal is 0: ♭𝔻 ≃ 1 | P1 §2.2 ("a map from an ordinary Cartesian space into D factors uniquely through its point"); model: global points of 𝔻 in the Cahiers topos are {0} | type `♭𝔻≃1`; crisp module parameter | Stage 16 |
+| R is a ℚ-algebra | standard in SDG; model: C^∞(ℝ) ⊇ ℚ | type `ℚAlgebra`; crisp module parameter | Stage 16 (card 118) |
 | Unity of Opposites | [My] Axiom 2 | not an axiom: it follows from R♭ once ʃ is R-nullification (card 104; `UoO` in `Hexagon.agda`) | derived, used by card 110 |
 
 The shape ʃ is *defined* as nullification at R (the library's `Null`), not assumed. Stage 13 (b)

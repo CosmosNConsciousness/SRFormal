@@ -25,6 +25,7 @@ open import Cubical.Foundations.Prelude
 open import Cubical.Foundations.Equiv
 open import Cubical.Foundations.HLevels
 open import Cubical.Data.Int using (ℤ ; pos ; negsuc)
+open import Cubical.Data.Nat using (ℕ ; suc)
 open import Cubical.Data.Sigma
 open import Cubical.Data.Unit
 open import Cubical.Algebra.CommRing
@@ -110,3 +111,19 @@ module _ (@♭ Rring : CommRing ℓ-zero) where
 
   R♭← : Typeω
   R♭← = {@♭ ℓ : Level} (@♭ A : Type ℓ) → isNull Line A → isEquiv (ε {A = A})
+
+  -- **The only crisp infinitesimal is 0: ♭𝔻 ≃ 1** (Stage 16; card 104). P1 §2.2: "The points D
+  -- are infinitesimal: a map from an ordinary Cartesian space into D factors uniquely through its
+  -- point", and "As a sheaf on C^∞Cart it sends U to {f ∈ C^∞(U) : f² = 0}, and C^∞(U) is
+  -- reduced, so that set is {0} and 𝔻 becomes the terminal object." Model: in the ∞-Cahiers topos
+  -- the crisp (global) points of 𝔻 are the maps from the point ℝ⁰, i.e. {ε ∈ ℝ | ε² = 0} = {0}.
+  -- Taken as a crisp module parameter where used; it does not follow from the other axioms.
+  ♭𝔻≃1 : Type
+  ♭𝔻≃1 = isContr (♭ 𝔻)
+
+  -- **R is a ℚ-algebra** (Stage 16; card 118): every positive integer is invertible in R. No
+  -- derivation from the other axioms was found: characteristic 0 makes n·1 ≠ 0 (ℤ → R injective),
+  -- not invertible; Kock–Lawvere constrains maps out of 𝔻; R♭ concerns discreteness. Model: the
+  -- line of the Cahiers topos is represented by C^∞(ℝ), which contains ℚ ⊆ ℝ.
+  ℚAlgebra : Type
+  ℚAlgebra = (n : ℕ) → Σ[ r ∈ R ] fromℤ (pos (suc n)) · r ≡ 1r

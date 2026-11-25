@@ -34,6 +34,9 @@ record LineAxioms : Type where
   KL    : isEquiv (λ (ab : R × R) (d : 𝔻) → fst ab + snd ab · fst d)
 R♭→ : {@♭ ℓ} (@♭ A : Type ℓ) → isEquiv (ε {A = A}) → isNull Line A   -- [Sh] Axiom R♭
 R♭← : {@♭ ℓ} (@♭ A : Type ℓ) → isNull Line A → isEquiv (ε {A = A})
+-- Stage 16 additions (types; taken as crisp module parameters where used)
+♭𝔻≃1 = isContr (♭ 𝔻)                                         -- the only crisp infinitesimal is 0
+ℚAlgebra = (n : ℕ) → Σ[ r ∈ R ] fromℤ (pos (suc n)) · r ≡ 1r  -- R is a ℚ-algebra
 ```
 
 ## Library results used
@@ -65,3 +68,23 @@ Agda's `--cohesion` (crisp variables); `Cubical.HITs.Nullification` (`isNull`, `
    CohesivePlan §2.
 
 **Sign-off:** ☒ approved — 2026-11-24
+
+## Stage 16 update: two further axioms
+
+- **♭𝔻 ≃ 1.** The author's decision (Stage 15 review) cites P1 §2.1 as "over ordinary Cartesian
+  spaces it collapses to the point". That wording is not in P1; the nearest sentences are in §2.2
+  (The Tower of Slice Toposes):
+  - "The points D are infinitesimal: a map from an ordinary Cartesian space into D factors
+    uniquely through its point, so reduction ℝⁿ × D ↦ ℝⁿ is right adjoint to the inclusion of
+    Cartesian spaces."
+  - "As a sheaf on C^∞Cart it sends U to {f ∈ C^∞(U) : f² = 0}, and C^∞(U) is reduced, so that
+    set is {0} and 𝔻 becomes the terminal object. The image of the atom of §… collapses to a
+    point, and with it every construction of this paper that rests on ℑ."
+
+  **Model:** the ∞-Cahiers topos. The crisp (global) points of 𝔻 are maps from the point ℝ⁰,
+  that is, {ε ∈ ℝ | ε² = 0} = {0}.
+- **R is a ℚ-algebra.** It is used for the divisibility of J (card 118). No derivation from the
+  other axioms was found: characteristic 0 makes ℤ → R injective, not invertible on positive
+  integers. **Model:** C^∞(ℝ) ⊇ ℚ.
+
+**Sign-off (Stage 16 update):** ☒ approved — 2026-11-25
