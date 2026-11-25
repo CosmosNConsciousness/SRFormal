@@ -297,7 +297,7 @@ Targets (a) and (b) follow as Stage 13.
 | cited hypothesis | de Rham's theorem for closed manifolds, `Cohesion/Cited.agda` (Phase E), with [My] Conj 3.3.8 as the reason; P1 §3.1.2 and §3.2.1 depend on it |
 | (b) re-basing cards 80–82, 85, 86, 91, 99, 103 on ʃU(1) | done: card 80 through the cover R → U(1) itself (`ShapeCover.agda`), now as stated from the axioms; the others restated with ʃU(1) and ʃBU(1) (`Rebase.agda`), keeping their other restrictions |
 
-## Stage 14: phase (c), Myers' modal fracture hexagon. In review (cards 109–114)
+## Stage 14: phase (c), Myers' modal fracture hexagon. Done (cards 109–114)
 
 | Item | Result |
 |---|---|
@@ -306,6 +306,22 @@ Targets (a) and (b) follow as Stage 13.
 | c3 | BU(1)_conn := fib(Bd : BU(1) → BΛ¹); BU(1)_conn → BU(1) is a ʃ-equivalence; ʃBU(1)_conn ≃∙ K(ℤ,2), removing card 108's second restriction (card 111). The comparison with [My] Def 3.2.1 (needs Thm 3.1.6, n = 2) is not formalized |
 | c4 | no section of q (P1 §3.3.2): generally for crisp sections, and at U(1) for all (card 112); Stage 6's class-sequence exactness on pointed sets (card 113); J(X) as the image of the left corner (card 114). **Flagged:** J(X) = Hⁿ(X; ℝ)/Hⁿ(X; ℤ) is not given by the synthetic hexagon |
 | assessment | deriving Assumption 1 from the KL line and real cohesion needs tiny infinitesimals (not addable in Agda 2.8 under `--safe`) and a principle of constancy; CohesivePlan §7 |
+
+**Open research item: deriving Myers' Assumption 1 (deferred by the author, Stage 14 review).**
+The form classifiers stay a cited hypothesis (card 109). The assessment (CohesivePlan §7):
+- [My] Rem 3.1.2 constructs them "from the axioms of synthetic diffential geometry with tiny
+  infinitesimals and a principle of constancy", as forthcoming work.
+- **Tininess of 𝔻** (the amazing right adjoint √) is missing. It cannot be a module parameter,
+  since its rules are judgemental. Agda's `--cohesion` has no ♯ to internalize it, and
+  `--flat-split` is not `--safe`.
+- **The principle of constancy** is missing. It could be added as a crisp axiom (model: the
+  Cahiers topos).
+- With our U(1) = R/ℤ, d : U(1) → Λ¹ needs no exponential.
+- **Partial route** (about 3–4 days): constancy as an axiom, and Λ¹_cl := R/♭R. This gives the
+  degree-1 closed-form sequence without the hypothesis. It does not free card 111, which needs
+  Λ¹ itself.
+- **Full derivation:** research-level, needing a type theory with a tiny interval or ♯ in a safe
+  mode.
 
 ## Out of reach
 

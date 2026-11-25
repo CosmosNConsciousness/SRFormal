@@ -93,4 +93,4 @@ equivalences.
 6. **Axioms used:** crisp Id-, ♭- and truncation-induction, and R♭ in both directions. The ring
    axioms are not used, nor are Kock–Lawvere, characteristic 0 or the form classifiers.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-25

@@ -39,4 +39,4 @@ J→flat : inJ O → inFlatKer O      flat→J : inFlatKer O → inJ O   -- "equ
      [My] Conj 3.3.8).
    - The cohomology side at X = C_N and X = S² is cards 102 and 103.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-25

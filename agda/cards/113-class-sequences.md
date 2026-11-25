@@ -39,4 +39,4 @@ exact-left← : (v : [ X , ♭ G∞ ]) → (map₂ θ (map₂ j v) ≡ 0g) × (m
    - `ker-q` is the top sequence at g;
    - `exact-left` is the top sequence at G∞, with the left corner mapping to G through ♭G.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-25

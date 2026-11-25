@@ -43,4 +43,4 @@ forget : BU1conn → BU                      -- = fst
 4. **Still restricted: unstable.** This is ʃBU(1)_conn ≃∙ K(ℤ,2) as pointed types, not
    Π Ê_ω ≃ Σ²Hℤ as spectra (card 108's first restriction).
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-25

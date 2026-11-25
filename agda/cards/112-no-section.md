@@ -40,4 +40,4 @@ no-sectionU : ¬ (Σ[ s ∈ (ʃ g → g) ] ((y : ʃ g) → σg (s y) ≡ y))
 4. **Axioms used:** crisp Id-, ♭- and truncation-induction, and R♭ in both directions. At U(1) also
    crisp S¹-induction, R with characteristic 0, and the form resolution's exactness at ♭U(1).
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-25

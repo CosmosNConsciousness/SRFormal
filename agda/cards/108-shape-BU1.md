@@ -75,4 +75,4 @@ The three restrictions above, and:
 
 **Sign-off:** ☒ approved — 2026-11-24
 
-**Sign-off (Stage 14 update, restriction 2 removed):** ☐ approved ☐ changes requested
+**Sign-off (Stage 14 update, restriction 2 removed):** ☒ approved — 2026-11-25

@@ -72,4 +72,4 @@ module FormClassifiers (@♭ Rring : CommRing ℓ-zero) (@♭ char0 : …) where
    is carried by taking the whole hypothesis as a crisp parameter.
 5. **"Therefore Λᵏ_cl are also infinitesimal"** is a consequence in [My]. It is not used yet.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-25
