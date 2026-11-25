@@ -371,3 +371,31 @@ module _ (gpd : (x y : BG) → isSet (x ≡ y)) (ε-inj : (a b : ♭ G) → ε a
       flat = cong (cong σg) (isSet-g _ _ (cong s ℓ) refl)
     Ωprop : isProp (y₀ ≡ y₀)
     Ωprop ℓ ℓ' = all-refl ℓ ∙ sym (all-refl ℓ')
+
+------------------------------------------------------------------------
+-- [My] Prop 2.3.8: g is infinitesimal, ♭g = ∗
+
+private
+  -- ♭((−)♭) agrees with the counit of ♭BG, so it is an equivalence
+  ♭ε≡ε : (v : ♭ (♭ BG)) → ♭-map ε v ≡ ε v
+  ♭ε≡ε = ♭-ind (λ v → ♭-map ε v ≡ ε v) (fst (♭crisp (λ w → con (ε w) ≡ w) (λ x → refl)))
+
+  ♭ε-isEquiv : isEquiv (♭-map (ε {A = BG}))
+  ♭ε-isEquiv = subst isEquiv (sym (funExt ♭ε≡ε)) ♭-discrete
+
+♭g-contr : isContr (♭ g)
+♭g-contr = isOfHLevelRespectEquiv 0 (invEquiv (flat-fib (ε {A = BG}) pt))
+  (equiv-proof ♭ε-isEquiv (con pt))
+
+-- **P1 §3.3.2: q = (−)ʃ : g → ʃg has no section as a morphism unless ʃg is trivial.** A crisp
+-- section factors through ♭g = ∗.
+no-crisp-section : (@♭ h : ʃ g → g) → ((y : ʃ g) → σg (h y) ≡ y) → isContr (ʃ g)
+no-crisp-section h H = σg (ε c) , λ y → cong σg (cong ε (snd ♭g-contr (♭-map h (invEq eʃ y)))) ∙ through y
+  where
+  c : ♭ g
+  c = fst ♭g-contr
+  eʃ : ♭ (ʃ g) ≃ ʃ g
+  eʃ = ε , UoO (isNull-Null S)
+  -- every y is σg (h y) = σg (ε (♭h v)) for v = (−)♭⁻¹ y
+  through : (y : ʃ g) → σg (ε (♭-map h (invEq eʃ y))) ≡ y
+  through y = cong σg (ε-natural h (invEq eʃ y)) ∙ H _ ∙ secEq eʃ y
