@@ -94,4 +94,4 @@ two-Z-ʃ-charge : Iso.fun (fst π₂ʃBU1≅ℤ) (Iso.fun (fst two-Z-ʃ) c) ≡ 
   through ℤ; and ʃBU(1) is BU(1), not Π Ê_ω (card 108's restrictions).
 - **Axioms used:** crisp Id-, truncation- and S¹-induction; the line R with characteristic 0; real cohesion in both directions (card 104). Kock–Lawvere is not used.
 
-**Sign-off (re-base):** ☐ approved ☐ changes requested
+**Sign-off (re-base):** ☒ approved — 2026-11-25

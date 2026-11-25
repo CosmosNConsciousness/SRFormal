@@ -72,4 +72,4 @@ postʃ : (X : Type) → Iso ∥ (X → ʃ U) ∥₂ ∥ (X → S¹) ∥₂
 - **Axioms used:** crisp Id- and S¹-induction; the line R with characteristic 0; real cohesion
   (discrete ⇒ R-null). Kock–Lawvere is not used.
 
-**Sign-off (re-base):** ☐ approved ☐ changes requested
+**Sign-off (re-base):** ☒ approved — 2026-11-25

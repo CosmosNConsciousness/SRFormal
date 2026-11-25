@@ -76,4 +76,4 @@ module ChargeWitnessʃ = Witness ℤGroup ʃBU1∙ 1 Φʃ isSetΩ²ʃBU1
 - **Still restricted:** D^cpt ≅ S² is out of reach, and ʃBU(1) is BU(1), not Π Ê_ω.
 - **Axioms used:** crisp Id-, truncation- and S¹-induction; the line R with characteristic 0; real cohesion in both directions (card 104). Kock–Lawvere is not used.
 
-**Sign-off (re-base):** ☐ approved ☐ changes requested
+**Sign-off (re-base):** ☒ approved — 2026-11-25

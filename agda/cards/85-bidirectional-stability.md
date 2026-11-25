@@ -112,4 +112,4 @@ bidirectionalʃ : η̄ʃ ∙ sym σʃ ≡ refl                                  
   restrictions). X = S¹. The reading of [η] as the Beck–Chevalley cell is out of reach.
 - **Axioms used:** crisp Id-, truncation- and S¹-induction; the line R with characteristic 0; real cohesion in both directions (card 104). Kock–Lawvere is not used.
 
-**Sign-off (re-base):** ☐ approved ☐ changes requested
+**Sign-off (re-base):** ☒ approved — 2026-11-25
