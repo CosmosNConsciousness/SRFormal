@@ -25,3 +25,10 @@ import SRFormal.Cohesion.Hexagon
 import SRFormal.Cohesion.BU1Conn
 import SRFormal.Cohesion.HexagonU1
 import SRFormal.Cohesion.ClassSequences
+import SRFormal.Cohesion.FibreGroups
+import SRFormal.Cohesion.ClassGroups
+import SRFormal.Cohesion.Deloop
+import SRFormal.Cohesion.DeloopU1
+import SRFormal.Cohesion.HexagonRecord
+import SRFormal.Cohesion.ClassesU1
+import SRFormal.Cohesion.FlatHolonomyU1

@@ -5,7 +5,7 @@ three papers of the *Spectral Realization* series:
 P1 (*Spectral Realization*), P2 (*Causal Factorization Algebras*) and P3 (*Causal Topological
 Quantum Field Theory*). The sources are in [`papers/`](papers), in their versions of 21 November
 2026. Every formalized statement has a statement card: Lean cards 00–79 in [`cards/`](cards), and
-Cubical Agda cards 80–89, 91–93, 95–100 and 103–114 in [`agda/cards/`](agda/cards) (cards 90, 94, 101 and
+Cubical Agda cards 80–89, 91–93, 95–100 and 103–117 in [`agda/cards/`](agda/cards) (cards 90, 94, 101 and
 102 are Lean, in `cards/`).
 Each card gives the paper statement in plain language, the Lean or Agda statement, and every
 difference between them. [`docs/PaperMap.md`](docs/PaperMap.md) maps each paper statement to its
@@ -30,14 +30,14 @@ axioms are parameters, not fields (card 104).
 
 | Axiom | Source | How it enters | Used by |
 |---|---|---|---|
-| Crisp ♭-induction | [Sh] Lemma 5.1 | type `♭Crisp`; crisp module parameter | cards 110, 112–114 ([Sh] Thm 6.18, ♭♭A ≃ ♭A) |
-| Crisp Id-induction | [Sh] Thm 5.6 | type `J♭Crisp`; crisp module parameter | cards 105–108, 110–114 |
-| Crisp truncation-induction | [Sh] Thm 5.8 | type `∥∥Crisp`; crisp module parameter | cards 105, 108, 110–114 |
-| Crisp S¹-induction | [Sh] Thm 5.7 and the remark after it | type `S¹Crisp`; crisp module parameter | cards 105, 106, 108 |
+| Crisp ♭-induction | [Sh] Lemma 5.1 | type `♭Crisp`; crisp module parameter | cards 110, 112–116 ([Sh] Thm 6.18, ♭♭A ≃ ♭A) |
+| Crisp Id-induction | [Sh] Thm 5.6 | type `J♭Crisp`; crisp module parameter | cards 105–108, 110–117 |
+| Crisp truncation-induction | [Sh] Thm 5.8 | type `∥∥Crisp`; crisp module parameter | cards 105, 108, 110–117 |
+| Crisp S¹-induction | [Sh] Thm 5.7 and the remark after it | type `S¹Crisp`; crisp module parameter | cards 105, 106, 108, 111, 112, 116, 117 |
 | The line R | P1 eq. (formal-disk); [My] Assumption 1 | a commutative ring `Rring`; crisp module parameter | cards 104–108 |
 | R has characteristic 0 | [My] Assumption 1; used as in [Sh] Cor 9.4 | field `char0` of `LineAxioms`; cards 106–108 take its type as a crisp module parameter | cards 106–108 |
 | Kock–Lawvere for 𝔻 = {d : R \| d² = 0} | Kock, *SDG*, Part I §1; P1 eq. (formal-disk) | field `KL` of `LineAxioms` | part of the layer; not used by cards 105–108 |
-| Real cohesion (R♭): a crisp type is discrete iff it is R-null | [Sh] §8 Axiom R♭; [My] Axiom ℝ♭ | types `R♭→`, `R♭←`; crisp module parameters | `R♭→`: cards 106, 108, 110–114; `R♭←`: cards 108, 110–114 |
+| Real cohesion (R♭): a crisp type is discrete iff it is R-null | [Sh] §8 Axiom R♭; [My] Axiom ℝ♭ | types `R♭→`, `R♭←`; crisp module parameters | `R♭→`: cards 106, 108, 110–117; `R♭←`: cards 108, 110–117 |
 | Unity of Opposites | [My] Axiom 2 | not an axiom: it follows from R♭ once ʃ is R-nullification (card 104; `UoO` in `Hexagon.agda`) | derived, used by card 110 |
 
 The shape ʃ is *defined* as nullification at R (the library's `Null`), not assumed. Stage 13 (b)
@@ -158,9 +158,9 @@ See the PaperMap tables [P3 §5](docs/PaperMap.md#p3--causal-topological-quantum
 **The axiom guarantee.** Every Lean result builds with **no `sorry`** and no new axioms. Each one
 depends only on the standard axioms **`propext`, `Classical.choice` and `Quot.sound`**.
 `scripts/Axioms.lean` checks this for all **556** results (`lake env lean scripts/Axioms.lean`).
-Every Agda result (cards 80–89, 91–93, 95–100, 103–114, in [`agda/`](agda)) is checked with
+Every Agda result (cards 80–89, 91–93, 95–100, 103–117, in [`agda/`](agda)) is checked with
 **`--cubical --safe --guardedness`**, which rejects postulates, unsafe pragmas and holes
-(`agda/build.sh`). Cards 104–114 add `--cohesion` and take the axioms of Foundations as module
+(`agda/build.sh`). Cards 104–117 add `--cohesion` and take the axioms of Foundations as module
 parameters.
 
 ## What is not formalized
@@ -206,7 +206,7 @@ hypotheses. The ∞-level inputs rest on the published theory that the papers ci
 
 ## Stages
 
-Stages 1–13 are complete; Stage 14 is in review. Each stage is one pull request (Stage 13 has two: (a) and (b)).
+Stages 1–14 are complete; Stage 15 is in review. Each stage is one pull request (Stage 13 has two: (a) and (b)).
 
 1. **Stage 1 (with 1b):** Bord^dir_1, freeness, syntax, closed curves, dagger, the generative functor (P3 §5, P1 §2). Cards 00–12.
 2. **Stage 2:** the tower and the lax evaluation (P1 §2.2–2.4, P4 Thm 8.1). Cards 13–15.
@@ -232,6 +232,13 @@ Stages 1–13 are complete; Stage 14 is in review. Each stage is one pull reques
 14. **Stage 14:** Myers' modal fracture hexagon (Thm 2.4.2) for crisp higher groups. Also Myers'
     form classifiers as a cited hypothesis; BU(1)_conn → BU(1) a ʃ-equivalence; at U(1), no
     section of q; the class sequences and J(X) on pointed sets. Cards 109–114, in `agda/`.
+15. **Stage 15:** the delooped hexagon. The hexagon continues one delooping at a time ([My]
+    Thm 2.4.2, last sentence), and the class sequences are exact sequences of groups. At U(1), the
+    tower Y k = fib(K(U(1),k) → K(Λ¹,k)) deloops BU(1)_conn, and card 113's class sequences are
+    exact sequences of abelian groups with Be = Being(X). This gives an Agda instance of Stage 6's
+    `Hexagon` for every test type X, a cross-system correspondence with Lean cards 54–60. Also
+    the first step toward J(X) = H¹(X; ℝ)/H¹(X; ℤ), with the remaining steps listed. Cards
+    115–117, in `agda/`.
 
 The files of each stage:
 

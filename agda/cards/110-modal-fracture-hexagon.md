@@ -82,6 +82,10 @@ equivalences.
    hexagon for a crisp ∞-group G (CohesivePlan risk R3). [My] continues it to Bᵏ G when G is
    k-commutative; that continuation is not formalized, so the sequences are proved at the four
    inner positions, not as long sequences.
+   **Stage 15 update:** the continuation is now formalized one step at a time (card 115,
+   `Deloop.agda`). Each corner of the hexagon of ΩBG is the loop space of the matching corner of
+   the hexagon of BG, compatibly with the maps. The long sequences on classes are the long exact
+   sequences of mapping spaces (card 115, `ClassGroups.agda`). It stays unstable.
 2. **G is general.** It is not yet instantiated at P1's Ê_ω. Card 108's U(1) instance is the
    subject of c3.
 3. **"Homotopy pullback" is the fibrewise form:** the canonical maps on fibres of the square are
@@ -94,3 +98,5 @@ equivalences.
    axioms are not used, nor are Kock–Lawvere, characteristic 0 or the form classifiers.
 
 **Sign-off:** ☒ approved — 2026-11-25
+
+**Sign-off (Stage 15 update, item 1):** ☒ approved — 2026-11-25

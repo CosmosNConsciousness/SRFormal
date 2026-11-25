@@ -120,8 +120,15 @@ cards 00–79. Cards 80–89, 91–93, 95–100 and 103 are Agda cards (90, 94, 
 | `SRFormal/Cohesion/BU1Conn.agda` | BU(1)_conn := fib(Bd); BU(1)_conn → BU(1) is a ʃ-equivalence; ʃBU(1)_conn ≃∙ K(ℤ,2) | 111, 108 |
 | `SRFormal/Cohesion/HexagonU1.agda` | the hexagon at U(1); g is a set; q has no section | 112 |
 | `SRFormal/Cohesion/ClassSequences.agda` | Stage 6's four exactness conditions on π₀(X → −); J(X) as the image of the left corner | 113, 114 |
+| `SRFormal/Cohesion/FibreGroups.agda` | class groups Cl X n A = π_{n+1}(X → A); exactness from fibre sequences; sphere-map classes; Ω of a fibre; loop-class bijection, naturality, commutativity (no `--cohesion`) | 115 |
+| `SRFormal/Cohesion/ClassGroups.agda` | Stage 6's four conditions for the class groups, every degree; an instance of `Stage6Hexagon` | 115 |
+| `SRFormal/Cohesion/Deloop.agda` | ʃ commutes with Ω on crisp connected types; the hexagon of ΩBG is Ω of the hexagon of BG, with the maps | 115 |
+| `SRFormal/Cohesion/HexagonRecord.agda` | `Stage6Hexagon`, an Agda mirror of Stage 6's Lean `Hexagon` (no `--cohesion`) | 115, 116 |
+| `SRFormal/Cohesion/DeloopU1.agda` | the tower Y k = fib(K(U(1),k) → K(Λ¹,k)); ΩY(k+2) ≃ Y(k+1); Y 1 ≃ BU(1)_conn; Ω³Y₄ ≃ BU(1)_conn | 116 |
+| `SRFormal/Cohesion/ClassesU1.agda` | card 113's sequences at U(1) as exact sequences of abelian groups; `U1-hexagon X : Stage6Hexagon`; Be ≃ Being(X) | 116 |
+| `SRFormal/Cohesion/FlatHolonomyU1.agda` | ΩBU(1)_conn ≃ ker d ≃ ♭U(1), the first step toward J(X) = H¹(X; ℝ)/H¹(X; ℤ) | 117 |
 | `SURVEY.md` | Which statements of P1 and P3 the library makes provable (the accepted survey) | — |
-| `cards/` | Agda cards 80–89, 91–93, 95–100, 103, and the template (cards 90, 94, 101, 102 are Lean, in `cards/`) | — |
+| `cards/` | Agda cards 80–89, 91–93, 95–100, 103–117, and the template (cards 90, 94, 101, 102 are Lean, in `cards/`) | — |
 | `install.sh`, `build.sh` | Install Agda 2.8.0; check everything | — |
 
 A note on elaboration. The delooping isomorphisms (`πK`, `ΩK`, `πEM`, `ΩEM`), χ₂ and the

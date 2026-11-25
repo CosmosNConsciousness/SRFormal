@@ -27,7 +27,7 @@ exact-left← : (v : [ X , ♭ G∞ ]) → (map₂ θ (map₂ j v) ≡ 0g) × (m
 
 ## Differences from the paper
 
-1. **Pointed sets, not abelian groups.** Stage 6's `Hexagon` asks for additive groups and
+1. **Pointed sets, not abelian groups** (as of Stage 14; **Stage 15 update below**). Stage 6's `Hexagon` asks for additive groups and
    homomorphisms. Here the four conditions are exactness of pointed sets, with kernel meaning the
    preimage of the base point. The group structures need G deloopable twice and the hexagon
    continued to BG ([My] Thm 2.4.2, last sentence), which is not formalized. So this does not yet
@@ -40,3 +40,16 @@ exact-left← : (v : [ X , ♭ G∞ ]) → (map₂ θ (map₂ j v) ≡ 0g) × (m
    - `exact-left` is the top sequence at G∞, with the left corner mapping to G through ♭G.
 
 **Sign-off:** ☒ approved — 2026-11-25
+
+## Stage 15 update
+
+Item 1 is resolved by cards 115 and 116:
+- For any crisp higher group with B²G, the six class sets are in bijection with groups one degree
+  up, compatibly with the maps (card 115, `Deloop`, `LoopClasses`). The four conditions hold for
+  those groups (`ClassGroups`).
+- At G = BU(1)_conn the groups are abelian, and `U1-hexagon X` is an Agda instance of Stage 6's
+  `Hexagon` for every X (card 116).
+- That is a cross-system correspondence with the Lean hypotheses of cards 54–60, not a formal
+  discharge. Item 2 (unstable) remains.
+
+**Sign-off (Stage 15 update):** ☒ approved — 2026-11-25

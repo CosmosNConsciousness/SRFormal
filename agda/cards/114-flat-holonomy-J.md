@@ -35,8 +35,18 @@ J→flat : inJ O → inFlatKer O      flat→J : inFlatKer O → inJ O   -- "equ
    - It needs the hexagon for G with BG = B(BⁿU(1)_conn), a delooping of BⁿU(1)_conn, and the
      identification ♭G∞ ≃ Bⁿ⁻¹♭ℝ-type corners. Neither is formalized.
    - It also needs de Rham's theorem to read the resulting discrete real cohomology as Hⁿ(X; ℝ)
-     with smooth representatives. That is the cited hypothesis `DeRham` (P1 §3.1.2, §3.2.1;
+     with smooth representatives. (**Stage 15 correction:** only for the smooth representatives.
+     The identification J(X) = H¹(X; ♭ℝ)/H¹(X; ℤ) does not need de Rham; card 117.) That is the cited hypothesis `DeRham` (P1 §3.1.2, §3.2.1;
      [My] Conj 3.3.8).
    - The cohomology side at X = C_N and X = S² is cards 102 and 103.
 
 **Sign-off:** ☒ approved — 2026-11-25
+
+## Stage 15 update
+
+- The hexagon at a delooping of BU(1)_conn now exists (card 116). J(X) is a subgroup of the
+  abelian group Being(X).
+- Toward "J(X) = H¹(X; ℝ)/H¹(X; ℤ)" at n = 1, card 117 proves ΩBU(1)_conn ≃ ♭U(1). It lists the
+  three remaining steps: G∞ ≃ BR_conn, ♭G∞ ≃ B♭R, and ker j = im H¹(X; ℤ). Item 3 stays flagged.
+
+**Sign-off (Stage 15 update):** ☒ approved — 2026-11-25

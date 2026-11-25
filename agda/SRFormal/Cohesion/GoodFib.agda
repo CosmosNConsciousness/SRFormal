@@ -216,3 +216,12 @@ module _ {@♭ X BG : Type} (@♭ f : X → BG) (@♭ pt : BG) (@♭ conn : Conn
   -- **ʃ fib_f(pt) ≃ fib_ʃf(pt^ʃ)**
   shape-fibre : fiber (ʃ-map f) ∣ pt ∣ ≃ ʃ (fiber f pt)
   shape-fibre = fiber-over 𝒫 e (ʃ-map f) e-fst ∣ pt ∣
+
+  -- it sends the image of a point of the fibre to its shape class (Stage 15)
+  shape-fibre-φ : (w : fiber f pt) → equivFun shape-fibre (φ f pt w) ≡ ∣ w ∣
+  shape-fibre-φ (x , q) = J (λ b q → equivFun (fiber-over 𝒫 e (ʃ-map f) e-fst ∣ b ∣) (φ f b (x , q)) ≡ ∣ x , q ∣)
+    (cong (λ (r : Path (ʃ BG) ∣ f x ∣ ∣ f x ∣) → subst 𝒫 r ∣ x , refl ∣) (sym (rUnit refl))
+     ∙ substRefl {B = 𝒫} {x = ∣ f x ∣} w₀) q
+    where
+    w₀ : ʃ (fiber f (f x))
+    w₀ = ∣ x , refl ∣
