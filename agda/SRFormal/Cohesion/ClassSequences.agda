@@ -141,3 +141,46 @@ module _ (X : Type) where
   exact-left← = ST.elim (λ _ → isSet× (isProp→isSet (squash₂ _ _)) (isProp→isSet (squash₂ _ _)))
     λ v → toPath (λ x → cong θ (sym (ε-natural π∞ (v x))) ∙ θε (♭π (v x)))
         , toPath (λ x → snd (ε (v x)))
+
+  ------------------------------------------------------------------------
+  -- J(X), the image of the left corner (P1 §3.3.1)
+
+  -- O ∈ J(X)
+  inJ : [ X , G ] → Type
+  inJ O = ∥ Σ[ v ∈ [ X , ♭ G∞ ] ] map₂ j v ≡ O ∥₁
+
+  -- P1 Thm unit (i): J(X) = ker θ_* ∩ ker A
+  J-ker : (O : [ X , G ]) → inJ O → (map₂ θ O ≡ 0g) × (map₂ σG O ≡ 0ʃG)
+  J-ker O = PT.rec (isProp× (squash₂ _ _) (squash₂ _ _))
+    λ (v , p) → subst (λ O → (map₂ θ O ≡ 0g) × (map₂ σG O ≡ 0ʃG)) p (exact-left← v)
+
+  ker-J : (O : [ X , G ]) → map₂ θ O ≡ 0g → map₂ σG O ≡ 0ʃG → inJ O
+  ker-J = exact-left→
+
+  -- "equivalently, by fib(reg^intra) ≃ LeftCorner, it is the image of the flat classes that the
+  -- regulator sends to zero": the regulator is σε : ♭G → ʃG
+  inFlatKer : [ X , G ] → Type
+  inFlatKer O = ∥ Σ[ u ∈ [ X , ♭ G ] ] (map₂ σε u ≡ 0ʃG) × (map₂ ε u ≡ O) ∥₁
+
+  J→flat : (O : [ X , G ]) → inJ O → inFlatKer O
+  J→flat O = PT.map λ (v , p) → map₂ ♭π v , lem₁ v , lem₂ v ∙ p
+    where
+    lem₁ : (v : [ X , ♭ G∞ ]) → map₂ σε (map₂ ♭π v) ≡ 0ʃG
+    lem₁ = ST.elim (λ _ → isProp→isSet (squash₂ _ _))
+      λ v → toPath λ x → cong σG (ε-natural π∞ (v x)) ∙ snd (ε (v x))
+    lem₂ : (v : [ X , ♭ G∞ ]) → map₂ ε (map₂ ♭π v) ≡ map₂ j v
+    lem₂ = ST.elim (λ _ → isProp→isSet (squash₂ _ _)) λ v → toPath λ x → ε-natural π∞ (v x)
+
+  flat→J : (O : [ X , G ]) → inFlatKer O → inJ O
+  flat→J O = PT.rec PT.squash₁ λ (u , p₀ , p) → PT.map (λ w → fst w , snd w ∙ p) (go₀ u p₀)
+    where
+    go₀ : (u : [ X , ♭ G ]) → map₂ σε u ≡ 0ʃG → inJ (map₂ ε u)
+    go₀ = ST.elim (λ _ → isSetΠ λ _ → isProp→isSet PT.squash₁) λ u p₀ → PT.map (go u) (fromPath p₀)
+      where
+      go : (u : X → ♭ G) → ((x : X) → σε (u x) ≡ ∣ refl ∣) → Σ[ v ∈ [ X , ♭ G∞ ] ] map₂ j v ≡ ∣ ε ∘ u ∣₂
+      go u h = ∣ v ∣₂ , toPath λ x → sym (ε-natural π∞ (v x)) ∙ cong ε (b x)
+        where
+        v : X → ♭ G∞
+        v x = invEq bottom-♭G (u x , h x)
+        b : (x : X) → ♭π (v x) ≡ u x
+        b x = sym (bottom-♭π (v x)) ∙ cong fst (secEq bottom-♭G (u x , h x))

@@ -304,3 +304,47 @@ row, not at these corners.
 | R7 | Relative Hurewicz and universal coefficients | cited hypotheses |
 | R8 | Thm 5.1 (Lie differentiation, BRST) | needs ℑ and Lie algebroids; out of reach |
 | R9 | (a2) does not follow [40] (not read); it uses a descent argument of its own (§3) | if the descent route stalls, [40] Thm 6.1/8.6 is the fallback and would be read first |
+
+---
+
+## 7. Can Myers' Assumption 1 (form classifiers) be derived from our axioms? (assessment, no code)
+
+*Stage 14 brief: "can Myers' Assumption 1 be derived from our Kock–Lawvere line and real cohesion?
+Myers leaves this as future work (Rem 3.1.2)."*
+
+**Short answer: not from the present axioms.** It needs two ingredients we do not have. One of
+them, tininess of 𝔻, cannot be added under the project's rules in Agda 2.8. I recommend keeping
+Assumption 1 as a cited hypothesis (card 109).
+
+**What [My] says the derivation uses.** [My] Rem 3.1.2: "In forthcoming work, we will show how one
+can construct the form classifiers and their long exact sequence 0 → ♭R → R → Λ¹ → Λ² → ⋯ from the
+axioms of synthetic diffential geometry with tiny infinitesimals and a principle of constancy." In
+detail:
+
+| Ingredient | Role in the construction | Status here |
+|---|---|---|
+| Kock–Lawvere for 𝔻 (and 𝔻ⁿ, 𝔻(n)) | derivatives; Λᵏ as alternating k-linear maps on tangent vectors | KL for 𝔻 is an axiom (card 104). The higher-dimensional disks and the alternating forms are not set up. |
+| **Tininess of 𝔻**: X ↦ X^𝔻 has a right adjoint √ ("amazing right adjoint", Lawvere) | Λ¹ is built as √ applied to R^𝔻 → R, so that maps M → Λ¹ are 1-forms on M; this is what makes Λᵏ *classify* forms | **Missing, and not addable.** √ exists only externally. [My]: "the adjoint which defines them only exists externally. This may be remedied by using Shulman's Cohesive HoTT, where the ♯ modality allows for an internalization". Agda's `--cohesion` has ♭ but not ♯, and `--flat-split` is not `--safe` (agda/cohesion-test). √ has judgemental rules, so a faithful version cannot be a module parameter; it would need a type-theory extension or postulates. |
+| **Principle of constancy**: f′ = 0 uniformly ⇒ f constant | with real cohesion: exactness of 0 → ♭R → R → Λ¹, primitives, and exp(2πi −) : R → U(1) | **Missing**, but addable as one more crisp axiom with the Cahiers model ([My] cites it from SDG). It is not derivable from KL and R♭ alone: KL gives derivatives, not their vanishing implying constancy. |
+| Exactness further along (de Rham for Rⁿ, the Poincaré lemma) | the rest of (3.1.1) | needs primitives in several variables, i.e. integration. [My] says constancy plus real cohesion gives primitives. |
+| ♭Λᵏ = ∗ | infinitesimality | from the construction via √ and R♭ |
+| U(1) | the resolution is of U(1) | **Easier with our U(1) = R/ℤ:** d : R → Λ¹ kills ℤ ⊆ ♭R, so it descends to R/ℤ with no exponential. [My]'s unit-circle U(1) needs exp. |
+
+**What could be done without √ (partial).**
+1. *Add the principle of constancy* as a crisp axiom (model: the Cahiers topos). About 1 day.
+2. *Degree 1 only.* Λ¹_cl can be *defined* as the infinitesimal remainder of R, R/♭R (or
+   fib(♭BR → BR)). [My] shows this is Λ¹_cl ("This shows that Λ¹_cl is the infinitesimal remainder
+   of the additive Lie group R"). The short exact sequence 0 → ♭R → R → Λ¹_cl → 0 then holds by
+   construction, and the hexagon of card 110 gives ʃΛ¹_cl = ♭BR. This covers degree-1 closed forms
+   only, not Λ¹ itself or Λᵏ for k ≥ 2. About 2–3 days. It would not let BU(1)_conn (card 111)
+   drop the hypothesis, because card 111 uses Λ¹ and d : U(1) → Λ¹.
+3. Higher degrees and the classifying property need √.
+
+**Estimate.**
+- Full derivation: research-level, well beyond a stage. It needs either a type theory with a tiny
+  interval or ♯ in a safe Agda mode. [My] announced the construction as forthcoming work; I do not
+  know of a published version.
+- Partial (1 + 2): about 3–4 days. It would make degree-1 *closed* forms hypothesis-free, which is
+  of limited use for P1, whose BU(1)_conn needs Λ¹.
+
+The author decides whether to pursue it.
