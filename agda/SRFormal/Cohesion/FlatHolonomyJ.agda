@@ -511,3 +511,146 @@ module _ (X : Type) where
       (Ψ₂-inj _ c (snd (snd (pick (Ψ₂ c) (snd (from (c , i)))))))
     ret : (w : Σ[ O ∈ Being ] inJ O) → from (to w) ≡ w
     ret (O , h) = Σ≡Prop (λ _ → PT.squash₁) (snd (snd (pick O h)))
+
+------------------------------------------------------------------------
+-- **J(X) is divisible** (card 119), with R a ℚ-algebra
+
+open import SRFormal.Cohesion.CoeffChange
+open import Cubical.Algebra.Group.ZAction using (_ℤ[_]·_ ; homPresℤ·)
+open import Cubical.Algebra.Ring.Properties using (module RingTheory)
+open import Cubical.Data.Nat using (ℕ ; zero ; suc)
+
+module Divisibility (@♭ qa : ℚAlgebra Rring) where
+
+  -- ♭ℝ, as one name (so that conversion does not unfold it)
+  ♭A : AbGroup ℓ-zero
+  ♭A = ♭Ab Rab
+
+  ------------------------------------------------------------------------
+  -- Multiplication on ♭ℝ, and 1/(n+1)
+
+  private
+    R : Type
+    R = fst Rring
+    open CommRingStr (snd Rring)
+    open RingTheory (CommRing→Ring Rring) using (0LeftAnnihilates ; 0RightAnnihilates)
+    GR = AbGroup→Group Rab
+
+    -- ring lemmas for the ℤ-action
+    ℤ·-mulR : (k : ℕ) (a s : R) → pos k ℤ[ GR ]· (a · s) ≡ a · (pos k ℤ[ GR ]· s)
+    ℤ·-mulR zero a s = sym (0RightAnnihilates a)
+    ℤ·-mulR (suc k) a s = cong ((a · s) +_) (ℤ·-mulR k a s) ∙ sym (·DistR+ a s _)
+
+    ℤ·-1 : (k : ℕ) (r : R) → pos k ℤ[ GR ]· r ≡ (pos k ℤ[ GR ]· 1r) · r
+    ℤ·-1 zero r = sym (0LeftAnnihilates r)
+    ℤ·-1 (suc k) r = cong₂ _+_ (sym (·IdL r)) (ℤ·-1 k r) ∙ sym (·DistL+ 1r _ r)
+
+    ♭G = AbGroup→Group ♭A
+
+    _·♭_ : ♭ R → ♭ R → ♭ R
+    _·♭_ = ♭-ind (λ _ → ♭ R → ♭ R) (λ a → ♭-ind (λ _ → ♭ R) (λ b → con (a · b)))
+
+    mul : ♭ R → AbGroupHom ♭A ♭A
+    mul s = (λ x → x ·♭ s) , makeIsGroupHom (λ x y → dist x y s)
+      where
+      dist : (x y s : ♭ R) → (GroupStr._·_ (snd (AbGroup→Group ♭A)) x y) ·♭ s
+           ≡ GroupStr._·_ (snd (AbGroup→Group ♭A)) (x ·♭ s) (y ·♭ s)
+      dist = ♭-ind _ λ a → ♭-ind _ λ b → ♭-ind _ λ c → con≡ (·DistL+ a b c)
+
+    ·♭-0 : (x : ♭ R) → GroupStr.1g (snd ♭G) ≡ x ·♭ GroupStr.1g (snd ♭G)
+    ·♭-0 = ♭-ind _ λ a → con≡ (sym (0RightAnnihilates a))
+
+    ·♭-dist : (x y z : ♭ R) → x ·♭ (GroupStr._·_ (snd ♭G) y z) ≡ GroupStr._·_ (snd ♭G) (x ·♭ y) (x ·♭ z)
+    ·♭-dist = ♭-ind _ λ a → ♭-ind _ λ b → ♭-ind _ λ c → con≡ (·DistR+ a b c)
+
+    times-mul : (k : ℕ) (x s : ♭ R) → pos k ℤ[ ♭G ]· (x ·♭ s) ≡ x ·♭ (pos k ℤ[ ♭G ]· s)
+    times-mul zero x s = ·♭-0 x
+    times-mul (suc k) x s = cong (GroupStr._·_ (snd ♭G) (x ·♭ s)) (times-mul k x s) ∙ sym (·♭-dist x s _)
+
+    ·♭-1 : (x : ♭ R) → x ·♭ con 1r ≡ x
+    ·♭-1 = ♭-ind _ λ a → con≡ (·IdR a)
+
+    -- natural numbers are crisp
+    ♭ℕ : ℕ → ♭ ℕ
+    ♭ℕ zero = con zero
+    ♭ℕ (suc n) = ♭-map suc (♭ℕ n)
+
+    -- the k-fold sum on ♭ℝ, computed through a crisp k
+    F : ♭ ℕ → ♭ R → ♭ R
+    F = ♭-ind (λ _ → ♭ R → ♭ R) (λ k → ♭-ind (λ _ → ♭ R) (λ a → con (pos k ℤ[ GR ]· a)))
+
+    F-suc : (y : ♭ ℕ) (x : ♭ R) → F (♭-map suc y) x ≡ GroupStr._·_ (snd ♭G) x (F y x)
+    F-suc = ♭-ind _ λ k → ♭-ind _ λ a → refl
+
+    times≡F : (n : ℕ) (x : ♭ R) → pos n ℤ[ ♭G ]· x ≡ F (♭ℕ n) x
+    times≡F zero = ♭-ind _ λ a → refl
+    times≡F (suc n) x = cong (GroupStr._·_ (snd ♭G) x) (times≡F n x) ∙ sym (F-suc (♭ℕ n) x)
+
+  -- s n = 1/(n+1) in ♭ℝ (from the ℚ-algebra axiom)
+  inv♭ : ℕ → ♭ R
+  inv♭ n = ♭-ind (λ _ → ♭ R) (λ m → con (fst (qa m))) (♭ℕ n)
+
+  private
+    inv-gen : (y : ♭ ℕ) → F (♭-map suc y) (♭-ind (λ _ → ♭ R) (λ m → con (fst (qa m))) y) ≡ con 1r
+    inv-gen = ♭-ind _ λ m → con≡ (ℤ·-1 (suc m) (fst (qa m)) ∙ snd (qa m))
+
+  inv♭-inv : (n : ℕ) → pos (suc n) ℤ[ ♭G ]· inv♭ n ≡ con 1r
+  inv♭-inv n = times≡F (suc n) (inv♭ n) ∙ inv-gen (♭ℕ n)
+
+  -- (n+1)·(a·s) = a
+  mul-inv : (n : ℕ) (a : ♭ R) → fst (timesHom {♭A} {♭A} (suc n) (mul (inv♭ n))) a ≡ a
+  mul-inv n a = timesHom-fst {♭A} {♭A} (suc n) (mul (inv♭ n)) a
+      ∙ times-ℤ ♭A (suc n) (a ·♭ inv♭ n) ∙ times-mul (suc n) a (inv♭ n)
+      ∙ cong (a ·♭_) (inv♭-inv n) ∙ ·♭-1 a
+
+  ------------------------------------------------------------------------
+  -- **H¹(X; ♭ℝ) is divisible, and so is J(X)**
+
+  module _ (X : Type) where
+
+    -- division by n+1 on H¹(X; ♭ℝ)
+    div : ℕ → fst (H¹♭R X) → fst (H¹♭R X)
+    div n = CM {♭A} {♭A} X (mul (inv♭ n))
+
+    private
+      p1 : (n : ℕ) (x : coHom 1 ♭A X)
+        → times (coHomGr 1 ♭A X) (suc n) (CM {♭A} {♭A} X (mul (inv♭ n)) x)
+        ≡ CM {♭A} {♭A} X (timesHom {♭A} {♭A} (suc n) (mul (inv♭ n))) x
+      p1 n x = sym (CM-times {♭A} {♭A} X (suc n) (mul (inv♭ n)) x)
+
+      p2 : (n : ℕ) (x : coHom 1 ♭A X)
+        → CM {♭A} {♭A} X (timesHom {♭A} {♭A} (suc n) (mul (inv♭ n))) x ≡ CM {♭A} {♭A} X (idH {♭A}) x
+      p2 n x = CM≡ {♭A} {♭A} X (timesHom {♭A} {♭A} (suc n) (mul (inv♭ n))) (idH {♭A}) (mul-inv n) x
+
+    H¹-div : (n : ℕ) (x : coHom 1 ♭A X)
+      → times (coHomGr 1 ♭A X) (suc n) (CM {♭A} {♭A} X (mul (inv♭ n)) x) ≡ x
+    H¹-div n x = p1 n x ∙ p2 n x ∙ CM-id {♭A} X x
+
+    -- J(X) ⊆ H¹(X; ♭U(1)) is the image of fHom (card 118, `J≃im`). The group structure below is
+    -- coHomGr 1 ♭U' X, the same group as card 118's H¹♭U X written through the alias ♭U'; the
+    -- two are definitionally equal, but Agda 2.8 compares their records field by field, which
+    -- does not finish, so elements are passed between them and structures are not.
+    private
+      ♭U' : AbGroup ℓ-zero
+      ♭U' = ♭Ab U1ab
+
+      ♭π' : AbGroupHom ♭A ♭U'
+      ♭π' = ♭Hom πab
+
+      fHom' : AbGroupHom (coHomGr 1 ♭A X) (coHomGr 1 ♭U' X)
+      fHom' = CM {♭A} {♭U'} X ♭π' , makeIsGroupHom
+        (ST.elim2 (λ _ _ → isProp→isSet (squash₂ _ _))
+          λ a b → cong ∣_∣₂ (funExt λ x → inducedFun-EM-pres+ₖ {G' = ♭A} {H' = ♭U'} ♭π' 1 (a x) (b x)))
+
+      q1 : (n : ℕ) (a : coHom 1 ♭A X)
+        → times (coHomGr 1 ♭U' X) (suc n) (fst fHom' (div n a)) ≡ fst fHom' a
+      q1 n a = times-ℤ (coHomGr 1 ♭U' X) (suc n) (fst fHom' (div n a))
+        ∙ sym (homPresℤ· fHom' (div n a) (pos (suc n)))
+        ∙ cong (fst fHom') (sym (times-ℤ (coHomGr 1 ♭A X) (suc n) (div n a)) ∙ H¹-div n a)
+
+    -- **J(X) is divisible**
+    J-div : (n : ℕ) (c : fst (H¹♭U X)) → isInIm (fHom X) c
+      → ∥ Σ[ c' ∈ coHom 1 ♭U' X ] isInIm (fHom X) c' × (times (coHomGr 1 ♭U' X) (suc n) c' ≡ c) ∥₁
+    J-div n c = PT.map λ (a , q) → fst fHom' (div n a)
+      , ∣ div n a , refl ∣₁
+      , q1 n a ∙ q

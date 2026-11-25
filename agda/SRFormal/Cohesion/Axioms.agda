@@ -121,7 +121,7 @@ module _ (@♭ Rring : CommRing ℓ-zero) where
   ♭𝔻≃1 : Type
   ♭𝔻≃1 = isContr (♭ 𝔻)
 
-  -- **R is a ℚ-algebra** (Stage 16; card 118): every positive integer is invertible in R. No
+  -- **R is a ℚ-algebra** (Stage 16; card 119): every positive integer is invertible in R. No
   -- derivation from the other axioms was found: characteristic 0 makes n·1 ≠ 0 (ℤ → R injective),
   -- not invertible; Kock–Lawvere constrains maps out of 𝔻; R♭ concerns discreteness. Model: the
   -- line of the Cahiers topos is represented by C^∞(ℝ), which contains ℚ ⊆ ℝ.

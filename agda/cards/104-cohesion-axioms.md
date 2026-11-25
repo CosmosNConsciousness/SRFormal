@@ -83,7 +83,7 @@ Agda's `--cohesion` (crisp variables); `Cubical.HITs.Nullification` (`isNull`, `
 
   **Model:** the ∞-Cahiers topos. The crisp (global) points of 𝔻 are maps from the point ℝ⁰,
   that is, {ε ∈ ℝ | ε² = 0} = {0}.
-- **R is a ℚ-algebra.** It is used for the divisibility of J (card 118). No derivation from the
+- **R is a ℚ-algebra.** It is used for the divisibility of J (card 119). No derivation from the
   other axioms was found: characteristic 0 makes ℤ → R injective, not invertible on positive
   integers. **Model:** C^∞(ℝ) ⊇ ℚ.
 
