@@ -246,3 +246,12 @@ private
 -- **ʃBU(1) ≃∙ K(ℤ,2)**
 ʃBU≃∙K₂ : EM∙ ℤAbGroup 2 ≃∙ ʃBU∙
 ʃBU≃∙K₂ = EM-recognition ℤAbGroup 1 ʃBU∙ ʃBU-conn ʃBU-lvl π₂ʃBU
+
+------------------------------------------------------------------------
+-- Exported for Stage 16 (card 118)
+
+F₀-isNull : isNull S F₀
+F₀-isNull = F₀-null
+
+ʃBR-isContr : isContr (ʃ BR)
+ʃBR-isContr = ʃBR-contr
