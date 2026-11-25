@@ -35,3 +35,4 @@ import SRFormal.Cohesion.FlatHolonomyU1
 import SRFormal.Cohesion.FlatEM
 import SRFormal.Cohesion.FlatHolonomyJ
 import SRFormal.Cohesion.CoeffChange
+import SRFormal.Cohesion.AeqU1
