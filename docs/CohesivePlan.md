@@ -196,7 +196,7 @@ cohesive-HoTT formalization faces.
 | (a2) ʃBU(1) ≃∙ K(ℤ,2), with U(1) := R/ℤ and BU(1) := EM₁(U(1)) | [My] states it as a known semantic fact, not a synthetic proof: "for example ʃBU(1) ≃ B²ℤ, where the former is the moduli stack of Hermitian line bundles and the latter is the constant stack at a double delooping of the integers" (§1.5, p. 16, after "see Proposition 4.3.29 of [45]"). The synthetic route [My] indicates goes through [40] (Myers, *Good fibrations through the modal prism*, not read): "the shape of a crisp n-connected type is also n-connected by Theorem 8.6 of [40]. It follows that ʃBG is a delooping of ʃG for crisp higher groups G" (p. 23). | 2–3 weeks | Route used here, which avoids [40]: (i) BR is ʃ-connected, because pt : 1 → BR has ʃ-connected fibres (merely R), and ʃ-connected maps are ʃ-equivalences. (ii) The fibres of Bπ : BR → BU(1) are merely S¹ (fibre over the base = Bℤ, by card 95 and the LES). (iii) BAut(S¹) is discrete: crisp, 0-connected, with crisply discrete loops, by the pattern of [My] Lemma 2.1.4 together with card 95's `connected-ΩEquiv→Equiv`, [Sh] Thm 6.1 and Cor 6.7. (iv) So the family of fibres descends along σ : BU(1) → ʃBU(1). Pullback-stability of ʃ-connected maps gives ʃBR ≃ Σ (y : ʃBU(1)) F′(y), which is contractible, so ΩʃBU(1) ≃ S¹. (v) EM recognition (card 96) then gives ʃBU(1) ≃∙ K(ℤ,2). |
 | (b) Re-basing Agda cards 80–82, 85, 86, 91, 99, 103 on ʃU(1) | the cards themselves; transport along (a1) and (a2) | 3–5 days after (a) | One bridge module per card group restates each result for ʃU(1) and ʃBU(1). The cards stay as they are. |
 | (c) The modal fracture hexagon for B^k_∇U(1) | [My] Thm 2.4.2 (the hexagon for any crisp ∞-group), Def 3.2.1 (B^k_∇U(1) as a pullback), Lemma 3.2.2, Prop 3.2.11, hexagon (3.2.13) | 4–8 weeks | needs [My]'s third assumption (the form classifiers Λᵏ), which is not a field yet. §4 has the comparison with P1. |
-| (d) P1's hexagon statements and the internal tower | P1 §2.4, Def mech-obs-gen, eq. (halting), Def reg-inter; P3 Cor 4.8 | 2–3 months after (c) | as in the survey: risks R2–R7 of §6 |
+| (d) P1's hexagon statements and the internal tower | P1 §2.4, Def mech-obs-gen, eq. (halting), Def reg-inter; P3 Cor 4.8 | 2–3 months after (c); revised in §8 to 6–8 weeks for U(1)-type levels | surveyed in §8 (Stage 15); risks R2–R7 of §6 |
 ---
 
 ## 4. The seven hexagon entries P1 relies on, against [My]
@@ -348,3 +348,266 @@ detail:
   of limited use for P1, whose BU(1)_conn needs Λ¹.
 
 The author decides whether to pursue it.
+
+---
+
+## 8. Phase (d): the tower stated internally (survey, no code)
+
+*Stage 15 brief:* "phase (d), the tower stated internally. In docs/CohesivePlan.md, list each
+P1–P3 statement about the tower (Λ and the input as maps out of 𝔻, slices E/A_ω as contexts over
+A_ω, obstruction cells as failures of base change, promotion, LES extraction of E, halting via card
+97 applied to ʃ, the inter-node regulator, P3 Cor 4.8 and Constructive Sufficiency), with its
+synthetic statement, the axioms it needs, an effort estimate, and anything that has no synthetic
+counterpart."
+
+**Setting.** This survey works in the layer of Stages 13–15:
+- ♭ and crisp variables;
+- ʃ := R-nullification;
+- R♭;
+- the Kock–Lawvere line R;
+- the cited form classifiers and de Rham.
+
+**The guiding translation** is P1's own (§2.2): "Under it a classifier is a type context and its
+slice is the category of types in that context." In that reading:
+- a level is a crisp type A_ω (its classifier);
+- an object of the slice 𝓔_dSt/A_ω is a family X : A_ω → Type;
+- the sections functor Γ_{/A_ω} is the dependent product Π (a : A_ω) X a;
+- the base's global sections Γ are ♭ on crisp data (risk R2).
+
+Everything that is about the ∞-topos 𝓔_ω as a category stays external (risk R4).
+
+### 8.1 The statements
+
+**(1) Λ and the input as maps out of 𝔻.**
+- *P1:* eq. (formal-disk), "𝚲(x) = 𝔻 := {ε ∈ R | ε² = 0}". §2.1: "It sends the pass word
+  x^{⊗n} to 𝔻ⁿ, its n infinitesimal steps, with the canonical comparison 𝔻^m × 𝔻^n ≃ 𝔻^{m+n}, so
+  𝚲 is strong monoidal." And: "Through the Yoneda embedding, 𝔻 is the functor of maps out of it,
+  and a tower chooses at each step one such map 𝔻 → A, into a classifying object A of the base
+  topos … the classifier in force at that step."
+- *Synthetic statement:*
+  - 𝔻 := Σ (ε : R) ε·ε ≡ 0, a crisp type;
+  - Λ n := 𝔻ⁿ, with 𝔻^m × 𝔻^n ≃ 𝔻^{m+n};
+  - the input at step n is a map ι_n : 𝔻 → A_{ω(n)}, a tangent vector of A_{ω(n)} in the
+    synthetic sense (T A := 𝔻 → A);
+  - also provable: ʃ𝔻 ≃ 1, since 𝔻 is closed under R-scaling, so it is R-contractible and hence
+    ʃ-connected.
+- *Axioms:* the ring R. Kock–Lawvere only if the input is to be read as a linear tangent vector
+  (KL makes 𝔻 → R ≃ R × R).
+- *Effort:* 1–2 days.
+- *No synthetic counterpart:*
+  - "𝚲 … modeled as a map of ∞-operads over Assoc^⊗" (risk R5). Internally 𝒟 is discrete, so
+    Λ is a function ℕ → Type with the equivalences above. The operad structure is external.
+  - "The objects that are modal for the discrete modality … are coreduced, that is, modal for the
+    infinitesimal modality ℑ". The layer has no ℑ.
+  - ♭𝔻 ≃ 1 (the only crisp infinitesimal is 0) holds in the Cahiers model. It does not follow
+    from the axioms, and would be a new crisp axiom.
+
+**(2) Slices 𝓔/A_ω as contexts over A_ω.**
+- *P1:* §2.2, "Under it a classifier is a type context and its slice is the category of types in
+  that context. The product of two classifiers is the extension of one context by the other, and
+  its slice is the fiber product of the two slices", eq. (slice-product). §2.3: "Successive levels
+  form a type telescope over 𝓔_dSt: 𝓔_{ω_{n+1}} ≃ 𝓔_{ω_n}/A′ is the extension of the context of
+  level ω_n by the type A′". Eq. (laxator): "μ_{ω₁,ω₂} : A_{ω₁} × A_{ω₂} → A_{ω₁⊗ω₂} … is an
+  equivalence".
+- *Synthetic statement:*
+  - Level ω is the type of families A_ω → Type, with (Σ X, X → A_ω) ≃ (A_ω → Type) by univalence.
+  - Tower maps are precomposition (pullback) along the projections A_{ω_{n+1}} = A_{ω_n} × A′ →
+    A_{ω_n}, with Σ as left adjoint and Π as right adjoint.
+  - Eq. (slice-product) becomes (Σ X, (X → A₁) × (X → A₂)) ≃ (Σ X, X → A₁ × A₂).
+  - The telescope becomes (A_{ω_n} × A′ → Type) ≃ Σ-extension of the context.
+  - μ is the identity.
+- *Axioms:* none beyond univalence.
+- *Effort:* 2–3 days. It restates Lean cards 13–14 internally.
+- *No synthetic counterpart* (risk R4):
+  - that 𝓔/A_ω is an ∞-topos;
+  - "étale geometric morphism to the base";
+  - "fully faithful embedding into the ∞-category of étale toposes";
+  - "𝓔_ω is locally ∞-connected … ∞-connected over ∞Grpd only when ΠA_ω ≃ ∗". Only the shape
+    computation inside is internal: ʃA_ω, for example ʃBU(1)_conn ≃ K(ℤ,2), card 111.
+  - Families over A_ω live in one universe. Size issues of the slice as a category do not arise
+    internally.
+
+**(3) Obstruction cells as failures of base change.**
+- *P1:* §2.3.1, "The tower diagnoses obstructions through base-change cells". "η_q : id ⇒
+  (c_q)_* c_q^*. On sections at a datum X of 𝓔_dSt/D it is the restriction map Γ_{/D}(X) →
+  Γ_{/D′}(q^*X), and it is invertible at X exactly when every section of X over D′ extends uniquely
+  over D." The intrinsic cell "is an equivalence precisely when c_ω is, that is, precisely when
+  π₁(G) = 0".
+- *Synthetic statement:*
+  - For q : D′ → D and X : D → Type, res_q : ((d : D) → X d) → ((d′ : D′) → X (q d′)) is
+    precomposition, and "η_q invertible at X" := isEquiv res_q.
+  - Yoneda: res_q is an equivalence for every X iff q is. (Take X d := fiber q d.)
+  - *Intrinsic cell:* q = Bρ for the universal cover. Synthetically this is the ʃ-universal
+    ∞-cover π∞ : G∞ → G of [My] Def 2.2.5 (card 110), whose fibre is ΩʃG. So "Bπ∞ is an
+    equivalence iff ΩʃG is contractible", which at U(1) is "iff ℤ = 0", false (cards 106, 107).
+  - *Relational cell:* q = s : A₁ → A₁ × A₂, the base-point section, read on families over the
+    product.
+  - For a discrete test object X = Disc Y (Y ʃ-modal), res_q is res_{ʃq} (the universal property
+    of ʃ, `Null` in the library). That is the internal form of "Map(−, Disc Y) = Map(Π−, Y)".
+- *Axioms:* crisp induction and R♭ (for ʃ and discreteness); at U(1), the line R with char 0.
+- *Effort:* definitions and the Yoneda criterion 1–2 days. The intrinsic cell at U(1) (BR → BU(1),
+  X = K(ℤ,2)) is about 1 week, reusing cards 107, 108, 111.
+- *No synthetic counterpart:*
+  - the cell as a 2-morphism between functors of ∞-toposes ("the mate … the unit of c* ⊣ c_*
+    whiskered by π*"). Internally only its components at families are visible: the restriction
+    maps. This is the part P1 uses ("On sections at a datum X …").
+  - "A morphism between these two objects of the product slice is a comparison of the two data,
+    and none is canonical." Internal: the type of such comparisons is a Π over the product. That
+    no canonical one exists is a meta-statement.
+
+**(4) Promotion.**
+- *P1:* Def minimal-resolving: "The minimal resolving classifier of the pair (ω₁,ω₂) is the
+  product A_{ω₁} × A_{ω₂} … The promotion datum is the relational obstruction …: the homotopy fiber
+  of the relational cell at the data the tower has accumulated, an object of 𝓔_dSt." "When the
+  accumulated data extend over the product, the promotion datum is trivial: the tower advances
+  without acquiring new structure". Rem classifying-objects-status: "Every obstruction forces a
+  promotion, and the specification respects this".
+- *Synthetic statement:*
+  - "Minimal" is the universal property of the product type, (C → A₁) × (C → A₂) ≃ (C → A₁ × A₂).
+  - The promotion datum at accumulated data X is fiber (res_s) x₀, a type.
+  - "Trivial datum" means its fibres are contractible, i.e. isEquiv res_s, i.e. "the data extend
+    uniquely".
+  - A tower *specification* is a record of the classifiers A_i, the promotion points, the inputs
+    ι_n (item 1), and a proof that each obstruction is followed by a promotion.
+- *Axioms:* none.
+- *Effort:* 1–2 days.
+- *No synthetic counterpart:*
+  - "Every obstruction forces a promotion" is a rule of the model ("the specification respects
+    this"), not a theorem. Internally it is a field of the specification.
+  - "silent" promotions ([P5] §4) are not in P1–P3. Not surveyed.
+
+**(5) LES extraction of E.**
+- *P1:* §2.4.4, "Applying the global sections functor Γ (which preserves limits, hence homotopy
+  fibers) … yields the fiber sequence hofib(Γη_X) → Γα(X) → Γβ(X)"; "The LES returns the
+  topological invariant of the obstruction as a discrete group E". Intrinsic class: "E =
+  π₀ hofib(Γη_{X_G}) ≅ H²(ΠBG; π₁G) ≅ Hom(π₁G, π₁G)". General comparison: "π₀ hofib(Γη_q) ≅
+  H^{k+1}(ΠD, ΠD′; E) ≅ Hom(E, E)".
+- *Synthetic statement:*
+  - E := ∥ fiber (res_q) (const) ∥₂ at the test family. Its LES is the library's `πLES` applied
+    to res_q, as in Stage 15's `FibSeq`.
+  - At U(1), with X = K(ℤ,2) discrete, res becomes restriction along ʃBR ≃ 1 → ʃBU(1) ≃ K(ℤ,2).
+    The fibre over the constant map is the pointed maps K(ℤ,2) →∙ K(ℤ,2), so E ≅ π₀(K(ℤ,2) →∙
+    K(ℤ,2)) ≅ ℤ = Hom(ℤ, ℤ). The last step uses either the library's classification of maps
+    between EM spaces, if v0.9 has it, or card 96's recognition with an explicit computation.
+- *Axioms:* crisp induction; R♭; the line R with char 0 (at U(1)); ♭ for Γ.
+- *Effort:*
+  - generic LES: 2–3 days (Stage 15 tools);
+  - E at U(1): 1–2 weeks;
+  - the general k (relative Hurewicz, universal coefficients): cited, risk R7, as before.
+- *No synthetic counterpart:*
+  - "extract this data in ∞Grpd" by an external Γ: Γ is ♭ on crisp data (R2). The extraction is
+    internal only when the test object and the cell are crisp, which they are in every P1
+    instance.
+  - "E is a discrete group" as an external set: internally E is a crisp set with a group
+    structure.
+
+**(6) Halting via card 97 applied to ʃ.**
+- *P1:* eq. (halting), "𝐁^{k+1}E ≃ τ_{≤k+1} ΠÊ_ω"; "The first delooping exists for any group E,
+  and further ones require E abelian, so k ≥ 1 forces E abelian".
+- *Card 97* (Agda) proves, for any X that is k-connected with π_{k+1}X ≅ E,
+  τ_{≤k+1}X ≃∙ K(E, k+1). The shape enters only as a parameter.
+- *Synthetic statement:* apply card 97 with X := ʃY for crisp Y. That needs:
+  - (a) ʃY is k-connected. For crisp k-connected Y this is [My]'s "the shape of a crisp
+    n-connected type is also n-connected by Theorem 8.6 of [40]" (risk R9). In each P1 instance
+    it can be checked directly.
+  - (b) π_{k+1}(ʃY) ≅ E, the E of item 5. This link between the LES output and the shape is the
+    real content.
+- *At U(1)* nothing new is needed. Card 111 gives ʃBU(1)_conn ≃∙ K(ℤ,2) outright, so eq.
+  (halting) holds with k = 1 and E = ℤ without truncation, and (b) is item 5's ℤ.
+- *Axioms:* those of cards 108 and 111.
+- *Effort:* U(1) instance 1 day; general link (b) 1–2 weeks after item 5; (a) in general needs
+  [40] Thm 8.6 (not read; 1–2 weeks if read).
+- *No synthetic counterpart:* "the underlying space of a stable one, Σ^{k+1}HE ≃ τ_{≤k+1}ΠÊ_ω"
+  (spectra, risk R3).
+
+**(7) The inter-node regulator.**
+- *P1:* Def reg-inter, "extract E … by the long exact sequence for the cell η seeding level
+  ω_{n+1} …, select the minimal resolving classifier, and deloop until (halting) holds — is the
+  inter-node regulator reg^inter : Γ(♭Ê_{ω_n}) ↦ ΠÊ_{ω_{n+1}}. It is an assignment between levels
+  rather than a morphism in a single topos".
+- *Synthetic statement:* because every level is a context in one universe (item 2),
+  reg^inter becomes a function into the universe: reg^inter : ♭(data of level n) → Type∙,
+  σ ↦ K(E(σ), k+1). It carries a proof that reg^inter σ ≃∙ τ_{≤k+1} ʃÊ_{n+1} (items 5 and 6).
+  Internally this is a single function, which is more than P1's "assignment between levels".
+- *Axioms:* those of items 5 and 6.
+- *Effort:* 1 week after items 5 and 6; at U(1) 2–3 days.
+- *No synthetic counterpart:*
+  - "select the minimal resolving classifier": the choice of classifier is external input
+    (Rem classifying-objects-status, "external input to the framework, supplied by the modeler").
+    Internally it is a parameter of the tower specification.
+  - The contrast "not a morphism in a single topos" disappears internally.
+
+**(8) P3 Cor 4.8, Structural Verification of the Tower.**
+- *P3:* "At every level the explicit evaluation of the semantic function Φ carries the extracted
+  charge to the class in π_{k+1}(ΠÊ_ω) that cancels the obstruction produced by the long exact
+  sequence …, the corner being ΠÊ_ω ≃ K(E,k+1). The delooping halts at that corner by the halting
+  condition …, a condition on the chosen Ê_ω. For every obstruction class the delooping algorithm
+  produces, Spectral Realization generates the corresponding physical spectrum required to witness
+  and trivialize it."
+- *Synthetic statement:* for a tower specification (item 4) and every level n with its halting
+  datum (item 6):
+  - Φ_n : E_n → π_{k+1}(ʃÊ_n) is a group isomorphism (cards 87, 100, per level);
+  - the obstruction class is cancelled by the Spectral Realization class (card 85 at U(1));
+  - the statement is a ∀ over levels. Each level is independent once its data are given, so the
+    "induction" is a Π over ℕ.
+- *Axioms:* per level, those of cards 85, 87, 100 (none beyond HoTT) and of item 6 (ʃ).
+- *Effort:* 1 week of packaging after items 2, 5 and 6, at U(1) levels.
+- *No synthetic counterpart:*
+  - "Spectral Realization generates the corresponding physical spectrum" at a general level needs
+    a hexagon Ê_ω for that level's G. [My]'s form classifiers give only U(1) and B^k_∇U(1).
+    Non-abelian G (SU(2), SO(1,3)) has no synthetic differential refinement in the sources, so
+    general levels are out of reach.
+  - "the tower of slice ∞-toposes" as the ambient (R4) stays external.
+
+**(9) Constructive Sufficiency (P3 Cor DCCT-suffices).**
+- *P3:* "The Spectral Realization framework operates within standard Differential Cohesive
+  Homotopy Type Theory (DCCT). It requires no passage to directed HoTT, because Spectral
+  Realization *constructs* the missing inverse 2-cells at each step of the tower, and they are not
+  posited as free background data." Thm type-evaluation: "Its existence is not inferred from the
+  non-triviality of this group."
+- *Synthetic statement:* there are two readings.
+  - Literally, "an inverse 2-cell exists" is trivial internally: every 2-loop has an inverse.
+  - The content is the identification: the class σ_SR computed by Spectral Realization from the
+    causal datum equals the inverse of the obstruction class. Card 85 proves this at U(1); per
+    level it is item 8.
+- *Axioms:* none beyond item 8.
+- *Effort:* 1–2 days (a card cross-referencing items 8 and card 85).
+- *No synthetic counterpart:*
+  - "operates within standard DCCT … requires no passage to directed HoTT" is a statement about
+    the metatheory. Its evidence is that the whole construction is carried out in a non-directed
+    theory, which is what this layer does (`--cohesion --safe`, no directed primitives).
+  - The directedness that generates the defect (End(x) ≅ ℕ, not ℤ; Lean cards 01, 101) is not
+    internal to cohesive HoTT.
+
+**Also in the same section of P1, not on the brief's list:** the slice stability condition
+"♯∅ ≃ ∅" (§2.3.1). It has no counterpart here, because the layer has no ♯ (Agda's `--cohesion`
+lacks it, and `--flat-split` is not `--safe`; §1.1, §7).
+
+### 8.2 Summary
+
+| # | Statement | Synthetic form | Axioms | Effort | No synthetic counterpart |
+|---|---|---|---|---|---|
+| 1 | Λ, inputs 𝔻 → A | 𝔻 := {ε \| ε² = 0}, Λ n = 𝔻ⁿ, ι_n : 𝔻 → A_{ω(n)}; ʃ𝔻 ≃ 1 | ring R (KL for linearity) | 1–2 d | ∞-operad form (R5); ℑ; ♭𝔻 ≃ 1 |
+| 2 | slices as contexts | families A_ω → Type; Σ ⊣ pullback ⊣ Π; slice-product, telescope, μ = id | univalence | 2–3 d | ∞-topos structure, étale morphisms (R4) |
+| 3 | obstruction cells | res_q precomposition; invertible ⇔ isEquiv; Yoneda; intrinsic cell via π∞ | crisp ind., R♭ | 1–2 d + 1 wk (U(1)) | the cell as a 2-morphism of functors |
+| 4 | promotion | product's universal property; datum = fiber res_s; specification record | none | 1–2 d | "every obstruction forces a promotion" (a rule of the model) |
+| 5 | LES extraction | E := π₀ fiber res_q; `πLES`; E ≅ ℤ at U(1) | crisp ind., R♭, R | 2–3 d + 1–2 wk | external Γ (R2); Hurewicz/UCT for general k (R7) |
+| 6 | halting via card 97 on ʃ | card 97 at X := ʃY; at U(1) card 111 directly | as cards 108, 111 | 1 d (U(1)); 1–2 wk general | stable form (R3); [40] Thm 8.6 (R9) |
+| 7 | reg^inter | ♭(data_n) → Type∙, with ≃ τ_{≤k+1}ʃÊ_{n+1} | items 5, 6 | 2–3 d (U(1)); 1 wk | the choice of classifier (external input) |
+| 8 | P3 Cor 4.8 | ∀ n, Φ_n iso and cancels (cards 85, 87, 100) | per level | 1 wk (U(1) levels) | non-abelian levels (no Ê_ω); ambient tower (R4) |
+| 9 | Constructive Sufficiency | σ_SR = (obstruction)⁻¹ per level (card 85) | none | 1–2 d | "within DCCT, no dHoTT" is meta-level |
+
+**Total:** about 6–8 weeks for a tower whose levels are U(1)-type (abelian, k = 1, with Ê at
+BU(1)_conn and its deloopings, Stage 15). This replaces §3's "(d) … 2–3 months after (c)" for that
+scope.
+
+**Recommended order:** 2 → 1 → 4 → 3 → 5 → 6 → 7 → 8 → 9. Items 2, 1 and 4 are definitions; 5 is
+the mathematical core; 6–9 assemble.
+
+**Out of scope for phase (d), and why:**
+- non-abelian levels (no synthetic Ê_ω for SU(2), SO(1,3));
+- the stable statements (R3);
+- everything about 𝓔_ω as an ∞-category (R4);
+- ♯∅ ≃ ∅ (no ♯).
+
+Nothing here needs a new axiom except the optional ♭𝔻 ≃ 1 (item 1).
