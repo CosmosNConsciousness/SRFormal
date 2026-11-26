@@ -129,15 +129,15 @@ noncomputable def genB (N : ℕ) (A X Y : R) : R :=
 noncomputable def dexpB (N : ℕ) (A W : R) : R :=
   IsNilpotent.exp A * evalT N φt (adOp A) W
 
-private theorem nil_left {A : R} (hA : IsNilpotent A) : IsNilpotent (LinearMap.mulLeft ℚ A) := by
+theorem nil_left {A : R} (hA : IsNilpotent A) : IsNilpotent (LinearMap.mulLeft ℚ A) := by
   obtain ⟨n, hn⟩ := hA
   exact ⟨n, by rw [LinearMap.pow_mulLeft, hn, LinearMap.mulLeft_zero_eq_zero]⟩
 
-private theorem nil_right {A : R} (hA : IsNilpotent A) : IsNilpotent (LinearMap.mulRight ℚ A) := by
+theorem nil_right {A : R} (hA : IsNilpotent A) : IsNilpotent (LinearMap.mulRight ℚ A) := by
   obtain ⟨n, hn⟩ := hA
   exact ⟨n, by rw [LinearMap.pow_mulRight, hn, LinearMap.mulRight_zero_eq_zero]⟩
 
-private theorem exp_mulRight {A : R} (hA : IsNilpotent A) (X : R) :
+theorem exp_mulRight {A : R} (hA : IsNilpotent A) (X : R) :
     IsNilpotent.exp (LinearMap.mulRight ℚ A) X = X * IsNilpotent.exp A := by
   obtain ⟨n, hn⟩ := hA
   have hR : LinearMap.mulRight ℚ A ^ n = 0 := by
@@ -146,7 +146,7 @@ private theorem exp_mulRight {A : R} (hA : IsNilpotent A) (X : R) :
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [LinearMap.smul_apply, LinearMap.pow_mulRight, LinearMap.mulRight_apply, mul_smul_comm]
 
-private theorem exp_mulLeft {A : R} (hA : IsNilpotent A) (Z : R) :
+theorem exp_mulLeft {A : R} (hA : IsNilpotent A) (Z : R) :
     IsNilpotent.exp (LinearMap.mulLeft ℚ A) Z = IsNilpotent.exp A * Z := by
   obtain ⟨n, hn⟩ := hA
   have hL : LinearMap.mulLeft ℚ A ^ n = 0 := by
@@ -156,7 +156,7 @@ private theorem exp_mulLeft {A : R} (hA : IsNilpotent A) (Z : R) :
   rw [LinearMap.smul_apply, LinearMap.pow_mulLeft, LinearMap.mulLeft_apply, smul_mul_assoc]
 
 /-- conjugation: `e^{−A} X e^{A} = e^{−ad_A} X` -/
-private theorem conj_exp {A : R} (hA : IsNilpotent A) (X : R) :
+theorem conj_exp {A : R} (hA : IsNilpotent A) (X : R) :
     IsNilpotent.exp (-A) * (X * IsNilpotent.exp A) = IsNilpotent.exp (-adOp A) X := by
   have hc : Commute (-LinearMap.mulLeft ℚ A) (LinearMap.mulRight ℚ A) :=
     (LinearMap.commute_mulLeft_right (R := ℚ) A A).neg_left
