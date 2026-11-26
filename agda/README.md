@@ -144,6 +144,8 @@ cards 00–79. Cards 80–89, 91–93, 95–100 and 103 are Agda cards (90, 94, 
 | `SRFormal/Cohesion/Stability.agda` | P1 Prop "Stability is a property of the seeding mechanism" at U(1): the intrinsic cell's class is constant across passes; the relational part varies | 134 |
 | `SRFormal/Cohesion/VectorFactor.agda` | P1 Lem compactness (iii): ʃRᵐ ≃ 1; vector factors carry no class and no charge | 135 |
 | `SRFormal/Cohesion/TowerRegulator.agda` | halting on ʃBU(1); the inter-node regulator; the U(1) level | 125, 126 |
+| `SRFormal/Cohesion/CircleClasses.agda` | classes at a circle test object (ʃX ≃ S¹) into a discrete, simply connected Z are trivial; the corner ʃg of every crisp hexagon is connected; S¹ → S¹ shows the loop hypothesis is needed | 143 |
+| `SRFormal/Cohesion/DeRhamU1.agda` | P1 §3.1.2 at U(1): π₀(X → Π♭_dR Ê_ω) = 0 at the circle (S¹, R/ℤ), no de Rham hypothesis; Ω(Π♭_dR Ê_ω) ≃ K(♭ℝ,1); the corner is not contractible | 143 |
 | `SRFormal/Cohesion/TowerVerification.agda` | P3 Cor 4.8 structurally; Constructive Sufficiency (no `--cohesion`) | 126 |
 | `SURVEY.md` | Which statements of P1 and P3 the library makes provable (the accepted survey) | — |
 | `cards/` | Agda cards 80–89, 91–93, 95–100, 103–126, and the template (cards 90, 94, 101, 102 are Lean, in `cards/`) | — |

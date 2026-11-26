@@ -463,7 +463,7 @@ built", with no network changes.
   free, which would require dHoTT or a change of axioms". A candidate rewording is recorded on the
   card. No class changes.
 
-## Stage 24: survey of Deferred items (1)+(4) and (8) (no code). In review
+## Stage 24: survey of Deferred items (1)+(4) and (8) (no code). Done (PR #33)
 
 [`SurveyStage24.md`](SurveyStage24.md). Rows moved per candidate:
 - (1a) partial Assumption 1: 0 rows (3–4 days);
@@ -474,6 +474,17 @@ built", with no network changes.
 
 Recommended order: (4a), (8a), (8b).
 
+## Stage 25: P1 §3.1.2 at U(1), and P1 §5 on a local patch. In progress
+
+Decisions (Stage 24 review): the order (4a), (8a), (8b); (1a) stays deferred, last. (8a) is content only
+if the BRST laws are derived from the Chevalley–Eilenberg differential of the local Atiyah algebroid,
+with Stage 21's odd ghosts. (8b) is a cited-dependent row (Atiyah 1957), not counted.
+- **(4a) Done** (card 143, `CircleClasses.agda`, `DeRhamU1.agda`). At a circle test object, the
+  classes into Π♭_dR Ê_ω for Ê_ω = BU(1)_conn are trivial, with no de Rham hypothesis. The general
+  lemma: a discrete, connected Z with connected loop space has trivial classes at every X with
+  ʃX ≃ S¹. The §3.1.2 row is split: its U(1) clause is counted (restricted), and its closed-manifold
+  clause stays cited.
+
 ## Deferred work: order (Stage 20 brief)
 
 The author's order for the Deferred list. The numbers are the author's; items 2, 3, 9 and 10 are
@@ -481,7 +492,8 @@ recorded by number only, as in the brief.
 
 1. (11) Grassmann-odd ghosts (Stage 20 survey, Part A). **Done in Stage 21.**
 2. (5) Rzk for P3 §6, once Rzk ≥ 0.10 can be built (Stage 22 survey; Rem 6.3 done in Cubical Agda, card 142).
-3. (1) + (4): Assumption 1, the partial route, and the cited hypotheses.
+3. (1) + (4): Assumption 1, the partial route, and the cited hypotheses. (4a) done in Stage 25;
+   (1a) deferred, last (Stage 24 review); (1b) and (4b) are research items.
 4. (8) P1 Thm 5.1.
 5. (6) P4–P5.
 6. (2, 3, 9, 10), when nearby.

@@ -292,3 +292,10 @@ structure extending ℓ₁.
 Ω⁰_red ⊗ 𝔤, which is not closed under the ghost bracket for non-abelian 𝔤. The formalization uses
 based ghosts, P2's convention for the forward propagator.
 
+
+## Stages 23 and 25: Agda cards 142, 143
+
+| Card | Content | Class |
+|---|---|---|
+| 142 | P3 Rem 6.3: B(ℕ,+,0) is univalent (Rezk-complete), B(ℤ/2) is not; univalence of B(M) ⇔ the unit is the only invertible element | (a) |
+| 143 | P1 §3.1.2's U(1) clause: classes at a circle test object into Π♭_dR Ê_ω (Ê_ω = BU(1)_conn) are trivial, with no de Rham hypothesis; the general lemma for a discrete, simply connected target; non-vacuity: the corner is not contractible, and Z = S¹ shows the loop hypothesis is needed | (a) |
