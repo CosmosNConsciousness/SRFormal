@@ -112,7 +112,27 @@ Classes:
 
 ### 2.1 Installation
 
-RZK_INSTALL_RESULTS
+Tested in this environment (GHC 9.4.7 and cabal 3.8.1 preinstalled; Hackage reachable):
+
+| Route | Result |
+|---|---|
+| Rzk **0.11.4** (current) from Hackage | **does not resolve**: its dependency `free-foil` needs `base ≥ 4.19`, i.e. GHC ≥ 9.8; the preinstalled GHC is 9.4.7 (`base` 4.17). Every Rzk ≥ 0.10 fails the same way |
+| a newer GHC (ghcup, or binaries from `downloads.haskell.org`) | **blocked**: the environment's network policy refuses `downloads.haskell.org` ("no rule or network setting allows this host") |
+| Rzk release binaries (GitHub releases) | **blocked** (403); `git clone` of `rzk-lang/rzk` and `rzk-lang/sHoTT` works |
+| Rzk **0.9.2** from Hackage | **builds** with GHC 9.4.7, with the language-server flag off (`cabal install rzk-0.9.2 -f -lsp`; with the server, `lsp-types` fails to compile). Cold build of the dependencies and Rzk: about 18 min (≈ 14 min of dependencies in a first attempt that stopped at `lsp-types`, then 4 min) |
+| sHoTT with Rzk 0.9.2 | **does not typecheck.** Current sHoTT (f3176d9) fails to parse (`13-truncation-levels` uses `#error`, a newer command). Revisions of 2024-06 and 2026-03 stop with a type error in `hott/05-sigma` (`eq-eq-fiber-Σ`): the library tracks newer Rzk |
+| Rzk 0.9.2 exit status | **reports type errors but exits 0**: a check script would have to read the JSON diagnostics (`--json`) rather than the exit code |
+| locale | Rzk needs a UTF-8 locale (`LC_ALL=C.UTF-8`); otherwise it misreads `→`, `Δ¹` and reports undefined variables |
+
+**Conclusion.** Rzk and sHoTT are not usable as they stand here.
+- **To use them as intended** (Rzk 0.11.4, current sHoTT, `--rstt-safe=error`), the environment
+  needs GHC ≥ 9.8, which means allowing `downloads.haskell.org` (or GitHub release assets for a
+  prebuilt Rzk). This is the author's decision, made in the environment's network settings.
+- **What works today:** Rzk 0.9.2, with a self-contained development that does not use sHoTT. The
+  Rem 6.3 target needs only the HoTT layer (paths, equivalences, contractibility), not Segal
+  types (§3).
+  - But 0.9.2 has no `--rstt-safe` mode, so nothing blocks type-in-type paradoxes. The checks would
+    have to forbid `U`-polymorphic constructions by a lint, which is weaker than Agda's `--safe`.
 
 ### 2.2 What sHoTT covers
 
@@ -200,13 +220,13 @@ univalent.
 
 | Milestone | Content | Estimate |
 |---|---|---|
-| **R0** toolchain | RZK_R0 | RZK_R0_EST |
+| **R0** toolchain | either (a) allow `downloads.haskell.org`, install GHC 9.10 and Rzk 0.11.4, pin sHoTT f3176d9, and check with `--rstt-safe=error --json`; or (b) Rzk 0.9.2 without sHoTT, a JSON-diagnostics check and a lint against universe-polymorphic definitions | (a) 0.5 day after the host is allowed (GHC download, then about 20 min of Rzk build); (b) 0.5 day |
 | **R1** ℕ as module parameters | `#variable`s: ℕ, zero, succ, induction, its two computation rules as identifications; `+`, its monoid laws; `n + m = 0 → n = 0` | 1 day |
 | **R2** Rem 6.3 | the one-object precategory B(M) of a monoid M (HoTT Book Def 9.1.1, as Σ-types); univalence (Def 9.1.6); `B(ℕ,+,0)` univalent; non-vacuity: `B(G)` not univalent for a group G with a non-identity element (ℤ/2 as module parameters, or ℕ with a formal inverse) | 2–3 days |
 | **R3** docs and checks | card 142; `scripts/check.sh` runs `rzk typecheck --rstt-safe=error` over `rzk/` and the pinned sHoTT; the blueprint resolves `#def` names in `.rzk.md` files; PaperMap: Rem 6.3 counted (restricted), the "directed HoTT comparison" out-of-reach row split into Rem 6.3 (counted) and the metatheoretic remainder (#1, 5, 9, 12–14, 16, 20, 23, 30), which would move to "not a formal target" rather than "out of reach" | 1–2 days |
 | *R4 (optional)* sHoTT form | a lemma-level remark only: for a **discrete** type, Rezk completeness is automatic (`is-rezk-is-discrete`), and all its arrows are invertible. So discrete types cannot witness "directedness and completeness coexist"; a witness needs a non-discrete Rezk type, which sHoTT does not provide without an axiom. Recorded, not formalized | — |
 
-**Total:** about 1 week (R0–R3), after the toolchain is settled (§2.1).
+**Total:** about 1 week (R0–R3). The toolchain choice (§2.1) comes first.
 
 **Recommendation.** Stage 22's yield is one small (a) row, Rem 6.3. Alternatively, Rem 6.3 can be
 recorded now with no Rzk work, as **covered by card 2 together with a known result**:
@@ -256,7 +276,10 @@ not posited as free background data". Read as "their classes are computed", that
 
   All derived claims but Rem 6.3 (completeness of the causal syntax) are already formalized
   (Lean cards 1, 2, 4–7, 24; Agda 84–86, 127).
-- **Rzk:** RZK_SUMMARY
+- **Rzk:**
+  - current Rzk 0.11.4 needs GHC ≥ 9.8, and `downloads.haskell.org` is blocked here;
+  - Rzk 0.9.2 builds (about 18 min cold) but does not typecheck any tested sHoTT revision, exits 0
+    on type errors, and has no `--rstt-safe` mode.
 - **sHoTT** has Segal, discrete and Rezk types, and "discrete types are Rezk". It has no inductive
   types (ℕ enters as module parameters), no nerve or HITs (so no internal B(ℕ) as a Segal type),
   and no type with a provably non-invertible arrow.
