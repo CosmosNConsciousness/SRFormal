@@ -572,3 +572,11 @@ open SRFormal BordDir
 #print axioms SRFormal.HDA.generator_on_edge
 #print axioms SRFormal.HDA.vertex3_ne_zero_matrix
 #print axioms SRFormal.HDA.vertex3_ne_zero
+#print axioms SRFormal.HDA.evalT_mul
+#print axioms SRFormal.HDA.X_mul_φt
+#print axioms SRFormal.HDA.φt_mul_β
+#print axioms SRFormal.HDA.φt_mul_βneg
+#print axioms SRFormal.HDA.gauge_generator_bernoulli
+#print axioms SRFormal.HDA.adOp_cube
+#print axioms SRFormal.HDA.genB_eq_gen
+#print axioms SRFormal.HDA.dexpB_eq_dexp

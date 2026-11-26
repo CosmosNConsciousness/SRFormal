@@ -173,9 +173,9 @@ opaque
   fib≃-σ : fst (equivFun fib≃ (σ , res-σ)) ≡ (λ x → x)
   fib≃-σ = cong fst (retEq ΣNR ((λ x → x) , cong (λ h → h embase) res-σ))
 
-private
-  isSetFib : isSet (fiber (cell Bπ Kfam) (λ _ → y₀))
-  isSetFib = isOfHLevelRespectEquiv 2 (invEquiv (compEquiv fib≃ (isoToEquiv (conj {A = K₂} {B = ʃBU∙} eK)))) isSetK₂→∙K₂
+-- the fibre of the cell over the constant map is a set (Stage 19: exported)
+isSetFib : isSet (fiber (cell Bπ Kfam) (λ _ → y₀))
+isSetFib = isOfHLevelRespectEquiv 2 (invEquiv (compEquiv fib≃ (isoToEquiv (conj {A = K₂} {B = ʃBU∙} eK)))) isSetK₂→∙K₂
 
 -- **E ≃ ℤ**
 E≃ℤ : E ≃ ℤ
@@ -187,3 +187,10 @@ e₁↦1 : equivFun E≃ℤ e₁ ≡ pos 1
 e₁↦1 = cong (Iso.fun K₂→∙K₂≅ℤ)
     (conj-id {A = K₂} {B = ʃBU∙} eK (isHomogeneousEM {G = ℤAbGroup} 2) (equivFun fib≃ (σ , res-σ)) fib≃-σ)
   ∙ id↦1
+
+-- the fibre itself is ℤ, and the shape unit goes to 1 (Stage 19: used by card 134)
+fibℤ : fiber (cell Bπ Kfam) (λ _ → y₀) ≃ ℤ
+fibℤ = compEquiv fib≃ (compEquiv (isoToEquiv (conj {A = K₂} {B = ʃBU∙} eK)) (isoToEquiv K₂→∙K₂≅ℤ))
+
+fibℤ-σ : equivFun fibℤ (σ , res-σ) ≡ pos 1
+fibℤ-σ = e₁↦1

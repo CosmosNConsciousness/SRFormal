@@ -13,22 +13,22 @@ P1, P2, P3 and P4 locations refer to the versions of 21 November 2026.
 
 All Lean names are in the namespace `SRFormal`. Every listed Lean result builds with no `sorry`
 and depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`
-(`lake env lean scripts/Axioms.lean`). Every Agda result (Stages 8–17, cards 80–89, 91–93, 95–100, 103–131) is checked with
+(`lake env lean scripts/Axioms.lean`). Every Agda result (Stages 8–19, cards 80–89, 91–93, 95–100, 103–131, 134, 135) is checked with
 `--cubical --safe --guardedness`, which forbids postulates and unsafe pragmas (`agda/build.sh`).
-Cards 104–117 also use `--cohesion` and take the axioms of the synthetic cohesive layer as module
+Cards 104–120, 122, 124, 125, 128–130, 134 and 135 also use `--cohesion` and take the axioms of the synthetic cohesive layer as module
 parameters (README, Foundations).
 
 ## Summary
 
 | Paper | Statements formalized (rows below) | proved as stated | with an extra hypothesis or in a restricted form | out of reach | specified, not counted |
 |---|---|---|---|---|---|
-| P1 — Spectral Realization | 32 (20 Lean, 12 Agda) | 10 | 22 | 6 | 13 |
+| P1 — Spectral Realization | 34 (20 Lean, 14 Agda) | 10 | 24 | 5 | 13 |
 | P2 — Causal Factorization Algebras | 42 (41 Lean, 1 Agda) | 23 | 19 | 7 | 6 |
 | P3 — Causal Topological Quantum Field Theory | 19 (8 Lean, 11 Agda) | 5 | 14 | 2 | 5 |
 
-The total is 93 statements formalized across P1–P3 (after Stage 17): 69 in Lean, where 566 results are checked in
-`scripts/Axioms.lean`, and 24 in Cubical Agda, checked with `--cubical --safe --guardedness` by
-`agda/build.sh` (Agda cards 80–89, 91–93, 95–100, 103–131; cards 104–126, 128–130 add `--cohesion` except the generic
+The total is 95 statements formalized across P1–P3 (after Stage 19): 69 in Lean, where 574 results are checked in
+`scripts/Axioms.lean`, and 26 in Cubical Agda, checked with `--cubical --safe --guardedness` by
+`agda/build.sh` (Agda cards 80–89, 91–93, 95–100, 103–131, 134, 135; cards 104–126, 128–130, 134, 135 add `--cohesion` except the generic
 cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are from P4 Thm 8.1 and are not counted above. Twenty-four statements are **specified, not formalized**: their cards define the paper's object but prove nothing beyond definitions and generic facts. The column **Class** of every table gives each row's class: (a) content, (b) specification, (c) restatement. Only (a) rows are counted. See "Specified, not formalized" below, and [`docs/Audit.md`](Audit.md) for the per-card audit.
 
 **How the rows are counted.**
@@ -63,14 +63,14 @@ cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are 
   - **P1:**
     - Thm 5.1 (the Atiyah algebroid connection), and its Cors "Emergence of the BRST Operator",
       "Emergence of the Ghost Field" and "The Russian Formula";
-    - Lem "Failure modes of the compactness condition";
-    - Prop "Stability is a property of the seeding mechanism";
+    - Lem "Failure modes of the compactness condition", parts (i) and (ii) (part (iii) is counted,
+      card 135);
   - **P2:**
     - Thm "Lurie";
     - Thm "Cubical Dold–Kan";
     - Main Theorem (iii) (the regulator after rationalization);
     - the HPL on the cofree coalgebra Ŝ(A[1]) (§6.6);
-    - the brackets ℓ_k for k ≥ 4 and the L∞-relations of the structure extending ℓ₁ (§6.6; ℓ₃ on C_N is card 133);
+    - the L∞-relations of the structure extending ℓ₁ (§6.6; the ghost–field vertices ℓ_k are cards 133, 136);
     - the quantum BV pushforward;
     - the equivalence of the master equation with Q_BV² = 0.
   - **P3:**
@@ -244,6 +244,20 @@ cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are 
   - The blueprint (`site/index.html`, `scripts/blueprint.py --check`) is generated from this file
     and checks every formal name.
 
+- **Changes with Stage 19** (the last P1–P3 stage).
+  - Counts:
+    - P1: 34 counted, 13 specified, 5 out of reach;
+    - P2: 42 counted, 6 specified, 7 out of reach;
+    - P3: 19 counted, 5 specified, 2 out of reach.
+
+    Totals: 95 counted (69 Lean, 26 Agda), 24 specified, 14 out of reach.
+  - P1 Prop stability-mechanism left the out-of-reach table for a counted U(1) row (card 134).
+  - P1 Lem compactness-failure is split into part (iii), counted (card 135), and parts (i)–(ii),
+    which stay out of reach with their named theory.
+  - P2's ghost–field vertices ℓ_k are formalized at all orders from the Bernoulli series (card 136).
+    The interaction-vertices row stays counted once. The out-of-reach entry is now the
+    L∞-relations alone (Grassmann ghosts).
+
 ## P3 — Causal Topological Quantum Field Theory (§5)
 
 | Paper and location | Statement (plain) | Lean name(s) and file | Card | Difference from the paper | Class |
@@ -369,7 +383,7 @@ cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are 
 | P2 Prop "Plaquette holonomy", the O(A³) claim | In a Banach algebra, along A ↦ tA: U_x(tA) − exp(ℓ₁ + ½ℓ₂ + ½[a+b, ℓ₁])(tA) = O(t³); BCH to second order with remainder for four factors. | `exp_taylor2`, `Expands`, `Expands.mul`, `expands_exp`, `expands_exp_smul`, `bch4`, `Precubical.holonomyExp`, `Precubical.bch_banach` — `HDA/BCHBanach.lean` | [94](../cards/94-bch-banach.md) | Exponential form (no Banach-algebra log in Mathlib); along the paper's scaling A = εA_μ. | (a) |
 | P2 Prop "Flatness ⇔ Vanishing Bracket" | If ℓ₁(A)(x) = 0, log U_x = ½ℓ₂(A,A)(x), and U_x = 1 iff ℓ₂(A,A)(x) = 0. | `Precubical.flat_log`, `Precubical.flat_square` — `HDA/BCH.lean` | [76](../cards/76-flat-square.md) | In the truncated setting; U_x = 1 itself, not only log U_x = 0. | (a) |
 | P2 Prop "Obstruction ⇔ Curvature" | log U_x = F(x) + ½[A a + A b, ℓ₁(A)(x)], F = ℓ₁(A) + ½ℓ₂(A,A). | `Precubical.curvature` — `HDA/BCH.lean` | [77](../cards/77-curvature.md) | In the truncated setting. | (a) |
-| P2 Cor "The interaction vertices" | Q_free = ℓ₁, δ = Σ_{k≥2} ℓ_k. | `Precubical.mc_split` — `HDA/BCH.lean`; `gauge_generator`, `gauge_generator_unique`, `generator_on_edge`, `vertex3_ne_zero` — `HDA/GaugeVertex.lean` | [78](../cards/78-interaction-vertices.md), [133](../cards/133-cubic-vertex.md) | Through cubic order on C_N (ghost–field sector): the lattice gauge generator is d₀c + ℓ₂ + (1/12)[A,[A,d₀c]], uniquely, with ℓ₂ the bracket of Thm "The brackets" and ℓ₃ ≠ 0 for non-abelian 𝔤 (card 133); no ℓ_k for k ≥ 4. | (a) |
+| P2 Cor "The interaction vertices" | Q_free = ℓ₁, δ = Σ_{k≥2} ℓ_k. | `Precubical.mc_split` — `HDA/BCH.lean`; `gauge_generator`, `gauge_generator_unique`, `generator_on_edge`, `vertex3_ne_zero` — `HDA/GaugeVertex.lean`; `gauge_generator_bernoulli`, `φt_mul_β`, `φt_mul_βneg`, `genB_eq_gen`, `dexpB_eq_dexp` — `HDA/BernoulliVertex.lean` | [78](../cards/78-interaction-vertices.md), [133](../cards/133-cubic-vertex.md), [136](../cards/136-bernoulli-vertex.md) | Through cubic order on C_N (ghost–field sector): the lattice gauge generator is d₀c + ℓ₂ + (1/12)[A,[A,d₀c]], uniquely, with ℓ₂ the bracket of Thm "The brackets" and ℓ₃ ≠ 0 for non-abelian 𝔤 (card 133); at all orders (card 136) the generator is β(ad_A)X − β(−ad_A)Y with Bernoulli coefficients, agreeing with card 133 through ℓ₃; dexp at all orders in the form e^A φ̃(ad_A); the L∞-relations are out of reach (Grassmann ghosts). | (a) |
 | P2 Cor "The abelian sector" | 𝔤 abelian ⇒ ℓ_k = 0 for k ≥ 2, δ = 0, curvature = ℓ₁(A)(x). | `Precubical.abelian_sector` — `HDA/BCH.lean`; `Precubical.l2_abelian` | [79](../cards/79-abelian-sector.md) | Curvature statement in the truncated setting with R commutative. | (a) |
 
 Names in the HDA rows are in `SRFormal.HDA`; the CFA rows are in `SRFormal.CFA`.
@@ -420,6 +434,8 @@ arXiv:1509.07584v3.
 | P1 §3.3.1 (J(X) := im(π₀𝓔_ω(X, LeftCorner) → π₀Being_ω(X)); "equivalently … the image of the flat classes that the regulator sends to zero"); Thm unit (i) J(X) = ker θ_* ∩ ker 𝔸 | J(X) as the image of the left corner, characterized both ways. | `inJ`, `J-ker`, `ker-J`, `inFlatKer`, `J→flat`, `flat→J` — `ClassSequences.agda`; `link`, `Transfer`, `J-link` — `HexagonLink.agda` | [114](../agda/cards/114-flat-holonomy-J.md), [117](../agda/cards/117-flat-holonomy-n1.md), [118](../agda/cards/118-flat-holonomy-J-U1.md), [119](../agda/cards/119-J-divisible.md), [130](../agda/cards/130-J-group-Be.md) | Restricted: unstable; a subgroup of the abelian group Being(X) at U(1) since Stage 15 (card 116). **Flagged:** "J(X) = Hⁿ(X; ℝ)/Hⁿ(X; ℤ)" is not given. At n = 1 it is proved since Stage 16 (card 118, `FlatHolonomyJ.agda`): G∞ ≃ BR_conn, ♭G∞ ≃ K(♭ℝ,1), ker j = im H¹(X; ℤ), so J(X) ≅ H¹(X; ♭ℝ)/H¹(X; ℤ) for every X, without de Rham. For n ≥ 2 it stays flagged (Deligne objects, deferred). J(X) is divisible with R a ℚ-algebra (card 119). Since the Stage 16 review, card 118's J(X) is the image of card 116's homomorphism j_* in Be(X), through a crisp pointed equivalence BU(1)_conn ≃ Ω³Y₄ compatible with σ, π∞ and j (`J-link`); since Stage 17 the quotient isomorphism holds as groups with Be(X)'s structure (card 130, `JGroup.agda`, with the H-map lemma `EMMaps.H-map`). | crisp Id-, ♭- and truncation-induction; R♭ (both directions). No ring axiom. | (a) |
 | P1 §2.3.1, the intrinsic cell ("It is an equivalence precisely when c_ω is, that is, precisely when π₁(G)=0. The worked U(1) computation of §… is this cell, with c_ω the exponential covering."); §2.4.4 ("E = π₀ hofib(Γη_{X_G}) ≅ H²(ΠBG; π₁G) ≅ Hom(π₁G, π₁G), whose element id_{π₁G} is the universal obstruction …") | At U(1): the intrinsic cell (BR → BU(1), test object ʃBU(1) ≃ K(ℤ,2)) is not invertible; the extracted E is ℤ, with the class of the shape unit (id_{π₁G}) going to 1. Pointed self-maps of K(ℤ,2) are classified by ℤ. | `cell-not-invertible`, `E`, `E≃ℤ`, `e₁↦1`, `E-nontrivial`, `K-not-contr`, `fib≃` — `ExtractE.agda`; `EM₁→∙≅`, `K₂→∙K₂≅ℤ`, `id↦1` — `EMMaps.agda` | [124](../agda/cards/124-intrinsic-cell-U1.md) | Restricted: at U(1) only; the cell's components (restriction maps), not the 2-morphism of ∞-toposes; the H²(ΠBG; π₁G) form and the group structure on E are not stated. Class (a). | those of card 108 | (a) |
 | P1 Lem coefficient-truncated (lem:coefficient-truncated), n = 1 | Ω^∞Γ(♭Ê) ≃ Ω^∞ΓÊ ≃ 𝐁U(1)^disc: ♭♭BU(1)_conn ≃ ♭BU(1)_conn ≃ K(♭U(1),1); π_k = 0 for k ≥ 2; π₂(reg^intra) = 0, with target π₂(ʃBU(1)_conn) ≅ ℤ. | `Γ♭≃Γ`, `ΓÊ≃B♭U`, `isGroupoid-ΓÊ`, `π-vanish`, `reg∙`, `reg-π₂-zero`, `Φʃ` — `CoefficientTruncated.agda` | [128](../agda/cards/128-coefficient-truncated.md) | Restricted: unstable, n = 1; Γ is ♭ on crisp data. | those of card 118 | (a) |
+| P1 Prop "Stability is a property of the seeding mechanism" (prop:stability-mechanism), at U(1) | (i) The intrinsic cell of card 124 in a context D of pass data has E_D ≃ (D → ℤ), and the class of the shape unit is the constant 1: independent of the pass and of the accumulated data. (ii) The relational datum depends on the accumulated section: for a family over S¹ ≃ ʃU(1) with monodromy, it is contractible for one section and empty for another. | `curry-fib`, `cell-pass`, `E-pass≃`, `shape-class-constant`, `datum-trivial-at`, `datum-empty-at` — `Cohesion/Stability.agda` | [134](../agda/cards/134-stability-mechanism.md) | Restricted: (i) at U(1); (ii) a witness; "once discharged it remains discharged" rests on card 127, the resolution algorithm is not formalized. | those of card 108 for (i); none for (ii) | (a) |
+| P1 Lem "Failure modes of the compactness condition" (lem:compactness-failure), part (iii) | The vector factor: ʃRᵐ ≃ 1; the cell along X × Rᵐ → X is invertible at every discrete family (no class); π₀(X → ʃRᵐ) is trivial (no charge). | `ʃRᵐ-contr`, `vec-const`, `proj-cell`, `proj-cell-invertible`, `no-class`, `no-charge` — `Cohesion/VectorFactor.agda` | [135](../agda/cards/135-vector-factor.md) | Restricted: part (iii) only; (i) and (ii) are out of reach (table below). | the ring R | (a) |
 | P3 Cor "Φ and the regulator close the pass on different data" (cor:phi-vs-reg), at U(1) | reg^intra is zero on π₂ while Φ : ℤ ≅ π₂(ΠÊ); Φ does not factor through reg^intra. | `reg-π₂-zero`, `Φʃ`, `no-factorization` — `CoefficientTruncated.agda` | [129](../agda/cards/129-phi-vs-regulator.md) | Restricted: U(1), unstable; the other half (reg returns the shape datum) is the roundtrip, cards 62 and 120. | those of card 118 | (a) |
 
 ### Specified, not formalized (Stage 16 audit)
@@ -451,13 +467,12 @@ These are the summary's "out of reach" column.
 | P1 Cor "Emergence of the BRST Operator" (cor:BRST) | d̂ = d + s in the consistent splitting | Thm 5.1 (Lie algebroid differentials) | — |
 | P1 Cor "Emergence of the Ghost Field" (cor:ghost) | the Maurer–Cartan form ϖ on the isotropy bundle | Thm 5.1 (isotropy bundles of Lie algebroids) | — |
 | P1 Cor "The Russian Formula" (cor:russian) | the curvature of b̂ = b_i − ϖ | Thm 5.1 (connection forms on Lie algebroids) | — |
-| P1 Lem "Failure modes of the compactness condition" (lem:compactness-failure) | non-compact base, continuous spectrum, failure of finite-dimensionality | spectral theory of Laplacians on non-compact manifolds (compact resolvent, continuous spectrum) | — |
-| P1 Prop "Stability is a property of the seeding mechanism" (prop:stability-mechanism) | Mechanism 1 classes are pass-independent; Mechanism 2 classes may be regenerated | Mechanisms 1 and 2 (Def mech-obs-gen) as data of a tower, and a dynamics of obstruction classes over passes | — |
+| P1 Lem "Failure modes of the compactness condition" (lem:compactness-failure), parts (i) and (ii) | (i) non-compact base, continuous spectrum, failure of finite-dimensionality; (ii) non-compact semisimple part, no invariant fiber metric | (i) spectral theory of Laplacians on non-compact manifolds (compact resolvent, continuous spectrum); (ii) invariant forms on non-compact semisimple Lie algebras and gauge-covariant operators on ad P (part (iii) is counted, card 135) | — |
 | P2 Thm "Lurie" (thm:Lurie-equiv) | E₁-algebras in Ch(k) ≃ locally constant factorization algebras on ℝ | ∞-operads, E₁-algebras and factorization algebras in Ch(k) (cited, not formalized) | — |
 | P2 Thm "Cubical Dold–Kan" (thm:cubical-DK) | normalized chains: cubical abelian groups with connections ≃ chain complexes | cubical sets with connections and their normalization | — |
 | P2 Main Theorem (iii) | the regulator after rationalization | rational homotopy theory (𝓜(ΠÊ), K(ℚ,2)) and the shape of Ê | — |
 | P2 §6.6, HPL on the cofree coalgebra | the HPL on Ŝ(A[1]) | completed symmetric coalgebras and coderivations | — |
-| P2 §6.6, ℓ_k for k ≥ 4 and the L∞-relations | the L∞-structure extending ℓ₁ | the full Bernoulli series of the lattice gauge generator and the cyclic L∞ structure (ℓ₃ is card 133) | — |
+| P2 §6.6, the L∞-relations of the structure extending ℓ₁ | the cyclic L∞-structure of the lattice master action, antifield and ghost components included | Grassmann-odd ghosts (the ghost bracket ½[c,c] vanishes for even ghosts; deferred). The ghost–field vertices ℓ_k are formalized at all orders (cards 133, 136) | — |
 | P2 quantum BV pushforward | δ + ħΔ_BV and its homological perturbation | the BV Laplacian and Berezin integration over odd fibres | — |
 | P2 master equation ⇔ Q_BV² = 0 | {S,S} = 0 ⇔ Q_S² = 0 | Grassmann-odd ghosts: graded-commutative function algebras with odd derivations (deferred; card 42 audit note) | — |
 | P3 §6, the directed HoTT comparison | comparison with directed type theory | directed type theory and Rezk completeness | — |
