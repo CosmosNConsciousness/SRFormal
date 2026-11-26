@@ -18,6 +18,7 @@ import SRFormal.CycleGraph
 import SRFormal.EMRecognition
 import SRFormal.EMCorollaries
 import SRFormal.EMMaps
+import SRFormal.ReturnPath
 import SRFormal.ChargeGroupAll
 import SRFormal.SphereJ
 import SRFormal.Cohesion.TowerContexts
