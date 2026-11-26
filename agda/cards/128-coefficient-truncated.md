@@ -42,4 +42,4 @@ reg-π₂-zero : fst (πHom 1 reg∙) x ≡ 1g           -- π₂(reg^intra) = 0
    topology, as a group.
 3. **Axioms used:** those of card 118.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-26

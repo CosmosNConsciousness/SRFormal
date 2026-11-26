@@ -220,11 +220,12 @@ Stage 17 worked the list easiest first. Every new card is class (a) and has a no
 | # | Statement | Stage 17 |
 |---|---|---|
 | 1 | P1 Prop "The relational obstruction is carried by the data" | **specification only.** Its clauses are formal consequences of definitions: μ is an equivalence (products associate), cells of equivalences are invertible (univalence), and "non-invertible exactly where the data do not extend" is the definition of isEquiv (cards 121, 123). Moved on |
-| 2 | P1 Prop "Stability is a property of the seeding mechanism" | **specification only** at present: Mechanisms 1 and 2 would be data of a tower specification, and the claim needs a pass dynamics on obstruction classes that P1 does not give formally. Moved on |
+| 2 | P1 Prop "Stability is a property of the seeding mechanism" | **out of reach** (no formal statement): Mechanisms 1 and 2 as tower data and a dynamics of obstruction classes over passes are missing (PaperMap, out-of-reach table) |
 | 3 | P1 Lem "Failure modes of the compactness condition" | out of reach (spectral analysis on non-compact bases) |
 | 4 | P1 Lem "The extracted coefficient object is 1-truncated" | **done at n = 1**, card 128 |
 | 5–8 | P1 Thm 5.1 and Cors BRST, ghost, Russian formula | out of reach (Lie algebroids, Lie differentiation of groupoids) |
 | 9 | P2 Thm "Lurie" | not cited (author decision). **Flagged:** the 1-categorical form was to serve "P2's B_ω ≅ k[G^δ]", which does not occur in P2 as in the repository (21 Nov 2026). The nearest sentence, line 274: "For contractible I one has ΩΓ(♭Ê\|_I) ≃ ΩΓÊ_ω, which for Ê_ω = BG_conn is the group G^disc of holonomies". Not done, pending the author |
+| 9′ | (Stage 18) the 1-categorical Lurie form for P2 Prop prop:directed-LE | **restatement, skipped**: in cards 65–68 the multiplication ν is defined as the product of k[G], ι is the identity, and `E1_discrete` is `rfl`; the extension to finite disjoint unions does not change the algebra on an interval |
 | 10 | P2 Prop "Unitality and Associativity" | (c) in the discrete model; content needs the homotopy-level F(I) = C_•(ΩΓ(♭Ê\|_I); k). Out of reach in Lean |
 | 11 | P2 Prop "Local Constancy" | as 10 |
 | 12 | P2 Thm "Cubical Dold–Kan" | not cited (author decision); no consumer in the formalization |
