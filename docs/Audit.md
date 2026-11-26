@@ -220,8 +220,8 @@ Stage 17 worked the list easiest first. Every new card is class (a) and has a no
 | # | Statement | Stage 17 |
 |---|---|---|
 | 1 | P1 Prop "The relational obstruction is carried by the data" | **specification only.** Its clauses are formal consequences of definitions: μ is an equivalence (products associate), cells of equivalences are invertible (univalence), and "non-invertible exactly where the data do not extend" is the definition of isEquiv (cards 121, 123). Moved on |
-| 2 | P1 Prop "Stability is a property of the seeding mechanism" | **out of reach** (no formal statement): Mechanisms 1 and 2 as tower data and a dynamics of obstruction classes over passes are missing (PaperMap, out-of-reach table) |
-| 3 | P1 Lem "Failure modes of the compactness condition" | out of reach (spectral analysis on non-compact bases) |
+| 2 | P1 Prop "Stability is a property of the seeding mechanism" | **out of reach** (no formal statement): Mechanisms 1 and 2 as tower data and a dynamics of obstruction classes over passes are missing. Done at U(1) in Stage 19 (card 134) |
+| 3 | P1 Lem "Failure modes of the compactness condition" | out of reach (spectral analysis on non-compact bases); part (iii) done in Stage 19 (card 135) |
 | 4 | P1 Lem "The extracted coefficient object is 1-truncated" | **done at n = 1**, card 128 |
 | 5–8 | P1 Thm 5.1 and Cors BRST, ghost, Russian formula | out of reach (Lie algebroids, Lie differentiation of groupoids) |
 | 9 | P2 Thm "Lurie" | not cited (author decision). **Flagged:** the 1-categorical form was to serve "P2's B_ω ≅ k[G^δ]", which does not occur in P2 as in the repository (21 Nov 2026). The nearest sentence, line 274: "For contractible I one has ΩΓ(♭Ê\|_I) ≃ ΩΓÊ_ω, which for Ê_ω = BG_conn is the group G^disc of holonomies". Not done, pending the author |
@@ -253,3 +253,21 @@ Also in Stage 17:
 - item 9, which waits for the author's target sentence;
 - items 1 and 2, which are specification only;
 - "every level" in 19 and 21, which needs a hexagon per level (non-abelian levels).
+
+## Stage 19: the last three items
+
+Each item was timeboxed. All three landed as class (a); one sub-item is recorded as blocked.
+
+| # | Statement | Stage 19 |
+|---|---|---|
+| 2 | P1 Prop "Stability is a property of the seeding mechanism" | **done at U(1)**, card 134. With passes indexed by any type D, the intrinsic cell's class set is D → ℤ and the shape cell's class is the constant 1: it depends only on the classifier. The relational half varies: one family over S¹ and two pass data, one with a contractible promotion datum and one with an empty one |
+| 3 | P1 Lem "Failure modes of the compactness condition" | **part (iii) done**, card 135: ʃRᵐ ≃ 1, every map to Rᵐ has a constant shape, the projection's cell is invertible, and Rᵐ carries no class and no charge. Parts (i) and (ii) stay out of reach (spectral analysis on non-compact bases) |
+| 13 | P2 Cor "The interaction vertices" | **all orders in the gauge generator**, card 136 (Lean): the generator as the Bernoulli series in ad_A, with dexp = e^A φ̃(ad_A), proved to solve the gauge equation for every nilpotent A, and equal to card 133's through ℓ₃. **Blocked:** the L∞ relations on C_N. With Grassmann-even ghosts the ghost bracket ½[c,c] vanishes, so the relations hold trivially and say nothing; a non-vacuous form needs Grassmann-odd ghosts (the Deferred item, 3–4 weeks) |
+
+**Still remaining after Stage 19:**
+- out of reach: items 3 (i)–(ii), 5–8, 10, 11, the quantum part of 18, and the L∞ relations of
+  13;
+- the Grassmann model (18, 13), deferred;
+- items 1, 9, 12, 14, 15, 23–25: specification only, cited, or true by definition, as recorded
+  above;
+- "every level" in 19 and 21.

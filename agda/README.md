@@ -140,6 +140,8 @@ cards 00–79. Cards 80–89, 91–93, 95–100 and 103 are Agda cards (90, 94, 
 | `SRFormal/ReturnPath.agda` | the computed return path at U(1); the witness resolution (no `--cohesion`) | 127, 131 |
 | `SRFormal/Cohesion/CoefficientTruncated.agda` | ♭BU(1)_conn ≃ K(♭U(1),1), π_{≥2} = 0, π₂(reg^intra) = 0; Φ does not factor through reg | 128, 129 |
 | `SRFormal/Cohesion/JGroup.agda` | J(X) ≅ H¹(X;♭ℝ)/H¹(X;ℤ) as groups with Be(X)'s structure | 130 |
+| `SRFormal/Cohesion/Stability.agda` | P1 Prop "Stability is a property of the seeding mechanism" at U(1): the intrinsic cell's class is constant across passes; the relational part varies | 134 |
+| `SRFormal/Cohesion/VectorFactor.agda` | P1 Lem compactness (iii): ʃRᵐ ≃ 1; vector factors carry no class and no charge | 135 |
 | `SRFormal/Cohesion/TowerRegulator.agda` | halting on ʃBU(1); the inter-node regulator; the U(1) level | 125, 126 |
 | `SRFormal/Cohesion/TowerVerification.agda` | P3 Cor 4.8 structurally; Constructive Sufficiency (no `--cohesion`) | 126 |
 | `SURVEY.md` | Which statements of P1 and P3 the library makes provable (the accepted survey) | — |

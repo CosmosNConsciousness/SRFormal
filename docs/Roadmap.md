@@ -387,7 +387,7 @@ product context into pointed types (card 125). Nothing else is changed.
 - **Out of reach, unchanged:** P1 Thm 5.1 and its corollaries, the compactness lemma, and the
   homotopy-level CFA props.
 
-## Stage 18: the blueprint site, and the Lurie decision. Done, in review
+## Stage 18: the blueprint site, and the Lurie decision. Done (PR #27)
 
 | Item | Result |
 |---|---|
@@ -396,6 +396,18 @@ product context into pointed types (card 125). Nothing else is changed.
 | Lurie | the 1-categorical form for the discrete CFA is a restatement of cards 65–68 (`E1_discrete` is `rfl`); skipped. P2 Prop prop:directed-LE stays (c) |
 | phase F | `scripts/blueprint.py` writes `site/index.html` (a row per P1–P3 statement, with class, category, cards and linked formal names); `--check` resolves every Lean and Agda name and is part of `scripts/check.sh` |
 | PaperMap | an out-of-reach table naming the missing theory for each statement with no formal form |
+
+## Stage 19: the last P1–P3 stage. Done (cards 134–136), in review
+
+| Item | Result |
+|---|---|
+| 1 (1 day) | P1 Prop "Stability is a property of the seeding mechanism" at U(1), card 134 (`Cohesion/Stability.agda`). For passes indexed by any D, the intrinsic cell's classes form D → ℤ and the shape cell's class is constant 1 (`shape-class-constant`); the relational half varies (`datum-trivial-at`, `datum-empty-at`) |
+| 2 (half a day) | P1 Lem compactness (iii), card 135 (`Cohesion/VectorFactor.agda`): ʃRᵐ ≃ 1, the projection's cell is invertible, no class (`no-class`), no charge (`no-charge`). (i) and (ii) stay out of reach |
+| 3 (2 days, Lean) | P2's gauge generator as the Bernoulli series in ad_A, card 136 (`HDA/BernoulliVertex.lean`): `gauge_generator_bernoulli` at every nilpotency order; `genB_eq_gen`, `dexpB_eq_dexp` agree with card 133 through ℓ₃. **Blocked:** the L∞ relations on C_N, which are trivial with even ghosts and need the deferred Grassmann-odd ghosts |
+| release | [`release-notes-v1.2.md`](release-notes-v1.2.md), Stages 12–19, for the author to publish |
+
+With Stage 19, P1–P3 is closed: every statement is counted content, specified, or out of reach
+with its missing theory named (PaperMap).
 
 ## Deferred (author decisions)
 
