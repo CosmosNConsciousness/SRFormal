@@ -127,8 +127,20 @@ cards 00–79. Cards 80–89, 91–93, 95–100 and 103 are Agda cards (90, 94, 
 | `SRFormal/Cohesion/DeloopU1.agda` | the tower Y k = fib(K(U(1),k) → K(Λ¹,k)); ΩY(k+2) ≃ Y(k+1); Y 1 ≃ BU(1)_conn; Ω³Y₄ ≃ BU(1)_conn | 116 |
 | `SRFormal/Cohesion/ClassesU1.agda` | card 113's sequences at U(1) as exact sequences of abelian groups; `U1-hexagon X : Stage6Hexagon`; Be ≃ Being(X) | 116 |
 | `SRFormal/Cohesion/FlatHolonomyU1.agda` | ΩBU(1)_conn ≃ ker d ≃ ♭U(1), the first step toward J(X) = H¹(X; ℝ)/H¹(X; ℤ) | 117 |
+| `SRFormal/Cohesion/FlatEM.agda` | ♭ of crisp abelian groups; [My] Lemma 2.1.4, K(♭A,1) ≃ ♭K(A,1), natural; ♭ of projections with ♭-contractible fibre | 118 |
+| `SRFormal/Cohesion/FlatHolonomyJ.agda` | G∞ ≃ BR_conn, ♭G∞ ≃ K(♭ℝ,1), (−)♭ an embedding on BU(1)_conn, ker j = im H¹(X; ℤ), J(X) ≅ H¹(X; ♭ℝ)/H¹(X; ℤ); module `Divisibility`: J(X) divisible | 118, 119 |
+| `SRFormal/Cohesion/CoeffChange.agda` | sums of homomorphisms and the change of coefficients on H¹ (no `--cohesion`) | 119 |
+| `SRFormal/Cohesion/AeqU1.agda` | Stage 6's A_eq at U(1) (generic part in `ClassSequences.agda`) | 120 |
+| `SRFormal/Cohesion/TowerContexts.agda` | slices as contexts: families, Σ ⊣ q* ⊣ Π, slice-product, telescope, μ (no `--cohesion`) | 121 |
+| `SRFormal/Cohesion/TowerInput.agda` | Λ n = 𝔻ⁿ strong monoidal, inputs out of 𝔻, ʃ𝔻 ≃ 1, crisp infinitesimals vanish | 122 |
+| `SRFormal/Cohesion/TowerCells.agda` | base-change cells as restriction maps, Yoneda, promotion datum, `TowerSpec` (no `--cohesion`) | 123 |
+| `SRFormal/Cohesion/ExtractE.agda` | the intrinsic cell at U(1) is not invertible; the extracted E is ℤ, with id ↦ 1 | 124 |
+| `SRFormal/EMMaps.agda` | pointed self-maps of K(ℤ,2) are classified by ℤ; pointed maps out of K(G,1) into a 1-type are homomorphisms (no `--cohesion`) | 124 |
+| `SRFormal/Cohesion/HexagonLink.agda` | BU(1)_conn ≃ Ω³Y₄ crisp and pointed, carrying the hexagon's left half; card 118's J(X) is the image of card 116's j_* | 116, 118 |
+| `SRFormal/Cohesion/TowerRegulator.agda` | halting on ʃBU(1); the inter-node regulator; the U(1) level | 125, 126 |
+| `SRFormal/Cohesion/TowerVerification.agda` | P3 Cor 4.8 structurally; Constructive Sufficiency (no `--cohesion`) | 126 |
 | `SURVEY.md` | Which statements of P1 and P3 the library makes provable (the accepted survey) | — |
-| `cards/` | Agda cards 80–89, 91–93, 95–100, 103–117, and the template (cards 90, 94, 101, 102 are Lean, in `cards/`) | — |
+| `cards/` | Agda cards 80–89, 91–93, 95–100, 103–126, and the template (cards 90, 94, 101, 102 are Lean, in `cards/`) | — |
 | `install.sh`, `build.sh` | Install Agda 2.8.0; check everything | — |
 
 A note on elaboration. The delooping isomorphisms (`πK`, `ΩK`, `πEM`, `ΩEM`), χ₂ and the

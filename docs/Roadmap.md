@@ -258,8 +258,6 @@ cards 102, 103) and one P3 item (the wreath product: card 101).
 | P2 | the brackets ℓ_k for k ≥ 3 and the L∞-structure extending ℓ₁ (§6.6) | L∞-algebras and the homotopy transfer theorem |
 | P2 | the quantum BV pushforward | the quantum BV formalism (BV Laplacian, effective action, Feynman expansion) |
 | P2 | the equivalence of the master equation with Q_BV² = 0 | super vector spaces with graded odd-symplectic structure |
-| P3 | Cor "Constructive Sufficiency" | the ∞-topos reading of Bidirectional Stability (identity types of ∞-toposes); its U(1) homotopy content is card 85 |
-| P3 | Cor "Structural Verification of the Tower" (Cor 4.8) | the tower of slice ∞-toposes; the halting condition at each level is card 97 with the shape as a parameter, and the per-level content is card 87 |
 | P3 | the directed HoTT comparison (§6) | directed type theory, Rezk completeness |
 | P3 | "the Cobordism Hypothesis does not determine Z_CTQFT" | the cobordism hypothesis (fully extended (∞,n)-TQFTs) |
 
@@ -267,7 +265,7 @@ Parts of restricted rows that remain out of reach (not counted separately):
 
 | Paper | Part | Missing theory |
 |---|---|---|
-| P1 | J(X) := im(π₀𝓔_ω(X, left corner) → π₀Being_ω(X)) equals Hⁿ(X; ℝ)/Hⁿ(X; ℤ) (cards 102, 103 compute the right-hand side at C_N and S²) | at n = 1, steps 2–4 of card 117 (G∞ ≃ BR_conn, ♭G∞ ≃ B♭R, ker j = im H¹(X; ℤ)); step 1 is proved. For n ≥ 2, the Deligne objects B^n_∇U(1) |
+| P1 | J(X) := im(π₀𝓔_ω(X, left corner) → π₀Being_ω(X)) equals Hⁿ(X; ℝ)/Hⁿ(X; ℤ) for n ≥ 2 (n = 1 is card 118, Stage 16) | the Deligne objects B^n_∇U(1) (deferred) |
 | P1 | π₀Becoming_ω(C_N) = H²(S¹; ℤ) and π₀Becoming_ω(S²) = ℤ (cards 102, 103 compute the cohomology) | Becoming as a subcategory of Stab(𝓔_ω) (stable ∞-categories) |
 | P1 | J(X) for general X, and the comparison of real and integral cohomology of manifolds | singular or de Rham cohomology of manifolds in Mathlib |
 
@@ -338,6 +336,45 @@ The form classifiers stay a cited hypothesis (card 109). The assessment (Cohesiv
   ΩB²_∇U(1) = ♭BU(1) ([My] p. 33). The delooping used is fib(B²d), with Λ¹ only. The n = 2 object
   B²_∇U(1), as P1's Ê for n = 2, would be a separate instance (card 116, item 2).
 
+## Stage 16: J(X) at n = 1, Stage 6's remaining hypotheses, and phase (d). Done (cards 118–126)
+
+| Item | Result |
+|---|---|
+| decisions | Roadmap Deferred section; axiom ♭𝔻 ≃ 1 (card 104; P1 §2.2's sentences quoted, since the brief's wording "over ordinary Cartesian spaces it collapses to the point" is not in P1) |
+| 1 | J(X) ≅ H¹(X; ♭ℝ)/H¹(X; ℤ) at n = 1, for every X: G∞ ≃ BR_conn, ♭G∞ ≃ K(♭ℝ,1), ker j = im H¹(X; ℤ); compared with Lean card 102 at C_N (card 118) |
+| 2 | R is not shown to be a ℚ-algebra by the other axioms, so "R is a ℚ-algebra" is added (card 104); J(X) is divisible (card 119); A_eq at U(1) (card 120). Both are cross-system correspondences with Lean cards 55 and 62 |
+| 3 (phase (d)) | in the survey's order: slices as contexts (121), Λ and inputs (122), promotion and cells (123), intrinsic cell and E at U(1) (124), halting on ʃ and reg^inter (125), P3 Cor 4.8 and Constructive Sufficiency (126) |
+| review 1 (audit) | every formal statement of cards 121–126 classed (a) content, (b) specification, (c) restatement. Content: card 124. Specified only: cards 121, 122, 123, 125, 126. P1 Def reg-inter, P3 Cor 4.8 and Constructive Sufficiency, and P1's base-change and promotion-datum sentences left the formalized count (PaperMap: P1 40, P3 19, total 107; five specified) |
+| review 2 | E ≃ ℤ with id_{π₁G} ↦ 1 (card 124; `EMMaps.agda` classifies pointed self-maps of K(ℤ,2) by ℤ). A crisp pointed equivalence BU(1)_conn ≃ Ω³Y₄ carries the hexagon's left half, and card 118's J(X) is the image of card 116's homomorphism j_* in Be(X) (`HexagonLink.agda`) |
+| review 3 | card 125: P1's exact sentence and a candidate rewording, awaiting the author |
+
+**Flag for the author (possible paper change).** P1 Def reg-inter: "It is an assignment between
+levels rather than a morphism in a single topos". Formally, reg^inter is a morphism over the
+product context into pointed types (card 125). Nothing else is changed.
+
+**Not formalized in Stage 16.**
+- That J(X) ≅ H¹(X; ♭ℝ)/H¹(X; ℤ) (card 118) is a homomorphism for the group structure J(X)
+  inherits from card 116's Be(X). It needs Ψ : K(♭U(1),1) → BU(1)_conn to be a map of deloopings.
+- The H²(ΠBG; π₁G) form of E, and E's group structure (card 124).
+- n ≥ 2 for J (Deligne objects, deferred).
+
+## Deferred (author decisions)
+
+These are not out of reach; the author has deferred them.
+
+| Item | Decided | Note |
+|---|---|---|
+| Deriving Myers' Assumption 1 (form classifiers) from the KL line and real cohesion | Stage 14 review | stays the cited hypothesis of card 109; assessment in CohesivePlan §7 and the Stage 14 section above |
+| [My]'s B²_∇U(1) (the Deligne complex U(1) → Λ¹ → Λ²) as a separate instance | Stage 15 review | not needed for P1's U(1) level: it is not a delooping of BU(1)_conn ([My] p. 33, "ΩB^k_∇U(1) = ♭B^{k−1}U(1)"), and the delooping used is fib(B²d) (card 116, item 2). It would be the hexagon for P1's Ê at n = 2 |
+| ♯, and P1's slice stability condition ♯∅ ≃ ∅ (§2.3.1) | Stage 15 review | the layer has no ♯: Agda's `--cohesion` lacks it and `--flat-split` is not `--safe` (CohesivePlan §1.1, §7, §8) |
+
+**Recorded corrections (Stage 15 review, accepted).**
+- "Abelian when G is 2-fold deloopable" holds in part. With B²G all six class sets are groups,
+  and the corners G, ʃG, G∞ and ♭G∞ are abelian. For g and ʃg the argument uses B³G. At U(1)
+  every delooping exists, so card 116 is unaffected (card 115, item 4).
+- De Rham is not needed for J(X) = H¹(X; ♭ℝ)/H¹(X; ℤ). It is needed only for smooth
+  representatives (card 117, correcting card 114, item 3).
+
 ## Out of reach
 
 Mathlib lacks the theory for these, and so does the cubical library for those marked "(in Cubical
@@ -360,5 +397,5 @@ Cubical Agda, the row says so.
 | The Atiyah algebroid and BRST | P1 §5 | Lie algebroids, Lie differentiation of groupoids, BRST complexes |
 | U(1) as a Lie group; smooth gauge groups Gau(P) | P1 Lem large-gauge-charge, P3 Def "charge", Thm 4.6 | real numbers with their topology, Lie groups (in Cubical Agda) |
 | D^cpt ≅ S² for the open causal diamond | P3 Thm 4.1 | point-set topology of ℝ², one-point compactification, compactly supported maps |
-| P3 Cor 4.8 (Structural Verification of the Tower) | P3 §4.3 | the tower of slice ∞-toposes. The halting condition with the shape as a parameter is done (Stage 10, card 97). |
+| P3 Cor 4.8 (Structural Verification of the Tower) | P3 §4.3 | the tower of slice ∞-toposes, and a hexagon at each level. The halting condition with the shape as a parameter is done (Stage 10, card 97). Card 126 specifies the structural form (Stage 16 audit: specification and restatement only, not counted). |
 | [η] as the Beck–Chevalley 2-cell of the tower | P3 Prop 2.5, Thm 3.5, Lem 3.1 | ∞-toposes, base change, Beck–Chevalley cells |

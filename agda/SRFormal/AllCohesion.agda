@@ -32,3 +32,11 @@ import SRFormal.Cohesion.DeloopU1
 import SRFormal.Cohesion.HexagonRecord
 import SRFormal.Cohesion.ClassesU1
 import SRFormal.Cohesion.FlatHolonomyU1
+import SRFormal.Cohesion.FlatEM
+import SRFormal.Cohesion.FlatHolonomyJ
+import SRFormal.Cohesion.CoeffChange
+import SRFormal.Cohesion.AeqU1
+import SRFormal.Cohesion.HexagonLink
+import SRFormal.Cohesion.TowerInput
+import SRFormal.Cohesion.ExtractE
+import SRFormal.Cohesion.TowerRegulator

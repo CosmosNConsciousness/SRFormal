@@ -13,23 +13,23 @@ P1, P2, P3 and P4 locations refer to the versions of 21 November 2026.
 
 All Lean names are in the namespace `SRFormal`. Every listed Lean result builds with no `sorry`
 and depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`
-(`lake env lean scripts/Axioms.lean`). Every Agda result (Stages 8–15, cards 80–89, 91–93, 95–100, 103–117) is checked with
+(`lake env lean scripts/Axioms.lean`). Every Agda result (Stages 8–16, cards 80–89, 91–93, 95–100, 103–126) is checked with
 `--cubical --safe --guardedness`, which forbids postulates and unsafe pragmas (`agda/build.sh`).
 Cards 104–117 also use `--cohesion` and take the axioms of the synthetic cohesive layer as module
 parameters (README, Foundations).
 
 ## Summary
 
-| Paper | Statements formalized (rows below) | proved as stated | with an extra hypothesis or in a restricted form | out of reach |
-|---|---|---|---|---|
-| P1 — Spectral Realization | 39 (29 Lean, 10 Agda) | 16 | 23 | 1 |
-| P2 — Causal Factorization Algebras | 48 (47 Lean, 1 Agda) | 25 | 23 | 7 |
-| P3 — Causal Topological Quantum Field Theory | 19 (13 Lean, 6 Agda) | 10 | 9 | 4 |
+| Paper | Statements formalized (rows below) | proved as stated | with an extra hypothesis or in a restricted form | out of reach | specified, not counted |
+|---|---|---|---|---|---|
+| P1 — Spectral Realization | 40 (29 Lean, 11 Agda) | 16 | 24 | 1 | 3 |
+| P2 — Causal Factorization Algebras | 48 (47 Lean, 1 Agda) | 25 | 23 | 7 | 0 |
+| P3 — Causal Topological Quantum Field Theory | 19 (13 Lean, 6 Agda) | 10 | 9 | 2 | 2 |
 
-The total is 106 statements formalized across P1–P3: 89 in Lean, where 556 results are checked in
-`scripts/Axioms.lean`, and 17 in Cubical Agda, checked with `--cubical --safe --guardedness` by
-`agda/build.sh` (Agda cards 80–89, 91–93, 95–100, 103–117; cards 104–117 add `--cohesion`; card 109
-is a cited hypothesis). Three further rows are from P4 Thm 8.1 and are not counted above.
+The total is 107 statements formalized across P1–P3: 89 in Lean, where 556 results are checked in
+`scripts/Axioms.lean`, and 18 in Cubical Agda, checked with `--cubical --safe --guardedness` by
+`agda/build.sh` (Agda cards 80–89, 91–93, 95–100, 103–126; cards 104–126 add `--cohesion` except the generic
+cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are from P4 Thm 8.1 and are not counted above. Five statements are **specified, not formalized** (Stage 16 audit): their cards define the paper's object but prove nothing beyond definitions and generic facts (see "Specified, not formalized" below).
 
 **How the rows are counted.**
 - Each table row below counts once, under the paper named first in its location. Three rows are
@@ -71,8 +71,6 @@ is a cited hypothesis). Three further rows are from P4 Thm 8.1 and are not count
     - the quantum BV pushforward;
     - the equivalence of the master equation with Q_BV² = 0.
   - **P3:**
-    - Cor "Constructive Sufficiency";
-    - Cor "Structural Verification of the Tower" (Cor 4.8);
     - the directed HoTT comparison (§6);
     - "the Cobordism Hypothesis does not determine Z_CTQFT".
 - Foundational theories that run through a paper without being a single statement (the shape
@@ -151,6 +149,42 @@ is a cited hypothesis). Three further rows are from P4 Thm 8.1 and are not count
     needed is corrected: it is needed only for smooth representatives.
   - Flagged (card 116): the brief's "B²U(1)_conn using Λ²" is [My]'s B²_∇U(1), which is not a
     delooping of BU(1)_conn ([My] p. 33). The delooping used is fib(B²d), which needs only Λ¹.
+- **Changes with Stage 16.** After the Stage 16 review's fidelity audit: P1 40, P3 19; total 107
+  (18 Agda); five statements specified, not counted. Before the audit, four rows had been added
+  (P1 41, P3 21; total 110; 21 Agda), with P3 Cor 4.8 and Cor "Constructive Sufficiency" counted
+  as restricted.
+  - **Fidelity audit (cards 121–126).** Every formal statement is classed as (a) content,
+    (b) specification or (c) restatement, next to its paper sentence (each card's audit section).
+    Only (a) counts as formalized. The following moved out of the formalized count to the new
+    "specified" column:
+    - P1 Def reg-inter (card 125);
+    - P3 Cor 4.8 and Cor "Constructive Sufficiency" (card 126);
+    - P1 §2.3.1's base-change sentence and Def minimal-resolving (card 123), split from the U(1)
+      row, which stays.
+    Cards 121 and 122 are specifications too; the Lean rows they accompany are unchanged here.
+    P3 Cor 4.8 and Constructive Sufficiency are not returned to the out-of-reach list: they are
+    specified.
+  - **E ≅ ℤ at U(1)** (card 124): pointed self-maps of K(ℤ,2) are classified by ℤ (`EMMaps.agda`), so
+    E ≃ ℤ with id_{π₁G} ↦ 1. The U(1) row (P1 §2.3.1 intrinsic cell, §2.4.4) is content.
+  - **One BU(1)_conn** (cards 116, 118): a crisp pointed equivalence BU(1)_conn ≃ Ω³Y₄ carries
+    the left half of the hexagon; card 118's J(X) is the image of card 116's homomorphism j_* in
+    Be(X) (`HexagonLink.agda`).
+  - P1 §3.3.1/§3.3.5, J(X) (card 114's row): J(X) ≅ H¹(X; ♭ℝ)/H¹(X; ℤ) at n = 1 is proved for every
+    X (card 118). J(X) is divisible, under the new ring axiom "R is a ℚ-algebra" (card 119).
+  - Stage 6's remaining hypotheses: divisibility of J (Lean card 55) and A_eq (Lean card 62) are
+    proved at U(1) in Agda (cards 119, 120). These are cross-system correspondences, not
+    discharges.
+  - Phase (d): internal forms of the tower statements. Cards 121, 122 and 123 add internal
+    counterparts to the existing Lean rows P1 §2.1 (Λ, the input), §2.2 (slices), §2.4.3 (iterated
+    slice), eq. (laxator) and Rem 2.1.1 (obstructions force promotions); those rows keep their
+    columns. One counted row: the intrinsic cell and E at U(1) (card 124). Specified only: the
+    base-change cells and promotion datum (card 123), Def reg-inter (card 125), and the two P3
+    corollaries (card 126).
+  - **Flagged as a possible paper change:** P1 Def reg-inter, "It is an assignment between levels
+    rather than a morphism in a single topos". Formally it is a morphism over the product context
+    into pointed types (card 125).
+  - Two axioms were added as crisp module parameters (card 104): ♭𝔻 ≃ 1 (used by card 122) and
+    "R is a ℚ-algebra" (card 119).
 
 ## P3 — Causal Topological Quantum Field Theory (§5)
 
@@ -298,7 +332,7 @@ row names the axioms it uses.
 | P1 §4.1 (encode–decode) | π₁(ʃU(1)) ≅ ℤ through the cover R → U(1): the fibres of π descend to ʃU(1) with total space ʃR ≃ 1; decode n is the n-fold loop of the generator, encode reads the winding off the cover (the lift from 0), encode ∘ decode = id, and encode is a group isomorphism (A ∘ S_h = id at U(1)). Stage 8's model: ΩS¹ ≃ ℤ via `helix`. | `𝒢`, `total≃ʃR`, `isContrTotal`, `liftP`, `liftP-is-transport`, `encode`, `Ωʃ≃ℤ`, `decode`, `encode-decode`, `decode-encode`, `lift-decode`, `encode-hom`, `decode-hom`, `gen`, `lift-gen`, `decode-zero`, `decode-pos`, `decode-neg`, `decode-negsuc-zero` — `Cohesion/ShapeCover.agda`; model: `cover`, `decode-ℤ`, `encode-ℤ`, `ΩS¹≃ℤ`, … — `Circle.agda` | [80](../agda/cards/80-circle-encode-decode.md) | **As stated, from the axioms** (Stage 13): the cover is R → U(1) itself, with U(1) = R/ℤ, and π₁ is that of ʃU(1). Axioms used: crisp Id-, truncation- and S¹-induction; R with char 0; R♭ (both directions). | yes (+ `--cohesion`) |
 | P1 Lem two-Z | H̃¹(S¹; ℤ) ≅ H̃²(S²; ℤ) by suspension, with naturality; Σ sends charge n to n; π₂(K(ℤ,2)) ≅ ℤ. | `susp-H̃`, `susp-H̃-natural`, `Σ₁`, `suspΩ`, `Σ₁-explicit`, `Σ₁-natural`, `χ₁`, `χ₂`, `Σ-charge`, `Σ-GroupIso`, `π₂K₂`, `H²S²≅π₂K₂`, `two-Z`, `two-Z-charge` — `Suspension.agda`; re-based on ʃU(1): `π₂ʃBU1≅ℤ`, `two-Z-ʃ`, `two-Z-ʃ-charge` — `Cohesion/Rebase.agda` | [81](../agda/cards/81-two-Z.md) | π₀(Gau(P)) ≅ H̃¹(S¹) needs the smooth gauge group; H²(S²) ≅ π₂ goes through ℤ. Re-based (Stage 13): the shape corner is ʃBU(1) ≃ K(ℤ,2), proved; still restricted by Gau(P) and BU(1) ≠ Π Ê_ω. Axioms: crisp Id-, truncation- and S¹-induction; R with char 0; R♭ (both directions). | yes (+ `--cohesion` for the re-base) |
 | P1 Lem large-gauge-charge (homotopy form, X = S¹); eq. u1-shape (U(1) ≃ K(ℤ,1)) | π₀(S¹ → K(ℤ,1)) = H¹(S¹; ℤ) ≅ ℤ; the class of the winding-along-ℓ map is winding ℓ; θ⁽ⁿ⁾ has charge n. | `K₁≃S¹`, `H¹-is-π₀Map`, `π₀Map-S¹≅H¹`, `charge`, `windAlong`, `θ`, `charge-winding`, `charge-θ`, `π₀Map-S¹≅ℤ`, `θ-surj` — `LargeGauge.agda`; `S¹≃∙K₁`, `K₂-models` — `EMCorollaries.agda`; re-based on ʃU(1): `K₁≃∙ʃU1`, `postʃ`, `π₀Map-S¹-ʃU1≅ℤ`, `θʃ`, `charge-θʃ`, `θʃ-surj` — `Cohesion/Rebase.agda` | [82](../agda/cards/82-large-gauge-homotopy.md), [99](../agda/cards/99-u1-em.md); X = \|C_N\|: [91](../agda/cards/91-cycle-graph-pi1.md) | U(1) replaced by S¹; general X and Gau(P) out of reach. Re-based (Stage 13): U(1) is ʃU(1) ≃ K(ℤ,1), proved; still restricted to X = S¹, with Gau(P) out of reach. Axioms: crisp Id- and S¹-induction; R with char 0; R♭ (discrete ⇒ R-null). | yes (+ `--cohesion` for the re-base) |
-| P1 eq. (halting), §2.4.4 | 𝐁^{k+1}E ≃ τ_{≤k+1} Π Ê_ω: for a pointed k-connected X with π_{k+1} X ≅ E (abelian for k ≥ 1), τ_{≤k+1} X ≃∙ K(E, k+1); at k = 0 for any group; the U(1) instance τ_{≤2} S² ≃∙ K(ℤ,2). Rests on EM recognition for every n. | `halting`, `τ₂S²≃∙K₂`, `postnikov₁` — `EMCorollaries.agda`; `Conn`, `connected-ΩEquiv→Equiv`, `EM₁-recognition`, `F`, `cong-F`, `F-Ω`, `EM-recognition` — `EMRecognition.agda` | [95](../agda/cards/95-em1-recognition.md), [96](../agda/cards/96-em-recognition.md), [97](../agda/cards/97-halting-form.md) | The shape is a parameter: X stands for Π Ê_ω; its k-connectedness is a hypothesis; the stable form Σ^{k+1}HE is out of reach. | yes |
+| P1 eq. (halting), §2.4.4 | 𝐁^{k+1}E ≃ τ_{≤k+1} Π Ê_ω: for a pointed k-connected X with π_{k+1} X ≅ E (abelian for k ≥ 1), τ_{≤k+1} X ≃∙ K(E, k+1); at k = 0 for any group; the U(1) instance τ_{≤2} S² ≃∙ K(ℤ,2). Rests on EM recognition for every n. | `halting`, `τ₂S²≃∙K₂`, `postnikov₁` — `EMCorollaries.agda`; `Conn`, `connected-ΩEquiv→Equiv`, `EM₁-recognition`, `F`, `cong-F`, `F-Ω`, `EM-recognition` — `EMRecognition.agda` | [95](../agda/cards/95-em1-recognition.md), [96](../agda/cards/96-em-recognition.md), [97](../agda/cards/97-halting-form.md), [125](../agda/cards/125-halting-and-reg-inter.md) | The shape is a parameter: X stands for Π Ê_ω; its k-connectedness is a hypothesis; the stable form Σ^{k+1}HE is out of reach. Since Stage 16 it is applied to the shape itself at U(1): K(ℤ,2) ≃∙ τ≤2 ʃBU(1) (`halting-U1`, card 125). | yes |
 | P1 §3.3 (after Thm coreflection), the X = S² case | H¹(S²; G) = 0 for every abelian G (S² simply connected, K(G,1) a 1-type); J(S²) = H¹(S²; A)/H¹(S²; B) = 0 for any coefficient map B → A (ℤ → ℝ in the paper); the charge in H²(S²; ℤ) ≅ ℤ is the suspended charge (Lem two-Z). | `S²→K₁-const`, `H¹S²≡0`, `isContr-H¹S²`, `H¹S²≅0`, `ι`, `J-S²`, `isContr-J-S²`, `isContr-J-S²-ℤ`, `charge-S²`, `charge-S²-suspension` — `SphereJ.agda`; re-based on ʃU(1): `isContr-J-S²-line` — `Cohesion/Rebase.agda` | [103](../agda/cards/103-sphere-J.md) | Cohomology side only; ℝ and ℤ are parameters (no reals in Cubical Agda); π₀Becoming_ω(S²) and J as the image of the left corner are out of reach. Re-based (Stage 13): ℝ is the line R and ℤ → R is n ↦ n·1; still the cohomology side only. Axioms: the line R. | yes (+ `--cohesion` for the re-base) |
 | P2 Cor 6.14 / P1 §4.6 (π₁(C_N) in Hom(π₁(C_N), U(1))) | The realization of the pass graph C_N is the circle; π₁(C_N) ≅ ℤ as groups, generated by the cycle; π₀(\|C_N\| → S¹) ≅ ℤ. | `Cyc`, `pathTo`, `pathTo-suc`, `pathTo-cong`, `pathTo-refl`, `φ`, `ψ`, `Cyc≅S¹`, `Cyc≃S¹`, `π₁Cyc≃ΩS¹`, `π₁Cyc≃ℤ`, `π₁Cyc-hom`, `π₁Cyc-generator`, `π₀Map-Cyc≅ℤ` — `CycleGraph.agda`; re-based on ʃU(1): `π₀Map-Cyc-ʃU1≅ℤ` — `Cohesion/Rebase.agda` | [91](../agda/cards/91-cycle-graph-pi1.md) | As stated (every N ≥ 1); closes the gap noted in Lean cards 24, 28. Re-based (Stage 13): the U(1) clause uses ʃU(1); the row was already as stated. Axioms: crisp Id- and S¹-induction; R with char 0; R♭ (discrete ⇒ R-null) (U(1) clause only). | yes (+ `--cohesion` for the re-base) |
 | P3 Lem 3.1 (lem:delooping-id) | E ≅ π_{k+1}(K(E, k+1)) for abelian E and every k, by iterating the loop isomorphism; Ω^{k+1}K(E,k+1) ≃ E. | `πDeloop`, `ΩDeloop`, `EM≃∙ΩEM+1`, `π₁EM`, `πEM`, `ΩEM`, `Kn≃∙ΩKn+1`, `π₁K`, `πK`, `π₂K₂≅ℤ`, `ΩK` — `Delooping.agda`; `BE`, `ΩBE≅E`, `π₁BE` — `DeloopingNonAbelian.agda` | [83](../agda/cards/83-delooping-iso.md), [89](../agda/cards/89-delooping-nonabelian.md) | E abelian for k ≥ 1 (any group at k = 0, card 89); the halting condition is the condition that the corner is k-connected with π_{k+1} ≅ E (card 97). | yes |
@@ -308,7 +342,7 @@ row names the axioms it uses.
 | P3 Thm 4.6 (thm:charge-witness-general), EM part | For abelian E and every k: Φ : E ≅ π_{k+1}(K(E,k+1)), Ω^{k+1}K(E,k+1) ≃ E, (k+1)-loop representatives, trivial bidirectionality composite. | `ΩK≃E`, `isSetΩK`, `Φ`, `Φf`, `Φ-loop`, `Φ-loop-class`, `Φ-neg`, `Φ-cancel`, `Φ-loop-neg`, `Φ-loop-composite`, `cancelling-class` — `ChargeWitnessGeneral.agda` | [87](../agda/cards/87-charge-as-witness-general.md) | G as a Lie group, its Postnikov stage, and Cor 4.8 out of reach. | yes |
 | P3 Thm 4.6, G a connected H-space | Free = based homotopy classes into a connected H-space; the charge [S^k, G] ≅ π_k(G); Φ_G : [S^k, G] ≅ π_{k+1}(K(E,k+1)) given π_k(G) ≅ E; the U(1) instance. | `leftInv`, `rebase`, `free≅based`, `charge≅π`, `Φ-G`, `Φ-G-hom`, `Φ-U1` — `ChargeWitnessHSpace.agda`; `EH-H`, `EH-H'`, `loop-comm`, `_⋆_`, `χ`, `χ-based`, `χ-hom`, `Φ-G-hom₁`, `π-ab`, `π-ab-iso`, `Φ-G-π` — `ChargeGroup.agda`; `postnikov`, `postnikov-map`, `postnikov-map₁`, `πAb` — `EMCorollaries.agda`; `Ωμ`, `Ωμ∙`, `nat`, `pointwise`, `χ-hom`, `chargeGr`, `chargeGr≅π`, `Φ-G-hom-all`, `Φ-G-grp`, `Φ-U1-grp` — `ChargeGroupAll.agda` | [88](../agda/cards/88-charge-as-witness-hspace.md), [92](../agda/cards/92-charge-group.md), [93](../agda/cards/93-charge-without-hypothesis.md), [98](../agda/cards/98-postnikov-map.md), [100](../agda/cards/100-charge-group-all-k.md) | H-space for the Lie group; X = S^k, P trivial; E := π_k(G) (card 93); Postnikov map (card 98); Φ_G a group iso for every k (card 100). | yes |
 
-## P1 — the synthetic cohesive layer in Cubical Agda (Stages 13–14)
+## P1 — the synthetic cohesive layer in Cubical Agda (Stages 13–16)
 
 These rows are checked with **`--cubical --safe --guardedness --cohesion`**. No postulates.
 The axioms are crisp module parameters (README, Foundations; card 104), with SynthDiff∞Grpd as
@@ -321,7 +355,27 @@ arXiv:1509.07584v3.
 | P1 §2.3 (the hexagon is homotopy exact); eq. (fibq) | "The hexagon is homotopy exact: its two interior squares are homotopy pullbacks, its two diagonals are homotopy fiber sequences …, and its top and bottom outer sequences are long homotopy fiber sequences"; fib(q) ≃ Π_dR Ê_ω, fib(reg^intra) ≃ LeftCorner. [My] Thm 2.4.2 for a crisp higher group G. | `flat-fib`, `flat-pullback`, `♭-discrete` — `FlatFib.agda`; `infCover`, `shape-fibre` — `GoodFib.agda`; `fibθ`, `fibθ-ε`, `left-square`, `right-square`, `top`, `top-ε`, `top-g`, `top-g-θ`, `bottom-♭G`, `bottom-♭π`, `bottom-ʃG`, `bottom-σε`, `ʃg≃♭BG∞` — `Hexagon.agda`; the continuation one step (Stage 15): `Ωʃ`, `eG`, `eʃG`, `eg`, `eʃg`, `eG∞`, `e♭G∞` and the six `…-compat` — `Deloop.agda`; long sequences on classes: `FibSeq`, `Cl`, `Post` — `FibreGroups.agda` | [110](../agda/cards/110-modal-fracture-hexagon.md), [115](../agda/cards/115-delooped-hexagon.md) | Restricted: unstable (crisp higher groups, not spectra); G not yet P1's Ê_ω. Since Stage 15 the hexagon continues one delooping at a time (card 115), and the long sequences are those of class groups. | crisp Id-, ♭- and truncation-induction; R♭ (both directions). No ring axiom. |
 | P1 §3.3.2 (no section h as a morphism); §3.1.2 ("admits no splitting as a morphism of objects") | "No such section exists as a morphism h : Π♭_dR Ê_ω → ♭_dR Ê_ω with q ∘ h ≃ id unless Π♭_dR Ê_ω ≃ 0." | `♭g-contr`, `no-crisp-section`, `Ωʃg≃♭G∞`, `isSet-g`, `no-section` — `Hexagon.agda`; `isSet-gU`, `♭G∞-not-prop`, `no-sectionU` — `HexagonU1.agda` | [112](../agda/cards/112-no-section.md) | Restricted: unstable. In general for crisp sections; at U(1), no section at all. | crisp Id-, ♭- and truncation-induction; R♭ (both directions). No ring axiom. At U(1) also crisp S¹-induction, char 0, and the form resolution's exactness at ♭U(1) (card 109). |
 | P1 §3.3 (exactness of the class sequences from the fracture squares; Stage 6's hypotheses) | exact_left, square, exact_right, ker_q on π₀(X → −), for every test type X; since Stage 15 as groups (generic, with B²G) and as abelian groups at G = BU(1)_conn, with Be = Being(X). | `square`, `exact-right`, `ker-q→`, `ker-q←`, `exact-left→`, `exact-left←` — `ClassSequences.agda` (pointed sets) and `ClassGroups.agda` (groups); `LoopClasses`, `β-nat`, `Cl-loop-comm` — `FibreGroups.agda`; `ΩY`, `Y₁≃BU1conn`, `Ω³Y₄≃BU1conn` — `DeloopU1.agda`; `U1-hexagon`, `Being≃Be`, `β-θ`, `β-A`, `β-q`, `β-ch`, `β-d`, `β-j` — `ClassesU1.agda`; `Stage6Hexagon` — `HexagonRecord.agda` | [113](../agda/cards/113-class-sequences.md), [115](../agda/cards/115-delooped-hexagon.md), [116](../agda/cards/116-class-groups-U1.md) | Restricted: unstable. Abelian groups at U(1) (card 116); the Agda instance of Stage 6's `Hexagon` is a cross-system correspondence with Lean cards 54–60, not a formal discharge of their hypotheses. | crisp Id-, ♭-, truncation- and S¹-induction; R♭ (both directions); at U(1) also the line R with char 0 and the form-classifier data (card 109, cited). |
-| P1 §3.3.1 (J(X) := im(π₀𝓔_ω(X, LeftCorner) → π₀Being_ω(X)); "equivalently … the image of the flat classes that the regulator sends to zero"); Thm unit (i) J(X) = ker θ_* ∩ ker 𝔸 | J(X) as the image of the left corner, characterized both ways. | `inJ`, `J-ker`, `ker-J`, `inFlatKer`, `J→flat`, `flat→J` — `ClassSequences.agda` | [114](../agda/cards/114-flat-holonomy-J.md), [117](../agda/cards/117-flat-holonomy-n1.md) | Restricted: unstable; a subgroup of the abelian group Being(X) at U(1) since Stage 15 (card 116). **Flagged:** "J(X) = Hⁿ(X; ℝ)/Hⁿ(X; ℤ)" is not given. At n = 1 card 117 proves the first step (ΩBU(1)_conn ≃ ♭U(1), `FlatHolonomyU1.agda`) and lists the three missing ones (G∞ ≃ BR_conn, ♭G∞ ≃ B♭R, ker j = im H¹(X; ℤ)); de Rham is not among them. | crisp Id-, ♭- and truncation-induction; R♭ (both directions). No ring axiom. |
+| P1 §3.3.1 (J(X) := im(π₀𝓔_ω(X, LeftCorner) → π₀Being_ω(X)); "equivalently … the image of the flat classes that the regulator sends to zero"); Thm unit (i) J(X) = ker θ_* ∩ ker 𝔸 | J(X) as the image of the left corner, characterized both ways. | `inJ`, `J-ker`, `ker-J`, `inFlatKer`, `J→flat`, `flat→J` — `ClassSequences.agda`; `link`, `Transfer`, `J-link` — `HexagonLink.agda` | [114](../agda/cards/114-flat-holonomy-J.md), [117](../agda/cards/117-flat-holonomy-n1.md), [118](../agda/cards/118-flat-holonomy-J-U1.md), [119](../agda/cards/119-J-divisible.md) | Restricted: unstable; a subgroup of the abelian group Being(X) at U(1) since Stage 15 (card 116). **Flagged:** "J(X) = Hⁿ(X; ℝ)/Hⁿ(X; ℤ)" is not given. At n = 1 it is proved since Stage 16 (card 118, `FlatHolonomyJ.agda`): G∞ ≃ BR_conn, ♭G∞ ≃ K(♭ℝ,1), ker j = im H¹(X; ℤ), so J(X) ≅ H¹(X; ♭ℝ)/H¹(X; ℤ) for every X, without de Rham. For n ≥ 2 it stays flagged (Deligne objects, deferred). J(X) is divisible with R a ℚ-algebra (card 119). Since the Stage 16 review, card 118's J(X) is the image of card 116's homomorphism j_* in Be(X), through a crisp pointed equivalence BU(1)_conn ≃ Ω³Y₄ compatible with σ, π∞ and j (`J-link`); that the quotient isomorphism is a homomorphism for Be(X)'s structure is not shown. | crisp Id-, ♭- and truncation-induction; R♭ (both directions). No ring axiom. |
+| P1 §2.3.1, the intrinsic cell ("It is an equivalence precisely when c_ω is, that is, precisely when π₁(G)=0. The worked U(1) computation of §… is this cell, with c_ω the exponential covering."); §2.4.4 ("E = π₀ hofib(Γη_{X_G}) ≅ H²(ΠBG; π₁G) ≅ Hom(π₁G, π₁G), whose element id_{π₁G} is the universal obstruction …") | At U(1): the intrinsic cell (BR → BU(1), test object ʃBU(1) ≃ K(ℤ,2)) is not invertible; the extracted E is ℤ, with the class of the shape unit (id_{π₁G}) going to 1. Pointed self-maps of K(ℤ,2) are classified by ℤ. | `cell-not-invertible`, `E`, `E≃ℤ`, `e₁↦1`, `E-nontrivial`, `K-not-contr`, `fib≃` — `ExtractE.agda`; `EM₁→∙≅`, `K₂→∙K₂≅ℤ`, `id↦1` — `EMMaps.agda` | [124](../agda/cards/124-intrinsic-cell-U1.md) | Restricted: at U(1) only; the cell's components (restriction maps), not the 2-morphism of ∞-toposes; the H²(ΠBG; π₁G) form and the group structure on E are not stated. Class (a). | those of card 108 |
+
+### Specified, not formalized (Stage 16 audit)
+
+These paper statements have a card whose formal statements are only **(b) specification** (the
+paper's object defined faithfully, nothing proved about it) or **(c) restatement** (true by
+definition or by a generic library fact). They are **not counted** as formalized; the summary lists
+them in the "specified" column. Each card's audit section gives the class of every formal
+statement next to the paper sentence.
+
+| Paper and location | Sentence | Agda name(s) and file | Card | Classes |
+|---|---|---|---|---|
+| P1 §2.3.1, base-change cells | "On sections at a datum X of 𝓔_dSt/D it is the restriction map Γ_{/D}(X) → Γ_{/D′}(q^*X), and it is invertible at X exactly when every section of X over D′ extends uniquely over D." | `cell`, `invertibleAt`, `extends-uniquely`, `equiv→cell-invertible`, `cell-invertible-all→equiv` — `TowerCells.agda` | [123](../agda/cards/123-promotion-and-cells.md) | (b) cell; (c) extends-uniquely, the definition of isEquiv. The Yoneda statement (invertible at every X iff q is an equivalence) is (a) but generic; it is not P1's sentence. |
+| P1 Def minimal-resolving (promotion datum) | "The minimal resolving classifier of the pair (ω₁,ω₂) is the product A_{ω₁} × A_{ω₂} … The promotion datum is the relational obstruction …: the homotopy fiber of the relational cell at the data the tower has accumulated"; "When the accumulated data extend over the product, the promotion datum is trivial" | `product-universal`, `s`, `promotion-datum`, `datum-trivial`, `TowerSpec` — `TowerCells.agda` | [123](../agda/cards/123-promotion-and-cells.md) | (b) promotion-datum, TowerSpec; (c) product-universal, datum-trivial. |
+| P1 Def reg-inter (the inter-node regulator) | "… and deloop until (halting) holds — is the inter-node regulator reg^inter : Γ(♭Ê_{ω_n}) ↦ ΠÊ_{ω_{n+1}}. It is an assignment between levels rather than a morphism in a single topos: it carries the discrete output of one tower level to the topological input of the next." | `Extraction`, `regInter`, `regInter-halts`, `halting-U1` — `TowerRegulator.agda` | [125](../agda/cards/125-halting-and-reg-inter.md) | (b) Extraction, regInter; (c) regInter-halts and halting-U1 (card 97 instantiated). **Flagged (possible paper change), awaiting the author:** formally a morphism over the product context into pointed types; a candidate rewording is on card 125. |
+| P3 Cor 4.8 (Structural Verification of the Tower) | "At every level the explicit evaluation of the semantic function Φ carries the extracted charge to the class in π_{k+1}(ΠÊ_ω) that cancels the obstruction … The delooping halts at that corner by the halting condition …" | `HaltingDatum`, `tower-halts`, `obstruction-group` — `TowerVerification.agda`; `U1-level` — `TowerRegulator.agda` | [126](../agda/cards/126-tower-verification.md) | (b) HaltingDatum, U1-level; (c) tower-halts (card 97 at each level), obstruction-group (a record field). The cancellation by Φ is not matched; its U(1) case is card 85 (P3 Thm "Charge-as-Witness"). |
+| P3 Cor "Constructive Sufficiency" (DCCT suffices) | "… because Spectral Realization constructs the missing inverse 2-cells at each step of the tower, and they are not posited as free background data." | `inverse-2cell` — `TowerVerification.agda` | [126](../agda/cards/126-tower-verification.md) | (c) a groupoid law. "Operates within standard DCCT … no directed HoTT" is metatheoretic. |
+
+Cards 121 and 122 are also specifications (audit sections there). They accompany Lean rows (P1
+§2.1, §2.2, §2.4.3, eq. (laxator), Rem 2.1.1) whose own class is assessed with cards 1–117.
 
 ### Statements that depend on a cited hypothesis (de Rham; form classifiers)
 
@@ -416,6 +470,6 @@ Further items that the cards mark as not formalized or out of scope:
 - In the Agda cards (80–103): the shape modality (the halting condition for Π Ê_ω itself,
   card 97; eq. u1-shape is proved synthetically in Stage 13, cards 106 and 108, in a restricted
   form), U(1) as a Lie group and the smooth gauge group Gau(P), D^cpt ≅ S² for
-  the causal diamond, P3 Cor 4.8, the reading of [η] as the Beck–Chevalley 2-cell of the tower,
+  the causal diamond, P3 Cor 4.8 beyond its structural form (card 126), the reading of [η] as the Beck–Chevalley 2-cell of the tower,
   Thm 4.6 with G a Lie group (its H-space form is cards 88, 92, 93, 98, 100), and the naturality
   argument for the class of the charge beyond U(1).

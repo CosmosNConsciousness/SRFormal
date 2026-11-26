@@ -50,3 +50,11 @@ J→flat : inJ O → inFlatKer O      flat→J : inFlatKer O → inJ O   -- "equ
   three remaining steps: G∞ ≃ BR_conn, ♭G∞ ≃ B♭R, and ker j = im H¹(X; ℤ). Item 3 stays flagged.
 
 **Sign-off (Stage 15 update):** ☒ approved — 2026-11-25
+
+## Stage 16 update
+
+At n = 1 the flag of item 3 is resolved: card 118 proves J(X) ≅ H¹(X; ♭ℝ)/H¹(X; ℤ) for
+G = BU(1)_conn and every X, with ♭ℝ the discrete reals and without de Rham. For n ≥ 2 it stays
+flagged (Deligne objects, deferred).
+
+**Sign-off (Stage 16 update):** ☒ approved — 2026-11-26

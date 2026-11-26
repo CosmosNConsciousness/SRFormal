@@ -56,3 +56,11 @@ with ℝ read as the discrete reals. Estimate for steps 2–4: 2–4 days of Agd
    at U(1) is used.
 
 **Sign-off:** ☒ approved — 2026-11-25
+
+## Stage 16 update
+
+Steps 2–4 are now proved (card 118): G∞ ≃ BR_conn, ♭G∞ ≃ K(♭ℝ, 1), and ker j = im H¹(X; ℤ).
+With them, J(X) ≅ H¹(X; ♭ℝ)/H¹(X; ℤ) for every type X. Item 1 ("not proved; partial") is
+superseded by card 118.
+
+**Sign-off (Stage 16 update):** ☒ approved — 2026-11-26

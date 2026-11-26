@@ -184,3 +184,38 @@ module _ (X : Type) where
         v x = invEq bottom-♭G (u x , h x)
         b : (x : X) → ♭π (v x) ≡ u x
         b x = sym (bottom-♭π (v x)) ∙ cong fst (secEq bottom-♭G (u x , h x))
+
+  ------------------------------------------------------------------------
+  -- Stage 6's `A_eq` (Lean card 62, P1 Rem "Why A is the shape unit"), Stage 16; card 120.
+  -- On flat classes (θ = 0), A = reg ∘ (flat output), with reg = σε : ♭G → ʃG.
+
+  -- ker θ ⊆ im (−)♭ on classes ([My] Lemma 2.3.7, `fibθ`)
+  flat-lift : (O : [ X , G ]) → map₂ θ O ≡ 0g → ∥ Σ[ u ∈ [ X , ♭ G ] ] map₂ ε u ≡ O ∥₁
+  flat-lift = ST.elim (λ _ → isSetΠ λ _ → isProp→isSet PT.squash₁) λ O p → PT.map (go O) (fromPath p)
+    where
+    go : (O : X → G) → ((x : X) → θ (O x) ≡ g₀) → Σ[ u ∈ [ X , ♭ G ] ] map₂ ε u ≡ ∣ O ∣₂
+    go O h = ∣ (λ x → equivFun fibθ (O x , h x)) ∣₂ , toPath λ x → sym (fibθ-ε (O x , h x))
+
+  -- A ∘ (−)♭ = reg on flat classes, by definition
+  A-flat : (u : [ X , ♭ G ]) → map₂ σG (map₂ ε u) ≡ map₂ σε u
+  A-flat = ST.elim (λ _ → isProp→isSet (squash₂ _ _)) λ _ → refl
+
+  -- **A_eq**: if (−)♭ is injective on classes, the flat output of a flat class is well defined
+  -- and A O = reg (flatOut O)
+  module _ (ε-inj : (u u' : [ X , ♭ G ]) → map₂ ε u ≡ map₂ ε u' → u ≡ u') where
+
+    private
+      FLift : [ X , G ] → Type
+      FLift O = Σ[ u ∈ [ X , ♭ G ] ] map₂ ε u ≡ O
+
+      FLift-prop : (O : [ X , G ]) → isProp (FLift O)
+      FLift-prop O (u , p) (u' , p') = Σ≡Prop (λ _ → squash₂ _ _) (ε-inj u u' (p ∙ sym p'))
+
+    flatOut : (O : [ X , G ]) → map₂ θ O ≡ 0g → [ X , ♭ G ]
+    flatOut O p = fst (PT.rec (FLift-prop O) (λ w → w) (flat-lift O p))
+
+    flatOut-ε : (O : [ X , G ]) (p : map₂ θ O ≡ 0g) → map₂ ε (flatOut O p) ≡ O
+    flatOut-ε O p = snd (PT.rec (FLift-prop O) (λ w → w) (flat-lift O p))
+
+    A-eq : (O : [ X , G ]) (p : map₂ θ O ≡ 0g) → map₂ σG O ≡ map₂ σε (flatOut O p)
+    A-eq O p = cong (map₂ σG) (sym (flatOut-ε O p)) ∙ A-flat (flatOut O p)
