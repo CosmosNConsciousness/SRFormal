@@ -22,11 +22,11 @@ parameters (README, Foundations).
 
 | Paper | Statements formalized (rows below) | proved as stated | with an extra hypothesis or in a restricted form | out of reach | specified, not counted |
 |---|---|---|---|---|---|
-| P1 — Spectral Realization | 38 (23 Lean, 15 Agda) | 10 | 28 | 2 | 13 |
+| P1 — Spectral Realization | 38 (23 Lean, 15 Agda) | 10 | 28 | 1 | 13 |
 | P2 — Causal Factorization Algebras | 44 (43 Lean, 1 Agda) | 24 | 20 | 5 | 6 |
 | P3 — Causal Topological Quantum Field Theory | 20 (8 Lean, 12 Agda) | 5 | 15 | 2 | 5 |
 
-The total is 102 statements formalized across P1–P3 (after Stage 25 (8a)): 74 in Lean, where 673 results are checked in
+The total is 102 statements formalized across P1–P3 (after Stage 25): 74 in Lean, where 682 results are checked in
 `scripts/Axioms.lean`, and 28 in Cubical Agda, checked with `--cubical --safe --guardedness` by
 `agda/build.sh` (Agda cards 80–89, 91–93, 95–100, 103–131, 134, 135, 142, 143; cards 104–126, 128–130, 134, 135, 143 add `--cohesion` except the generic
 cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are from P4 Thm 8.1 and are not counted above. Twenty-four statements are **specified, not formalized**: their cards define the paper's object but prove nothing beyond definitions and generic facts. The column **Class** of every table gives each row's class: (a) content, (b) specification, (c) restatement. Only (a) rows are counted. See "Specified, not formalized" below, and [`docs/Audit.md`](Audit.md) for the per-card audit.
@@ -61,9 +61,6 @@ cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are 
   otherwise. Each is recorded in [`Roadmap.md`](Roadmap.md), in the Main Theorem table, or under
   "What is not formalized" below:
   - **P1:**
-    - Thm 5.1 (the Atiyah algebroid connection); its Cors "Emergence of the BRST Operator",
-      "Emergence of the Ghost Field" and "The Russian Formula" are counted since Stage 25 (cards
-      144–146, on a local patch);
     - Lem "Failure modes of the compactness condition", parts (i) and (ii) (part (iii) is counted,
       card 135);
   - **P2:**
@@ -265,8 +262,13 @@ cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are 
     Formula" leave the out-of-reach list for counted, restricted Lean rows (cards 144–146): the CE
     differential of the local Atiyah algebroid's isotropy acting on the connection data, with odd
     ghosts. The BRST laws s b = dϖ, s ϖ = 0 are computed from d̂, not assumed.
-  - Counts: P1 38 counted (23 Lean, 15 Agda), 13 specified, 2 out of reach. Totals: 102 counted
-    (74 Lean, 28 Agda), 24 specified, 9 out of reach.
+  - (8b): P1 Thm 5.1 leaves the out-of-reach list for a cited-dependent row, not counted (card 147):
+    the patching computation f_i − f_j = i_v d ln g_ij is proved, and L_{g_ij} is exactly the set of
+    compatible families; the identification of 𝔏𝔦𝔢(Aut 𝒪) with local pairs (v, f_i) is cited
+    (Atiyah 1957, recorded in `Cited.agda`).
+  - Counts: P1 38 counted (23 Lean, 15 Agda), 13 specified, 1 out of reach (Lem compactness
+    (i)–(ii)). Totals: 102 counted (74 Lean, 28 Agda), 24 specified, 8 out of reach; 4
+    cited-hypothesis rows.
 
 - **Changes with Stage 23.** P3 Rem 6.3 (completeness of the causal syntax) is counted, in its
   1-categorical form, in Cubical Agda (card 142). P3: 20 counted (8 Lean, 12 Agda). Totals: 98
@@ -510,7 +512,6 @@ These are the summary's "out of reach" column.
 
 | Paper and location | Statement | Missing theory | Class |
 |---|---|---|---|
-| P1 Thm 5.1 (thm:lie-diff-BV) | Lie differentiation of the synthesized state gives the Atiyah Lie algebroid L_{g_ij} | Lie algebroids and Lie differentiation of smooth groupoids; the Atiyah sequence of a principal bundle | — |
 | P1 Lem "Failure modes of the compactness condition" (lem:compactness-failure), parts (i) and (ii) | (i) non-compact base, continuous spectrum, failure of finite-dimensionality; (ii) non-compact semisimple part, no invariant fiber metric | (i) spectral theory of Laplacians on non-compact manifolds (compact resolvent, continuous spectrum); (ii) invariant forms on non-compact semisimple Lie algebras and gauge-covariant operators on ad P (part (iii) is counted, card 135) | — |
 | P2 Thm "Lurie" (thm:Lurie-equiv) | E₁-algebras in Ch(k) ≃ locally constant factorization algebras on ℝ | ∞-operads, E₁-algebras and factorization algebras in Ch(k) (cited, not formalized) | — |
 | P2 Thm "Cubical Dold–Kan" (thm:cubical-DK) | normalized chains: cubical abelian groups with connections ≃ chain complexes | cubical sets with connections and their normalization | — |
@@ -520,7 +521,7 @@ These are the summary's "out of reach" column.
 | P3 §6, the directed HoTT comparison, apart from Rem 6.3 (card 142) | comparison with directed type theory | the remaining sentences of §6 are metatheoretic (which foundation suffices) or restate formalized results (Stage 22 survey, `SurveyStage22.md`); a Rzk formalization waits for Rzk ≥ 0.10 (Deferred) | — |
 | P3 "the Cobordism Hypothesis does not determine Z_CTQFT" | the remark of §5 | the cobordism hypothesis for (∞,n)-categories | — |
 
-### Statements that depend on a cited hypothesis (de Rham; form classifiers)
+### Statements that depend on a cited hypothesis (de Rham; form classifiers; Atiyah 1957)
 
 These P1 sentences hold in the model by de Rham's theorem. Synthetically that theorem is
 [My]'s open Conjecture 3.3.8, "Let X be a crisp smooth manifold. Then H^{1,k}_∇(X; ℝ) vanishes for
@@ -532,6 +533,7 @@ the rows are not counted in the summary (docs/CohesivePlan.md §5).
 |---|---|---|---|---|
 | P1 §3.1.2 (The Gauge-Fixing Lift) | "On classes at a test object X it is surjective when X is a closed manifold, every real class having a closed representative (de~Rham's theorem), …" | `DeRhamSetting`, `DeRham`, `Conj-3-3-8`, `conj→deRham` — `Cited.agda` | **de Rham's theorem for closed manifolds** (`DeRham`, implied by `Conj-3-3-8`). This row is now the closed-manifold clause only. Since Stage 25 the clause "π₀𝓔_ω(X, Π♭_dR Ê_ω) = 0, as at the U(1) level over C_N" is a counted row of its own (card 143), proved without this hypothesis. | — (cited hypothesis) |
 | P1 §3.2.1 (Extraction) | "Physically, this isolates the connection forms on trivial bundles." (Π_dR classes read as forms modulo exact forms) | `Conj-3-3-8` — `Cited.agda` | **de Rham's theorem**, in [My]'s form: H^{1,k−1}_∇ and H^{1,k−2}_∇ vanish (`Conj-3-3-8`). | — (cited hypothesis) |
+| P1 Thm 5.1 (thm:lie-diff-BV), restricted to its proof's patching computation | "$\mathfrak{Lie}\bigl(\mathrm{Aut}(\mathcal{O})\bigr) \;\simeq\; \mathcal{A}$, is canonically isomorphic to the \v{C}ech presentation $L_{g_{ij}}$"; proved: local representatives v + f_i ∂_θ respect the gluing (x, u_i) ∼ (x, u_j g_ij) iff "$f_{i} - f_{j} \;=\; i_{v}\,d\ln g_{ij}$", so the compatible families are exactly L_{g_ij}, closed under the Atiyah bracket, consistent on triple overlaps (card [147](../cards/147-patching-condition.md)) | `compatible_iff`, `thm51_local`, `Lg_bracket`, `patching_cocycle`, `lift_emb`, `glue_emb`, `not_compatible_equal`, `compatible_shift`, `vertical_iff` — `Atiyah/Patching.lean`; the citation — `Cited.agda` (section "Atiyah 1957") | **Atiyah 1957**, the classical description of infinitesimal bundle automorphisms (locally v + f_i ∂_θ), taken as the definition of a local representative; the Lie functor itself is not constructed. Polynomial charts, U(1). Not counted (Stage 24 review, decision 3). | — (cited hypothesis) |
 | P1 eq. (u1-shape) for BU(1)_conn (card 111); P1 §3.3.2 at U(1) (card 112) | the form classifiers Λᵏ and d : U(1) → Λ¹ | `FormClassifiers.FormData`, `FormResolution` — `Cited.agda`; [My] Lemma 3.1.5 `Λ-contractible` — `Forms.agda` (card 109) | **[My] Assumption 1, form classifiers** (cited because [My] Rem 3.1.2 defers its construction to future work; CohesivePlan §7). Card 111 uses only the data; card 112 also uses exactness at ♭U(1). These rows *are* counted (above): they are proved from the hypothesis. | — (cited hypothesis) |
 
 ## P2 Main Theorem (thm:main): where its parts are formalized

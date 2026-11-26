@@ -474,7 +474,7 @@ built", with no network changes.
 
 Recommended order: (4a), (8a), (8b).
 
-## Stage 25: P1 §3.1.2 at U(1), and P1 §5 on a local patch. In progress
+## Stage 25: P1 §3.1.2 at U(1), and P1 §5 on a local patch. Done
 
 Decisions (Stage 24 review): the order (4a), (8a), (8b); (1a) stays deferred, last. (8a) is content only
 if the BRST laws are derived from the Chevalley–Eilenberg differential of the local Atiyah algebroid,
@@ -484,6 +484,18 @@ with Stage 21's odd ghosts. (8b) is a cited-dependent row (Atiyah 1957), not cou
   lemma: a discrete, connected Z with connected loop space has trivial classes at every X with
   ʃX ≃ S¹. The §3.1.2 row is split: its U(1) clause is counted (restricted), and its closed-manifold
   clause stays cited.
+- **(8a) Done** (cards 144–146, `Atiyah/Local.lean`, `Atiyah/BRST.lean`). The local Atiyah algebroid
+  is a Lie algebroid with abelian isotropy acting on connections by δ_f b = −df. The CE differential
+  of the isotropy (polynomial gauge modes) acting on the connection data, with Stage 21's odd ghosts:
+  d̂ = d + s, d̂² = s² = 0; ϖ the Maurer–Cartan form, ghost number; s b = dϖ and s ϖ = 0 computed
+  from d̂, hence (d + s)(b − ϖ) = db, horizontal. Class (a): the laws are theorems, not inputs.
+  Observation (not a finding): in the CE complex of one fixed bundle with one fixed connection both
+  sides of s b = dϖ vanish; the cards take P1 §5.2's reading (the action on the connection data).
+- **(8b) Done** (card 147, `Atiyah/Patching.lean`). Compatibility of local representatives v + f_i ∂_θ
+  with the gluing ⇔ f_i − f_j = i_v d ln g_ij; the compatible families are exactly L_{g_ij}, closed
+  under the Atiyah bracket. Cited-dependent (Atiyah 1957, recorded in `Cited.agda`), not counted.
+- Counts: P1 38 counted, 13 specified, 1 out of reach (Lem compactness (i)–(ii)); totals 102 counted,
+  24 specified, 8 out of reach. No P1 §5 sentence was found false as written.
 
 ## Deferred work: order (Stage 20 brief)
 
@@ -494,7 +506,8 @@ recorded by number only, as in the brief.
 2. (5) Rzk for P3 §6, once Rzk ≥ 0.10 can be built (Stage 22 survey; Rem 6.3 done in Cubical Agda, card 142).
 3. (1) + (4): Assumption 1, the partial route, and the cited hypotheses. (4a) done in Stage 25;
    (1a) deferred, last (Stage 24 review); (1b) and (4b) are research items.
-4. (8) P1 Thm 5.1.
+4. (8) P1 Thm 5.1. **Done in Stage 25** in restricted form ((8a) counted; (8b) cited-dependent);
+   Thm 5.1 as stated (8c) stays out of reach.
 5. (6) P4–P5.
 6. (2, 3, 9, 10), when nearby.
 

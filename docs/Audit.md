@@ -299,3 +299,12 @@ based ghosts, P2's convention for the forward propagator.
 |---|---|---|
 | 142 | P3 Rem 6.3: B(ℕ,+,0) is univalent (Rezk-complete), B(ℤ/2) is not; univalence of B(M) ⇔ the unit is the only invertible element | (a) |
 | 143 | P1 §3.1.2's U(1) clause: classes at a circle test object into Π♭_dR Ê_ω (Ê_ω = BU(1)_conn) are trivial, with no de Rham hypothesis; the general lemma for a discrete, simply connected target; non-vacuity: the corner is not contractible, and Z = S¹ shows the loop hypothesis is needed | (a) |
+
+## Stage 25: P1 §5 on a local patch (Lean cards 144–147)
+
+| Card | Content | Class |
+|---|---|---|
+| 144 | the local Atiyah algebroid (Lie algebroid laws, abelian isotropy, δ_f b = −df); its CE differential with odd ghosts: d̂ = d + s, d̂² = d² = s² = 0, ds + sd = 0 | (a) |
+| 145 | the ghost ϖ is the Maurer–Cartan form of the isotropy and the isotropy component of ω̂ = b − ϖ; [N_gh, s] = s, [N_gh, d] = 0 | (a) |
+| 146 | s b = dϖ and s ϖ = 0 computed from d̂; (d + s)(b − ϖ) = db; horizontality; non-vacuity: s b ≠ 0, F ≠ 0, the wrong ghost sign fails | (a) |
+| 147 | P1 Thm 5.1's patching computation: compatibility with the gluing ⇔ f_i − f_j = i_v d ln g_ij; L_{g_ij} closed under the bracket. Cited-dependent (Atiyah 1957), not counted | (a), cited |
