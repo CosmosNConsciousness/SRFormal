@@ -22,11 +22,11 @@ parameters (README, Foundations).
 
 | Paper | Statements formalized (rows below) | proved as stated | with an extra hypothesis or in a restricted form | out of reach | specified, not counted |
 |---|---|---|---|---|---|
-| P1 — Spectral Realization | 35 (20 Lean, 15 Agda) | 10 | 25 | 5 | 13 |
+| P1 — Spectral Realization | 38 (23 Lean, 15 Agda) | 10 | 28 | 2 | 13 |
 | P2 — Causal Factorization Algebras | 44 (43 Lean, 1 Agda) | 24 | 20 | 5 | 6 |
 | P3 — Causal Topological Quantum Field Theory | 20 (8 Lean, 12 Agda) | 5 | 15 | 2 | 5 |
 
-The total is 99 statements formalized across P1–P3 (after Stage 25 (4a)): 71 in Lean, where 636 results are checked in
+The total is 102 statements formalized across P1–P3 (after Stage 25 (8a)): 74 in Lean, where 673 results are checked in
 `scripts/Axioms.lean`, and 28 in Cubical Agda, checked with `--cubical --safe --guardedness` by
 `agda/build.sh` (Agda cards 80–89, 91–93, 95–100, 103–131, 134, 135, 142, 143; cards 104–126, 128–130, 134, 135, 143 add `--cohesion` except the generic
 cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are from P4 Thm 8.1 and are not counted above. Twenty-four statements are **specified, not formalized**: their cards define the paper's object but prove nothing beyond definitions and generic facts. The column **Class** of every table gives each row's class: (a) content, (b) specification, (c) restatement. Only (a) rows are counted. See "Specified, not formalized" below, and [`docs/Audit.md`](Audit.md) for the per-card audit.
@@ -61,8 +61,9 @@ cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are 
   otherwise. Each is recorded in [`Roadmap.md`](Roadmap.md), in the Main Theorem table, or under
   "What is not formalized" below:
   - **P1:**
-    - Thm 5.1 (the Atiyah algebroid connection), and its Cors "Emergence of the BRST Operator",
-      "Emergence of the Ghost Field" and "The Russian Formula";
+    - Thm 5.1 (the Atiyah algebroid connection); its Cors "Emergence of the BRST Operator",
+      "Emergence of the Ghost Field" and "The Russian Formula" are counted since Stage 25 (cards
+      144–146, on a local patch);
     - Lem "Failure modes of the compactness condition", parts (i) and (ii) (part (iii) is counted,
       card 135);
   - **P2:**
@@ -259,8 +260,13 @@ cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are 
 - **Changes with Stage 25** (Deferred items (4) and (8); Stage 24 survey).
   - (4a): the U(1) clause of P1 §3.1.2 is split off the de Rham row and counted, restricted, in
     Cubical Agda (card 143). It is proved without the de Rham hypothesis. The closed-manifold clause
-    stays a cited-hypothesis row. P1: 35 counted (20 Lean, 15 Agda). Totals: 99 counted (71 Lean,
-    28 Agda), 24 specified, 12 out of reach.
+    stays a cited-hypothesis row.
+  - (8a): P1 Cors "Emergence of the BRST Operator", "Emergence of the Ghost Field" and "The Russian
+    Formula" leave the out-of-reach list for counted, restricted Lean rows (cards 144–146): the CE
+    differential of the local Atiyah algebroid's isotropy acting on the connection data, with odd
+    ghosts. The BRST laws s b = dϖ, s ϖ = 0 are computed from d̂, not assumed.
+  - Counts: P1 38 counted (23 Lean, 15 Agda), 13 specified, 2 out of reach. Totals: 102 counted
+    (74 Lean, 28 Agda), 24 specified, 9 out of reach.
 
 - **Changes with Stage 23.** P3 Rem 6.3 (completeness of the causal syntax) is counted, in its
   1-categorical form, in Cubical Agda (card 142). P3: 20 counted (8 Lean, 12 Agda). Totals: 98
@@ -415,6 +421,18 @@ cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are 
 
 Names in the HDA rows are in `SRFormal.HDA`; the CFA rows are in `SRFormal.CFA`.
 
+## P1 §5 — the BRST complex on a local patch (Stage 25)
+
+The CE complex of the local Atiyah algebroid's isotropy acting on the connection data, in Stage 21's
+super algebra (odd dx^μ and ghosts). The BRST laws are computed from the CE differential d̂ (Stage 24
+review, decision 2).
+
+| Paper and location | Statement (plain) | Lean name(s) and file | Card | Difference from the paper | Class |
+|---|---|---|---|---|---|
+| P1 Cor "Emergence of the BRST Operator" (cor:BRST) | "the Lie algebroid differential $\hat{d}$ of $\mathcal{A}$ decomposes in the consistent splitting as: $\hat{d} \;=\; d + s$": d̂ = d + s, with d de Rham and s the CE differential along the isotropy; d̂² = d² = s² = 0, ds + sd = 0. The local Atiyah algebroid is a Lie algebroid with abelian isotropy acting by δ_f b = −df. | `anchor_br`, `br_skew`, `br_jacobi`, `br_leibniz`, `br_iso`, `lieDeriv_iso`, `lieDeriv_iso_gauge` — `Atiyah/Local.lean`; `dhat_eq`, `dhat_sq`, `dR_sq`, `sB_sq`, `dR_sB_anticomm`, `vf_sq_zero`, `derivModes` — `Atiyah/BRST.lean` | [144](../cards/144-brst-operator.md) | Restricted: one patch (trivial bundle), polynomial coefficients (finitely many gauge and field modes), abelian; the algebroid is base directions × (connections ⋊ isotropy sections), P1 §5.2's action on the connection data; the diffeomorphism ghosts are not included; Thm 5.1's identification with L_{g_ij} is not used. | (a) |
+| P1 Cor "Emergence of the Ghost Field" (cor:ghost) | "The Maurer--Cartan form on the isotropy bundle $\mathfrak{l}$ of~$\mathcal{A}$ … is the \emph{ghost field}": ϖ = Σ c_k φ_k returns every isotropy section; it is the isotropy component of ω̂ = b − ϖ; the ghost number is the isotropy degree, raised by one by s and kept by d. | `ϖ_MC`, `ωh_iso`, `ωh_base`, `Ngh_sB`, `Ngh_dR`, `Ngh_ϖ`, `Ngh_bF`, `comm_isSDer` — `Atiyah/BRST.lean` | [145](../cards/145-ghost-field.md) | Restricted as card 144. | (a) |
+| P1 Cor "The Russian Formula" (cor:russian) | "$(d + s)(b_{i} - \varpi) \;=\; F_{i}, \qquad F_{i} \;:=\; db_{i}$", with "the BRST transformation laws $sb_{i} = d\varpi$, $s\varpi = 0$" computed from d̂; the curvature d̂ω̂ is horizontal; F_{μν} = ∂_μ b_ν − ∂_ν b_μ. | `s_b`, `s_ϖ`, `ρD_bμ`, `russian`, `russian_dhat`, `Ω_horizontal`, `db_coeff`, `NF_coeff`, `s_b_ne_zero`, `russian_wrong_sign`, `M₂_s_b_ne_zero`, `M₂_F_ne_zero`, `M₂_wrong_sign` — `Atiyah/BRST.lean` | [146](../cards/146-russian-formula.md) | Restricted as card 144. The BRST laws are theorems, not inputs; horizontality is proved after the formula (in the abelian case they are equivalent). | (a) |
+
 ## P1 and P3 — the homotopy layer in Cubical Agda (Stage 8)
 
 These rows are checked with **`--cubical --safe --guardedness`** (Agda 2.8.0, agda/cubical v0.9):
@@ -493,9 +511,6 @@ These are the summary's "out of reach" column.
 | Paper and location | Statement | Missing theory | Class |
 |---|---|---|---|
 | P1 Thm 5.1 (thm:lie-diff-BV) | Lie differentiation of the synthesized state gives the Atiyah Lie algebroid L_{g_ij} | Lie algebroids and Lie differentiation of smooth groupoids; the Atiyah sequence of a principal bundle | — |
-| P1 Cor "Emergence of the BRST Operator" (cor:BRST) | d̂ = d + s in the consistent splitting | Thm 5.1 (Lie algebroid differentials) | — |
-| P1 Cor "Emergence of the Ghost Field" (cor:ghost) | the Maurer–Cartan form ϖ on the isotropy bundle | Thm 5.1 (isotropy bundles of Lie algebroids) | — |
-| P1 Cor "The Russian Formula" (cor:russian) | the curvature of b̂ = b_i − ϖ | Thm 5.1 (connection forms on Lie algebroids) | — |
 | P1 Lem "Failure modes of the compactness condition" (lem:compactness-failure), parts (i) and (ii) | (i) non-compact base, continuous spectrum, failure of finite-dimensionality; (ii) non-compact semisimple part, no invariant fiber metric | (i) spectral theory of Laplacians on non-compact manifolds (compact resolvent, continuous spectrum); (ii) invariant forms on non-compact semisimple Lie algebras and gauge-covariant operators on ad P (part (iii) is counted, card 135) | — |
 | P2 Thm "Lurie" (thm:Lurie-equiv) | E₁-algebras in Ch(k) ≃ locally constant factorization algebras on ℝ | ∞-operads, E₁-algebras and factorization algebras in Ch(k) (cited, not formalized) | — |
 | P2 Thm "Cubical Dold–Kan" (thm:cubical-DK) | normalized chains: cubical abelian groups with connections ≃ chain complexes | cubical sets with connections and their normalization | — |
