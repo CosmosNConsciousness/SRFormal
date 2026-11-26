@@ -440,7 +440,7 @@ bracket.
 quadratic and the antifield-linear actions used here); the BV Laplacian (optional M7, not needed);
 the unshuffle form of the L∞ relations at every arity (P2's D² = 0 form is proved).
 
-## Stage 22: survey of P3 §6 in Rzk (Deferred item 5, no code). In review
+## Stage 22: survey of P3 §6 in Rzk (Deferred item 5, no code). Done (PR #31)
 
 [`SurveyStage22.md`](SurveyStage22.md).
 - The 30 statements of P3 §6 are classified: 11 derived, 4 definitions, 8 known, 15
@@ -452,13 +452,24 @@ the unshuffle form of the L∞ relations at every arity (P2's D² = 0 form is pr
 - Flagged: Rem 6.1, "The inverse 2-cell is not given for free, which would require dHoTT or a
   change of axioms."
 
+## Stage 23: P3 Rem 6.3 in Cubical Agda. Done (card 142), in review
+
+Decisions (Stage 22 review): no Rzk for now; item (5) stays deferred as "Rzk, once ≥ 0.10 can be
+built", with no network changes.
+- **Rem 6.3 in Cubical Agda** (card 142, `CausalCompleteness.agda`). The one-object category of a
+  monoid is univalent iff the unit is its only invertible element. So B(ℕ,+,0) is univalent and
+  B(ℤ/2) is not. The arithmetic link is Lean card 2.
+- **Paper finding, awaiting the author** (card 127): Rem 6.1, "The inverse 2-cell is not given for
+  free, which would require dHoTT or a change of axioms". A candidate rewording is recorded on the
+  card. No class changes.
+
 ## Deferred work: order (Stage 20 brief)
 
 The author's order for the Deferred list. The numbers are the author's; items 2, 3, 9 and 10 are
 recorded by number only, as in the brief.
 
 1. (11) Grassmann-odd ghosts (Stage 20 survey, Part A). **Done in Stage 21.**
-2. (5) Rzk for P3 §6 (Stage 22 survey).
+2. (5) Rzk for P3 §6, once Rzk ≥ 0.10 can be built (Stage 22 survey; Rem 6.3 done in Cubical Agda, card 142).
 3. (1) + (4): Assumption 1, the partial route, and the cited hypotheses.
 4. (8) P1 Thm 5.1.
 5. (6) P4–P5.

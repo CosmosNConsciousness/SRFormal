@@ -24,10 +24,10 @@ parameters (README, Foundations).
 |---|---|---|---|---|---|
 | P1 — Spectral Realization | 34 (20 Lean, 14 Agda) | 10 | 24 | 5 | 13 |
 | P2 — Causal Factorization Algebras | 44 (43 Lean, 1 Agda) | 24 | 20 | 5 | 6 |
-| P3 — Causal Topological Quantum Field Theory | 19 (8 Lean, 11 Agda) | 5 | 14 | 2 | 5 |
+| P3 — Causal Topological Quantum Field Theory | 20 (8 Lean, 12 Agda) | 5 | 15 | 2 | 5 |
 
-The total is 97 statements formalized across P1–P3 (after Stage 21): 71 in Lean, where 636 results are checked in
-`scripts/Axioms.lean`, and 26 in Cubical Agda, checked with `--cubical --safe --guardedness` by
+The total is 98 statements formalized across P1–P3 (after Stage 23): 71 in Lean, where 636 results are checked in
+`scripts/Axioms.lean`, and 27 in Cubical Agda, checked with `--cubical --safe --guardedness` by
 `agda/build.sh` (Agda cards 80–89, 91–93, 95–100, 103–131, 134, 135; cards 104–126, 128–130, 134, 135 add `--cohesion` except the generic
 cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are from P4 Thm 8.1 and are not counted above. Twenty-four statements are **specified, not formalized**: their cards define the paper's object but prove nothing beyond definitions and generic facts. The column **Class** of every table gives each row's class: (a) content, (b) specification, (c) restatement. Only (a) rows are counted. See "Specified, not formalized" below, and [`docs/Audit.md`](Audit.md) for the per-card audit.
 
@@ -256,6 +256,12 @@ cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are 
     The interaction-vertices row stays counted once. The out-of-reach entry is now the
     L∞-relations alone (Grassmann ghosts).
 
+- **Changes with Stage 23.** P3 Rem 6.3 (completeness of the causal syntax) is counted, in its
+  1-categorical form, in Cubical Agda (card 142). P3: 20 counted (8 Lean, 12 Agda). Totals: 98
+  counted (71 Lean, 27 Agda), 24 specified, 12 out of reach. **Paper finding, awaiting the author**
+  (card 127): P3 Rem 6.1, "The inverse 2-cell is not given for free, which would require dHoTT or a
+  change of axioms".
+
 - **Changes with Stage 21** (Grassmann-odd ghosts, Deferred item 11).
   - Counts:
     - P1: 34 counted, 13 specified, 5 out of reach;
@@ -430,6 +436,7 @@ row names the axioms it uses.
 | P3 Cor "Resolution of the Witness Claim" (cor:spectrum-as-witness-resolution) at U(1) | For the winding-n gauge transformation, the extracted charge is n, its witness Φ(−n) is the class of the return 2-cell, and it cancels the obstruction. | `witness` — `ReturnPath.agda` | [131](../agda/cards/131-witness-resolution.md) | One step only (the U(1) level); the charge is the H¹(S¹) class, compared with Lean card 30 across systems. | yes | (a) |
 | P3 Cor 4.8 (Structural Verification of the Tower), at U(1); every level specified (card 126) | At the U(1) level: Φ carries the extracted charge n to Φ(−n), the class of the return 2-cell, which cancels the obstruction; the corner is ʃBU(1) ≃∙ K(ℤ,2) and the delooping halts there (τ_{≤2}ʃBU(1) ≃∙ K(ℤ,2)). | `witness` — `ReturnPath.agda`; `halting-U1` — `Cohesion/TowerRegulator.agda`; `ʃBU≃∙K₂` — `Cohesion/ShapeBU1.agda` | [131](../agda/cards/131-witness-resolution.md), [125](../agda/cards/125-halting-and-reg-inter.md), [108](../agda/cards/108-shape-BU1.md) | Restricted: one level (U(1)); "at every level" needs a hexagon per level (card 126 specifies the structural form). | yes (+ `--cohesion` for the corner) | (a) |
 | P3 Cor "Constructive Sufficiency", at U(1); every level specified (card 126) | At the U(1) level the inverse 2-cell is constructed, not posited: σ⁻¹ is built from the computed class [σ] = [η]_O, has class Φ(−n), and η̄ · σ⁻¹ = refl. | `return-path`, `return-cancels` — `ReturnPath.agda`; `σ⁻¹-class`, `bidirectional` — `Bidirectional.agda` | [127](../agda/cards/127-computed-return-path.md), [85](../agda/cards/85-bidirectional-stability.md) | Restricted: one level (U(1)); "operates within standard DCCT, no directed HoTT" is metatheoretic (card 126). | yes | (a) |
+| P3 Rem 6.3 (rem:relative-rezk-nerve), 1-categorical form | The one-object category of End(x) ≅ (ℕ,+,0) is univalent (Rezk-complete): its only invertible morphism is the identity. In general B(M) is univalent iff the unit is M's only invertible element; B(ℤ/2) is not univalent. | `B`, `OnlyUnit`, `univalent-of-onlyUnit`, `onlyUnit-of-univalent`, `univalent≃onlyUnit`, `ℕ-only-unit`, `Bℕ-univalent`, `Bℤ2-not-univalent` — `CausalCompleteness.agda` | [142](../agda/cards/142-causal-completeness.md), [2](../cards/02-f-not-invertible.md) | Restricted: the 1-categorical form (Cubical.Categories' `isUnivalent`); the passage to complete Segal spaces (Rezk 2001, AKS 2015) is cited. End(x) ≅ ℕ is Lean card 1 (cross-system). | yes | (a) |
 | P3 Thm 4.6 (thm:charge-witness-general), EM part | For abelian E and every k: Φ : E ≅ π_{k+1}(K(E,k+1)), Ω^{k+1}K(E,k+1) ≃ E, (k+1)-loop representatives, trivial bidirectionality composite. | `ΩK≃E`, `isSetΩK`, `Φ`, `Φf`, `Φ-loop`, `Φ-loop-class`, `Φ-neg`, `Φ-cancel`, `Φ-loop-neg`, `Φ-loop-composite`, `cancelling-class` — `ChargeWitnessGeneral.agda` | [87](../agda/cards/87-charge-as-witness-general.md) | G as a Lie group, its Postnikov stage, and Cor 4.8 out of reach. | yes | (a) |
 | P3 Thm 4.6, G a connected H-space | Free = based homotopy classes into a connected H-space; the charge [S^k, G] ≅ π_k(G); Φ_G : [S^k, G] ≅ π_{k+1}(K(E,k+1)) given π_k(G) ≅ E; the U(1) instance. | `leftInv`, `rebase`, `free≅based`, `charge≅π`, `Φ-G`, `Φ-G-hom`, `Φ-U1` — `ChargeWitnessHSpace.agda`; `EH-H`, `EH-H'`, `loop-comm`, `_⋆_`, `χ`, `χ-based`, `χ-hom`, `Φ-G-hom₁`, `π-ab`, `π-ab-iso`, `Φ-G-π` — `ChargeGroup.agda`; `postnikov`, `postnikov-map`, `postnikov-map₁`, `πAb` — `EMCorollaries.agda`; `Ωμ`, `Ωμ∙`, `nat`, `pointwise`, `χ-hom`, `chargeGr`, `chargeGr≅π`, `Φ-G-hom-all`, `Φ-G-grp`, `Φ-U1-grp` — `ChargeGroupAll.agda` | [88](../agda/cards/88-charge-as-witness-hspace.md), [92](../agda/cards/92-charge-group.md), [93](../agda/cards/93-charge-without-hypothesis.md), [98](../agda/cards/98-postnikov-map.md), [100](../agda/cards/100-charge-group-all-k.md) | H-space for the Lie group; X = S^k, P trivial; E := π_k(G) (card 93); Postnikov map (card 98); Φ_G a group iso for every k (card 100). | yes | (a) |
 
@@ -488,7 +495,7 @@ These are the summary's "out of reach" column.
 | P2 Main Theorem (iii) | the regulator after rationalization | rational homotopy theory (𝓜(ΠÊ), K(ℚ,2)) and the shape of Ê | — |
 | P2 §6.6, HPL on the cofree coalgebra | the HPL on Ŝ(A[1]) | completed symmetric coalgebras and coderivations | — |
 | P2 quantum BV pushforward | δ + ħΔ_BV and its homological perturbation | the BV Laplacian and Berezin integration over odd fibres | — |
-| P3 §6, the directed HoTT comparison | comparison with directed type theory | directed type theory and Rezk completeness | — |
+| P3 §6, the directed HoTT comparison, apart from Rem 6.3 (card 142) | comparison with directed type theory | the remaining sentences of §6 are metatheoretic (which foundation suffices) or restate formalized results (Stage 22 survey, `SurveyStage22.md`); a Rzk formalization waits for Rzk ≥ 0.10 (Deferred) | — |
 | P3 "the Cobordism Hypothesis does not determine Z_CTQFT" | the remark of §5 | the cobordism hypothesis for (∞,n)-categories | — |
 
 ### Statements that depend on a cited hypothesis (de Rham; form classifiers)

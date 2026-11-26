@@ -44,4 +44,20 @@ Already on card 86: `Φ-neg : Φf (− n) ≡ −Φf n` and `Φ-cancel : Φf n �
    formalized beyond this.
 3. **Axioms used:** none (plain HoTT, agda/cubical).
 
+## Paper finding (Stage 23, awaiting the author)
+
+**P3 Rem 6.1 (`prop:distinction`):** "The inverse $2$-cell is not \emph{given for free}, which would
+require dHoTT or a change of axioms."
+
+In standard HoTT (and DCCT), path induction gives every identification an inverse, 2-cells included
+(HoTT Book Lem 2.1.1). P3's own Rem 6.4 says so: "The inverse of a given path is constructed by path
+induction". dHoTT does not supply inverses either; its new feature is the non-invertible hom
+types. What this card computes is the inverse's *class*, Φ(−n) = −Φ(n), from the extracted charge.
+
+Candidate rewording, from the Stage 22 review: "Path induction gives every 2-cell an inverse; its
+class, the specific term Φ(−n) that cancels the obstruction, is produced by physical computation,
+which uses only standard DCCT and the cohesive modalities."
+
+This changes no class: the card's content is the computed class, which the finding does not touch.
+
 **Sign-off:** ☒ approved — 2026-11-26
