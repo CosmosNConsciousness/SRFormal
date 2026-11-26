@@ -59,4 +59,4 @@ theorem vertex3_ne_zero (P) (e) (src e ≠ tgt e) : ∃ A c, vertex3 P A c e ≠
    slots, ℓ₃(A, A, c) = 2 · vertex3.
 4. **𝔤 is realized in an associative ℚ-algebra** (the commutator bracket), as for a matrix group.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-26

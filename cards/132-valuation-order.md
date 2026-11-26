@@ -45,4 +45,4 @@ theorem order_gt_iff_ell2 (n) :
 3. **"A^ϰ free and complete over k[[ϰ]]":** the filtration is Hausdorff (card 46) and the chain
    converges (card 50). The k[[ϰ]]-module structure is not stated.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-26

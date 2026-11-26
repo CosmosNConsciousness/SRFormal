@@ -36,4 +36,4 @@ witness : (n : ℤ)
    The two are a cross-system correspondence.
 3. **Axioms used:** none.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-26

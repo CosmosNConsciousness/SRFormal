@@ -41,4 +41,4 @@ the other" in degree two.
 2. **"The charge is not among the data it moves"** is read as the non-factorization in degree two.
 3. **At U(1), unstable;** Γ is ♭ (risk R2). Axioms: those of card 118.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-26

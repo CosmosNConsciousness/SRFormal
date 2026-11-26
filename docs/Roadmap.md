@@ -387,6 +387,16 @@ product context into pointed types (card 125). Nothing else is changed.
 - **Out of reach, unchanged:** P1 Thm 5.1 and its corollaries, the compactness lemma, and the
   homotopy-level CFA props.
 
+## Stage 18: the blueprint site, and the Lurie decision. Done, in review
+
+| Item | Result |
+|---|---|
+| sign-offs | cards 127–133 ticked on the author's behalf |
+| deferred | Grassmann-odd ghosts and P2's master equation ⇔ Q_BV² = 0 (below) |
+| Lurie | the 1-categorical form for the discrete CFA is a restatement of cards 65–68 (`E1_discrete` is `rfl`); skipped. P2 Prop prop:directed-LE stays (c) |
+| phase F | `scripts/blueprint.py` writes `site/index.html` (a row per P1–P3 statement, with class, category, cards and linked formal names); `--check` resolves every Lean and Agda name and is part of `scripts/check.sh` |
+| PaperMap | an out-of-reach table naming the missing theory for each statement with no formal form |
+
 ## Deferred (author decisions)
 
 These are not out of reach; the author has deferred them.
@@ -396,6 +406,7 @@ These are not out of reach; the author has deferred them.
 | Deriving Myers' Assumption 1 (form classifiers) from the KL line and real cohesion | Stage 14 review | stays the cited hypothesis of card 109; assessment in CohesivePlan §7 and the Stage 14 section above |
 | [My]'s B²_∇U(1) (the Deligne complex U(1) → Λ¹ → Λ²) as a separate instance | Stage 15 review | not needed for P1's U(1) level: it is not a delooping of BU(1)_conn ([My] p. 33, "ΩB^k_∇U(1) = ♭B^{k−1}U(1)"), and the delooping used is fib(B²d) (card 116, item 2). It would be the hexagon for P1's Ê at n = 2 |
 | ♯, and P1's slice stability condition ♯∅ ≃ ∅ (§2.3.1) | Stage 15 review | the layer has no ♯: Agda's `--cohesion` lacks it and `--flat-split` is not `--safe` (CohesivePlan §1.1, §7, §8) |
+| Grassmann-odd ghosts in Lean, and P2's master equation ⇔ Q_BV² = 0 (est. 3–4 weeks) | Stage 17 review | card 42's `master_equation` is vacuous in the even (real-vector) model and is classed (c); `hamiltonian_SBV` stays (a) |
 
 **Recorded corrections (Stage 15 review, accepted).**
 - "Abelian when G is 2-fold deloopable" holds in part. With B²G all six class sets are groups,

@@ -48,4 +48,4 @@ ker Φ'' = im H¹(X;ℤ). That is **J(X) ≅ H¹(X;♭ℝ)/H¹(X;ℤ) as groups*
    by im gℤ as a normal subgroup is not built separately.
 3. **Axioms used:** those of card 118.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-26

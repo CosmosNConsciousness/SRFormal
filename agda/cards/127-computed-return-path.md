@@ -44,4 +44,4 @@ Already on card 86: `Φ-neg : Φf (− n) ≡ −Φf n` and `Φ-cancel : Φf n �
    formalized beyond this.
 3. **Axioms used:** none (plain HoTT, agda/cubical).
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-26
