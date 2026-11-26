@@ -452,7 +452,7 @@ the unshuffle form of the L∞ relations at every arity (P2's D² = 0 form is pr
 - Flagged: Rem 6.1, "The inverse 2-cell is not given for free, which would require dHoTT or a
   change of axioms."
 
-## Stage 23: P3 Rem 6.3 in Cubical Agda. Done (card 142), in review
+## Stage 23: P3 Rem 6.3 in Cubical Agda. Done (card 142; PR #32)
 
 Decisions (Stage 22 review): no Rzk for now; item (5) stays deferred as "Rzk, once ≥ 0.10 can be
 built", with no network changes.
@@ -462,6 +462,17 @@ built", with no network changes.
 - **Paper finding, awaiting the author** (card 127): Rem 6.1, "The inverse 2-cell is not given for
   free, which would require dHoTT or a change of axioms". A candidate rewording is recorded on the
   card. No class changes.
+
+## Stage 24: survey of Deferred items (1)+(4) and (8) (no code). In review
+
+[`SurveyStage24.md`](SurveyStage24.md). Rows moved per candidate:
+- (1a) partial Assumption 1: 0 rows (3–4 days);
+- (4a) §3.1.2 at the U(1) level, H²(S¹; ♭ℝ) = 0: 1 row (2 days);
+- (8a) P1 Cors BRST, ghost and Russian on a local patch: 3 rows (2–3 weeks);
+- (8b) Thm 5.1 restricted to its patching computation: 1 row (1–1.5 weeks);
+- (1b), (4b) (Myers' open Conjecture 3.3.8) and Thm 5.1 as stated: research or out of reach.
+
+Recommended order: (4a), (8a), (8b).
 
 ## Deferred work: order (Stage 20 brief)
 
