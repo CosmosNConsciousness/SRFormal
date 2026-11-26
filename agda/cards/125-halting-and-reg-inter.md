@@ -82,3 +82,4 @@ a theorem.
 4. **Axioms used:** those of card 108 (item 6); none beyond HoTT for the generic regInter.
 
 **Sign-off:** ☐ approved ☐ changes requested
+(Not ticked: the Stage 16 audit classes this card as a specification; see the audit section.)

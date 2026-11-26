@@ -77,3 +77,4 @@ formalized count (PaperMap, "Specified, not formalized").
 3. **Axioms used:** none for the generic statements; those of card 108 for `U1-level`.
 
 **Sign-off:** ☐ approved ☐ changes requested
+(Not ticked: the Stage 16 audit classes this card as a specification; see the audit section.)

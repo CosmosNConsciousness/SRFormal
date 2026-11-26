@@ -63,4 +63,4 @@ Steps 2–4 are now proved (card 118): G∞ ≃ BR_conn, ♭G∞ ≃ K(♭ℝ, 1
 With them, J(X) ≅ H¹(X; ♭ℝ)/H¹(X; ℤ) for every type X. Item 1 ("not proved; partial") is
 superseded by card 118.
 
-**Sign-off (Stage 16 update):** ☐ approved ☐ changes requested
+**Sign-off (Stage 16 update):** ☒ approved — 2026-11-26

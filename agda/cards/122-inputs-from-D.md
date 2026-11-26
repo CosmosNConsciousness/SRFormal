@@ -55,3 +55,4 @@ is matched only by (b) or (c). The card is a **specification**.
 4. **Axioms used:** the ring R; Kock–Lawvere for `KL-inputs`; ♭𝔻 ≃ 1 for the last statement.
 
 **Sign-off:** ☐ approved ☐ changes requested
+(Not ticked: the Stage 16 audit classes this card as a specification; see the audit section.)

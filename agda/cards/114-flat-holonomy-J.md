@@ -57,4 +57,4 @@ At n = 1 the flag of item 3 is resolved: card 118 proves J(X) ≅ H¹(X; ♭ℝ)
 G = BU(1)_conn and every X, with ♭ℝ the discrete reals and without de Rham. For n ≥ 2 it stays
 flagged (Deligne objects, deferred).
 
-**Sign-off (Stage 16 update):** ☐ approved ☐ changes requested
+**Sign-off (Stage 16 update):** ☒ approved — 2026-11-26

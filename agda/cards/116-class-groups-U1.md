@@ -73,6 +73,8 @@ equivalence BU(1)_conn ≃ Ω³Y₄ and carries the left half of the hexagon alo
 is then exactly the image of the homomorphism Post X 0 j♭∙ of this card, under `Being≃Be`
 (`J-link`). See card 118.
 
+**Sign-off (Stage 16 review update):** ☒ approved — 2026-11-26
+
 ## Differences from the paper
 
 1. **Restricted: unstable,** BU(1)_conn as a higher group, not P1's spectrum Ê_ω.

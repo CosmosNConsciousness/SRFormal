@@ -98,6 +98,26 @@ composition in Y₄), which is not formalized.
   - the identification of Lean's ℝ with ♭ℝ (both are the reals without topology);
   - the harmonic reading ℋ¹ ⊗ 𝔲(1), which needs the cited de Rham and Hodge (card 117, item 2).
 
+## Fidelity audit (Stage 16 review)
+
+Classes: **(a) content** (proves something beyond unfolding definitions); **(b) specification**
+(defines the paper's object faithfully, proves nothing about it); **(c) restatement** (true by
+definition or by a generic library fact).
+
+| Formal statement | Class | Paper sentence (P1) |
+|---|---|---|
+| `♭Ab`, `♭Hom`, `εHom`, `BRconn`, `p`, `G∞`, `j`, `fHom`, `gℤ`, `inJ`, `Φ`, `Ψ₂` | (b) | §3.3.1: "J(X) := im(π₀𝓔_ω(X, LeftCorner) → π₀Being_ω(X))" |
+| `♭EM₁`, `♭EM₁-nat`, `♭fst-equiv` | (a) ([My] Lemma 2.1.4) | (supporting) |
+| `p-infCover`, `ʃBRconn-contr`, `cover≃fib`, `BRconn≃G∞` | (a) | (supporting: G∞ ≃ BR_conn) |
+| `♭fstR`, `♭fstU`, `K♭R≃♭G∞` | (a) | (supporting: ♭G∞ ≃ K(♭ℝ,1)) |
+| `ε-emb`, `ε-inj₂`, `fib♭π`, `ker→lift`, `lift→ker`, `key`, `Ψ₂-inj` | (a) | (supporting: ker j = im H¹(X;ℤ)) |
+| `J→Φ`, `Φ→J`, `ker⊂im`, `im⊂ker`, `J≃im` | (a) | §3.3.5: "For Ω^∞Ê_ω ≃ 𝐁ⁿU(1)_conn, in the indexing of §…, J(X)=Hⁿ(X;ℝ)/Hⁿ(X;ℤ)." (n = 1) |
+| `im≅quotient` | (c): the first isomorphism theorem (library) | (the quotient form of the same sentence) |
+| `Transfer`, `J-link` (HexagonLink) | (a) | (supporting: one BU(1)_conn with card 116) |
+| `link`, `J-link-Be` | (c): DeloopU1's equivalence; unfolding | — |
+
+**Verdict:** **content.** P1 §3.3.5's J(X) = H¹(X;ℝ)/H¹(X;ℤ) at n = 1, with ℝ read as ♭ℝ.
+
 ## Differences from the paper
 
 1. **ℝ is ♭ℝ,** the reals as a discrete group. P1's Hⁿ(X; ℝ) is singular cohomology with real
@@ -118,4 +138,4 @@ composition in Y₄), which is not formalized.
    R♭ in both directions; the form classifiers with FormResolution (♭Λ¹ = ∗; exactness at U(1)).
    Not Kock–Lawvere, ♭𝔻 ≃ 1, ℚ-algebra or de Rham.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-26

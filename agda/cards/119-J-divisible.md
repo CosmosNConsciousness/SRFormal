@@ -39,6 +39,25 @@ H¹-div : (n+1) · CM X (mul (inv♭ n)) x ≡ x          -- H¹(X; ♭ℝ) is u
 J-div : isInIm fHom c → ∥ Σ c' , isInIm fHom c' × ((n+1) · c' ≡ c) ∥   -- J(X) is divisible
 ```
 
+## Fidelity audit (Stage 16 review)
+
+Classes: **(a) content** (proves something beyond unfolding definitions); **(b) specification**
+(defines the paper's object faithfully, proves nothing about it); **(c) restatement** (true by
+definition or by a generic library fact).
+
+| Formal statement | Class | Paper sentence (P1) |
+|---|---|---|
+| `ℚAlgebra` | (b): an axiom (card 104) | — |
+| `_⊕_`, `zeroHom`, `timesHom`, `mul` | (b) | — |
+| `K-⊕` | (c): agda/cubical's `cong₂+₁` | — |
+| `CM-times`, `CM≡`, `CM-id` | (a) | (supporting) |
+| `inv♭`, `inv♭-inv`, `mul-inv` | (a): crisp induction on ℕ through ♭ℕ | (supporting) |
+| `H¹-div` | (a) | §3.3.3, Thm unit (i), proof: "J is a quotient of a real vector space, hence divisible, hence injective" (as quoted on Lean card 55) |
+| `J-div` | (a) | the same sentence ("hence divisible") |
+
+**Verdict:** **content,** from the added axiom "R is a ℚ-algebra". It is a cross-system
+correspondence with Lean card 55's hypothesis, not a discharge.
+
 ## Differences from the paper
 
 1. **Where J lives.** J(X) is divisible as a subgroup of H¹(X; ♭U(1)), the image of the change of
@@ -60,4 +79,4 @@ J-div : isInIm fHom c → ∥ Σ c' , isInIm fHom c' × ((n+1) · c' ≡ c) ∥ 
    is card 118's own `isInIm (fHom X)`.
 5. **Axioms used:** those of card 118, plus `ℚAlgebra`.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-26

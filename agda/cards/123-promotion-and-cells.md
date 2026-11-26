@@ -65,3 +65,4 @@ a **specification**.
    at other q.
 
 **Sign-off:** ☐ approved ☐ changes requested
+(Not ticked: the Stage 16 audit classes this card as a specification; see the audit section.)

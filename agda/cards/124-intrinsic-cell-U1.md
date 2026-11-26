@@ -97,4 +97,4 @@ with id ↦ 1, at U(1).
    exponential covering", for the U(1) of the layer.
 3. **Axioms used:** those of card 108.
 
-**Sign-off:** ☐ approved ☐ changes requested
+**Sign-off:** ☒ approved — 2026-11-26

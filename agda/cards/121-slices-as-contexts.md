@@ -62,3 +62,4 @@ own classification (cards 13–15; audited with cards 1–117).
 3. **Γ of the base** is ♭ on crisp data (risk R2). Here only Γ_{/A} appears, which is Π.
 
 **Sign-off:** ☐ approved ☐ changes requested
+(Not ticked: the Stage 16 audit classes this card as a specification; see the audit section.)
