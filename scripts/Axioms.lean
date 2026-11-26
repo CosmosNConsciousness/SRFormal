@@ -689,3 +689,10 @@ open SRFormal BordDir
 #print axioms SRFormal.Atiyah.Patching.not_compatible_equal
 #print axioms SRFormal.Atiyah.Patching.compatible_shift
 #print axioms SRFormal.Atiyah.Patching.vertical_iff
+#print axioms SRFormal.subsingleton_of_exactPairing
+#print axioms SRFormal.subsingleton_of_exactPairing'
+#print axioms SRFormal.not_dualizable_of_nontrivial
+#print axioms SRFormal.BordDir.x_not_dualizable
+#print axioms SRFormal.BordDir.exists_Z_not_dualizable
+#print axioms SRFormal.BordDir.ch_does_not_determine
+#print axioms SRFormal.BordDir.ch_does_not_determine'
