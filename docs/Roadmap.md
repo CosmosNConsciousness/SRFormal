@@ -358,6 +358,15 @@ product context into pointed types (card 125). Nothing else is changed.
 - The H²(ΠBG; π₁G) form of E, and E's group structure (card 124).
 - n ≥ 2 for J (Deligne objects, deferred).
 
+## Survey after Stage 16: phases E and F, and the fidelity audit (no code). In review
+
+| Item | Result |
+|---|---|
+| fidelity audit | every card 0–126 classed (a) content, (b) specification, (c) restatement ([`Audit.md`](Audit.md)); PaperMap has a Class column. Only (a) is counted: P1 31, P2 40, P3 14, total 85; 27 specified |
+| remaining work | 25 of the 69 theorem-like environments of P1–P3 have no content card, or content for part only (Audit.md, "The remaining work") |
+| phase E | cite nothing new: Lurie, cubical Dold–Kan and homotopy transfer would give restatements only. Content forms proposed: master equation ⇔ Q² = 0, 1-categorical Lurie, ℓ₃ at C_N ([`SurveyEF.md`](SurveyEF.md) §1) |
+| phase F | a generated static page from the cards, with `agda --html` links and name checks for Lean and Agda (SurveyEF.md §2) |
+
 ## Deferred (author decisions)
 
 These are not out of reach; the author has deferred them.
