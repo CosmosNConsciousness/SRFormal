@@ -15,20 +15,20 @@ All Lean names are in the namespace `SRFormal`. Every listed Lean result builds 
 and depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`
 (`lake env lean scripts/Axioms.lean`). Every Agda result (Stages 8–19, cards 80–89, 91–93, 95–100, 103–131, 134, 135) is checked with
 `--cubical --safe --guardedness`, which forbids postulates and unsafe pragmas (`agda/build.sh`).
-Cards 104–120, 122, 124, 125, 128–130, 134 and 135 also use `--cohesion` and take the axioms of the synthetic cohesive layer as module
+Cards 104–120, 122, 124, 125, 128–130, 134, 135 and 143 also use `--cohesion` and take the axioms of the synthetic cohesive layer as module
 parameters (README, Foundations).
 
 ## Summary
 
 | Paper | Statements formalized (rows below) | proved as stated | with an extra hypothesis or in a restricted form | out of reach | specified, not counted |
 |---|---|---|---|---|---|
-| P1 — Spectral Realization | 34 (20 Lean, 14 Agda) | 10 | 24 | 5 | 13 |
+| P1 — Spectral Realization | 38 (23 Lean, 15 Agda) | 10 | 28 | 1 | 13 |
 | P2 — Causal Factorization Algebras | 44 (43 Lean, 1 Agda) | 24 | 20 | 5 | 6 |
 | P3 — Causal Topological Quantum Field Theory | 20 (8 Lean, 12 Agda) | 5 | 15 | 2 | 5 |
 
-The total is 98 statements formalized across P1–P3 (after Stage 23): 71 in Lean, where 636 results are checked in
-`scripts/Axioms.lean`, and 27 in Cubical Agda, checked with `--cubical --safe --guardedness` by
-`agda/build.sh` (Agda cards 80–89, 91–93, 95–100, 103–131, 134, 135; cards 104–126, 128–130, 134, 135 add `--cohesion` except the generic
+The total is 102 statements formalized across P1–P3 (after Stage 25): 74 in Lean, where 682 results are checked in
+`scripts/Axioms.lean`, and 28 in Cubical Agda, checked with `--cubical --safe --guardedness` by
+`agda/build.sh` (Agda cards 80–89, 91–93, 95–100, 103–131, 134, 135, 142, 143; cards 104–126, 128–130, 134, 135, 143 add `--cohesion` except the generic
 cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are from P4 Thm 8.1 and are not counted above. Twenty-four statements are **specified, not formalized**: their cards define the paper's object but prove nothing beyond definitions and generic facts. The column **Class** of every table gives each row's class: (a) content, (b) specification, (c) restatement. Only (a) rows are counted. See "Specified, not formalized" below, and [`docs/Audit.md`](Audit.md) for the per-card audit.
 
 **How the rows are counted.**
@@ -61,8 +61,6 @@ cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are 
   otherwise. Each is recorded in [`Roadmap.md`](Roadmap.md), in the Main Theorem table, or under
   "What is not formalized" below:
   - **P1:**
-    - Thm 5.1 (the Atiyah algebroid connection), and its Cors "Emergence of the BRST Operator",
-      "Emergence of the Ghost Field" and "The Russian Formula";
     - Lem "Failure modes of the compactness condition", parts (i) and (ii) (part (iii) is counted,
       card 135);
   - **P2:**
@@ -256,6 +254,22 @@ cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are 
     The interaction-vertices row stays counted once. The out-of-reach entry is now the
     L∞-relations alone (Grassmann ghosts).
 
+- **Changes with Stage 25** (Deferred items (4) and (8); Stage 24 survey).
+  - (4a): the U(1) clause of P1 §3.1.2 is split off the de Rham row and counted, restricted, in
+    Cubical Agda (card 143). It is proved without the de Rham hypothesis. The closed-manifold clause
+    stays a cited-hypothesis row.
+  - (8a): P1 Cors "Emergence of the BRST Operator", "Emergence of the Ghost Field" and "The Russian
+    Formula" leave the out-of-reach list for counted, restricted Lean rows (cards 144–146): the CE
+    differential of the local Atiyah algebroid's isotropy acting on the connection data, with odd
+    ghosts. The BRST laws s b = dϖ, s ϖ = 0 are computed from d̂, not assumed.
+  - (8b): P1 Thm 5.1 leaves the out-of-reach list for a cited-dependent row, not counted (card 147):
+    the patching computation f_i − f_j = i_v d ln g_ij is proved, and L_{g_ij} is exactly the set of
+    compatible families; the identification of 𝔏𝔦𝔢(Aut 𝒪) with local pairs (v, f_i) is cited
+    (Atiyah 1957, recorded in `Cited.agda`).
+  - Counts: P1 38 counted (23 Lean, 15 Agda), 13 specified, 1 out of reach (Lem compactness
+    (i)–(ii)). Totals: 102 counted (74 Lean, 28 Agda), 24 specified, 8 out of reach; 4
+    cited-hypothesis rows.
+
 - **Changes with Stage 23.** P3 Rem 6.3 (completeness of the causal syntax) is counted, in its
   1-categorical form, in Cubical Agda (card 142). P3: 20 counted (8 Lean, 12 Agda). Totals: 98
   counted (71 Lean, 27 Agda), 24 specified, 12 out of reach. **Paper finding, awaiting the author**
@@ -409,6 +423,18 @@ cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are 
 
 Names in the HDA rows are in `SRFormal.HDA`; the CFA rows are in `SRFormal.CFA`.
 
+## P1 §5 — the BRST complex on a local patch (Stage 25)
+
+The CE complex of the local Atiyah algebroid's isotropy acting on the connection data, in Stage 21's
+super algebra (odd dx^μ and ghosts). The BRST laws are computed from the CE differential d̂ (Stage 24
+review, decision 2).
+
+| Paper and location | Statement (plain) | Lean name(s) and file | Card | Difference from the paper | Class |
+|---|---|---|---|---|---|
+| P1 Cor "Emergence of the BRST Operator" (cor:BRST) | "the Lie algebroid differential $\hat{d}$ of $\mathcal{A}$ decomposes in the consistent splitting as: $\hat{d} \;=\; d + s$": d̂ = d + s, with d de Rham and s the CE differential along the isotropy; d̂² = d² = s² = 0, ds + sd = 0. The local Atiyah algebroid is a Lie algebroid with abelian isotropy acting by δ_f b = −df. | `anchor_br`, `br_skew`, `br_jacobi`, `br_leibniz`, `br_iso`, `lieDeriv_iso`, `lieDeriv_iso_gauge` — `Atiyah/Local.lean`; `dhat_eq`, `dhat_sq`, `dR_sq`, `sB_sq`, `dR_sB_anticomm`, `vf_sq_zero`, `derivModes` — `Atiyah/BRST.lean` | [144](../cards/144-brst-operator.md) | Restricted: one patch (trivial bundle), polynomial coefficients (finitely many gauge and field modes), abelian; the algebroid is base directions × (connections ⋊ isotropy sections), P1 §5.2's action on the connection data; the diffeomorphism ghosts are not included; Thm 5.1's identification with L_{g_ij} is not used. | (a) |
+| P1 Cor "Emergence of the Ghost Field" (cor:ghost) | "The Maurer--Cartan form on the isotropy bundle $\mathfrak{l}$ of~$\mathcal{A}$ … is the \emph{ghost field}": ϖ = Σ c_k φ_k returns every isotropy section; it is the isotropy component of ω̂ = b − ϖ; the ghost number is the isotropy degree, raised by one by s and kept by d. | `ϖ_MC`, `ωh_iso`, `ωh_base`, `Ngh_sB`, `Ngh_dR`, `Ngh_ϖ`, `Ngh_bF`, `comm_isSDer` — `Atiyah/BRST.lean` | [145](../cards/145-ghost-field.md) | Restricted as card 144. | (a) |
+| P1 Cor "The Russian Formula" (cor:russian) | "$(d + s)(b_{i} - \varpi) \;=\; F_{i}, \qquad F_{i} \;:=\; db_{i}$", with "the BRST transformation laws $sb_{i} = d\varpi$, $s\varpi = 0$" computed from d̂; the curvature d̂ω̂ is horizontal; F_{μν} = ∂_μ b_ν − ∂_ν b_μ. | `s_b`, `s_ϖ`, `ρD_bμ`, `russian`, `russian_dhat`, `Ω_horizontal`, `db_coeff`, `NF_coeff`, `s_b_ne_zero`, `russian_wrong_sign`, `M₂_s_b_ne_zero`, `M₂_F_ne_zero`, `M₂_wrong_sign` — `Atiyah/BRST.lean` | [146](../cards/146-russian-formula.md) | Restricted as card 144. The BRST laws are theorems, not inputs; horizontality is proved after the formula (in the abelian case they are equivalent). | (a) |
+
 ## P1 and P3 — the homotopy layer in Cubical Agda (Stage 8)
 
 These rows are checked with **`--cubical --safe --guardedness`** (Agda 2.8.0, agda/cubical v0.9):
@@ -452,6 +478,7 @@ arXiv:1509.07584v3.
 | P1 eq. (u1-shape) | Π U(1) ≃ 𝐁ℤ and Ω^∞Π Ê_ω ≃ 𝐁(ΠU(1)) ≃ 𝐁²ℤ ≃ K(ℤ,2): ʃU(1) ≃ S¹ and ʃBU(1) ≃∙ K(ℤ,2), for one U(1) = R/ℤ. The coequalizer R/ℤ is a set and is the quotient group ([Sh] Thm 9.2, Cor 9.4). | `isSetCoeq` — `CoeqSet.agda`; `ʃR/ℤ≃S¹` — `ShapeCircle.agda`; `ʃBU≃∙K₂` — `ShapeBU1.agda`; `isSetR/ℤ`, `R/ℤ≃U1`, `ʃU1≃S¹`, `ʃU1≃S¹-pt`, `ʃBU1≃∙K₂` — `CircleU1.agda`; lemmas in cards 104, 105, 107; for BU(1)_conn := fib(Bd : BU(1) → BΛ¹): `ʃforget`, `ʃBU1conn≃∙K₂` — `BU1Conn.agda` | [106](../agda/cards/106-shape-circle.md), [108](../agda/cards/108-shape-BU1.md), [111](../agda/cards/111-BU1-conn.md) | Restricted: unstable ʃBU(1) ≃∙ K(ℤ,2), not Π Ê ≃ Σ²Hℤ as spectra. From the stated axioms. BU(1)_conn is covered since Stage 14 (card 111), with the form-classifier data (card 109, cited) and BU(1)_conn := fib(Bd); the comparison with [My] Def 3.2.1 is not formalized. | crisp Id-, truncation- and S¹-induction; the line R with characteristic 0; real cohesion (both directions). Not Kock–Lawvere. | (a) |
 | P1 §2.3 (the hexagon is homotopy exact); eq. (fibq) | "The hexagon is homotopy exact: its two interior squares are homotopy pullbacks, its two diagonals are homotopy fiber sequences …, and its top and bottom outer sequences are long homotopy fiber sequences"; fib(q) ≃ Π_dR Ê_ω, fib(reg^intra) ≃ LeftCorner. [My] Thm 2.4.2 for a crisp higher group G. | `flat-fib`, `flat-pullback`, `♭-discrete` — `FlatFib.agda`; `infCover`, `shape-fibre` — `GoodFib.agda`; `fibθ`, `fibθ-ε`, `left-square`, `right-square`, `top`, `top-ε`, `top-g`, `top-g-θ`, `bottom-♭G`, `bottom-♭π`, `bottom-ʃG`, `bottom-σε`, `ʃg≃♭BG∞` — `Hexagon.agda`; the continuation one step (Stage 15): `Ωʃ`, `eG`, `eʃG`, `eg`, `eʃg`, `eG∞`, `e♭G∞` and the six compatibilities `σG-compat`, `θ-compat`, `σg-compat`, `ʃθ-compat`, `π∞-compat`, `j-compat` — `Deloop.agda`; long sequences on classes: `FibSeq`, `Cl`, `Post` — `FibreGroups.agda` | [110](../agda/cards/110-modal-fracture-hexagon.md), [115](../agda/cards/115-delooped-hexagon.md) | Restricted: unstable (crisp higher groups, not spectra); G not yet P1's Ê_ω. Since Stage 15 the hexagon continues one delooping at a time (card 115), and the long sequences are those of class groups. | crisp Id-, ♭- and truncation-induction; R♭ (both directions). No ring axiom. | (a) |
 | P1 §3.3.2 (no section h as a morphism); §3.1.2 ("admits no splitting as a morphism of objects") | "No such section exists as a morphism h : Π♭_dR Ê_ω → ♭_dR Ê_ω with q ∘ h ≃ id unless Π♭_dR Ê_ω ≃ 0." | `♭g-contr`, `no-crisp-section`, `Ωʃg≃♭G∞`, `isSet-g`, `no-section` — `Hexagon.agda`; `isSet-gU`, `♭G∞-not-prop`, `no-sectionU` — `HexagonU1.agda` | [112](../agda/cards/112-no-section.md) | Restricted: unstable. In general for crisp sections; at U(1), no section at all. | crisp Id-, ♭- and truncation-induction; R♭ (both directions). No ring axiom. At U(1) also crisp S¹-induction, char 0, and the form resolution's exactness at ♭U(1) (card 109). | (a) |
+| P1 §3.1.2 (The Gauge-Fixing Lift), the U(1) clause | "… and when π₀𝓔_ω(X, Π♭_dR Ê_ω) = 0, as at the U(1) level over C_N, where this group is H²(S¹;ℝ) = 0." The class set of maps from a circle test object (ʃX ≃ S¹: S¹, or the crisp R/ℤ) into Π♭_dR Ê_ω = ʃg for Ê_ω = BU(1)_conn is trivial, and so is card 116's group on it. General lemma: a discrete, connected Z with connected loop space has trivial classes at the circle. | `circle-classes`, `loops-trivial`, `Corner.ʃg-conn`, `S¹-classes-nontrivial` — `CircleClasses.agda`; `classes-trivial`, `class-group-trivial`, `classes-S¹`, `classes-U1`, `ΩΠdR≃K♭R`, `corner-not-contr` — `DeRhamU1.agda` | [143](../agda/cards/143-de-rham-free-U1.md) | Restricted: only the U(1) clause (the closed-manifold clause stays cited); the vanishing is proved, not the surjectivity it implies; the corner is shown connected with Ω ≃ K(♭ℝ,1), not identified with K(♭ℝ,2) as a pointed type. No de Rham hypothesis. | crisp Id-, ♭- and truncation-induction; R♭ (both directions); crisp S¹-induction; char 0. The instance also uses the cited form classifiers with FormResolution (card 109), through BU(1)_conn, as cards 116–120 do. Not `DeRham`. | (a) |
 | P1 §3.3 (exactness of the class sequences from the fracture squares; Stage 6's hypotheses) | exact_left, square, exact_right, ker_q on π₀(X → −), for every test type X; since Stage 15 as groups (generic, with B²G) and as abelian groups at G = BU(1)_conn, with Be = Being(X). | `square`, `exact-right`, `ker-q→`, `ker-q←`, `exact-left→`, `exact-left←` — `ClassSequences.agda` (pointed sets) and `ClassGroups.agda` (groups); `LoopClasses`, `β-nat`, `Cl-loop-comm` — `FibreGroups.agda`; `ΩY`, `Y₁≃BU1conn`, `Ω³Y₄≃BU1conn` — `DeloopU1.agda`; `U1-hexagon`, `Being≃Be`, `β-θ`, `β-A`, `β-q`, `β-ch`, `β-d`, `β-j` — `ClassesU1.agda`; `Stage6Hexagon` — `HexagonRecord.agda` | [113](../agda/cards/113-class-sequences.md), [115](../agda/cards/115-delooped-hexagon.md), [116](../agda/cards/116-class-groups-U1.md) | Restricted: unstable. Abelian groups at U(1) (card 116); the Agda instance of Stage 6's `Hexagon` is a cross-system correspondence with Lean cards 54–60, not a formal discharge of their hypotheses. | crisp Id-, ♭-, truncation- and S¹-induction; R♭ (both directions); at U(1) also the line R with char 0 and the form-classifier data (card 109, cited). | (a) |
 | P1 §3.3.1 (J(X) := im(π₀𝓔_ω(X, LeftCorner) → π₀Being_ω(X)); "equivalently … the image of the flat classes that the regulator sends to zero"); Thm unit (i) J(X) = ker θ_* ∩ ker 𝔸 | J(X) as the image of the left corner, characterized both ways. | `inJ`, `J-ker`, `ker-J`, `inFlatKer`, `J→flat`, `flat→J` — `ClassSequences.agda`; `link`, `Transfer`, `J-link` — `HexagonLink.agda` | [114](../agda/cards/114-flat-holonomy-J.md), [117](../agda/cards/117-flat-holonomy-n1.md), [118](../agda/cards/118-flat-holonomy-J-U1.md), [119](../agda/cards/119-J-divisible.md), [130](../agda/cards/130-J-group-Be.md) | Restricted: unstable; a subgroup of the abelian group Being(X) at U(1) since Stage 15 (card 116). **Flagged:** "J(X) = Hⁿ(X; ℝ)/Hⁿ(X; ℤ)" is not given. At n = 1 it is proved since Stage 16 (card 118, `FlatHolonomyJ.agda`): G∞ ≃ BR_conn, ♭G∞ ≃ K(♭ℝ,1), ker j = im H¹(X; ℤ), so J(X) ≅ H¹(X; ♭ℝ)/H¹(X; ℤ) for every X, without de Rham. For n ≥ 2 it stays flagged (Deligne objects, deferred). J(X) is divisible with R a ℚ-algebra (card 119). Since the Stage 16 review, card 118's J(X) is the image of card 116's homomorphism j_* in Be(X), through a crisp pointed equivalence BU(1)_conn ≃ Ω³Y₄ compatible with σ, π∞ and j (`J-link`); since Stage 17 the quotient isomorphism holds as groups with Be(X)'s structure (card 130, `JGroup.agda`, with the H-map lemma `EMMaps.H-map`). | crisp Id-, ♭- and truncation-induction; R♭ (both directions). No ring axiom. | (a) |
 | P1 §2.3.1, the intrinsic cell ("It is an equivalence precisely when c_ω is, that is, precisely when π₁(G)=0. The worked U(1) computation of §… is this cell, with c_ω the exponential covering."); §2.4.4 ("E = π₀ hofib(Γη_{X_G}) ≅ H²(ΠBG; π₁G) ≅ Hom(π₁G, π₁G), whose element id_{π₁G} is the universal obstruction …") | At U(1): the intrinsic cell (BR → BU(1), test object ʃBU(1) ≃ K(ℤ,2)) is not invertible; the extracted E is ℤ, with the class of the shape unit (id_{π₁G}) going to 1. Pointed self-maps of K(ℤ,2) are classified by ℤ. | `cell-not-invertible`, `E`, `E≃ℤ`, `e₁↦1`, `E-nontrivial`, `K-not-contr`, `fib≃` — `ExtractE.agda`; `EM₁→∙≅`, `K₂→∙K₂≅ℤ`, `id↦1` — `EMMaps.agda` | [124](../agda/cards/124-intrinsic-cell-U1.md) | Restricted: at U(1) only; the cell's components (restriction maps), not the 2-morphism of ∞-toposes; the H²(ΠBG; π₁G) form and the group structure on E are not stated. Class (a). | those of card 108 | (a) |
@@ -485,10 +512,6 @@ These are the summary's "out of reach" column.
 
 | Paper and location | Statement | Missing theory | Class |
 |---|---|---|---|
-| P1 Thm 5.1 (thm:lie-diff-BV) | Lie differentiation of the synthesized state gives the Atiyah Lie algebroid L_{g_ij} | Lie algebroids and Lie differentiation of smooth groupoids; the Atiyah sequence of a principal bundle | — |
-| P1 Cor "Emergence of the BRST Operator" (cor:BRST) | d̂ = d + s in the consistent splitting | Thm 5.1 (Lie algebroid differentials) | — |
-| P1 Cor "Emergence of the Ghost Field" (cor:ghost) | the Maurer–Cartan form ϖ on the isotropy bundle | Thm 5.1 (isotropy bundles of Lie algebroids) | — |
-| P1 Cor "The Russian Formula" (cor:russian) | the curvature of b̂ = b_i − ϖ | Thm 5.1 (connection forms on Lie algebroids) | — |
 | P1 Lem "Failure modes of the compactness condition" (lem:compactness-failure), parts (i) and (ii) | (i) non-compact base, continuous spectrum, failure of finite-dimensionality; (ii) non-compact semisimple part, no invariant fiber metric | (i) spectral theory of Laplacians on non-compact manifolds (compact resolvent, continuous spectrum); (ii) invariant forms on non-compact semisimple Lie algebras and gauge-covariant operators on ad P (part (iii) is counted, card 135) | — |
 | P2 Thm "Lurie" (thm:Lurie-equiv) | E₁-algebras in Ch(k) ≃ locally constant factorization algebras on ℝ | ∞-operads, E₁-algebras and factorization algebras in Ch(k) (cited, not formalized) | — |
 | P2 Thm "Cubical Dold–Kan" (thm:cubical-DK) | normalized chains: cubical abelian groups with connections ≃ chain complexes | cubical sets with connections and their normalization | — |
@@ -498,7 +521,7 @@ These are the summary's "out of reach" column.
 | P3 §6, the directed HoTT comparison, apart from Rem 6.3 (card 142) | comparison with directed type theory | the remaining sentences of §6 are metatheoretic (which foundation suffices) or restate formalized results (Stage 22 survey, `SurveyStage22.md`); a Rzk formalization waits for Rzk ≥ 0.10 (Deferred) | — |
 | P3 "the Cobordism Hypothesis does not determine Z_CTQFT" | the remark of §5 | the cobordism hypothesis for (∞,n)-categories | — |
 
-### Statements that depend on a cited hypothesis (de Rham; form classifiers)
+### Statements that depend on a cited hypothesis (de Rham; form classifiers; Atiyah 1957)
 
 These P1 sentences hold in the model by de Rham's theorem. Synthetically that theorem is
 [My]'s open Conjecture 3.3.8, "Let X be a crisp smooth manifold. Then H^{1,k}_∇(X; ℝ) vanishes for
@@ -508,8 +531,9 @@ the rows are not counted in the summary (docs/CohesivePlan.md §5).
 
 | Paper and location | Sentence | Agda name(s) and file | Depends on | Class |
 |---|---|---|---|---|
-| P1 §3.1.2 (The Gauge-Fixing Lift) | "On classes at a test object X it is surjective when X is a closed manifold, every real class having a closed representative (de~Rham's theorem), …" | `DeRhamSetting`, `DeRham`, `Conj-3-3-8`, `conj→deRham` — `Cited.agda` | **de Rham's theorem for closed manifolds** (`DeRham`, implied by `Conj-3-3-8`). The clause "π₀𝓔_ω(X, Π♭_dR Ê_ω) = 0, as at the U(1) level over C_N" needs no hypothesis. | — (cited hypothesis) |
+| P1 §3.1.2 (The Gauge-Fixing Lift) | "On classes at a test object X it is surjective when X is a closed manifold, every real class having a closed representative (de~Rham's theorem), …" | `DeRhamSetting`, `DeRham`, `Conj-3-3-8`, `conj→deRham` — `Cited.agda` | **de Rham's theorem for closed manifolds** (`DeRham`, implied by `Conj-3-3-8`). This row is now the closed-manifold clause only. Since Stage 25 the clause "π₀𝓔_ω(X, Π♭_dR Ê_ω) = 0, as at the U(1) level over C_N" is a counted row of its own (card 143), proved without this hypothesis. | — (cited hypothesis) |
 | P1 §3.2.1 (Extraction) | "Physically, this isolates the connection forms on trivial bundles." (Π_dR classes read as forms modulo exact forms) | `Conj-3-3-8` — `Cited.agda` | **de Rham's theorem**, in [My]'s form: H^{1,k−1}_∇ and H^{1,k−2}_∇ vanish (`Conj-3-3-8`). | — (cited hypothesis) |
+| P1 Thm 5.1 (thm:lie-diff-BV), restricted to its proof's patching computation | "$\mathfrak{Lie}\bigl(\mathrm{Aut}(\mathcal{O})\bigr) \;\simeq\; \mathcal{A}$, is canonically isomorphic to the \v{C}ech presentation $L_{g_{ij}}$"; proved: local representatives v + f_i ∂_θ respect the gluing (x, u_i) ∼ (x, u_j g_ij) iff "$f_{i} - f_{j} \;=\; i_{v}\,d\ln g_{ij}$", so the compatible families are exactly L_{g_ij}, closed under the Atiyah bracket, consistent on triple overlaps (card [147](../cards/147-patching-condition.md)) | `compatible_iff`, `thm51_local`, `Lg_bracket`, `patching_cocycle`, `lift_emb`, `glue_emb`, `not_compatible_equal`, `compatible_shift`, `vertical_iff` — `Atiyah/Patching.lean`; the citation — `Cited.agda` (section "Atiyah 1957") | **Atiyah 1957**, the classical description of infinitesimal bundle automorphisms (locally v + f_i ∂_θ), taken as the definition of a local representative; the Lie functor itself is not constructed. Polynomial charts, U(1). Not counted (Stage 24 review, decision 3). | — (cited hypothesis) |
 | P1 eq. (u1-shape) for BU(1)_conn (card 111); P1 §3.3.2 at U(1) (card 112) | the form classifiers Λᵏ and d : U(1) → Λ¹ | `FormClassifiers.FormData`, `FormResolution` — `Cited.agda`; [My] Lemma 3.1.5 `Λ-contractible` — `Forms.agda` (card 109) | **[My] Assumption 1, form classifiers** (cited because [My] Rem 3.1.2 defers its construction to future work; CohesivePlan §7). Card 111 uses only the data; card 112 also uses exactness at ♭U(1). These rows *are* counted (above): they are proved from the hypothesis. | — (cited hypothesis) |
 
 ## P2 Main Theorem (thm:main): where its parts are formalized
