@@ -397,7 +397,7 @@ product context into pointed types (card 125). Nothing else is changed.
 | phase F | `scripts/blueprint.py` writes `site/index.html` (a row per P1–P3 statement, with class, category, cards and linked formal names); `--check` resolves every Lean and Agda name and is part of `scripts/check.sh` |
 | PaperMap | an out-of-reach table naming the missing theory for each statement with no formal form |
 
-## Stage 19: the last P1–P3 stage. Done (cards 134–136), in review
+## Stage 19: the last P1–P3 stage. Done (cards 134–136; PR #28)
 
 | Item | Result |
 |---|---|
@@ -408,6 +408,29 @@ product context into pointed types (card 125). Nothing else is changed.
 
 With Stage 19, P1–P3 is closed: every statement is counted content, specified, or out of reach
 with its missing theory named (PaperMap).
+
+## Stage 20: survey of Grassmann-odd ghosts and of upstreaming (no code). In review
+
+[`SurveyStage20.md`](SurveyStage20.md).
+
+| Part | Result |
+|---|---|
+| A, Deferred item 11 | What Mathlib has (exterior algebra, ℤ/2 grading, interior products, graded tensor products, power-series derivatives and substitution) and lacks (super function algebras, superderivations, the antibracket, L∞ algebras, a multivariate chain rule). Milestones M1–M6, about 6–7.5 weeks, ending with P2's master equation ⇔ Q_BV² = 0 and the L∞ relations on C_N as content; M3 (replacing card 42) is a stop point. Flag: P2's reduced ghosts Ω⁰_red ⊗ 𝔤 are not closed under the bracket for non-abelian 𝔤 |
+| B, Deferred item 7 | Targets, style and review requirements for EM recognition, the H-map lemma, Myers Thm 2.4.2, Shulman Thm 9.2/9.17 and the HPL, with each library's current AI policy quoted and linked. Nothing submitted |
+
+## Deferred work: order (Stage 20 brief)
+
+The author's order for the Deferred list. The numbers are the author's; items 2, 3, 9 and 10 are
+recorded by number only, as in the brief.
+
+1. (11) Grassmann-odd ghosts (Stage 20 survey, Part A).
+2. (5) Rzk for P3 §6.
+3. (1) + (4): Assumption 1, the partial route, and the cited hypotheses.
+4. (8) P1 Thm 5.1.
+5. (6) P4–P5.
+6. (2, 3, 9, 10), when nearby.
+
+Upstreaming (7) is surveyed in Stage 20, Part B. Whether to submit is the author's decision.
 
 ## Deferred (author decisions)
 
