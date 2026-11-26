@@ -18,6 +18,7 @@ module SRFormal.ReturnPath where
 open import Cubical.Foundations.Prelude
 open import Cubical.Foundations.Isomorphism
 open import Cubical.Foundations.Pointed
+open import Cubical.Data.Sigma
 open import Cubical.Data.Int using (ℤ ; -_)
 open import Cubical.Algebra.Group
 open import Cubical.HITs.Sn
@@ -26,7 +27,7 @@ open import Cubical.Homotopy.Group.Base
 open import Cubical.ZCohomology.Base
 
 open import SRFormal.Suspension using (χ₂)
-open import SRFormal.Bidirectional using ([σ] ; [η]O ; class-equation ; σ ; η̄ ; σ-class ; σ⁻¹-class ; bidirectional ; module Steps)
+open import SRFormal.Bidirectional using ([σ] ; [η]O ; class-equation ; σ ; η̄ ; σ-class ; σ⁻¹-class ; bidirectional ; module Steps ; θ∙ ; class-θ)
 open import SRFormal.ChargeWitness using (Φf)
 
 module _ (g : S₊∙ 1 →∙ coHomK-ptd 1) where
@@ -46,3 +47,17 @@ module _ (g : S₊∙ 1 →∙ coHomK-ptd 1) where
   -- **Φ(n) · Φ(−n) = 1, realized by the composite η̄ · σ⁻¹ = refl of card 85**
   return-cancels : ·π 1 ∣ η̄ g ∣₂ ∣ sym (σ g) ∣₂ ≡ 1π 2
   return-cancels = cong ∣_∣₂ (bidirectional g)
+
+------------------------------------------------------------------------
+-- P3 Cor "Resolution of the Witness Claim" at U(1) (card 131)
+
+-- for the winding-n gauge transformation θ⁽ⁿ⁾: the extracted charge is n, its witness Φ(−n) is the
+-- class of the return 2-cell, and it cancels the obstruction
+witness : (n : ℤ)
+  → (charge (θ∙ n) ≡ n)
+  × (∣ sym (σ (θ∙ n)) ∣₂ ≡ Φf (- n))
+  × (·π 1 ∣ η̄ (θ∙ n) ∣₂ ∣ sym (σ (θ∙ n)) ∣₂ ≡ 1π 2)
+witness n = ch , return-path (θ∙ n) ∙ cong (λ m → Φf (- m)) ch , return-cancels (θ∙ n)
+  where
+  ch : charge (θ∙ n) ≡ n
+  ch = cong (Iso.fun (fst χ₂)) (class-equation (θ∙ n)) ∙ class-θ n

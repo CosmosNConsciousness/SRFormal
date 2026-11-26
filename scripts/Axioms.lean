@@ -319,6 +319,10 @@ open SRFormal BordDir
 #print axioms SRFormal.raises1_bilin_add
 #print axioms SRFormal.PassChain.O_sub_O₂
 #print axioms SRFormal.PassChain.ell2_alone
+#print axioms SRFormal.hasOrder_iff
+#print axioms SRFormal.PassChain.increment_coeff_ell2
+#print axioms SRFormal.PassChain.order_eq_iff_ell2
+#print axioms SRFormal.PassChain.order_gt_iff_ell2
 #print axioms SRFormal.cauchyKappa
 #print axioms SRFormal.cauchyKappa_raises
 #print axioms SRFormal.PassChain.automaton
@@ -562,3 +566,9 @@ open SRFormal BordDir
 #print axioms SRFormal.U1.JEquivU1
 #print axioms SRFormal.U1.H1RealEquivHarmonic
 #print axioms SRFormal.U1.H1RealEquivHarmonic_mk
+#print axioms SRFormal.HDA.gauge_generator
+#print axioms SRFormal.HDA.dexp_eq_zero
+#print axioms SRFormal.HDA.gauge_generator_unique
+#print axioms SRFormal.HDA.generator_on_edge
+#print axioms SRFormal.HDA.vertex3_ne_zero_matrix
+#print axioms SRFormal.HDA.vertex3_ne_zero

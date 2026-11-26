@@ -29,6 +29,7 @@ import SRFormal.HPL.Lemma
 import SRFormal.HPL.Filtration
 import SRFormal.HPL.PassChain
 import SRFormal.HPL.Ell2
+import SRFormal.HPL.Valuation
 import SRFormal.HPL.Automaton
 import SRFormal.HPL.Causality
 import SRFormal.HPL.Dictionary
@@ -40,6 +41,7 @@ import SRFormal.CFA.Domain
 import SRFormal.CFA.Algebra
 import SRFormal.HDA.Precubical
 import SRFormal.HDA.Brackets
+import SRFormal.HDA.GaugeVertex
 import SRFormal.HDA.BCH
 import SRFormal.HDA.Product
 import SRFormal.HDA.BCHBanach
