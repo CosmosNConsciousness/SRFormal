@@ -23,10 +23,10 @@ parameters (README, Foundations).
 | Paper | Statements formalized (rows below) | proved as stated | with an extra hypothesis or in a restricted form | out of reach | specified, not counted |
 |---|---|---|---|---|---|
 | P1 — Spectral Realization | 34 (20 Lean, 14 Agda) | 10 | 24 | 5 | 13 |
-| P2 — Causal Factorization Algebras | 42 (41 Lean, 1 Agda) | 23 | 19 | 7 | 6 |
+| P2 — Causal Factorization Algebras | 44 (43 Lean, 1 Agda) | 24 | 20 | 5 | 6 |
 | P3 — Causal Topological Quantum Field Theory | 19 (8 Lean, 11 Agda) | 5 | 14 | 2 | 5 |
 
-The total is 95 statements formalized across P1–P3 (after Stage 19): 69 in Lean, where 574 results are checked in
+The total is 97 statements formalized across P1–P3 (after Stage 21): 71 in Lean, where 636 results are checked in
 `scripts/Axioms.lean`, and 26 in Cubical Agda, checked with `--cubical --safe --guardedness` by
 `agda/build.sh` (Agda cards 80–89, 91–93, 95–100, 103–131, 134, 135; cards 104–126, 128–130, 134, 135 add `--cohesion` except the generic
 cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are from P4 Thm 8.1 and are not counted above. Twenty-four statements are **specified, not formalized**: their cards define the paper's object but prove nothing beyond definitions and generic facts. The column **Class** of every table gives each row's class: (a) content, (b) specification, (c) restatement. Only (a) rows are counted. See "Specified, not formalized" below, and [`docs/Audit.md`](Audit.md) for the per-card audit.
@@ -70,9 +70,7 @@ cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are 
     - Thm "Cubical Dold–Kan";
     - Main Theorem (iii) (the regulator after rationalization);
     - the HPL on the cofree coalgebra Ŝ(A[1]) (§6.6);
-    - the L∞-relations of the structure extending ℓ₁ (§6.6; the ghost–field vertices ℓ_k are cards 133, 136);
-    - the quantum BV pushforward;
-    - the equivalence of the master equation with Q_BV² = 0.
+    - the quantum BV pushforward.
   - **P3:**
     - the directed HoTT comparison (§6);
     - "the Cobordism Hypothesis does not determine Z_CTQFT".
@@ -258,6 +256,21 @@ cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are 
     The interaction-vertices row stays counted once. The out-of-reach entry is now the
     L∞-relations alone (Grassmann ghosts).
 
+- **Changes with Stage 21** (Grassmann-odd ghosts, Deferred item 11).
+  - Counts:
+    - P1: 34 counted, 13 specified, 5 out of reach;
+    - P2: 44 counted, 6 specified, 5 out of reach;
+    - P3: 19 counted, 5 specified, 2 out of reach.
+
+    Totals: 97 counted (71 Lean, 26 Agda), 24 specified, 12 out of reach.
+  - P2's "master equation ⇔ Q_BV² = 0" left the out-of-reach table for a counted row (cards
+    137–139); card 42's `master_equation` stays (c).
+  - P2's "L∞-relations of the structure extending ℓ₁" left the out-of-reach table for a counted row
+    (cards 140, 141).
+  - **Paper finding, awaiting the author** (card 141): P2 §sec:sdr-lift's field sector
+    Ω⁰_red ⊗ 𝔤 is not closed under the ghost bracket for non-abelian 𝔤; the formalization uses based
+    ghosts (Stage 21 decision).
+
 ## P3 — Causal Topological Quantum Field Theory (§5)
 
 | Paper and location | Statement (plain) | Lean name(s) and file | Card | Difference from the paper | Class |
@@ -330,6 +343,7 @@ cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are 
 | P2 Defs incl-i, proj-p, homotopy-K, eq. (extended-sdr-data), Thm "Antifield-Doubled DEC-Level SDR" | (A^BV, B^BV, i^BV, p^BV, K^BV) is an SDR; the case A‡ = c‡ = 0 is the un-doubled SDR. | `sdrBV`, `sdr`, `sdrBV_isGraded`, `sdr_isGraded`, `restrictBV`, `restrict_Q`, `restrict_homot`, `projBV_restrict`, `inclBV_zero` — `SDR/TwoTerm.lean`; `hodge_homotBV`, `KHodge_adjoint_apply` — `SDR/Graph.lean` | [40](../cards/40-hodge-sdr.md) | Proved once for abstract data; K‡ = transpose of K, shown to be dG₀. | (a) |
 | P2 §6.5 (forward homotopy) | With based ghosts, (KA)_j = Σ_{i<j}(A_i − Ā) gives an SDR (and a doubled one); it is causal; on A⁽ⁿ⁾ + dφ it returns φ_j − φ_0. | `based`, `fwdK`, `fwdK_apply`, `cycle_pr1`, `d_fwdK`, `fwdK_d`, `fwdK_harm`, `fwdRetract`, `fwdSDR`, `fwdSDRBV`, `fwd_adjd_apply`, `fwdK_causal`, `fwdK_windingConn_add_d` — `SDR/Forward.lean` | [41](../cards/41-forward-propagator.md) | With based ghosts the antifield part of Q_BV is d*A‡ with its v₀ entry removed. | (a) |
 | P2 Prop "Q_BV is Hamiltonian" | The Hamiltonian vector field of S_BV = ⟨A‡, dc⟩ is Q_BV; {S_BV, S_BV} = 0. | `SBV`, `gradC`, `gradA`, `gradA'`, `gradC'`, `hamiltonian`, `antibracket`, `hamiltonian_SBV`, `master_equation` — `SDR/TwoTerm.lean` | [42](../cards/42-hamiltonian.md) | Partial gradients with the ghost sign by hand; no super-vector-space formalism. **Audit (Stage 17):** `master_equation` holds for every S in this even (real-vector) model, so it is (c); the content is `hamiltonian_SBV`. "{S,S} = 0 ⇔ Q² = 0" needs Grassmann ghosts (out of reach). | (a) |
+| P2 Prop "Q_BV is Hamiltonian", with odd ghosts: the four formulas and "equivalent to Proposition~\ref{prop:nilpotent}" | With c, A‡ odd and P2's pairing signs, s = {S_BV, −} is Q_BV exactly; for every quadratic action generating a linear Q, {S,S} = 0 ⇔ Q² = 0. | `hamiltonian_odd`, `selfBr`, `selfBr_eq_zero_iff`, `Qlin_sq_iff`, `master_iff_Qsq`, `master_equation_odd`, `sBV_sq`, `master_fails`, `wrong_ghost_sign` — `BV/AbelianMaster.lean`; `ham_sq`, `ham_sq_eq_zero`, `br_self` — `Super/Antibracket.lean`; `Oodd_anticomm`, `dθ_mul_odd`, `SDer_ext` — `Super/Functions.lean` | [137](../cards/137-super-functions.md), [138](../cards/138-antibracket.md), [139](../cards/139-master-equation.md) | Finite complex D (C_N with any ghost basis), symmetric Koszul–Tate term M (0 on a graph); parity only, no ghost-number grading. Replaces card 42's (c) `master_equation`. | (a) |
 | P2 Rem "Linearity of the inclusion" | i and p are linear; the harmonic projection is additive, so Def_h = 0. | `gaugeFix`, `H0Equiv_mk`, `gaugeFix_mk`, `gaugeFix_section`, `additivityDefect_eq_zero`, `starProjection_add`, `harm_add_mem` — `SDR/TwoTerm.lean` | [43](../cards/43-linearity.md) | h is defined on Ω¹ ⧸ im d. | (a) |
 
 ## P2 §2.3 and §6.6–6.8, P1 Prop 2.5 — the HPL and the pass chain (Stage 5)
@@ -383,7 +397,8 @@ cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are 
 | P2 Prop "Plaquette holonomy", the O(A³) claim | In a Banach algebra, along A ↦ tA: U_x(tA) − exp(ℓ₁ + ½ℓ₂ + ½[a+b, ℓ₁])(tA) = O(t³); BCH to second order with remainder for four factors. | `exp_taylor2`, `Expands`, `Expands.mul`, `expands_exp`, `expands_exp_smul`, `bch4`, `Precubical.holonomyExp`, `Precubical.bch_banach` — `HDA/BCHBanach.lean` | [94](../cards/94-bch-banach.md) | Exponential form (no Banach-algebra log in Mathlib); along the paper's scaling A = εA_μ. | (a) |
 | P2 Prop "Flatness ⇔ Vanishing Bracket" | If ℓ₁(A)(x) = 0, log U_x = ½ℓ₂(A,A)(x), and U_x = 1 iff ℓ₂(A,A)(x) = 0. | `Precubical.flat_log`, `Precubical.flat_square` — `HDA/BCH.lean` | [76](../cards/76-flat-square.md) | In the truncated setting; U_x = 1 itself, not only log U_x = 0. | (a) |
 | P2 Prop "Obstruction ⇔ Curvature" | log U_x = F(x) + ½[A a + A b, ℓ₁(A)(x)], F = ℓ₁(A) + ½ℓ₂(A,A). | `Precubical.curvature` — `HDA/BCH.lean` | [77](../cards/77-curvature.md) | In the truncated setting. | (a) |
-| P2 Cor "The interaction vertices" | Q_free = ℓ₁, δ = Σ_{k≥2} ℓ_k. | `Precubical.mc_split` — `HDA/BCH.lean`; `gauge_generator`, `gauge_generator_unique`, `generator_on_edge`, `vertex3_ne_zero` — `HDA/GaugeVertex.lean`; `gauge_generator_bernoulli`, `φt_mul_β`, `φt_mul_βneg`, `genB_eq_gen`, `dexpB_eq_dexp` — `HDA/BernoulliVertex.lean` | [78](../cards/78-interaction-vertices.md), [133](../cards/133-cubic-vertex.md), [136](../cards/136-bernoulli-vertex.md) | Through cubic order on C_N (ghost–field sector): the lattice gauge generator is d₀c + ℓ₂ + (1/12)[A,[A,d₀c]], uniquely, with ℓ₂ the bracket of Thm "The brackets" and ℓ₃ ≠ 0 for non-abelian 𝔤 (card 133); at all orders (card 136) the generator is β(ad_A)X − β(−ad_A)Y with Bernoulli coefficients, agreeing with card 133 through ℓ₃; dexp at all orders in the form e^A φ̃(ad_A); the L∞-relations are out of reach (Grassmann ghosts). | (a) |
+| P2 Cor "The interaction vertices" | Q_free = ℓ₁, δ = Σ_{k≥2} ℓ_k. | `Precubical.mc_split` — `HDA/BCH.lean`; `gauge_generator`, `gauge_generator_unique`, `generator_on_edge`, `vertex3_ne_zero` — `HDA/GaugeVertex.lean`; `gauge_generator_bernoulli`, `φt_mul_β`, `φt_mul_βneg`, `genB_eq_gen`, `dexpB_eq_dexp` — `HDA/BernoulliVertex.lean`; `der_exp` — `HDA/DexpDerivation.lean` | [78](../cards/78-interaction-vertices.md), [133](../cards/133-cubic-vertex.md), [136](../cards/136-bernoulli-vertex.md), [140](../cards/140-lattice-closure.md) | Through cubic order on C_N (ghost–field sector): the lattice gauge generator is d₀c + ℓ₂ + (1/12)[A,[A,d₀c]], uniquely, with ℓ₂ the bracket of Thm "The brackets" and ℓ₃ ≠ 0 for non-abelian 𝔤 (card 133); at all orders (card 136) the generator is β(ad_A)X − β(−ad_A)Y with Bernoulli coefficients, agreeing with card 133 through ℓ₃; dexp at all orders in the form e^A φ̃(ad_A); the L∞-relations are out of reach (Grassmann ghosts). | (a) |
+| P2 §sec:sdr-lift, the cyclic L∞-structure of the lattice master action (P2's "D² = 0"), and its arity-3 relation on the inputs of Thm "The brackets" (iii) | The lattice gauge algebra closes with odd ghosts; S_lat = ⟨A‡, VA⟩ − ⟨c‡, Vc⟩ satisfies the master equation, and Q_S² = 0 on all functions; P2's Jacobiator ¼α(df)(dg)[[Y,Z],X] is the ℓ₁ℓ₃ term of the Bernoulli vertex, and only the coefficient 1/12 cancels it. | `closure_exp`, `closure_P`, `even_ghost_defect`, `even_ghost_defect_ne_zero` — `BV/LatticeClosure.lean`; `Vlat_odd`, `lattice_closure_A`, `lattice_closure_c` — `BV/LatticeMaster.lean`; `ham_Slin_field`, `selfBr_Slin` — `BV/MasterLinear.lean`; `ham_Slat_field`, `lattice_master`, `lattice_QS_sq`, `lattice_master_coeff`, `lattice_QS_sq_coeff` — `BV/LatticeLinfty.lean`; `Precubical.homotopy_jacobi`, `Precubical.homotopy_jacobi_iff` — `HDA/HomotopyJacobi.lean` | [140](../cards/140-lattice-closure.md), [141](../cards/141-lattice-linfty.md) | 𝔤 = gl_n, based ghosts (Stage 21 decision; P2's reduced ghosts are not closed under the bracket for non-abelian 𝔤, a paper finding on card 141), any finite graph, order by order in ϰ (ϰ^{k−1}ℓ_k, every arity ≤ N − 1 for every N); relations in P2's D² = 0 form, the arity-3 relation written out on P2's inputs. | (a) |
 | P2 Cor "The abelian sector" | 𝔤 abelian ⇒ ℓ_k = 0 for k ≥ 2, δ = 0, curvature = ℓ₁(A)(x). | `Precubical.abelian_sector` — `HDA/BCH.lean`; `Precubical.l2_abelian` | [79](../cards/79-abelian-sector.md) | Curvature statement in the truncated setting with R commutative. | (a) |
 
 Names in the HDA rows are in `SRFormal.HDA`; the CFA rows are in `SRFormal.CFA`.
@@ -472,9 +487,7 @@ These are the summary's "out of reach" column.
 | P2 Thm "Cubical Dold–Kan" (thm:cubical-DK) | normalized chains: cubical abelian groups with connections ≃ chain complexes | cubical sets with connections and their normalization | — |
 | P2 Main Theorem (iii) | the regulator after rationalization | rational homotopy theory (𝓜(ΠÊ), K(ℚ,2)) and the shape of Ê | — |
 | P2 §6.6, HPL on the cofree coalgebra | the HPL on Ŝ(A[1]) | completed symmetric coalgebras and coderivations | — |
-| P2 §6.6, the L∞-relations of the structure extending ℓ₁ | the cyclic L∞-structure of the lattice master action, antifield and ghost components included | Grassmann-odd ghosts (the ghost bracket ½[c,c] vanishes for even ghosts; deferred). The ghost–field vertices ℓ_k are formalized at all orders (cards 133, 136) | — |
 | P2 quantum BV pushforward | δ + ħΔ_BV and its homological perturbation | the BV Laplacian and Berezin integration over odd fibres | — |
-| P2 master equation ⇔ Q_BV² = 0 | {S,S} = 0 ⇔ Q_S² = 0 | Grassmann-odd ghosts: graded-commutative function algebras with odd derivations (deferred; card 42 audit note) | — |
 | P3 §6, the directed HoTT comparison | comparison with directed type theory | directed type theory and Rezk completeness | — |
 | P3 "the Cobordism Hypothesis does not determine Z_CTQFT" | the remark of §5 | the cobordism hypothesis for (∞,n)-categories | — |
 
@@ -554,8 +567,7 @@ Further items that the cards mark as not formalized or out of scope:
 - In the U(1) cards (16–31): strong resolvent convergence of a⁻²Δ₀ (card 20), the general
   P1 Lem large-gauge-charge (card 24), π₁(C_N) ≅ ℤ for the graph (card 28), and the
   identity-type part of P3 Thm 4.9 (card 30).
-- In the SDR cards (32–43): a super-vector-space (graded odd-symplectic) formalism and the
-  equivalence of the master equation with Q_BV² = 0 (card 42); the SO(1,3) level (P2 Rem
+- In the SDR cards (32–43): the SO(1,3) level (P2 Rem
   "SDR Verification across Continuum Levels"); the non-abelian consequences of the linearity remark
   (card 43).
 - In the HPL cards (44–53): the symmetric coalgebra and coderivations, the k ≥ 3 bracket terms of δ,

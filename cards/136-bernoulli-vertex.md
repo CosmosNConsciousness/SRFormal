@@ -48,10 +48,12 @@ The ℓ_{k+1}-vertex is the ad_Aᵏ coefficient:
    Its agreement with the directly written derivative Σ_k Σ_{i+j=k} A^iWA^j/(k+1)! is proved
    through cubic order (`dexpB_eq_dexp`, card 133). At all orders, that identification is the
    classical formula. It is not proved here; it needs a two-variable divided-difference
-   identity for commuting nilpotent operators.
+   identity for commuting nilpotent operators. *(Stage 21: proved at all orders, for any
+   derivation-like D, in card 140, `der_exp`.)*
 2. **The ghost–field component only.** The L∞-relations of the structure extending ℓ₁ involve the
    antifield components and the ghost bracket ½[c,c]. That bracket vanishes for even ghosts, so
-   the relations need Grassmann-odd ghosts (deferred, Roadmap). Not attempted.
+   the relations need Grassmann-odd ghosts (deferred, Roadmap). Not attempted. *(Stage 21: done
+   in cards 140, 141.)*
 3. **A nilpotent:** the series are finite. This is the setting of the perturbative (ϰ-adic)
    expansion on a finite base.
 

@@ -60,4 +60,11 @@ absent.
 derivations on a polynomial superalgebra. Mathlib does not have one. That is out of reach here
 (estimate 3–4 weeks to build).
 
+## Stage 21 note
+
+Superseded for the master equation by **card 139**. With Grassmann-odd ghosts and antifields
+(cards 137, 138), P2's four formulas hold exactly, and `(S, S) = 0 ↔ Q_BV² = 0` is proved as content
+(`master_iff_Qsq`). `master_equation` here stays (c), as a record of the even model;
+`hamiltonian_SBV` stays (a).
+
 **Sign-off:** ☒ approved — 2026-11-21
