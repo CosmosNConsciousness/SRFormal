@@ -11,7 +11,7 @@ with FormResolution (card 109): ♭Λ¹ = ∗ and exactness at U(1). It does not
 card 117.
 
 **Agda files:** `agda/SRFormal/Cohesion/FlatHolonomyJ.agda`, `FlatEM.agda`; uses
-`FlatHolonomyU1.agda` (card 117)
+`FlatHolonomyU1.agda` (card 117); the link with card 116, `HexagonLink.agda` (Stage 16 review)
 
 ## Statement (plain language)
 
@@ -58,6 +58,32 @@ J≃im                : (Σ O, inJ O) ≃ (Σ c, isInIm fHom c)
 
 Together: J(X) ≃ im fHom ≅ H¹(X;♭ℝ)/ker fHom, and ker fHom = im H¹(X;ℤ). So
 **J(X) ≅ H¹(X;♭ℝ)/H¹(X;ℤ)** at n = 1.
+
+## One BU(1)_conn with card 116 (Stage 16 review)
+
+Card 116 presents BU(1)_conn as Ω³Y₄ and gives Being(X) its abelian group structure Be(X). This
+card works with BU(1)_conn := fib(Bd) directly. `HexagonLink.agda` links the two:
+
+```agda
+-- generic: a crisp pointed equivalence e : (A, a) ≃ (B, b) carries the left half of the hexagon
+module Transfer a b e ep : ʃe : ʃA ≃ ʃB ;  e∞ : A∞ ≃ B∞ ;  ♭e∞ : ♭A∞ ≃ ♭B∞
+  σ-compat : ʃe (σA x) ≡ σB (e x)       π∞-compat : fst (e∞ w) ≡ e (fst w)
+  e∞-pt : e∞ (a , refl) ≡ (b , refl)    j-compat : fst (ε (♭e∞ v)) ≡ e (fst (ε v))
+link : BU1conn ≃ Ω³Y₄                  link-pt : link b₀ ≡ refl          -- crisp, pointed
+♭G∞-link : ♭ G∞ ≃ ♭ (card 116's lower G∞)     j-link : π∞ (ε (♭G∞-link v)) ≡ link (j v)
+-- **card 118's J(X) is the image of card 116's homomorphism j_* : Cl X 0 ♭G∞∙ → Be(X)**
+J-link : (O : Being X) → inJ X O ≃ isInIm (Post X 0 j♭∙) (βG.β (link∘ O))
+J-link-Be : βG.β (link∘ O) ≡ Being≃Be X O                              -- card 116's bijection
+```
+
+So J(X) is a subgroup of the abelian group Be(X), the image of a homomorphism, and both cards are
+about one object.
+
+**Not shown:** that J(X) ≅ H¹(X;♭ℝ)/H¹(X;ℤ) is a group isomorphism for the group structure J(X)
+inherits from Be(X). The isomorphism above is stated for the structure J(X) inherits as the
+image of fHom in H¹(X;♭U(1)) (`J≃im`, `im≅quotient`). Identifying the two structures needs
+Ψ : K(♭U(1),1) → BU(1)_conn to be a map of deloopings (its tensor-product structure against loop
+composition in Y₄), which is not formalized.
 
 ## Comparison with Lean card 102 at X = C_N
 

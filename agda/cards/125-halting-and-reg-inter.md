@@ -1,7 +1,8 @@
 # Card 125 — Phase (d), items 6 and 7: halting via card 97 on ʃ, and the inter-node regulator
 
-**Status:** proved. Checked with `--cubical --safe --guardedness --cohesion`. No postulates.
-**One flag for the author** (possible paper change, item 7).
+**Status:** specified (Stage 16 audit: classes (b) and (c) only). Checked with `--cubical --safe
+--guardedness --cohesion`. No postulates. **One flag for the author** (possible paper change,
+item 7).
 
 **Paper reference:** P1 eq. (halting): "𝐁^{k+1}E ≃ τ_{≤k+1}ΠÊ_ω". P1 Def reg-inter: "The composite
 assignment just described — extract E := π₀(hofib(Γη_X)) by the long exact sequence for the cell
@@ -49,11 +50,31 @@ classifier of the next level, and returns a pointed type. That is, it is a funct
 universe of pointed types, over the next level's classifier. Nothing in the paper or elsewhere in
 the repository is changed.
 
+## Fidelity audit (Stage 16 review)
+
+Classes:
+- **(a) content:** proves something beyond unfolding definitions.
+- **(b) specification:** defines the paper's object faithfully but proves nothing about it.
+- **(c) restatement:** true by definition, or by a generic library fact.
+
+| Formal statement | Class | Paper sentence (P1) |
+|---|---|---|
+| `halting-U1` | (c): card 97 instantiated with card 108's hypotheses | eq. (halting): "𝐁^{k+1}E ≃ τ_{≤k+1}ΠÊ_ω" |
+| `Extraction` | (b) | Def reg-inter: "extract E := π₀(hofib(Γη_X)) by the long exact sequence for the cell η seeding level ω_{n+1} at its test object X" |
+| `regInter` | (b): K(E, k+1) by definition | Def reg-inter: "… and deloop until (halting) holds — is the inter-node regulator reg^inter : Γ(♭Ê_{ω_n}) ↦ ΠÊ_{ω_{n+1}}" |
+| `regInter-halts` | (c): card 97 | Def reg-inter: "deloop until (halting) holds" |
+| `U1-level` | (b) | (packaging for card 126) |
+
+**Verdict:** **specification.** reg^inter is a definition in P1, and the card defines it
+faithfully. Nothing is proved beyond card 97 (eq. (halting), its own row) and card 108. The flag
+on P1's "assignment between levels" sentence stands; it is about the form of the definition, not
+a theorem.
+
 ## Differences from the paper
 
 1. **E is supplied with its identification.** π₀ of the promotion datum is a set. Its group
    structure, and the degree k, are part of the extraction record, as P1's LES produces them.
-   At U(1), E ≅ ℤ is not formalized (card 124).
+   At U(1), E ≅ ℤ is proved (card 124, Stage 16 review).
 2. **"Select the minimal resolving classifier"** is external input (the model's choice): a
    parameter, as in `TowerSpec` (card 123).
 3. **Halting at U(1)** applies card 97 to ʃBU(1), with card 108's hypotheses (1-connected, π₂ ≅ ℤ).

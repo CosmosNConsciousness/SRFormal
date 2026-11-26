@@ -246,7 +246,10 @@ Stages 1–15 and the phase (d) survey are complete; Stage 16 is in review. Each
     ℚ-algebra". Then phase (d), the tower stated internally: slices as contexts, Λ and the inputs
     out of 𝔻, promotion and base-change cells, the intrinsic cell and E at U(1), halting on ʃ,
     the inter-node regulator (flagged as a possible paper change), P3 Cor 4.8 and Constructive
-    Sufficiency. Cards 118–126, in `agda/`.
+    Sufficiency. Cards 118–126, in `agda/`. The review added a fidelity audit (content,
+    specification, restatement): cards 121, 122, 123, 125 and 126 are specifications only, and
+    their paper statements are listed as "specified", not counted. It also proved E ≅ ℤ at U(1)
+    (card 124) and linked cards 116 and 118 through one BU(1)_conn.
 
 The files of each stage:
 

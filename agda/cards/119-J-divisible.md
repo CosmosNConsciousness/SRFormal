@@ -44,9 +44,11 @@ J-div : isInIm fHom c → ∥ Σ c' , isInIm fHom c' × ((n+1) · c' ≡ c) ∥ 
 1. **Where J lives.** J(X) is divisible as a subgroup of H¹(X; ♭U(1)), the image of the change of
    coefficients from H¹(X; ♭ℝ) (card 118, `J≃im`). Lean's `DivisibleBy H.J ℤ` is about J as a
    subgroup of Be in an abstract `Hexagon`. The correspondence with card 116's Agda instance of
-   `Hexagon` goes through two links that are not formalized: J in card 116's hexagon (at Ω²Y₄)
-   against J here, and card 116's group structure on Being(X) against the one here. So this is a
-   cross-system correspondence for card 55's hypothesis, not a discharge.
+   `Hexagon` goes through two links. The first, J in card 116's hexagon (at Ω²Y₄) against J here,
+   is formalized since the Stage 16 review (card 118, `J-link`): J(X) is the image of card 116's
+   homomorphism j_* in Be(X). The second, card 116's group structure on Being(X) against the one
+   used here (through H¹(X; ♭U(1))), is not. So this is still a cross-system correspondence for
+   card 55's hypothesis, not a discharge.
 2. **Positive n only.** Mathlib's `DivisibleBy A ℤ` asks for every n ≠ 0. Negative n follows by
    negation; only n + 1 is stated here.
 3. **Uniquely divisible.** H¹(X; ♭ℝ) is a ℚ-vector space (division is a homomorphism). Only

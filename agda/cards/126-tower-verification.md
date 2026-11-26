@@ -1,8 +1,8 @@
 # Card 126 — Phase (d), items 8 and 9: P3 Cor 4.8 and Constructive Sufficiency
 
-**Status:** proved, structurally (see Differences). Checked with `--cubical --safe --guardedness`
-(`TowerVerification.agda`) and `--cohesion` (the U(1) level, `TowerRegulator.agda`). No
-postulates.
+**Status:** specified (Stage 16 audit: classes (b) and (c) only; both P3 corollaries leave the
+formalized count). Checked with `--cubical --safe --guardedness` (`TowerVerification.agda`) and
+`--cohesion` (the U(1) level, `TowerRegulator.agda`). No postulates.
 
 **Paper reference:** P3 Cor 4.8 (Structural Verification of the Tower): "At every level the
 explicit evaluation of the semantic function Φ carries the extracted charge to the class in
@@ -27,6 +27,31 @@ obstruction-group : π_{k+1} (corner n) ≅ E n
 U1-level : HaltingDatum            -- corner ʃBU(1), k = 1, E = ℤ (card 108's hypotheses)
 inverse-2cell : (ob : Ω² A) → Σ[ σ ∈ Ω² A ] ob ∙ σ ≡ refl        -- item 9, the literal statement
 ```
+
+## Fidelity audit (Stage 16 review)
+
+Classes:
+- **(a) content:** proves something beyond unfolding definitions.
+- **(b) specification:** defines the paper's object faithfully but proves nothing about it.
+- **(c) restatement:** true by definition, or by a generic library fact.
+
+| Formal statement | Class | Paper sentence (P3) |
+|---|---|---|
+| `HaltingDatum` | (b) | Cor 4.8: "the corner being ΠÊ_ω ≃ K(E,k+1). The delooping halts at that corner by the halting condition …, a condition on the chosen Ê_ω." |
+| `tower-halts` | (c): card 97 at each level, pointwise | Cor 4.8: "The delooping halts at that corner by the halting condition" |
+| `obstruction-group` | (c): a field of the record, returned | Cor 4.8: "the class in π_{k+1}(ΠÊ_ω) that cancels the obstruction produced by the long exact sequence" |
+| `U1-level` | (b) (its fields are card 108's theorems) | — |
+| `inverse-2cell` | (c): a groupoid law | Cor DCCT-suffices: "because Spectral Realization constructs the missing inverse 2-cells at each step of the tower, and they are not posited as free background data" |
+
+Not matched at all: Cor 4.8's "At every level the explicit evaluation of the semantic function Φ
+carries the extracted charge to the class … that cancels the obstruction" and "Spectral
+Realization generates the corresponding physical spectrum required to witness and trivialize it".
+Its U(1) instance is card 85 (content, counted under P3 Thm "Charge-as-Witness"), not this card.
+Cor DCCT-suffices's "operates within standard DCCT … requires no passage to directed HoTT" is
+metatheoretic.
+
+**Verdict:** **specification and restatement only,** for both P3 corollaries. They leave the
+formalized count (PaperMap, "Specified, not formalized").
 
 ## Differences from the paper
 

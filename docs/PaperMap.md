@@ -20,16 +20,16 @@ parameters (README, Foundations).
 
 ## Summary
 
-| Paper | Statements formalized (rows below) | proved as stated | with an extra hypothesis or in a restricted form | out of reach |
-|---|---|---|---|---|
-| P1 — Spectral Realization | 41 (29 Lean, 12 Agda) | 16 | 25 | 1 |
-| P2 — Causal Factorization Algebras | 48 (47 Lean, 1 Agda) | 25 | 23 | 7 |
-| P3 — Causal Topological Quantum Field Theory | 21 (13 Lean, 8 Agda) | 10 | 11 | 2 |
+| Paper | Statements formalized (rows below) | proved as stated | with an extra hypothesis or in a restricted form | out of reach | specified, not counted |
+|---|---|---|---|---|---|
+| P1 — Spectral Realization | 40 (29 Lean, 11 Agda) | 16 | 24 | 1 | 3 |
+| P2 — Causal Factorization Algebras | 48 (47 Lean, 1 Agda) | 25 | 23 | 7 | 0 |
+| P3 — Causal Topological Quantum Field Theory | 19 (13 Lean, 6 Agda) | 10 | 9 | 2 | 2 |
 
-The total is 110 statements formalized across P1–P3: 89 in Lean, where 556 results are checked in
-`scripts/Axioms.lean`, and 21 in Cubical Agda, checked with `--cubical --safe --guardedness` by
+The total is 107 statements formalized across P1–P3: 89 in Lean, where 556 results are checked in
+`scripts/Axioms.lean`, and 18 in Cubical Agda, checked with `--cubical --safe --guardedness` by
 `agda/build.sh` (Agda cards 80–89, 91–93, 95–100, 103–126; cards 104–126 add `--cohesion` except the generic
-cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are from P4 Thm 8.1 and are not counted above.
+cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are from P4 Thm 8.1 and are not counted above. Five statements are **specified, not formalized** (Stage 16 audit): their cards define the paper's object but prove nothing beyond definitions and generic facts (see "Specified, not formalized" below).
 
 **How the rows are counted.**
 - Each table row below counts once, under the paper named first in its location. Three rows are
@@ -149,10 +149,26 @@ cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are 
     needed is corrected: it is needed only for smooth representatives.
   - Flagged (card 116): the brief's "B²U(1)_conn using Λ²" is [My]'s B²_∇U(1), which is not a
     delooping of BU(1)_conn ([My] p. 33). The delooping used is fib(B²d), which needs only Λ¹.
-- **Changes with Stage 16.** Four rows were added (P1 41, P3 21; total 110; 21 Agda). Two P3
-  statements left the out-of-reach list for restricted rows: Cor 4.8 and Cor "Constructive
-  Sufficiency" (card 126). P3's out-of-reach list is now the dHoTT comparison and the cobordism
-  hypothesis remark.
+- **Changes with Stage 16.** After the Stage 16 review's fidelity audit: P1 40, P3 19; total 107
+  (18 Agda); five statements specified, not counted. Before the audit, four rows had been added
+  (P1 41, P3 21; total 110; 21 Agda), with P3 Cor 4.8 and Cor "Constructive Sufficiency" counted
+  as restricted.
+  - **Fidelity audit (cards 121–126).** Every formal statement is classed as (a) content,
+    (b) specification or (c) restatement, next to its paper sentence (each card's audit section).
+    Only (a) counts as formalized. The following moved out of the formalized count to the new
+    "specified" column:
+    - P1 Def reg-inter (card 125);
+    - P3 Cor 4.8 and Cor "Constructive Sufficiency" (card 126);
+    - P1 §2.3.1's base-change sentence and Def minimal-resolving (card 123), split from the U(1)
+      row, which stays.
+    Cards 121 and 122 are specifications too; the Lean rows they accompany are unchanged here.
+    P3 Cor 4.8 and Constructive Sufficiency are not returned to the out-of-reach list: they are
+    specified.
+  - **E ≅ ℤ at U(1)** (card 124): pointed self-maps of K(ℤ,2) are classified by ℤ (`EMMaps.agda`), so
+    E ≃ ℤ with id_{π₁G} ↦ 1. The U(1) row (P1 §2.3.1 intrinsic cell, §2.4.4) is content.
+  - **One BU(1)_conn** (cards 116, 118): a crisp pointed equivalence BU(1)_conn ≃ Ω³Y₄ carries
+    the left half of the hexagon; card 118's J(X) is the image of card 116's homomorphism j_* in
+    Be(X) (`HexagonLink.agda`).
   - P1 §3.3.1/§3.3.5, J(X) (card 114's row): J(X) ≅ H¹(X; ♭ℝ)/H¹(X; ℤ) at n = 1 is proved for every
     X (card 118). J(X) is divisible, under the new ring axiom "R is a ℚ-algebra" (card 119).
   - Stage 6's remaining hypotheses: divisibility of J (Lean card 55) and A_eq (Lean card 62) are
@@ -161,8 +177,9 @@ cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are 
   - Phase (d): internal forms of the tower statements. Cards 121, 122 and 123 add internal
     counterparts to the existing Lean rows P1 §2.1 (Λ, the input), §2.2 (slices), §2.4.3 (iterated
     slice), eq. (laxator) and Rem 2.1.1 (obstructions force promotions); those rows keep their
-    columns. New rows: the base-change cells and promotion datum (cards 123, 124), Def reg-inter
-    (card 125), and the two P3 corollaries (card 126).
+    columns. One counted row: the intrinsic cell and E at U(1) (card 124). Specified only: the
+    base-change cells and promotion datum (card 123), Def reg-inter (card 125), and the two P3
+    corollaries (card 126).
   - **Flagged as a possible paper change:** P1 Def reg-inter, "It is an assignment between levels
     rather than a morphism in a single topos". Formally it is a morphism over the product context
     into pointed types (card 125).
@@ -338,11 +355,27 @@ arXiv:1509.07584v3.
 | P1 §2.3 (the hexagon is homotopy exact); eq. (fibq) | "The hexagon is homotopy exact: its two interior squares are homotopy pullbacks, its two diagonals are homotopy fiber sequences …, and its top and bottom outer sequences are long homotopy fiber sequences"; fib(q) ≃ Π_dR Ê_ω, fib(reg^intra) ≃ LeftCorner. [My] Thm 2.4.2 for a crisp higher group G. | `flat-fib`, `flat-pullback`, `♭-discrete` — `FlatFib.agda`; `infCover`, `shape-fibre` — `GoodFib.agda`; `fibθ`, `fibθ-ε`, `left-square`, `right-square`, `top`, `top-ε`, `top-g`, `top-g-θ`, `bottom-♭G`, `bottom-♭π`, `bottom-ʃG`, `bottom-σε`, `ʃg≃♭BG∞` — `Hexagon.agda`; the continuation one step (Stage 15): `Ωʃ`, `eG`, `eʃG`, `eg`, `eʃg`, `eG∞`, `e♭G∞` and the six `…-compat` — `Deloop.agda`; long sequences on classes: `FibSeq`, `Cl`, `Post` — `FibreGroups.agda` | [110](../agda/cards/110-modal-fracture-hexagon.md), [115](../agda/cards/115-delooped-hexagon.md) | Restricted: unstable (crisp higher groups, not spectra); G not yet P1's Ê_ω. Since Stage 15 the hexagon continues one delooping at a time (card 115), and the long sequences are those of class groups. | crisp Id-, ♭- and truncation-induction; R♭ (both directions). No ring axiom. |
 | P1 §3.3.2 (no section h as a morphism); §3.1.2 ("admits no splitting as a morphism of objects") | "No such section exists as a morphism h : Π♭_dR Ê_ω → ♭_dR Ê_ω with q ∘ h ≃ id unless Π♭_dR Ê_ω ≃ 0." | `♭g-contr`, `no-crisp-section`, `Ωʃg≃♭G∞`, `isSet-g`, `no-section` — `Hexagon.agda`; `isSet-gU`, `♭G∞-not-prop`, `no-sectionU` — `HexagonU1.agda` | [112](../agda/cards/112-no-section.md) | Restricted: unstable. In general for crisp sections; at U(1), no section at all. | crisp Id-, ♭- and truncation-induction; R♭ (both directions). No ring axiom. At U(1) also crisp S¹-induction, char 0, and the form resolution's exactness at ♭U(1) (card 109). |
 | P1 §3.3 (exactness of the class sequences from the fracture squares; Stage 6's hypotheses) | exact_left, square, exact_right, ker_q on π₀(X → −), for every test type X; since Stage 15 as groups (generic, with B²G) and as abelian groups at G = BU(1)_conn, with Be = Being(X). | `square`, `exact-right`, `ker-q→`, `ker-q←`, `exact-left→`, `exact-left←` — `ClassSequences.agda` (pointed sets) and `ClassGroups.agda` (groups); `LoopClasses`, `β-nat`, `Cl-loop-comm` — `FibreGroups.agda`; `ΩY`, `Y₁≃BU1conn`, `Ω³Y₄≃BU1conn` — `DeloopU1.agda`; `U1-hexagon`, `Being≃Be`, `β-θ`, `β-A`, `β-q`, `β-ch`, `β-d`, `β-j` — `ClassesU1.agda`; `Stage6Hexagon` — `HexagonRecord.agda` | [113](../agda/cards/113-class-sequences.md), [115](../agda/cards/115-delooped-hexagon.md), [116](../agda/cards/116-class-groups-U1.md) | Restricted: unstable. Abelian groups at U(1) (card 116); the Agda instance of Stage 6's `Hexagon` is a cross-system correspondence with Lean cards 54–60, not a formal discharge of their hypotheses. | crisp Id-, ♭-, truncation- and S¹-induction; R♭ (both directions); at U(1) also the line R with char 0 and the form-classifier data (card 109, cited). |
-| P1 §3.3.1 (J(X) := im(π₀𝓔_ω(X, LeftCorner) → π₀Being_ω(X)); "equivalently … the image of the flat classes that the regulator sends to zero"); Thm unit (i) J(X) = ker θ_* ∩ ker 𝔸 | J(X) as the image of the left corner, characterized both ways. | `inJ`, `J-ker`, `ker-J`, `inFlatKer`, `J→flat`, `flat→J` — `ClassSequences.agda` | [114](../agda/cards/114-flat-holonomy-J.md), [117](../agda/cards/117-flat-holonomy-n1.md), [118](../agda/cards/118-flat-holonomy-J-U1.md), [119](../agda/cards/119-J-divisible.md) | Restricted: unstable; a subgroup of the abelian group Being(X) at U(1) since Stage 15 (card 116). **Flagged:** "J(X) = Hⁿ(X; ℝ)/Hⁿ(X; ℤ)" is not given. At n = 1 it is proved since Stage 16 (card 118, `FlatHolonomyJ.agda`): G∞ ≃ BR_conn, ♭G∞ ≃ K(♭ℝ,1), ker j = im H¹(X; ℤ), so J(X) ≅ H¹(X; ♭ℝ)/H¹(X; ℤ) for every X, without de Rham. For n ≥ 2 it stays flagged (Deligne objects, deferred). J(X) is divisible with R a ℚ-algebra (card 119). | crisp Id-, ♭- and truncation-induction; R♭ (both directions). No ring axiom. |
-| P1 §2.3.1 (base-change cells; "invertible at X exactly when every section of X over D′ extends uniquely over D"; the intrinsic cell "is an equivalence precisely when … π₁(G)=0"); Def minimal-resolving (promotion datum); §2.4.4 (E from the LES) | The cell of q at X is restriction of sections; invertible everywhere iff q is an equivalence; the promotion datum is a fibre of the cell along the base-point section, trivial iff the data extend uniquely. At U(1) the intrinsic cell (BR → BU(1), test object K(ℤ,2)) is not invertible and the extracted E is non-trivial. | `cell`, `invertibleAt`, `extends-uniquely`, `equiv→cell-invertible`, `cell-invertible-all→equiv`, `product-universal`, `promotion-datum`, `datum-trivial`, `TowerSpec` — `TowerCells.agda`; `cell-not-invertible`, `E`, `E-nontrivial`, `K-not-contr` — `ExtractE.agda` | [123](../agda/cards/123-promotion-and-cells.md), [124](../agda/cards/124-intrinsic-cell-U1.md) | Restricted: the cell's components (restriction maps), not the 2-morphism of ∞-toposes; E ≅ ℤ at U(1) not formalized (needs π₀(K(ℤ,2) →∙ K(ℤ,2)) ≅ Hom(ℤ,ℤ)). | none generically; at U(1) those of card 108 |
-| P1 Def reg-inter (the inter-node regulator) | Extract E, deloop k+1 times: reg^inter(X, σ, E, k) = K(E, k+1), with ≃∙ τ_{≤k+1} of the next shape corner under card 97's hypotheses. | `Extraction`, `regInter`, `regInter-halts`, `halting-U1` — `TowerRegulator.agda` | [125](../agda/cards/125-halting-and-reg-inter.md) | Restricted: E and k are supplied with π₀(promotion datum) ≃ E. **Flagged (possible paper change):** formally reg^inter is a morphism over the product context into pointed types; P1 says "It is an assignment between levels rather than a morphism in a single topos" (card 125). | none generically |
-| P3 Cor 4.8 (Structural Verification of the Tower) | At every level with card 97's halting datum, the delooping halts at the shape corner and π_{k+1} of the corner is the extracted E; the U(1) level is an instance. | `HaltingDatum`, `tower-halts`, `obstruction-group` — `TowerVerification.agda`; `U1-level` — `TowerRegulator.agda` | [126](../agda/cards/126-tower-verification.md) | Restricted: structural; per-level content in cards 85, 87, 100; "Spectral Realization generates the physical spectrum" only at U(1) (cards 110–118); non-abelian levels out of reach. | none; card 108 for `U1-level` |
-| P3 Cor "Constructive Sufficiency" | The literal internal statement (every 2-cell has an inverse) is trivial; its content is the identification of the computed class with the inverse (card 85 at U(1)). | `inverse-2cell` — `TowerVerification.agda` | [126](../agda/cards/126-tower-verification.md) | Restricted: "operates within standard DCCT, no directed HoTT" is metatheoretic; the layer itself is the evidence. | none |
+| P1 §3.3.1 (J(X) := im(π₀𝓔_ω(X, LeftCorner) → π₀Being_ω(X)); "equivalently … the image of the flat classes that the regulator sends to zero"); Thm unit (i) J(X) = ker θ_* ∩ ker 𝔸 | J(X) as the image of the left corner, characterized both ways. | `inJ`, `J-ker`, `ker-J`, `inFlatKer`, `J→flat`, `flat→J` — `ClassSequences.agda`; `link`, `Transfer`, `J-link` — `HexagonLink.agda` | [114](../agda/cards/114-flat-holonomy-J.md), [117](../agda/cards/117-flat-holonomy-n1.md), [118](../agda/cards/118-flat-holonomy-J-U1.md), [119](../agda/cards/119-J-divisible.md) | Restricted: unstable; a subgroup of the abelian group Being(X) at U(1) since Stage 15 (card 116). **Flagged:** "J(X) = Hⁿ(X; ℝ)/Hⁿ(X; ℤ)" is not given. At n = 1 it is proved since Stage 16 (card 118, `FlatHolonomyJ.agda`): G∞ ≃ BR_conn, ♭G∞ ≃ K(♭ℝ,1), ker j = im H¹(X; ℤ), so J(X) ≅ H¹(X; ♭ℝ)/H¹(X; ℤ) for every X, without de Rham. For n ≥ 2 it stays flagged (Deligne objects, deferred). J(X) is divisible with R a ℚ-algebra (card 119). Since the Stage 16 review, card 118's J(X) is the image of card 116's homomorphism j_* in Be(X), through a crisp pointed equivalence BU(1)_conn ≃ Ω³Y₄ compatible with σ, π∞ and j (`J-link`); that the quotient isomorphism is a homomorphism for Be(X)'s structure is not shown. | crisp Id-, ♭- and truncation-induction; R♭ (both directions). No ring axiom. |
+| P1 §2.3.1, the intrinsic cell ("It is an equivalence precisely when c_ω is, that is, precisely when π₁(G)=0. The worked U(1) computation of §… is this cell, with c_ω the exponential covering."); §2.4.4 ("E = π₀ hofib(Γη_{X_G}) ≅ H²(ΠBG; π₁G) ≅ Hom(π₁G, π₁G), whose element id_{π₁G} is the universal obstruction …") | At U(1): the intrinsic cell (BR → BU(1), test object ʃBU(1) ≃ K(ℤ,2)) is not invertible; the extracted E is ℤ, with the class of the shape unit (id_{π₁G}) going to 1. Pointed self-maps of K(ℤ,2) are classified by ℤ. | `cell-not-invertible`, `E`, `E≃ℤ`, `e₁↦1`, `E-nontrivial`, `K-not-contr`, `fib≃` — `ExtractE.agda`; `EM₁→∙≅`, `K₂→∙K₂≅ℤ`, `id↦1` — `EMMaps.agda` | [124](../agda/cards/124-intrinsic-cell-U1.md) | Restricted: at U(1) only; the cell's components (restriction maps), not the 2-morphism of ∞-toposes; the H²(ΠBG; π₁G) form and the group structure on E are not stated. Class (a). | those of card 108 |
+
+### Specified, not formalized (Stage 16 audit)
+
+These paper statements have a card whose formal statements are only **(b) specification** (the
+paper's object defined faithfully, nothing proved about it) or **(c) restatement** (true by
+definition or by a generic library fact). They are **not counted** as formalized; the summary lists
+them in the "specified" column. Each card's audit section gives the class of every formal
+statement next to the paper sentence.
+
+| Paper and location | Sentence | Agda name(s) and file | Card | Classes |
+|---|---|---|---|---|
+| P1 §2.3.1, base-change cells | "On sections at a datum X of 𝓔_dSt/D it is the restriction map Γ_{/D}(X) → Γ_{/D′}(q^*X), and it is invertible at X exactly when every section of X over D′ extends uniquely over D." | `cell`, `invertibleAt`, `extends-uniquely`, `equiv→cell-invertible`, `cell-invertible-all→equiv` — `TowerCells.agda` | [123](../agda/cards/123-promotion-and-cells.md) | (b) cell; (c) extends-uniquely, the definition of isEquiv. The Yoneda statement (invertible at every X iff q is an equivalence) is (a) but generic; it is not P1's sentence. |
+| P1 Def minimal-resolving (promotion datum) | "The minimal resolving classifier of the pair (ω₁,ω₂) is the product A_{ω₁} × A_{ω₂} … The promotion datum is the relational obstruction …: the homotopy fiber of the relational cell at the data the tower has accumulated"; "When the accumulated data extend over the product, the promotion datum is trivial" | `product-universal`, `s`, `promotion-datum`, `datum-trivial`, `TowerSpec` — `TowerCells.agda` | [123](../agda/cards/123-promotion-and-cells.md) | (b) promotion-datum, TowerSpec; (c) product-universal, datum-trivial. |
+| P1 Def reg-inter (the inter-node regulator) | "… and deloop until (halting) holds — is the inter-node regulator reg^inter : Γ(♭Ê_{ω_n}) ↦ ΠÊ_{ω_{n+1}}. It is an assignment between levels rather than a morphism in a single topos: it carries the discrete output of one tower level to the topological input of the next." | `Extraction`, `regInter`, `regInter-halts`, `halting-U1` — `TowerRegulator.agda` | [125](../agda/cards/125-halting-and-reg-inter.md) | (b) Extraction, regInter; (c) regInter-halts and halting-U1 (card 97 instantiated). **Flagged (possible paper change), awaiting the author:** formally a morphism over the product context into pointed types; a candidate rewording is on card 125. |
+| P3 Cor 4.8 (Structural Verification of the Tower) | "At every level the explicit evaluation of the semantic function Φ carries the extracted charge to the class in π_{k+1}(ΠÊ_ω) that cancels the obstruction … The delooping halts at that corner by the halting condition …" | `HaltingDatum`, `tower-halts`, `obstruction-group` — `TowerVerification.agda`; `U1-level` — `TowerRegulator.agda` | [126](../agda/cards/126-tower-verification.md) | (b) HaltingDatum, U1-level; (c) tower-halts (card 97 at each level), obstruction-group (a record field). The cancellation by Φ is not matched; its U(1) case is card 85 (P3 Thm "Charge-as-Witness"). |
+| P3 Cor "Constructive Sufficiency" (DCCT suffices) | "… because Spectral Realization constructs the missing inverse 2-cells at each step of the tower, and they are not posited as free background data." | `inverse-2cell` — `TowerVerification.agda` | [126](../agda/cards/126-tower-verification.md) | (c) a groupoid law. "Operates within standard DCCT … no directed HoTT" is metatheoretic. |
+
+Cards 121 and 122 are also specifications (audit sections there). They accompany Lean rows (P1
+§2.1, §2.2, §2.4.3, eq. (laxator), Rem 2.1.1) whose own class is assessed with cards 1–117.
 
 ### Statements that depend on a cited hypothesis (de Rham; form classifiers)
 

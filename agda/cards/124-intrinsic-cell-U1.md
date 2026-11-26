@@ -68,6 +68,27 @@ classes agree into a connected homogeneous target, but that step is not formaliz
 - **The general-k computation** (relative Hurewicz and universal coefficients) stays a cited
   item (risk R7).
 
+## Fidelity audit (Stage 16 review)
+
+Classes:
+- **(a) content:** proves something beyond unfolding definitions.
+- **(b) specification:** defines the paper's object faithfully but proves nothing about it.
+- **(c) restatement:** true by definition, or by a generic library fact.
+
+| Formal statement | Class | Paper sentence (P1) |
+|---|---|---|
+| `K`, `Kfam`, `σ` | (b) | §2.4.4: "test object X_G" |
+| `K-not-contr` | (a): π₁ of K(ℤ,1) is ℤ | (supporting) |
+| `res-σ` | (a): uses ʃBR = ∗ (card 108) | (supporting) |
+| `cell-not-invertible` | (a) | §2.3.1: "It is an equivalence precisely when c_ω is, that is, precisely when π₁(G)=0. The worked U(1) computation of §… is this cell, with c_ω the exponential covering." (the U(1) direction: π₁ ≠ 0, not invertible) |
+| `E`, `e₀`, `e₁` | (b) | §2.4.4: "E = π₀ hofib(Γη_{X_G})"; "whose element id_{π₁G} …" |
+| `E-nontrivial` | (a) | (implied by the next) |
+| `E≃ℤ`, `e₁↦1` | (a) | §2.4.4: "E = π₀ hofib(Γη_{X_G}) ≅ H²(ΠBG; π₁G) ≅ Hom(π₁G, π₁G), whose element id_{π₁G} is the universal obstruction to lifting a G-bundle along ρ; for cyclic π₁(G) this group is π₁(G)" (at G = U(1); the H² form is not stated) |
+| `EM₁→∙≅`, `K₂→∙K₂≅ℤ`, `id↦1` | (a) | (supporting; P1's "≅ Hom(π₁G, π₁G)") |
+
+**Verdict:** **content.** P1 §2.3.1's intrinsic cell at U(1), and §2.4.4's E ≅ Hom(π₁G, π₁G)
+with id ↦ 1, at U(1).
+
 ## Differences from the paper
 
 1. **Γ is restriction of sections** (cards 121, 123). The test object is the discrete

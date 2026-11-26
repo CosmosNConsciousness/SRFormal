@@ -66,6 +66,13 @@ for every test type X. The other Stage 6 hypotheses are not covered:
 - `A_eq` (card 62);
 - the Lean instance at C_N (card 61), which is a different, concrete instance.
 
+## Link with card 118 (Stage 16 review)
+
+Card 118 works with BU(1)_conn := fib(Bd) directly. `HexagonLink.agda` gives the crisp pointed
+equivalence BU(1)_conn ≃ Ω³Y₄ and carries the left half of the hexagon along it. Card 118's J(X)
+is then exactly the image of the homomorphism Post X 0 j♭∙ of this card, under `Being≃Be`
+(`J-link`). See card 118.
+
 ## Differences from the paper
 
 1. **Restricted: unstable,** BU(1)_conn as a higher group, not P1's spectrum Ê_ω.

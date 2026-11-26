@@ -343,16 +343,19 @@ The form classifiers stay a cited hypothesis (card 109). The assessment (Cohesiv
 | decisions | Roadmap Deferred section; axiom ♭𝔻 ≃ 1 (card 104; P1 §2.2's sentences quoted, since the brief's wording "over ordinary Cartesian spaces it collapses to the point" is not in P1) |
 | 1 | J(X) ≅ H¹(X; ♭ℝ)/H¹(X; ℤ) at n = 1, for every X: G∞ ≃ BR_conn, ♭G∞ ≃ K(♭ℝ,1), ker j = im H¹(X; ℤ); compared with Lean card 102 at C_N (card 118) |
 | 2 | R is not shown to be a ℚ-algebra by the other axioms, so "R is a ℚ-algebra" is added (card 104); J(X) is divisible (card 119); A_eq at U(1) (card 120). Both are cross-system correspondences with Lean cards 55 and 62 |
-| 3 (phase (d)) | in the survey's order: slices as contexts (121), Λ and inputs (122), promotion and cells (123), intrinsic cell and E at U(1) (124; E ≅ ℤ not formalized), halting on ʃ and reg^inter (125), P3 Cor 4.8 and Constructive Sufficiency (126) |
+| 3 (phase (d)) | in the survey's order: slices as contexts (121), Λ and inputs (122), promotion and cells (123), intrinsic cell and E at U(1) (124), halting on ʃ and reg^inter (125), P3 Cor 4.8 and Constructive Sufficiency (126) |
+| review 1 (audit) | every formal statement of cards 121–126 classed (a) content, (b) specification, (c) restatement. Content: card 124. Specified only: cards 121, 122, 123, 125, 126. P1 Def reg-inter, P3 Cor 4.8 and Constructive Sufficiency, and P1's base-change and promotion-datum sentences left the formalized count (PaperMap: P1 40, P3 19, total 107; five specified) |
+| review 2 | E ≃ ℤ with id_{π₁G} ↦ 1 (card 124; `EMMaps.agda` classifies pointed self-maps of K(ℤ,2) by ℤ). A crisp pointed equivalence BU(1)_conn ≃ Ω³Y₄ carries the hexagon's left half, and card 118's J(X) is the image of card 116's homomorphism j_* in Be(X) (`HexagonLink.agda`) |
+| review 3 | card 125: P1's exact sentence and a candidate rewording, awaiting the author |
 
 **Flag for the author (possible paper change).** P1 Def reg-inter: "It is an assignment between
 levels rather than a morphism in a single topos". Formally, reg^inter is a morphism over the
 product context into pointed types (card 125). Nothing else is changed.
 
 **Not formalized in Stage 16.**
-- E ≅ ℤ at U(1): it needs π₀(K(ℤ,2) →∙ K(ℤ,2)) ≅ Hom(ℤ, ℤ), which is not in agda/cubical v0.9
-  (estimate 2–3 days).
-- The links between card 116's hexagon (at Ω²Y₄) and card 118's J and group structure.
+- That J(X) ≅ H¹(X; ♭ℝ)/H¹(X; ℤ) (card 118) is a homomorphism for the group structure J(X)
+  inherits from card 116's Be(X). It needs Ψ : K(♭U(1),1) → BU(1)_conn to be a map of deloopings.
+- The H²(ΠBG; π₁G) form of E, and E's group structure (card 124).
 - n ≥ 2 for J (Deligne objects, deferred).
 
 ## Deferred (author decisions)
@@ -394,5 +397,5 @@ Cubical Agda, the row says so.
 | The Atiyah algebroid and BRST | P1 §5 | Lie algebroids, Lie differentiation of groupoids, BRST complexes |
 | U(1) as a Lie group; smooth gauge groups Gau(P) | P1 Lem large-gauge-charge, P3 Def "charge", Thm 4.6 | real numbers with their topology, Lie groups (in Cubical Agda) |
 | D^cpt ≅ S² for the open causal diamond | P3 Thm 4.1 | point-set topology of ℝ², one-point compactification, compactly supported maps |
-| P3 Cor 4.8 (Structural Verification of the Tower) | P3 §4.3 | the tower of slice ∞-toposes. The halting condition with the shape as a parameter is done (Stage 10, card 97); the structural form is done (Stage 16, card 126). |
+| P3 Cor 4.8 (Structural Verification of the Tower) | P3 §4.3 | the tower of slice ∞-toposes, and a hexagon at each level. The halting condition with the shape as a parameter is done (Stage 10, card 97). Card 126 specifies the structural form (Stage 16 audit: specification and restatement only, not counted). |
 | [η] as the Beck–Chevalley 2-cell of the tower | P3 Prop 2.5, Thm 3.5, Lem 3.1 | ∞-toposes, base change, Beck–Chevalley cells |
