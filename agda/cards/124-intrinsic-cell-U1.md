@@ -1,8 +1,8 @@
 # Card 124 — Phase (d), items 3 and 5 at U(1): the intrinsic cell, and the extracted E
 
-**Status:** proved, partly. The cell's non-invertibility and the non-triviality of E are proved.
-**E ≅ ℤ is not proved** (see the last section). Checked with
-`--cubical --safe --guardedness --cohesion`. No postulates.
+**Status:** proved. The cell is not invertible, and E ≅ ℤ with the class of the shape unit
+(P1's id_{π₁G}) going to 1 (Stage 16 review). Checked with `--cubical --safe --guardedness
+--cohesion`. No postulates.
 
 **Paper reference:** P1 §2.3.1, the intrinsic comparison: "It is an equivalence precisely when c_ω
 is, that is, precisely when π₁(G)=0. The worked U(1) computation of §… is this cell, with c_ω the
@@ -11,7 +11,7 @@ a discrete group E"; "E = π₀ hofib(Γη_{X_G}) ≅ H²(ΠBG; π₁G) ≅ Hom(
 is the universal obstruction to lifting a G-bundle along ρ; for cyclic π₁(G) this group is π₁(G)".
 CohesivePlan §8, items 3 and 5.
 
-**Agda file:** `agda/SRFormal/Cohesion/ExtractE.agda`
+**Agda files:** `agda/SRFormal/Cohesion/ExtractE.agda`, `agda/SRFormal/EMMaps.agda` (no cohesion)
 
 ## Agda statements
 
@@ -23,14 +23,47 @@ cell-not-invertible : ¬ invertibleAt Bπ Kfam                          -- π₁
 E = ∥ fiber (cell Bπ Kfam) (λ _ → y₀) ∥₂                               -- π₀ hofib(Γη)
 e₀ = ∣ const , refl ∣₂      e₁ = ∣ σ , res-σ ∣₂                         -- e₁ is P1's id_{π₁G}
 E-nontrivial : ¬ (e₁ ≡ e₀)
+
+-- Stage 16 review: E ≅ ℤ
+fib≃ : fiber (cell Bπ Kfam) (λ _ → y₀) ≃ (ʃBU∙ →∙ ʃBU∙)     -- maps factor through ʃ; ʃBR = ∗
+E≃ℤ : E ≃ ℤ
+e₁↦1 : equivFun E≃ℤ e₁ ≡ pos 1
+
+-- EMMaps (plain HoTT): pointed self-maps of K(ℤ,2)
+EM₁→∙≅ : Iso ((EM₁ G , embase) →∙ B) (LoopHom G B gpd)  -- B a pointed 1-type; LoopHom = homs G → ΩB
+K₂→∙K₂≅ℤ : Iso (EM∙ ℤ 2 →∙ EM∙ ℤ 2) ℤ
+isSetK₂→∙K₂ : isSet (EM∙ ℤ 2 →∙ EM∙ ℤ 2)
+id↦1 : Iso.fun K₂→∙K₂≅ℤ (idfun∙ (EM∙ ℤ 2)) ≡ pos 1
 ```
+
+## How E ≅ ℤ is proved
+
+1. The fibre of the cell over the constant map is Σ[f : BU(1) → K] (f ∘ Bπ ≡ const). Since ʃBR = ∗,
+   a map BR → K is fixed by its value at the base point, so the condition is f(∗) ≡ y₀. Since K is
+   discrete, f is a map out of ʃBU(1). The fibre is therefore the type of pointed maps
+   ʃBU(1) →∙ ʃBU(1) (`fib≃`). Under this, the shape unit goes to the identity.
+2. By card 108, ʃBU(1) ≃∙ K(ℤ,2), so the fibre is (K(ℤ,2) →∙ K(ℤ,2)), which is a set. Hence
+   E = π₀(fibre) is the fibre itself.
+3. `K₂→∙K₂≅ℤ` takes the following steps:
+   - K(ℤ,2) = τ_{≤2}ΣK(ℤ,1), and the target is 2-truncated;
+   - Σ ⊣ Ω;
+   - ΩK(ℤ,2) ≃∙ K(ℤ,1);
+   - pointed maps K(ℤ,1) →∙ K(ℤ,1) are homomorphisms ℤ → ΩK(ℤ,1) ≅ ℤ (`EM₁→∙≅`, for any group and
+     pointed 1-type);
+   - Hom(ℤ, ℤ) ≅ ℤ by evaluation at 1 (agda/cubical's `characGroupHomℤ`).
+
+   The identity goes to 1 (`id↦1`).
+
+This is P1's "E ≅ H²(ΠBG; π₁G) ≅ Hom(π₁G, π₁G)" at G = U(1), through the middle term's
+pointed-maps form π₀(K(ℤ,2) →∙ K(ℤ,2)), with id_{π₁G} ↦ 1. The H² form (cohomology of K(ℤ,2)) is
+not stated separately. For K(ℤ,2) the two are the same type up to π₀, since unpointed and pointed
+classes agree into a connected homogeneous target, but that step is not formalized.
 
 ## What is not formalized
 
-- **E ≅ ℤ = Hom(π₁U(1), π₁U(1)).** The fibre is the pointed self-maps of K(ℤ,2), so this needs
-  π₀(K(ℤ,2) →∙ K(ℤ,2)) ≅ Hom(ℤ, ℤ). agda/cubical v0.9 has no classification of maps between
-  Eilenberg–MacLane spaces. A route: suspension–loop to K(ℤ,1) →∙ K(ℤ,1), then π₁ on EM₁. The
-  estimate is 2–3 days.
+- **The H²(ΠBG; π₁G) form** of the middle term, as cohomology (see above).
+- **E as a group.** E ≃ ℤ is a bijection taking id to 1. The group structure on E, which the LES
+  would provide, is not stated.
 - **The converse,** that the cell is invertible when π₁G = 0, is not stated for a general G.
 - **The general-k computation** (relative Hurewicz and universal coefficients) stays a cited
   item (risk R7).

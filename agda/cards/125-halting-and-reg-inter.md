@@ -32,14 +32,22 @@ A_{ω₁} × A_{ω₂} and the accumulated section σ, with the extraction) into
 types. In the internal language that is a morphism into the object classifier, defined over the
 product context. That is, a morphism in a single topos, over A_{ω₁} × A_{ω₂}.
 
-**Flag (possible paper change).** P1's sentence "It is an assignment between levels rather than
-a morphism in a single topos" is true externally: the levels are different slice ∞-toposes, and no
-morphism of one of them carries 𝓔_{ω_n}'s flat output to 𝓔_{ω_{n+1}}'s shape corner. In the
-internal reading that P1 itself adopts (§2.2, "a classifier is a type context"), reg^inter is a
-morphism over the product context, into the universe. A possible rewording, for the author to
-decide: "Externally it is an assignment between levels, not a morphism in a single slice;
-internally it is a family over the product context A_{ω_n} × A′, valued in pointed types." Nothing
-else is changed.
+**Flag (possible paper change), awaiting the author.**
+
+P1's exact sentence (Def reg-inter):
+
+> It is an assignment between levels rather than a morphism in a single topos: it carries the
+> discrete output of one tower level to the topological input of the next.
+
+Candidate rewording (from the Stage 16 review), **awaiting the author**:
+
+> It is a morphism over the next level's classifier, into the universe of pointed objects: it
+> carries the discrete output of one tower level to the topological input of the next.
+
+How the candidate matches the formal object: `regInter` takes data over A_{ω₁} × A_{ω₂}, the
+classifier of the next level, and returns a pointed type. That is, it is a function into the
+universe of pointed types, over the next level's classifier. Nothing in the paper or elsewhere in
+the repository is changed.
 
 ## Differences from the paper
 

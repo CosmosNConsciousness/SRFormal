@@ -15,14 +15,18 @@
     restricts to a constant map on BR (ʃBR = ∗), while it is not itself constant.
   • `E-nontrivial`: the extracted E := π₀ fib(cell) over the constant map has two distinct
     elements, the trivial one and the class of the shape unit (P1's id_{π₁G}).
-  E ≅ ℤ itself is not formalized: it needs π₀(K(ℤ,2) →∙ K(ℤ,2)) ≅ Hom(ℤ, ℤ), which is not in
-  agda/cubical v0.9 (card 124).
+  • `E≃ℤ`, `e₁↦1`: E ≃ ℤ, with the class of the shape unit going to 1. The fibre over the constant
+    map is the type of pointed maps ʃBU(1) →∙ ʃBU(1) (maps BU(1) → K factor through ʃ, and on BR
+    they are determined by one value, ʃBR = ∗), hence of pointed maps K(ℤ,2) →∙ K(ℤ,2), which
+    SRFormal.EMMaps classifies by ℤ (≅ Hom(π₁U(1), π₁U(1)), identity ↦ 1).
 -}
 open import Cubical.Foundations.Prelude
 open import Cubical.Foundations.Equiv
 open import Cubical.Foundations.HLevels
 open import Cubical.Foundations.Isomorphism
 open import Cubical.Foundations.Pointed
+open import Cubical.Foundations.Pointed.Homogeneous using (→∙Homogeneous≡)
+open import Cubical.Foundations.Equiv.Properties using (congEquiv)
 open import Cubical.Data.Sigma
 open import Cubical.Data.Empty as ⊥ using (⊥)
 open import Cubical.Data.Int using (ℤ ; pos ; injPos)
@@ -34,16 +38,18 @@ open import Cubical.Algebra.AbGroup using (AbGroup→Group)
 open import Cubical.Algebra.Group.Instances.Int using (ℤGroup)
 open import Cubical.HITs.PropositionalTruncation as PT using (∥_∥₁)
 open import Cubical.HITs.SetTruncation as ST using (∥_∥₂ ; ∣_∣₂)
-open import Cubical.HITs.SetTruncation.Properties using (PathIdTrunc₀Iso)
+open import Cubical.HITs.SetTruncation.Properties using (PathIdTrunc₀Iso ; setTruncIdempotent≃)
+open import Cubical.HITs.Nullification.Properties using (NullRecEquiv)
 open import Cubical.HITs.Nullification
 open import Cubical.HITs.EilenbergMacLane1 using (EM₁ ; embase)
 open import Cubical.Homotopy.EilenbergMacLane.Base using (EM ; EM∙)
-open import Cubical.Homotopy.EilenbergMacLane.Properties using (EM≃ΩEM+1 ; ΩEM₁Iso)
+open import Cubical.Homotopy.EilenbergMacLane.Properties using (EM≃ΩEM+1 ; ΩEM₁Iso ; isHomogeneousEM)
 
 open import SRFormal.Cohesion.Flat
 open import SRFormal.Cohesion.Axioms
 open import SRFormal.Cohesion.TowerContexts using (Fam ; res)
 open import SRFormal.Cohesion.TowerCells using (cell ; invertibleAt)
+open import SRFormal.EMMaps using (K₂→∙K₂≅ℤ ; isSetK₂→∙K₂ ; id↦1 ; conj ; conj-id)
 
 module SRFormal.Cohesion.ExtractE
   (@♭ J♭crisp : J♭Crisp)
@@ -57,7 +63,7 @@ module SRFormal.Cohesion.ExtractE
 
 open import SRFormal.Cohesion.U1Fibre Rring char0 using (BR ; BU ; Bπ)
 open import SRFormal.Cohesion.ShapeBU1 J♭crisp ∥∥crisp S¹crisp Rring char0 r♭→ r♭←
-  using (ʃ ; y₀ ; ʃBU≃∙K₂ ; ʃBR-isContr)
+  using (ʃ ; y₀ ; ʃBU∙ ; ʃBU≃∙K₂ ; ʃBR-isContr)
 
 private
   S = Line Rring
@@ -133,3 +139,51 @@ e₁ = ∣ σ , res-σ ∣₂            -- the class of the shape unit: P1's id
 E-nontrivial : ¬ (e₁ ≡ e₀)
 E-nontrivial p = PT.rec ⊥.isProp⊥ (λ q → K-not-contr (σ-const→contr (cong fst q)))
   (Iso.fun PathIdTrunc₀Iso p)
+
+------------------------------------------------------------------------
+-- E ≃ ℤ
+
+private
+  -- maps BR → K are determined by their value at the base point (ʃBR = ∗)
+  evEquiv : (BR → K) ≃ K
+  evEquiv = isoToEquiv (iso (λ h → h embase) (λ k _ → k) (λ _ → refl)
+    λ h → funExt λ y → cong (rec (isNull-Null S) h) (isContr→isProp ʃBR-isContr ∣ embase ∣ ∣ y ∣))
+
+  -- maps BU → K are maps ʃBU → K
+  NR : (ʃ BU → K) ≃ (BU → K)
+  NR = NullRecEquiv {S = S} {X = BU} (isNull-Null S)
+
+  ΣNR : (ʃBU∙ →∙ ʃBU∙) ≃ (Σ[ f ∈ (BU → K) ] f embase ≡ y₀)
+  ΣNR = Σ-cong-equiv-fst {B = λ f → f embase ≡ y₀} NR
+
+  K₂ : Pointed ℓ-zero
+  K₂ = EM∙ ℤAbGroup 2
+
+-- ʃBU(1) ≃∙ K(ℤ,2) (card 108), kept opaque so that it is not unfolded
+opaque
+  eK : K₂ ≃∙ ʃBU∙
+  eK = ʃBU≃∙K₂
+
+-- the fibre over the constant map is the type of pointed self-maps of ʃBU(1); under this, the
+-- shape unit is the identity
+opaque
+  fib≃ : fiber (cell Bπ Kfam) (λ _ → y₀) ≃ (ʃBU∙ →∙ ʃBU∙)
+  fib≃ = compEquiv (Σ-cong-equiv-snd λ f → congEquiv evEquiv) (invEquiv ΣNR)
+
+  fib≃-σ : fst (equivFun fib≃ (σ , res-σ)) ≡ (λ x → x)
+  fib≃-σ = cong fst (retEq ΣNR ((λ x → x) , cong (λ h → h embase) res-σ))
+
+private
+  isSetFib : isSet (fiber (cell Bπ Kfam) (λ _ → y₀))
+  isSetFib = isOfHLevelRespectEquiv 2 (invEquiv (compEquiv fib≃ (isoToEquiv (conj {A = K₂} {B = ʃBU∙} eK)))) isSetK₂→∙K₂
+
+-- **E ≃ ℤ**
+E≃ℤ : E ≃ ℤ
+E≃ℤ = compEquiv (setTruncIdempotent≃ isSetFib)
+  (compEquiv fib≃ (compEquiv (isoToEquiv (conj {A = K₂} {B = ʃBU∙} eK)) (isoToEquiv K₂→∙K₂≅ℤ)))
+
+-- **the class of the shape unit (P1's id_{π₁G}) goes to 1**
+e₁↦1 : equivFun E≃ℤ e₁ ≡ pos 1
+e₁↦1 = cong (Iso.fun K₂→∙K₂≅ℤ)
+    (conj-id {A = K₂} {B = ʃBU∙} eK (isHomogeneousEM {G = ℤAbGroup} 2) (equivFun fib≃ (σ , res-σ)) fib≃-σ)
+  ∙ id↦1
