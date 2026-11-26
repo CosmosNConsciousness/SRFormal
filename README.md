@@ -208,7 +208,7 @@ hypotheses. The ∞-level inputs rest on the published theory that the papers ci
 
 ## Stages
 
-Stages 1–15 and the phase (d) survey are complete; Stage 16 is in review. Each stage is one pull request (Stage 13 has two: (a) and (b)).
+Stages 1–16 and the phase (d) survey are complete; the survey of phases E and F, with a fidelity audit of every card ([`docs/Audit.md`](docs/Audit.md), [`docs/SurveyEF.md`](docs/SurveyEF.md)), is in review. Each stage is one pull request (Stage 13 has two: (a) and (b)).
 
 1. **Stage 1 (with 1b):** Bord^dir_1, freeness, syntax, closed curves, dagger, the generative functor (P3 §5, P1 §2). Cards 00–12.
 2. **Stage 2:** the tower and the lax evaluation (P1 §2.2–2.4, P4 Thm 8.1). Cards 13–15.

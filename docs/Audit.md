@@ -1,0 +1,214 @@
+# Fidelity audit of the cards, and the remaining work
+
+*Survey after Stage 16, requested in the Stage 16 review:* "Apply the same content /
+specification / restatement audit to all earlier cards (1–117), and add the class as a column in
+the PaperMap. After that, list the P1–P3 theorems, propositions and lemmas (per the P1–P3 claim
+ledgers' 'theorem' entries) that have no card classed as content. That list is the remaining work."
+
+No code. Nothing in the formalization changes. PaperMap gains a Class column and is recounted.
+
+## Classes
+
+- **(a) content:** proves something beyond unfolding definitions.
+- **(b) specification:** defines the paper's object faithfully, but proves nothing about it.
+- **(c) restatement:** true by definition, or by a generic library fact (Mathlib, agda/cubical,
+  or a generic earlier card applied without new argument).
+
+A card's class is that of its strongest statement for the paper statement it is cited for. A card
+whose content statements are supporting lemmas only, with the paper's own sentence matched by (b)
+or (c), counts as (b) or (c) for that sentence (as cards 121–126 were judged).
+
+**How strict.** "Generic library fact" was read literally:
+- a product associating, functoriality, currying, Yoneda, `mul_assoc` and `Fin m ≃ Fin n → m = n`
+  are (c);
+- a short argument that combines several earlier results is (a);
+- a construction with a proof obligation (e.g. coherence isomorphisms built by hand, card 15) is
+  (a).
+
+**Definitions are (b)** by this rule, even when faithful. That moves P3 Def 5.1, P2 Def SDR, P2 Def
+HDA and the P1 definitions of §2.1–§2.4 out of the formalized count. *Decision for the author:*
+whether faithful definitions should be counted separately (e.g. "defined as stated"), rather than
+with the restatements.
+
+## Cards 0–117
+
+Cards 118–126 have their own audit sections (Stage 16 review): 118–120 and 124 are (a); 121, 122,
+123, 125 and 126 are (b)/(c).
+
+| Card | Title | Class | Basis |
+|---|---|---|---|
+| [0](../cards/00-definition-BordDir.md) | The definition of Bord^dir_1 | (b) | definition of Bord^dir_1 and its monoidal structure (P3 Def 5.1) |
+| [1](../cards/01-End-x-is-N.md) | End(x) ≅ (ℕ, +, 0) | (a) | main results: `endEquiv_f_pow`, `end_x_eq_f_pow` |
+| [2](../cards/02-f-not-invertible.md) | f has no inverse; End(x) is not a group | (a) | main results: `f_not_isIso`, `isUnit_end_x_iff`, `end_x_not_group` |
+| [3](../cards/03-no-duals.md) | No morphisms change the number of points; x has no duals | (a/c) | mixed: `isEmpty_hom_xPow` is (c), from Fin m ≃ Fin n → m = n; the no-duals statements are (a) |
+| [4](../cards/04-freeness.md) | Freeness: evaluation at (x, f) is an equivalence | (a) | main results: `ev_isEquivalence`, `extension_exists`, `extension_unique`, `extensions_iso` |
+| [5](../cards/05-Z-f-pow.md) | Z(fⁿ) = Z(f)ⁿ | (c) | Z(fⁿ) = Z(f)ⁿ holds for every functor (functoriality) |
+| [6](../cards/06-syntax-category.md) | The syntax category 𝒟 ≃ End(x), as monoidal categories | (a) | main results: `EndDisc.tensorObj_asHom`, `syntaxEquiv_functor_obj`, `syntaxEquiv_isMonoidal` |
+| [7](../cards/07-no-closed-curves.md) | No closed causal curves | (c) | End(𝟙) = {id} and no maps between 𝟙 and x^{⊗n}: immediate from the definition (Fin 0) |
+| [8](../cards/08-dagger.md) | The dagger: it exists, and every dagger fixes the causal step | (a) | main results: `dagger_f`, `dagger_perm`, `dagger_tensor`, `dagger_braiding` |
+| [9](../cards/09-lambda.md) | Λ : 𝒟 ⥤ V, strong monoidal, fixed by Λ(x) | (a) | main results: `Lambda_obj`, `lambda_exists`, `lambda_unique` |
+| [10](../cards/10-step-input.md) | The input: a step map for every step | (b) | `StepSpec` is a definition; the Yoneda equivalences are Mathlib's |
+| [11](../cards/11-runs-indices.md) | Runs, their indices, and their lengths | (c) | word concatenation and length additivity: list and arithmetic identities |
+| [12](../cards/12-classifier.md) | The classifier of a word; active classifier; compatible steps; validity | (b) | `cls`, `active`, `CompatibleSteps` are definitions; the laxator is invertible because finite products associate |
+| [13](../cards/13-tower-maps.md) | Tower maps | (b) | the tower maps are definitions; their functoriality and the projection form are unfolding |
+| [14](../cards/14-tower-of-slices.md) | The tower of slices | (b) | Mathlib's `Over.map ⊣ Over.pullback` and the iterated-slice equivalence, applied |
+| [15](../cards/15-lax-evaluation.md) | The lax evaluation, and why it is not strong | (a) | main results: `Tot.tensorObj_X`, `Tot.associator_hom_top`, `Tot.associator_hom_base`, `Tot.pentagon` |
+| [16](../cards/16-pass-graph.md) | The pass graph C_N, its incidence matrix and its Laplacians | (a) | main results: `incidence_apply_of_two_le`, `incidence_mulVec`, `incidence_transpose_mulVec`, `lap0_mulVec` |
+| [17](../cards/17-cohomology.md) | Cohomology of C_N: b₀ = b₁ = 1 | (a) | main results: `incidence_mulVec_eq_zero_iff`, `incidence_transpose_mulVec_eq_zero_iff`, `sum_incidence_mulVec`, `ker_incidence` |
+| [18](../cards/18-hodge-decomposition.md) | The Hodge decomposition and the Coulomb gauge on C_N | (a) | main results: `exact_dotProduct_harmonic`, `isCompl_range_ker`, `exact_iff_orthogonal_harmonic`, `harmonicProj_harmonic` |
+| [19](../cards/19-spectrum.md) | The spectrum of Δ₀ on C_N | (a) | main results: `lap0_psi`, `psi_modEq`, `herm_psi`, `herm_psi_fin` |
+| [20](../cards/20-continuum-limit.md) | The continuum limit of the spectrum | (a) | main results: `tendsto_eigenvalue_rescaled` |
+| [21](../cards/21-dec-action.md) | The DEC action and the vanishing cross term | (a) | main results: `sum_sq_eq_lap0`, `actionDEC_eq`, `lap0_nonneg`, `windingConn_harmonic` |
+| [22](../cards/22-pairing-action.md) | The action of the winding sectors (P1 Lem pairing (ii)) | (a) | main results: `action_windingConn`, `action_windingConn_lattice`, `backgroundField_action` |
+| [23](../cards/23-background-holonomy.md) | The background field and the holonomy of the winding sectors | (a) | main results: `hol_add`, `hol_const`, `hol_windingConn`, `backgroundField_increment` |
+| [24](../cards/24-winding-complete.md) | Lifted gauge transformations and the winding number | (a) | main results: `periodicity_unique`, `winding_spec`, `winding_eq_div`, `gauge_add_mul` |
+| [25](../cards/25-holonomy-invariant.md) | Holonomy is fully gauge invariant | (a) | main results: `sum_incr`, `sum_incr_gauge`, `hol_gaugeAct`, `incr_small` |
+| [26](../cards/26-harmonic-preserving.md) | Harmonic-preserving gauge transformations | (a) | main results: `harmonic_preserving_iff`, `harmonic_preserving_delta`, `harmonic_preserving_act`, `thetaM_harmonic_preserving` |
+| [27](../cards/27-large-gauge-exact.md) | The large gauge exact sequence | (a) | main results: `sectorHom_apply`, `const_sectorHom`, `holHom_eq_hol`, `large_gauge_exact` |
+| [28](../cards/28-discretization.md) | Discretization by large gauge equivalence | (a) | main results: `ker_holHom`, `same_orbit_iff_hol`, `orbit_zero_iff` |
+| [29](../cards/29-pairing-gauge-mode.md) | The winding-m gauge transformation is the m-th eigenmode (P1 Lem pairing (i)) | (a) | main results: `gM_eq_sqrt_mul_psi`, `gM_eq_iff`, `gM_injective_of_abs_lt` |
+| [30](../cards/30-constructive-winding.md) | The winding is computable (P3 Thm 4.9 at U(1)) | (a) | main results: `winding_eq_windingTurns`, `windingTurns_thetaM`, `thetaM_eq_turns` |
+| [31](../cards/31-circle-fundamental-group.md) | π₁(U(1)) ≅ ℤ by the winding number (P1 §4.1) | (a) | main results: `encode_eq_lift`, `encode_decode`, `decode_encode` |
+| [32](../cards/32-sdr-definition.md) | Strong deformation retracts | (b) | the SDR and grading structures are definitions |
+| [33](../cards/33-discrete-hodge.md) | Discrete Hodge theory on a finite directed graph | (a) | main results: `d_apply`, `dstar_eq_transpose`, `dstar_apply`, `ker_lap0` |
+| [34](../cards/34-green-operators.md) | Finite Green's operators | (a) | main results: `green_lap`, `lap_green`, `green_isSymmetric`, `ker_lap` |
+| [35](../cards/35-commutation.md) | Commutation of d with the Green's operators | (a) | main results: `T_green`, `adjoint_green`, `d_G0`, `dstar_G1` |
+| [36](../cards/36-curvature-vanishes.md) | The curvature sector vanishes on a graph | (c) | Ω² is the zero space (no 2-cells), so d₁ = 0 |
+| [37](../cards/37-bv-complex.md) | The doubled BV complex and its nilpotency | (a) | main results: `QBV_sq`, `dRed_adjoint_apply`, `hodge_QBV` |
+| [38](../cards/38-bv-cohomology.md) | The cohomology of the BV complex | (a) | main results: `QBV_degree_components`, `ker_d`, `ker_adjd`, `H2_subsingleton` |
+| [39](../cards/39-gauge-fixing-laplacian.md) | The gauge-fixing operator gives the Hodge Laplacian, and K^BV = G ∘ Q^GF | (a) | main results: `QBV_QGF_anticomm`, `hodge_QBV_QGF`, `homotBV_eq_green_QGF` |
+| [40](../cards/40-hodge-sdr.md) | The antifield-doubled DEC-level SDR, and the un-doubled SDR | (a) | main results: `sdrBV_isGraded`, `sdr_isGraded`, `restrict_Q`, `restrict_homot` |
+| [41](../cards/41-forward-propagator.md) | The forward propagator on C_N | (a) | main results: `fwdK_apply`, `cycle_pr1`, `d_fwdK`, `fwdK_d` |
+| [42](../cards/42-hamiltonian.md) | Q_BV is Hamiltonian | (a) | main results: `gradC_SBV`, `gradA_SBV`, `gradA'_SBV`, `gradC'_SBV` |
+| [43](../cards/43-linearity.md) | Linearity of the inclusion and the vanishing additivity defect | (a) | main results: `H0Equiv_mk`, `gaugeFix_mk`, `gaugeFix_section`, `additivityDefect_eq_zero` |
+| [44](../cards/44-hpl.md) | The Homological Perturbation Lemma | (a) | main results: `key`, `iδ_inverse_form`, `invKδ_left`, `pδ_eq` |
+| [45](../cards/45-hpl-series.md) | The HPL as geometric series: nilpotent and complete filtered cases | (a) | main results: `Kδ_pow_eq_zero`, `ofNilpotent_iδ`, `ofNilpotent_pδ`, `ofNilpotent_Kδ` |
+| [46](../cards/46-interaction-filtration.md) | The interaction filtration, and the perturbation raises filtration degree | (a) | main results: `eq_zero_of_forall_Fil`, `ext_raises`, `kappa_mem_Fil_iff`, `kappa_ext_raises` |
+| [47](../cards/47-pass-filtration.md) | The n-th pass contributes at filtration degree n | (a) | main results: `T_sub`, `increment`, `iLin_closed`, `iLin_increment` |
+| [48](../cards/48-ell2-alone.md) | The leading coefficient of each pass is built from ℓ₂ alone | (a) | main results: `raises1_bilin_add`, `ell2_alone`, `cauchyKappa_raises` |
+| [49](../cards/49-valuation-automaton.md) | Causal time is the valuation: the action of the passes and the automaton | (c) | the pass action is iteration by definition; the automaton is card 4 applied, and its fⁿ law is card 5 |
+| [50](../cards/50-convergence.md) | Convergence of the intra-node chain (= P1 Prop 2.5) | (a) | main results: `coeff_stable`, `cauchy`, `tendsto`, `Olim_fixed` |
+| [51](../cards/51-causality.md) | "Pass n finishes edge n", and the forward propagator | (a) | main results: `Tc_forward`, `Oc_agree`, `Oc_stationary`, `fwdK_not_strictlyForward` |
+| [52](../cards/52-dictionary.md) | The HPL dictionary and Spectral Realization as the geometric HPL | (a) | main results: `interactingSDR_data`, `SR_is_HPL` |
+| [53](../cards/53-tensor-lift.md) | Lifting the SDR to tensor powers | (a) | main results: `pow_succ_K_tmul` |
+| [54](../cards/54-realization-maps.md) | The class-level setting and the Realization maps | (b) | the class-level hexagon, J, sections and Synthesis maps are definitions |
+| [55](../cards/55-unit.md) | Analysis retracts Synthesis | (a) | main results: `mem_J_iff`, `J_eq`, `gaugeFixed_coset`, `synthesis_exists` |
+| [56](../cards/56-residual.md) | The residual carries the obstruction | (a) | main results: `residual_eq`, `residual_mem`, `residual_determines`, `residual_eq_zero_iff` |
+| [57](../cards/57-coreflection.md) | The split idempotent and the gauge-fixed sector | (a) | main results: `SA_idem`, `SA_range`, `GF_eq`, `J_subset_GF` |
+| [58](../cards/58-total-space.md) | The total space and the split idempotent | (a) | main results: `total_split`, `kerA_extension` |
+| [59](../cards/59-additivity-defect.md) | The additivity defect | (a) | main results: `addDefect_mem`, `delta_vanishes` |
+| [60](../cards/60-section-torsor.md) | The sections of q form a torsor | (a) | main results: `section_torsor`, `section_torsor_free`, `additive_section_torsor` |
+| [61](../cards/61-u1-instance.md) | The U(1) instance at X = C_N | (a) | main results: `u1_Bc_trivial`, `u1_residual_zero`, `u1_GF_univ`, `u1_J_top` |
+| [62](../cards/62-roundtrip.md) | The Synthesis–Analysis roundtrip on classes | (a) | main results: `S_flat_iff`, `roundtrip` |
+| [63](../cards/63-causal-domain.md) | The causal domain and no spacelike separation | (a) | main results: `no_perp`, `no_perp_Ioo`, `CI.le_def,`, `CI.toSet_nonempty` |
+| [64](../cards/64-causal-covers.md) | Causal covers; the local-to-global axiom for finite covers | (a) | main results: `example_not_causal_cover`, `finite_causal_cover_mem` |
+| [65](../cards/65-discrete-cfa.md) | The discrete causal factorization algebra: unit and associativity | (c) | k[G] on every interval; ι and ν are algebra maps and multiplication; associativity is `mul_assoc` |
+| [66](../cards/66-cfa-local-constancy.md) | Local constancy of the discrete CFA | (c) | ι is the identity of k[G] between nonempty intervals, so it is bijective |
+| [67](../cards/67-cfa-commutativity.md) | The product is commutative exactly when G is abelian | (a) | main results: `ν_comm_iff` |
+| [68](../cards/68-e1-discrete.md) | The discrete content of the E₁ proposition | (c) | ν is the product of k[G] by definition |
+| [69](../cards/69-precubical-hda.md) | Precubical sets, HDAs, pass graphs and C_N | (b) | precubical sets, one-dimensional HDAs and C_N are definitions |
+| [70](../cards/70-tensor-pass-graphs.md) | The tensor product of pass graphs | (c) | the tensor of pass graphs is a definition; its cube sets are computed by unfolding (`rfl`) |
+| [71](../cards/71-cubical-chains.md) | The cubical chain complex and ∂_□² = 0 | (a) | main results: `bdGen_eq`, `bd_bdGen`, `bd_bd` |
+| [72](../cards/72-brackets-i.md) | Cochains, the Serre-diagonal cup, ℓ₁ and ℓ₂; Thm "The brackets" (i) | (a) | main results: `src_ea,`, `d1_d0`, `l00_antisymm`, `l11_symm` |
+| [73](../cards/73-brackets-ii.md) | Thm "The brackets" (ii): the abelian case | (a) | main results: `l2_abelian` |
+| [74](../cards/74-brackets-iii.md) | Thm "The brackets" (iii): the Jacobiator on an edge | (a) | main results: `jacobiator_edge`, `jacobiator_ne_zero` |
+| [75](../cards/75-plaquette-bch.md) | Plaquette holonomy and the discrete Maurer–Cartan expression | (a) | main results: `expT_four`, `q4_mul`, `logT_one_add`, `logT_four` |
+| [76](../cards/76-flat-square.md) | Flatness ⇔ vanishing bracket | (a) | main results: `flat_log`, `flat_square` |
+| [77](../cards/77-curvature.md) | Obstruction ⇔ curvature | (a) | main results: `curvature` |
+| [78](../cards/78-interaction-vertices.md) | The interaction vertices | (c) | δ = ½ℓ₂ is the definition of mc; the quadratic scaling is bilinearity |
+| [79](../cards/79-abelian-sector.md) | The abelian sector | (a) | main results: `abelian_sector` |
+| [80](../agda/cards/80-circle-encode-decode.md) | ΩS¹ ≃ ℤ by encode–decode | (a) | main results: `cover-fibre`, `cover-loop`, `decode-zero`, `decode-pos` |
+| [81](../agda/cards/81-two-Z.md) | The suspension identification of the two integer groups | (a) | main results: `susp-H̃`, `susp-iso`, `Σ₁-explicit`, `χ₁` |
+| [82](../agda/cards/82-large-gauge-homotopy.md) | π₀(S¹ → K(ℤ,1)) ≅ H¹(S¹; ℤ) ≅ ℤ, with the winding reading | (a) | main results: `K₁≃S¹`, `H¹-is-π₀Map`, `π₀Map-S¹≅H¹`, `charge` |
+| [83](../agda/cards/83-delooping-iso.md) | The iterated-delooping isomorphism E ≅ π_{k+1}(K(E, k+1)) | (a) | main results: `πDeloop`, `ΩDeloop`, `EM≃∙ΩEM+1`, `π₁EM` |
+| [84](../agda/cards/84-identity-type-defect.md) | The pre-spectral identity type defect: its type-theoretic content | (a) | main results: `Id²-is-Ω²`, `Id²≃ℤ`, `isSetId²`, `class` |
+| [85](../agda/cards/85-bidirectional-stability.md) | Bidirectional Stability at U(1): the class equation | (a) | main results: `ε`, `ε*ι≡Σu`, `class-equation`, `class-is-charge` |
+| [86](../agda/cards/86-charge-as-witness.md) | Charge-as-Witness at U(1) | (a) | main results: `Φ`, `Φ-maps`, `Φ-maps-type`, `Φ-hom` |
+| [87](../agda/cards/87-charge-as-witness-general.md) | Charge-as-Witness, general stage: the Eilenberg–MacLane part | (a) | main results: `ΩK≃E`, `isSetΩK`, `Φ`, `Φ-loop-class` |
+| [88](../agda/cards/88-charge-as-witness-hspace.md) | Charge-as-Witness, general stage, with G an H-space | (a) | main results: `free≅based`, `charge≅π`, `Φ-G`, `Φ-G-hom` |
+| [89](../agda/cards/89-delooping-nonabelian.md) | The delooping isomorphism at k = 0, for any group | (c) | ΩBE ≅ E is agda/cubical's `ΩEM₁Iso` |
+| [90](../cards/90-rfold-cubes.md) | The n-cubes of 𝒢₁ ⊗ ⋯ ⊗ 𝒢_r, for every r | (a) | main results: `tensorN_no_higher` |
+| [91](../agda/cards/91-cycle-graph-pi1.md) | The pass graph C_N is the circle: π₁(C_N) ≅ ℤ | (a) | main results: `e`, `close`, `pathTo`, `Cyc≅S¹` |
+| [92](../agda/cards/92-charge-group.md) | The charge group at k = 1: Φ_G is a group isomorphism | (a) | main results: `conj`, `conj-∙`, `conj-natural`, `EH-H` |
+| [93](../agda/cards/93-charge-without-hypothesis.md) | Φ_G with E = π_k(G): π_k of a connected H-space is abelian | (a) | main results: `cong₂Funct'`, `EH-H'`, `loop-comm`, `π-ab-iso` |
+| [94](../cards/94-bch-banach.md) | Plaquette holonomy with an O(t³) remainder in a Banach algebra | (a) | main results: `exp_taylor2`, `Expands.mul`, `expands_exp`, `expands_exp_smul` |
+| [95](../agda/cards/95-em1-recognition.md) | Eilenberg–MacLane recognition at n = 1 | (a) | main results: `Conn`, `connected-ΩEquiv→Equiv`, `φ`, `φ-hom` |
+| [96](../agda/cards/96-em-recognition.md) | Eilenberg–MacLane recognition for every n | (a) | main results: `F-raw`, `F`, `cong-F`, `F-Ω` |
+| [97](../agda/cards/97-halting-form.md) | The halting form: τ_{≤k+1} X ≃∙ K(E, k+1) | (a) | main results: `halting`, `τ₂S²≃∙K₂` |
+| [98](../agda/cards/98-postnikov-map.md) | The Postnikov map G → τ_{≤k} G ≃∙ K(π_k G, k) | (a) | main results: `postnikov₁` |
+| [99](../agda/cards/99-u1-em.md) | At U(1): S¹ ≃∙ K(ℤ,1), and the two models of K(ℤ,2) agree | (a) | main results: `S¹≃∙K₁`, `K₂-models`, `τ₂S²≃∙K₂`, `ʃU1≃∙S¹` |
+| [100](../agda/cards/100-charge-group-all-k.md) | The charge group for every k: Φ_G is a group isomorphism | (a) | main results: `conj-2loop`, `K`, `Ωμ`, `Ωμ∙` |
+| [101](../cards/101-wreath-product.md) | The hom-sets of Bord^dir_1: End(x^{⊗n}) ≅ ℕ ≀ Sₙ | (a) | main results: `Wreath.eq_ofLen_mul_ofPerm`, `BordDir.endWreath_f`, `FreeSym.end_decomp`, `FreeSym.end_decomp_unique` |
+| [102](../cards/102-flat-holonomy-CN.md) | The flat holonomy J(C_N) at the U(1) level | (a) | main results: `incidence_partialSum`, `range_d_eq_ker_sum`, `H1Equiv_mk`, `H2_eq_zero` |
+| [103](../agda/cards/103-sphere-J.md) | The X = S² case: H¹(S²; G) = 0 and J(S²) = 0 | (a) | main results: `S²→K₁-const`, `H¹S²≡0`, `isContr-H¹S²`, `H¹S²≅0` |
+| [104](../agda/cards/104-cohesion-axioms.md) | The synthetic cohesive layer: ♭ and the axioms | (b) | the ♭ modality and the axioms are definitions and types (parameters) |
+| [105](../agda/cards/105-flat-discrete.md) | Identifications in ♭, and discreteness of S¹ | (a) | main results: `con≡`, `con≡-refl`, `flat-path`, `cong-ε-is-ε` |
+| [106](../agda/cards/106-shape-circle.md) | ʃU(1) ≃ S¹, with the coequalizer R/ℤ identified with U(1) ([Sh] Thm 9.2) | (a) | main results: `shiftPow`, `substP`, `isSetΣP`, `ua→-glue` |
+| [107](../agda/cards/107-u1-fibre.md) | Nullification lemmas, U(1) = R/ℤ, and the fibre of BR → BU(1) | (a) | main results: `conn-const`, `precomp-equiv`, `null-yoneda`, `descent` |
+| [108](../agda/cards/108-shape-BU1.md) | ʃBU(1) ≃∙ K(ℤ,2) | (a) | main results: `BAut`, `ʃBU≃∙K₂`, `ʃBU1≃∙K₂`, `ʃforget` |
+| [109](../agda/cards/109-form-classifiers.md) | The form classifiers (Myers' Assumption 1), and ʃΛᵏ = ∗ | (b) | the form classifiers are a cited hypothesis (a type); `Λ-contractible` ([My] Lemma 3.1.5) is (a) but supporting |
+| [110](../agda/cards/110-modal-fracture-hexagon.md) | The modal fracture hexagon (Myers Thm 2.4.2) | (a) | main results: `♭-discrete`, `flat-fib`, `flat-fib-triangle`, `flat-pullback` |
+| [111](../agda/cards/111-BU1-conn.md) | BU(1)_conn → BU(1) is a ʃ-equivalence; ʃBU(1)_conn ≃∙ K(ℤ,2) | (a) | main results: `ʃforget`, `ʃBU1conn≃∙K₂` |
+| [112](../agda/cards/112-no-section.md) | q has no section as a morphism (P1 §3.3.2); the hexagon at U(1) | (a) | main results: `♭g-contr`, `no-crisp-section`, `Ωʃg≃♭G∞`, `isSet-g` |
+| [113](../agda/cards/113-class-sequences.md) | Exactness of the class sequences from the fracture squares | (a) | main results: `square`, `exact-right`, `ker-q→`, `ker-q←` |
+| [114](../agda/cards/114-flat-holonomy-J.md) | J(X), the image of the left corner | (a) | main results: `J-ker`, `ker-J` |
+| [115](../agda/cards/115-delooped-hexagon.md) | The delooped hexagon and the class groups | (a) | main results: `Ωfib≃`, `LoopClasses.β`, `Cl-loop-comm`, `shape-fibre-φ` |
+| [116](../agda/cards/116-class-groups-U1.md) | The class sequences at U(1) as exact sequences of abelian groups | (a) | main results: `ΩY`, `Y₁≃BU1conn`, `Ω³Y₄≃BU1conn`, `Being≃Be` |
+| [117](../agda/cards/117-flat-holonomy-n1.md) | J(X) = H¹(X; ℝ)/H¹(X; ℤ) at n = 1: the first step, and what is missing | (a) | main results: `ΩBU1conn≃ker`, `ker≃♭U`, `ΩBU1conn≃♭U` |
+
+**Totals (cards 0–117):** 96 content (a), 10 specification (b), 11 restatement (c), and card 3
+mixed. Of the (a) cards, 109's content is supporting only; the hypothesis itself is (b).
+
+**Effect on the PaperMap** (Class column, recount):
+- 22 rows leave the formalized count. They stay in their tables, marked (b) or (c).
+- Counts: **P1 31, P2 40, P3 14; total 85** (67 Lean, 18 Agda); 27 specified.
+- Before the full audit, after the Stage 16 review: 107.
+
+## The remaining work
+
+Source: no "claim ledger" files exist in the repository. The list below takes every `theorem`,
+`proposition`, `lemma` and `corollary` environment of the three papers in `papers/*.tex`: 18 in P1,
+35 in P2, 16 in P3; 69 in all. Definitions and remarks are not included. Each environment was
+matched to its PaperMap rows and cards.
+
+**Covered by a content card:** 44 of the 69. Card 86's `Φ-neg` is P3 Cor "The computed return
+path" (Φ(−n) = −Φ(n)), which has no row of its own; a row should be added.
+
+**No content card, or content for part only (25):**
+
+| # | Paper | Statement | Cards now | What content would need |
+|---|---|---|---|---|
+| 1 | P1 | Prop "The relational obstruction is carried by the data" (prop:mu-eta) | 121 (μ), 123 (cells), both (b)/(c) | the mate along μ, and "non-invertible exactly where the data do not extend": a theorem about a cell at given test data, e.g. at U(1) with card 124's test object |
+| 2 | P1 | Prop "Stability is a property of the seeding mechanism" | none | Mechanisms 1 and 2 (Def mech-obs-gen) as data of a tower, and the pass-independence of a Mechanism 1 class; a TowerSpec with passes (card 123 has no pass dynamics) |
+| 3 | P1 | Lem "Failure modes of the compactness condition" | none | spectral theory on non-compact bases (continuous spectrum, compact resolvent): analysis out of reach in both systems |
+| 4 | P1 | Lem "The extracted coefficient object is 1-truncated" | none as stated | at n = 1 nearly in hand: ♭BU(1)_conn ≃ ♭BU(1) ≃ K(♭U(1),1) (card 118's `♭fstU`, `♭EM₁`). Estimate: 1 day for the n = 1 statement |
+| 5 | P1 | Thm 5.1 "Lie Differentiation of the Synthesized State" | none | Lie algebroids and Lie differentiation of groupoids; the Atiyah sequence. Out of reach (Roadmap) |
+| 6 | P1 | Cor "Emergence of the BRST Operator" | none | depends on Thm 5.1 |
+| 7 | P1 | Cor "Emergence of the Ghost Field" | none | depends on Thm 5.1 |
+| 8 | P1 | Cor "The Russian Formula" | none | depends on Thm 5.1 |
+| 9 | P2 | Thm "Lurie" | none | cited theorem (phase E, docs/SurveyEF.md §1) |
+| 10 | P2 | Prop "Unitality and Associativity" | 65 (c) | in the discrete model it is `mul_assoc`; content needs the homotopy-level F(I) = C_•(ΩΓ(♭Ê\|_I); k) |
+| 11 | P2 | Prop "Local Constancy" | 66 (c) | the same: in the discrete model ι is the identity |
+| 12 | P2 | Thm "Cubical Dold–Kan" | none | cited theorem (phase E) |
+| 13 | P2 | Cor "The interaction vertices" | 78 (c) | the k ≥ 3 vertices (ℓ_k); through second order it is a definition |
+| 14 | P2 | Prop "The causal slice is an E₁-algebra" | 68 (c) | Lurie (phase E), or a proved 1-categorical form (phase E, E1) |
+| 15 | P2 | Prop "Vanishing of the Curvature Sector on a Graph" | 36 (c) | none possible: the statement is true by definition on a graph. Recommend recording it as such, not as work |
+| 16 | P2 | Cor "Causal time is the valuation" | 49 (c) | it is card 4 (a) applied with card 5 (c); a content form would state the valuation v(O_n) = n on the filtration, which cards 47 and 50 nearly give |
+| 17 | P2 | Main Theorem (thm:main) | parts | (ii) and (iv) content, restricted; (i) restatement in the discrete model; (iii) out of reach |
+| 18 | P2 | Cor "Analysis Projection = HPL Projection π_int; the BV Pushforward" | 52 (a), part | the classical pushforward is content; the quantum BV pushforward is out of reach |
+| 19 | P3 | Cor "Constructive Sufficiency" | 126 (b)/(c) | per level: σ_SR = (obstruction)⁻¹ is card 85 at U(1); "every level" needs a hexagon per level |
+| 20 | P3 | Cor "Φ and the regulator close the pass on different data" | none | ΓÊ_ω ≃ BU(1)^disc 1-truncated (item 4), so reg^intra carries nothing in degree 2, against Φ landing in π₂. At U(1) reachable after item 4 (about 2 days) |
+| 21 | P3 | Cor "Structural Verification of the Tower" (Cor 4.8) | 126 (b)/(c) | as item 19 |
+| 22 | P3 | Cor "Resolution of the Witness Claim" | none | assembles Thm 4.9 (card 30) and Charge-as-Witness (cards 86, 87): a restatement at best |
+| 23 | P3 | Prop 5.3 (endomorphism monoid, syntax category) | 1, 2, 6 (a); 3 (c) for (iii) | (iii) by the causal-geometry argument rather than counting points |
+| 24 | P3 | Cor 5.5 (directedness, dualizability, closed causal curves) | 2, 3, 8 (a); 7 (c) for (ii) | (ii) is true by definition in the combinatorial model; a content form needs the geometric bordisms |
+| 25 | P3 | Cor 5.6 (the CTQFT is a deterministic automaton) | 4 (a); 5 (c) for eq. (automaton) | eq. (automaton) holds for every functor; nothing further to prove |
+
+**Reading the list.**
+- **Reachable soon:** items 4 and 20 (U(1), 1–3 days); item 16 (a valuation statement from cards
+  47 and 50, 1–2 days); item 1 at U(1) (about a week).
+- **Reachable with a decision:** item 14 through a proved 1-categorical Lurie (phase E, E1), 1–2
+  weeks; item 2 needs a pass dynamics for TowerSpec.
+- **True by definition, nothing to do:** items 15, 24 (ii), 25.
+- **Out of reach:** items 3, 5–8; items 9 and 12 are cited theorems; the remaining parts of 17
+  and 18.
