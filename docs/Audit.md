@@ -271,3 +271,24 @@ Each item was timeboxed. All three landed as class (a); one sub-item is recorded
 - items 1, 9, 12, 14, 15, 23–25: specification only, cited, or true by definition, as recorded
   above;
 - "every level" in 19 and 21.
+
+## Stage 21: Grassmann-odd ghosts (Deferred item 11)
+
+Milestones M1–M6 of [`SurveyStage20.md`](SurveyStage20.md), all class (a), each with a non-vacuity
+note.
+
+| Card | Content | Class |
+|---|---|---|
+| 137 | super functions `Λ ⊗ P`: supercommutativity, odd and even derivatives, vector fields, superderivations fixed by generators | (a) |
+| 138 | the BV antibracket with P2's pairing signs; `Q_S² = ½ Q_{(S,S)}` | (a) |
+| 139 | P2 Prop "Q_BV is Hamiltonian" in the odd model: the four formulas, and `{S,S} = 0 ⇔ Q_BV² = 0` for every quadratic action; replaces card 42's (c) `master_equation` | (a) |
+| 140 | the lattice gauge algebra closes with odd ghosts (gl_n, based ghosts, Bernoulli generator); `D(e^A) = e^A φ̃(ad_A) DA` at all orders; with even ghosts it does not close | (a) |
+| 141 | the lattice master action: `(S, −) = V` on fields, the master equation and `Q_S² = 0` order by order in ϰ; the homotopy Jacobi identity on P2's inputs, which pins the Bernoulli coefficient 1/12 | (a) |
+
+**Removed from "out of reach":** P2's master equation ⇔ Q_BV² = 0, and the L∞-relations of the
+structure extending ℓ₁.
+
+**Paper finding (awaiting the author), card 141:** P2 §sec:sdr-lift (line 978) puts the ghosts in
+Ω⁰_red ⊗ 𝔤, which is not closed under the ghost bracket for non-abelian 𝔤. The formalization uses
+based ghosts, P2's convention for the forward propagator.
+

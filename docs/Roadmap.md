@@ -409,7 +409,7 @@ product context into pointed types (card 125). Nothing else is changed.
 With Stage 19, P1–P3 is closed: every statement is counted content, specified, or out of reach
 with its missing theory named (PaperMap).
 
-## Stage 20: survey of Grassmann-odd ghosts and of upstreaming (no code). In review
+## Stage 20: survey of Grassmann-odd ghosts and of upstreaming (no code). Done (PR #29)
 
 [`SurveyStage20.md`](SurveyStage20.md).
 
@@ -418,12 +418,34 @@ with its missing theory named (PaperMap).
 | A, Deferred item 11 | What Mathlib has (exterior algebra, ℤ/2 grading, interior products, graded tensor products, power-series derivatives and substitution) and lacks (super function algebras, superderivations, the antibracket, L∞ algebras, a multivariate chain rule). Milestones M1–M6, about 6–7.5 weeks, ending with P2's master equation ⇔ Q_BV² = 0 and the L∞ relations on C_N as content; M3 (replacing card 42) is a stop point. Flag: P2's reduced ghosts Ω⁰_red ⊗ 𝔤 are not closed under the bracket for non-abelian 𝔤 |
 | B, Deferred item 7 | Targets, style and review requirements for EM recognition, the H-map lemma, Myers Thm 2.4.2, Shulman Thm 9.2/9.17 and the HPL, with each library's current AI policy quoted and linked. Nothing submitted |
 
+## Stage 21: Grassmann-odd ghosts, M1–M6. Done (cards 137–141), in review
+
+Decisions (Stage 20 review): ghosts based at v₀ (P2's forward-propagator convention); go through M5;
+upstreaming on hold.
+
+| Milestone | Result |
+|---|---|
+| M1 | super functions `Λ ⊗ P` (`Super/Grassmann.lean`, `Super/Functions.lean`), card 137 |
+| M2 | the antibracket and `Q_S² = ½ Q_{(S,S)}` (`Super/Antibracket.lean`), card 138 |
+| M3 | P2 Prop "Q_BV is Hamiltonian" with odd ghosts; `{S,S} = 0 ⇔ Q_BV² = 0` (`BV/AbelianMaster.lean`), card 139, replacing card 42's restatement |
+| M4 | the derivative of exp at all orders (`HDA/DexpDerivation.lean`); the lattice gauge algebra closes for gl_n with based ghosts (`BV/LatticeClosure.lean`, `BV/LatticeMaster.lean`), card 140 |
+| M5 | the lattice master action: master equation and `Q_S² = 0` order by order in ϰ (`BV/MasterLinear.lean`, `BV/LatticeLinfty.lean`); the homotopy Jacobi identity on P2's inputs (`HDA/HomotopyJacobi.lean`), card 141 |
+| M6 | cards, PaperMap (P2: 44 counted, 5 out of reach), Audit, blueprint |
+
+**Paper finding, awaiting the author (card 141):** P2 §sec:sdr-lift, "whose restriction to the field
+sector Ω⁰_red ⊗ 𝔤 ⊕ Ω¹ ⊗ 𝔤 …": for non-abelian 𝔤 the reduced ghosts are not closed under the
+bracket.
+
+**Not done:** the converse "Q_S² = 0 ⇒ (S,S) = 0" for a general even S (it is proved for the
+quadratic and the antifield-linear actions used here); the BV Laplacian (optional M7, not needed);
+the unshuffle form of the L∞ relations at every arity (P2's D² = 0 form is proved).
+
 ## Deferred work: order (Stage 20 brief)
 
 The author's order for the Deferred list. The numbers are the author's; items 2, 3, 9 and 10 are
 recorded by number only, as in the brief.
 
-1. (11) Grassmann-odd ghosts (Stage 20 survey, Part A).
+1. (11) Grassmann-odd ghosts (Stage 20 survey, Part A). **Done in Stage 21.**
 2. (5) Rzk for P3 §6.
 3. (1) + (4): Assumption 1, the partial route, and the cited hypotheses.
 4. (8) P1 Thm 5.1.
@@ -441,7 +463,7 @@ These are not out of reach; the author has deferred them.
 | Deriving Myers' Assumption 1 (form classifiers) from the KL line and real cohesion | Stage 14 review | stays the cited hypothesis of card 109; assessment in CohesivePlan §7 and the Stage 14 section above |
 | [My]'s B²_∇U(1) (the Deligne complex U(1) → Λ¹ → Λ²) as a separate instance | Stage 15 review | not needed for P1's U(1) level: it is not a delooping of BU(1)_conn ([My] p. 33, "ΩB^k_∇U(1) = ♭B^{k−1}U(1)"), and the delooping used is fib(B²d) (card 116, item 2). It would be the hexagon for P1's Ê at n = 2 |
 | ♯, and P1's slice stability condition ♯∅ ≃ ∅ (§2.3.1) | Stage 15 review | the layer has no ♯: Agda's `--cohesion` lacks it and `--flat-split` is not `--safe` (CohesivePlan §1.1, §7, §8) |
-| Grassmann-odd ghosts in Lean, and P2's master equation ⇔ Q_BV² = 0 (est. 3–4 weeks) | Stage 17 review | card 42's `master_equation` is vacuous in the even (real-vector) model and is classed (c); `hamiltonian_SBV` stays (a) |
+| ~~Grassmann-odd ghosts in Lean, and P2's master equation ⇔ Q_BV² = 0~~ (done in Stage 21, cards 137–141) | Stage 17 review | card 42's `master_equation` is vacuous in the even (real-vector) model and is classed (c); `hamiltonian_SBV` stays (a) |
 
 **Recorded corrections (Stage 15 review, accepted).**
 - "Abelian when G is 2-fold deloopable" holds in part. With B²G all six class sets are groups,
