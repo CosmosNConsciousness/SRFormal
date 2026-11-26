@@ -212,3 +212,43 @@ path" (Φ(−n) = −Φ(n)), which has no row of its own; a row should be added.
 - **True by definition, nothing to do:** items 15, 24 (ii), 25.
 - **Out of reach:** items 3, 5–8; items 9 and 12 are cited theorems; the remaining parts of 17
   and 18.
+
+## Stage 17: status of the 25
+
+Stage 17 worked the list easiest first. Every new card is class (a) and has a non-vacuity note.
+
+| # | Statement | Stage 17 |
+|---|---|---|
+| 1 | P1 Prop "The relational obstruction is carried by the data" | **specification only.** Its clauses are formal consequences of definitions: μ is an equivalence (products associate), cells of equivalences are invertible (univalence), and "non-invertible exactly where the data do not extend" is the definition of isEquiv (cards 121, 123). Moved on |
+| 2 | P1 Prop "Stability is a property of the seeding mechanism" | **specification only** at present: Mechanisms 1 and 2 would be data of a tower specification, and the claim needs a pass dynamics on obstruction classes that P1 does not give formally. Moved on |
+| 3 | P1 Lem "Failure modes of the compactness condition" | out of reach (spectral analysis on non-compact bases) |
+| 4 | P1 Lem "The extracted coefficient object is 1-truncated" | **done at n = 1**, card 128 |
+| 5–8 | P1 Thm 5.1 and Cors BRST, ghost, Russian formula | out of reach (Lie algebroids, Lie differentiation of groupoids) |
+| 9 | P2 Thm "Lurie" | not cited (author decision). **Flagged:** the 1-categorical form was to serve "P2's B_ω ≅ k[G^δ]", which does not occur in P2 as in the repository (21 Nov 2026). The nearest sentence, line 274: "For contractible I one has ΩΓ(♭Ê\|_I) ≃ ΩΓÊ_ω, which for Ê_ω = BG_conn is the group G^disc of holonomies". Not done, pending the author |
+| 10 | P2 Prop "Unitality and Associativity" | (c) in the discrete model; content needs the homotopy-level F(I) = C_•(ΩΓ(♭Ê\|_I); k). Out of reach in Lean |
+| 11 | P2 Prop "Local Constancy" | as 10 |
+| 12 | P2 Thm "Cubical Dold–Kan" | not cited (author decision); no consumer in the formalization |
+| 13 | P2 Cor "The interaction vertices" | **done through ℓ₃** on C_N, card 133 (the lattice gauge generator, with P2's ℓ₂-restriction claim proved) |
+| 14 | P2 Prop "The causal slice is an E₁-algebra" | as 10; the 1-categorical Lurie (item 9) would give it on underlying objects |
+| 15 | P2 Prop "Vanishing of the Curvature Sector on a Graph" | true by definition (no 2-cells); nothing to prove |
+| 16 | P2 Cor "Causal time is the valuation" | **done**, card 132 (the exact order of each increment, decided by ℓ₂ alone) |
+| 17 | P2 Main Theorem | parts: (ii) gains ℓ₃ (card 133); (iii) out of reach; (i) discrete model |
+| 18 | P2 Cor "Analysis Projection = π_int; the BV Pushforward" | classical part card 52; quantum part out of reach. Phase E's "master equation ⇔ Q_BV² = 0" cannot be stated non-vacuously in the repository's even model: **card 42's `master_equation` holds for every S** (audit correction: (c)). Needs Grassmann-odd ghosts (3–4 weeks) |
+| 19 | P3 Cor "Constructive Sufficiency" | **done at U(1)** (cards 127, 85): the inverse 2-cell is built from the computed class. "Every level" stays specified (card 126) |
+| 20 | P3 Cor "Φ and the regulator close the pass on different data" | **done at U(1)**, card 129 |
+| 21 | P3 Cor 4.8 | **done at U(1)** (cards 131, 125, 108). "Every level" stays specified (card 126) |
+| 22 | P3 Cor "Resolution of the Witness Claim" | **done at U(1)**, card 131 |
+| 23 | P3 Prop 5.3(iii) | true by a generic fact in the combinatorial model; nothing to prove |
+| 24 | P3 Cor 5.5(ii) | true by definition; nothing to prove |
+| 25 | P3 Cor 5.6, eq. (automaton) | true for every functor; nothing to prove |
+
+Also in Stage 17:
+- the computed return path (card 127);
+- J(X) ≅ H¹(X;♭ℝ)/H¹(X;ℤ) as groups with Be(X)'s structure (card 130).
+
+**Still remaining:**
+- out of reach: items 3, 5–8, 10, 11 and the quantum part of 18;
+- the Grassmann model (18);
+- item 9, which waits for the author's target sentence;
+- items 1 and 2, which are specification only;
+- "every level" in 19 and 21, which needs a hexagon per level (non-abelian levels).

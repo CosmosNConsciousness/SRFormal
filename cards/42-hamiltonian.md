@@ -46,4 +46,18 @@ theorem master_equation (x) : antibracket R.SBV R.SBV x = 0
 3. **Abstract.** S_BV and the result are stated for every `TwoTermRetract`, hence for both the
    Hodge and the based-ghost complexes.
 
+## Audit note (Stage 17)
+
+`master_equation` is **vacuous in this model**. The antibracket is
+⟨∂S/∂A, ∂T/∂A‡⟩ − ⟨∂S/∂A‡, ∂T/∂A⟩ − ⟨∂S/∂c, ∂T/∂c‡⟩ + ⟨∂S/∂c‡, ∂T/∂c⟩, on real inner product
+spaces. So {S, S} = 0 for *every* S, by symmetry of the inner product. The fields, ghosts
+included, are modelled as even (real) vectors, and the odd signs that make {S, S} non-trivial are
+absent.
+- `master_equation`: class (c).
+- `hamiltonian_SBV` (Q_BV is the Hamiltonian vector field of S_BV): class (a), unchanged.
+
+**P2's "{S,S} = 0 ⇔ Q_BV² = 0"** needs a graded-commutative model: Grassmann-odd ghosts, and odd
+derivations on a polynomial superalgebra. Mathlib does not have one. That is out of reach here
+(estimate 3–4 weeks to build).
+
 **Sign-off:** ☒ approved — 2026-11-21

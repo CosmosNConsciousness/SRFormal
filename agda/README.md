@@ -135,8 +135,11 @@ cards 00–79. Cards 80–89, 91–93, 95–100 and 103 are Agda cards (90, 94, 
 | `SRFormal/Cohesion/TowerInput.agda` | Λ n = 𝔻ⁿ strong monoidal, inputs out of 𝔻, ʃ𝔻 ≃ 1, crisp infinitesimals vanish | 122 |
 | `SRFormal/Cohesion/TowerCells.agda` | base-change cells as restriction maps, Yoneda, promotion datum, `TowerSpec` (no `--cohesion`) | 123 |
 | `SRFormal/Cohesion/ExtractE.agda` | the intrinsic cell at U(1) is not invertible; the extracted E is ℤ, with id ↦ 1 | 124 |
-| `SRFormal/EMMaps.agda` | pointed self-maps of K(ℤ,2) are classified by ℤ; pointed maps out of K(G,1) into a 1-type are homomorphisms (no `--cohesion`) | 124 |
+| `SRFormal/EMMaps.agda` | pointed self-maps of K(ℤ,2) are classified by ℤ; pointed maps out of K(G,1) into a 1-type are homomorphisms and H-maps (no `--cohesion`) | 124, 130 |
 | `SRFormal/Cohesion/HexagonLink.agda` | BU(1)_conn ≃ Ω³Y₄ crisp and pointed, carrying the hexagon's left half; card 118's J(X) is the image of card 116's j_* | 116, 118 |
+| `SRFormal/ReturnPath.agda` | the computed return path at U(1); the witness resolution (no `--cohesion`) | 127, 131 |
+| `SRFormal/Cohesion/CoefficientTruncated.agda` | ♭BU(1)_conn ≃ K(♭U(1),1), π_{≥2} = 0, π₂(reg^intra) = 0; Φ does not factor through reg | 128, 129 |
+| `SRFormal/Cohesion/JGroup.agda` | J(X) ≅ H¹(X;♭ℝ)/H¹(X;ℤ) as groups with Be(X)'s structure | 130 |
 | `SRFormal/Cohesion/TowerRegulator.agda` | halting on ʃBU(1); the inter-node regulator; the U(1) level | 125, 126 |
 | `SRFormal/Cohesion/TowerVerification.agda` | P3 Cor 4.8 structurally; Constructive Sufficiency (no `--cohesion`) | 126 |
 | `SURVEY.md` | Which statements of P1 and P3 the library makes provable (the accepted survey) | — |

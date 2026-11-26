@@ -79,11 +79,8 @@ J-link-Be : βG.β (link∘ O) ≡ Being≃Be X O                              -
 So J(X) is a subgroup of the abelian group Be(X), the image of a homomorphism, and both cards are
 about one object.
 
-**Not shown:** that J(X) ≅ H¹(X;♭ℝ)/H¹(X;ℤ) is a group isomorphism for the group structure J(X)
-inherits from Be(X). The isomorphism above is stated for the structure J(X) inherits as the
-image of fHom in H¹(X;♭U(1)) (`J≃im`, `im≅quotient`). Identifying the two structures needs
-Ψ : K(♭U(1),1) → BU(1)_conn to be a map of deloopings (its tensor-product structure against loop
-composition in Y₄), which is not formalized.
+**Since Stage 17 (card 130):** J(X) ≅ H¹(X;♭ℝ)/H¹(X;ℤ) is also a group isomorphism for the
+group structure J(X) inherits from Be(X) (`JGroup.agda`; the H-map lemma `EMMaps.H-map`).
 
 ## Comparison with Lean card 102 at X = C_N
 
