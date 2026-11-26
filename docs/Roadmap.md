@@ -418,7 +418,7 @@ with its missing theory named (PaperMap).
 | A, Deferred item 11 | What Mathlib has (exterior algebra, ℤ/2 grading, interior products, graded tensor products, power-series derivatives and substitution) and lacks (super function algebras, superderivations, the antibracket, L∞ algebras, a multivariate chain rule). Milestones M1–M6, about 6–7.5 weeks, ending with P2's master equation ⇔ Q_BV² = 0 and the L∞ relations on C_N as content; M3 (replacing card 42) is a stop point. Flag: P2's reduced ghosts Ω⁰_red ⊗ 𝔤 are not closed under the bracket for non-abelian 𝔤 |
 | B, Deferred item 7 | Targets, style and review requirements for EM recognition, the H-map lemma, Myers Thm 2.4.2, Shulman Thm 9.2/9.17 and the HPL, with each library's current AI policy quoted and linked. Nothing submitted |
 
-## Stage 21: Grassmann-odd ghosts, M1–M6. Done (cards 137–141), in review
+## Stage 21: Grassmann-odd ghosts, M1–M6. Done (cards 137–141; PR #30)
 
 Decisions (Stage 20 review): ghosts based at v₀ (P2's forward-propagator convention); go through M5;
 upstreaming on hold.
@@ -440,13 +440,25 @@ bracket.
 quadratic and the antifield-linear actions used here); the BV Laplacian (optional M7, not needed);
 the unshuffle form of the L∞ relations at every arity (P2's D² = 0 form is proved).
 
+## Stage 22: survey of P3 §6 in Rzk (Deferred item 5, no code). In review
+
+[`SurveyStage22.md`](SurveyStage22.md).
+- The 30 statements of P3 §6 are classified: 11 derived, 4 definitions, 8 known, 15
+  metatheoretic. All derived claims except Rem 6.3 (completeness of the causal syntax) are
+  already formalized.
+- Rzk 0.11.4 needs GHC ≥ 9.8; `downloads.haskell.org` is blocked. Rzk 0.9.2 builds but does not
+  check sHoTT.
+- Plan R0–R3: about 1 week.
+- Flagged: Rem 6.1, "The inverse 2-cell is not given for free, which would require dHoTT or a
+  change of axioms."
+
 ## Deferred work: order (Stage 20 brief)
 
 The author's order for the Deferred list. The numbers are the author's; items 2, 3, 9 and 10 are
 recorded by number only, as in the brief.
 
 1. (11) Grassmann-odd ghosts (Stage 20 survey, Part A). **Done in Stage 21.**
-2. (5) Rzk for P3 §6.
+2. (5) Rzk for P3 §6 (Stage 22 survey).
 3. (1) + (4): Assumption 1, the partial route, and the cited hypotheses.
 4. (8) P1 Thm 5.1.
 5. (6) P4–P5.
