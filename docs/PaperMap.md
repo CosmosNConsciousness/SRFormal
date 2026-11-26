@@ -26,8 +26,8 @@ parameters (README, Foundations).
 | P2 — Causal Factorization Algebras | 42 (41 Lean, 1 Agda) | 23 | 19 | 7 | 6 |
 | P3 — Causal Topological Quantum Field Theory | 19 (8 Lean, 11 Agda) | 5 | 14 | 2 | 5 |
 
-The total is 93 statements formalized across P1–P3 (after Stage 17): 69 in Lean, where the results in
-`scripts/Axioms.lean` are checked, and 24 in Cubical Agda, checked with `--cubical --safe --guardedness` by
+The total is 93 statements formalized across P1–P3 (after Stage 17): 69 in Lean, where 566 results are checked in
+`scripts/Axioms.lean`, and 24 in Cubical Agda, checked with `--cubical --safe --guardedness` by
 `agda/build.sh` (Agda cards 80–89, 91–93, 95–100, 103–131; cards 104–126, 128–130 add `--cohesion` except the generic
 cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are from P4 Thm 8.1 and are not counted above. Twenty-three statements are **specified, not formalized**: their cards define the paper's object but prove nothing beyond definitions and generic facts. The column **Class** of every table gives each row's class: (a) content, (b) specification, (c) restatement. Only (a) rows are counted. See "Specified, not formalized" below, and [`docs/Audit.md`](Audit.md) for the per-card audit.
 

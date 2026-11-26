@@ -159,7 +159,7 @@ See the PaperMap tables [P3 §5](docs/PaperMap.md#p3--causal-topological-quantum
 
 **The axiom guarantee.** Every Lean result builds with **no `sorry`** and no new axioms. Each one
 depends only on the standard axioms **`propext`, `Classical.choice` and `Quot.sound`**.
-`scripts/Axioms.lean` checks this for all **556** results (`lake env lean scripts/Axioms.lean`).
+`scripts/Axioms.lean` checks this for all **566** results (`lake env lean scripts/Axioms.lean`).
 Every Agda result (cards 80–89, 91–93, 95–100, 103–126, in [`agda/`](agda)) is checked with
 **`--cubical --safe --guardedness`**, which rejects postulates, unsafe pragmas and holes
 (`agda/build.sh`). Cards 104–126 (except 121, 123, 126) add `--cohesion` and take the axioms of Foundations as module
