@@ -13,9 +13,9 @@ P1, P2, P3 and P4 locations refer to the versions of 21 November 2026.
 
 All Lean names are in the namespace `SRFormal`. Every listed Lean result builds with no `sorry`
 and depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`
-(`lake env lean scripts/Axioms.lean`). Every Agda result (Stages 8–17, cards 80–89, 91–93, 95–100, 103–131) is checked with
+(`lake env lean scripts/Axioms.lean`). Every Agda result (Stages 8–19, cards 80–89, 91–93, 95–100, 103–131, 134, 135) is checked with
 `--cubical --safe --guardedness`, which forbids postulates and unsafe pragmas (`agda/build.sh`).
-Cards 104–117 also use `--cohesion` and take the axioms of the synthetic cohesive layer as module
+Cards 104–120, 122, 124, 125, 128–130, 134 and 135 also use `--cohesion` and take the axioms of the synthetic cohesive layer as module
 parameters (README, Foundations).
 
 ## Summary
@@ -28,7 +28,7 @@ parameters (README, Foundations).
 
 The total is 95 statements formalized across P1–P3 (after Stage 19): 69 in Lean, where 574 results are checked in
 `scripts/Axioms.lean`, and 26 in Cubical Agda, checked with `--cubical --safe --guardedness` by
-`agda/build.sh` (Agda cards 80–89, 91–93, 95–100, 103–131; cards 104–126, 128–130 add `--cohesion` except the generic
+`agda/build.sh` (Agda cards 80–89, 91–93, 95–100, 103–131, 134, 135; cards 104–126, 128–130, 134, 135 add `--cohesion` except the generic
 cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are from P4 Thm 8.1 and are not counted above. Twenty-four statements are **specified, not formalized**: their cards define the paper's object but prove nothing beyond definitions and generic facts. The column **Class** of every table gives each row's class: (a) content, (b) specification, (c) restatement. Only (a) rows are counted. See "Specified, not formalized" below, and [`docs/Audit.md`](Audit.md) for the per-card audit.
 
 **How the rows are counted.**
