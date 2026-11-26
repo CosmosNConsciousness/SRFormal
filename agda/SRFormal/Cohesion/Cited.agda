@@ -215,3 +215,25 @@ module FormClassifiers
     -- **[My] Assumption 1, form classifiers**: (3.1.1) is a crisp, infinitesimal resolution
     FormResolution : Type
     FormResolution = ♭R-linear × LongExact × Infinitesimal
+
+{-
+  ── Atiyah 1957: the infinitesimal automorphisms of a principal bundle (Stage 25, (8b)) ─────────
+
+  M. F. Atiyah, "Complex analytic connections in fibre bundles", Trans. Amer. Math. Soc. 85 (1957)
+  181–207. The classical description: an infinitesimal automorphism of a principal G-bundle P → X
+  is a G-invariant vector field on P, i.e. a section of the Atiyah algebroid TP/G; over a
+  trivializing patch U_i × G, for G = U(1) in the fibre coordinate θ, it is v + f_i ∂_θ with v a
+  vector field on U_i and f_i ∈ C^∞(U_i, 𝔲(1)).
+
+  P1 uses it in Thm 5.1 (thm:lie-diff-BV) and its Rem "Relation to the classical Atiyah sequence":
+  "The identification of infinitesimal bundle automorphisms with the Atiyah Lie algebroid is due to
+  Atiyah's original construction \cite{Atiyah1957}". In §5.2 it is the parameterization "an
+  infinitesimal automorphism is parameterized by a pair (v, f_i)".
+
+  Where it enters. Not in this Agda layer: it is used by the Lean card 147
+  (`SRFormal/Atiyah/Patching.lean`), where it is the *definition* of a local representative,
+  `lift v f = v + f ∂_θ`. The patching computation f_i − f_j = i_v d ln g_ij is then proved
+  (`compatible_iff`, `thm51_local`). Because the identification of 𝔏𝔦𝔢(Aut 𝒪) with such pairs is
+  cited, P1 Thm 5.1's row is a cited-dependent row and is not counted (PaperMap). Nothing is
+  postulated here: the statement concerns smooth manifolds, and is recorded only.
+-}

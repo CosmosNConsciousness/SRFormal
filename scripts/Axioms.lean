@@ -680,3 +680,12 @@ open SRFormal BordDir
 #print axioms SRFormal.Atiyah.M₂_s_b_ne_zero
 #print axioms SRFormal.Atiyah.M₂_F_ne_zero
 #print axioms SRFormal.Atiyah.M₂_wrong_sign
+#print axioms SRFormal.Atiyah.Patching.lift_emb
+#print axioms SRFormal.Atiyah.Patching.glue_emb
+#print axioms SRFormal.Atiyah.Patching.compatible_iff
+#print axioms SRFormal.Atiyah.Patching.thm51_local
+#print axioms SRFormal.Atiyah.Patching.Lg_bracket
+#print axioms SRFormal.Atiyah.Patching.patching_cocycle
+#print axioms SRFormal.Atiyah.Patching.not_compatible_equal
+#print axioms SRFormal.Atiyah.Patching.compatible_shift
+#print axioms SRFormal.Atiyah.Patching.vertical_iff

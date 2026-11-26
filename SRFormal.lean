@@ -58,3 +58,4 @@ import SRFormal.BV.LatticeLinfty
 import SRFormal.HDA.HomotopyJacobi
 import SRFormal.Atiyah.Local
 import SRFormal.Atiyah.BRST
+import SRFormal.Atiyah.Patching
