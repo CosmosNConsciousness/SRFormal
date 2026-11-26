@@ -208,7 +208,7 @@ hypotheses. The ∞-level inputs rest on the published theory that the papers ci
 
 ## Stages
 
-Stages 1–16 and the phase (d) survey are complete; the survey of phases E and F, with a fidelity audit of every card ([`docs/Audit.md`](docs/Audit.md), [`docs/SurveyEF.md`](docs/SurveyEF.md)), is in review. Each stage is one pull request (Stage 13 has two: (a) and (b)).
+Stages 1–16, the phase (d) survey and the survey of phases E and F with its fidelity audit ([`docs/Audit.md`](docs/Audit.md), [`docs/SurveyEF.md`](docs/SurveyEF.md)) are complete; Stage 17 is in review. Each stage is one pull request (Stage 13 has two: (a) and (b)).
 
 1. **Stage 1 (with 1b):** Bord^dir_1, freeness, syntax, closed curves, dagger, the generative functor (P3 §5, P1 §2). Cards 00–12.
 2. **Stage 2:** the tower and the lax evaluation (P1 §2.2–2.4, P4 Thm 8.1). Cards 13–15.
@@ -250,6 +250,16 @@ Stages 1–16 and the phase (d) survey are complete; the survey of phases E and 
     specification, restatement): cards 121, 122, 123, 125 and 126 are specifications only, and
     their paper statements are listed as "specified", not counted. It also proved E ≅ ℤ at U(1)
     (card 124) and linked cards 116 and 118 through one BU(1)_conn.
+17. **Stage 17:** the remaining-work list. New content cards 127–133:
+    - the computed return path;
+    - the 1-truncated coefficient object at n = 1;
+    - Φ against the regulator;
+    - J(X) as groups with Be(X)'s structure;
+    - the witness resolution, P3 Cor 4.8 and Constructive Sufficiency at U(1);
+    - the exact valuation of each pass;
+    - the cubic vertex ℓ₃ on C_N from the lattice gauge generator.
+
+    Audit correction: card 42's master equation is vacuous in the even model.
 
 The files of each stage:
 

@@ -13,7 +13,7 @@ P1, P2, P3 and P4 locations refer to the versions of 21 November 2026.
 
 All Lean names are in the namespace `SRFormal`. Every listed Lean result builds with no `sorry`
 and depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`
-(`lake env lean scripts/Axioms.lean`). Every Agda result (Stages 8–16, cards 80–89, 91–93, 95–100, 103–126) is checked with
+(`lake env lean scripts/Axioms.lean`). Every Agda result (Stages 8–17, cards 80–89, 91–93, 95–100, 103–131) is checked with
 `--cubical --safe --guardedness`, which forbids postulates and unsafe pragmas (`agda/build.sh`).
 Cards 104–117 also use `--cohesion` and take the axioms of the synthetic cohesive layer as module
 parameters (README, Foundations).
@@ -22,14 +22,14 @@ parameters (README, Foundations).
 
 | Paper | Statements formalized (rows below) | proved as stated | with an extra hypothesis or in a restricted form | out of reach | specified, not counted |
 |---|---|---|---|---|---|
-| P1 — Spectral Realization | 31 (20 Lean, 11 Agda) | 10 | 21 | 1 | 12 |
+| P1 — Spectral Realization | 32 (20 Lean, 12 Agda) | 10 | 22 | 1 | 12 |
 | P2 — Causal Factorization Algebras | 42 (41 Lean, 1 Agda) | 23 | 19 | 7 | 6 |
-| P3 — Causal Topological Quantum Field Theory | 15 (8 Lean, 7 Agda) | 5 | 10 | 2 | 7 |
+| P3 — Causal Topological Quantum Field Theory | 19 (8 Lean, 11 Agda) | 5 | 14 | 2 | 5 |
 
-The total is 85 statements formalized across P1–P3 (fidelity audit, all cards): 67 in Lean, where 556 results are checked in
-`scripts/Axioms.lean`, and 18 in Cubical Agda, checked with `--cubical --safe --guardedness` by
-`agda/build.sh` (Agda cards 80–89, 91–93, 95–100, 103–126; cards 104–126 add `--cohesion` except the generic
-cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are from P4 Thm 8.1 and are not counted above. Twenty-seven statements are **specified, not formalized**: their cards define the paper's object but prove nothing beyond definitions and generic facts. The column **Class** of every table gives each row's class: (a) content, (b) specification, (c) restatement. Only (a) rows are counted. See "Specified, not formalized" below, and [`docs/Audit.md`](Audit.md) for the per-card audit.
+The total is 93 statements formalized across P1–P3 (after Stage 17): 69 in Lean, where the results in
+`scripts/Axioms.lean` are checked, and 24 in Cubical Agda, checked with `--cubical --safe --guardedness` by
+`agda/build.sh` (Agda cards 80–89, 91–93, 95–100, 103–131; cards 104–126, 128–130 add `--cohesion` except the generic
+cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are from P4 Thm 8.1 and are not counted above. Twenty-three statements are **specified, not formalized**: their cards define the paper's object but prove nothing beyond definitions and generic facts. The column **Class** of every table gives each row's class: (a) content, (b) specification, (c) restatement. Only (a) rows are counted. See "Specified, not formalized" below, and [`docs/Audit.md`](Audit.md) for the per-card audit.
 
 **How the rows are counted.**
 - Each table row below counts once, under the paper named first in its location. Three rows are
@@ -203,6 +203,25 @@ cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are 
   record each row's column. The split of the moved rows between "as stated" and "restricted"
   follows each row's difference text: as stated for P1 6, P2 3, P3 5; restricted for P1 3, P2 5.
 
+- **Changes with Stage 17.**
+  - Counts: P1 32, P2 42, P3 19; total 93 (69 Lean, 24 Agda); 23 specified.
+  - New content rows, each class (a):
+    - P3 Cor "The computed return path" (card 127);
+    - P1 Lem coefficient-truncated at n = 1 (card 128);
+    - P3 Cor "Φ and the regulator close the pass on different data" (card 129);
+    - P3 Cor "Resolution of the Witness Claim" at U(1) (card 131);
+    - P3 Cor 4.8 and Cor "Constructive Sufficiency" at U(1) (cards 131, 127). These left
+      "specified"; their every-level forms stay specified, card 126.
+  - Rows moved from (c) to (a):
+    - P2 Cor "Causal time is the valuation" (card 132);
+    - P2 Cor "The interaction vertices", through ℓ₃ (card 133).
+  - J(X) ≅ H¹(X;♭ℝ)/H¹(X;ℤ) now holds as groups for Be(X)'s structure (card 130). That is card
+    114's row, which stays counted once.
+  - **Audit correction:** card 42's `master_equation` is (c), vacuous in the even model (card 42,
+    audit note). The row stays (a) through `hamiltonian_SBV`.
+  - **Flagged:** "B_ω ≅ k[G^δ]" (the stated target of the 1-categorical Lurie lemma) does not
+    occur in P2. Docs/Audit.md has the Stage 17 status of all 25 items.
+
 ## P3 — Causal Topological Quantum Field Theory (§5)
 
 | Paper and location | Statement (plain) | Lean name(s) and file | Card | Difference from the paper | Class |
@@ -274,7 +293,7 @@ cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are 
 | P2 Def "complex A" (gauge fixing), Rem "Consistency" | [Q_BV, Q^GF] = (Δ₀, Δ₁, Δ₁, Δ₀) and K^BV = G ∘ Q^GF. | `QGF`, `QBV_QGF_anticomm` — `SDR/TwoTerm.lean`; `hodge_QBV_QGF`, `greenBV`, `homotBV_eq_green_QGF` — `SDR/Graph.lean` | [39](../cards/39-gauge-fixing-laplacian.md) | None of substance. | (a) |
 | P2 Defs incl-i, proj-p, homotopy-K, eq. (extended-sdr-data), Thm "Antifield-Doubled DEC-Level SDR" | (A^BV, B^BV, i^BV, p^BV, K^BV) is an SDR; the case A‡ = c‡ = 0 is the un-doubled SDR. | `sdrBV`, `sdr`, `sdrBV_isGraded`, `sdr_isGraded`, `restrictBV`, `restrict_Q`, `restrict_homot`, `projBV_restrict`, `inclBV_zero` — `SDR/TwoTerm.lean`; `hodge_homotBV`, `KHodge_adjoint_apply` — `SDR/Graph.lean` | [40](../cards/40-hodge-sdr.md) | Proved once for abstract data; K‡ = transpose of K, shown to be dG₀. | (a) |
 | P2 §6.5 (forward homotopy) | With based ghosts, (KA)_j = Σ_{i<j}(A_i − Ā) gives an SDR (and a doubled one); it is causal; on A⁽ⁿ⁾ + dφ it returns φ_j − φ_0. | `based`, `fwdK`, `fwdK_apply`, `cycle_pr1`, `d_fwdK`, `fwdK_d`, `fwdK_harm`, `fwdRetract`, `fwdSDR`, `fwdSDRBV`, `fwd_adjd_apply`, `fwdK_causal`, `fwdK_windingConn_add_d` — `SDR/Forward.lean` | [41](../cards/41-forward-propagator.md) | With based ghosts the antifield part of Q_BV is d*A‡ with its v₀ entry removed. | (a) |
-| P2 Prop "Q_BV is Hamiltonian" | The Hamiltonian vector field of S_BV = ⟨A‡, dc⟩ is Q_BV; {S_BV, S_BV} = 0. | `SBV`, `gradC`, `gradA`, `gradA'`, `gradC'`, `hamiltonian`, `antibracket`, `hamiltonian_SBV`, `master_equation` — `SDR/TwoTerm.lean` | [42](../cards/42-hamiltonian.md) | Partial gradients with the ghost sign by hand; no super-vector-space formalism. | (a) |
+| P2 Prop "Q_BV is Hamiltonian" | The Hamiltonian vector field of S_BV = ⟨A‡, dc⟩ is Q_BV; {S_BV, S_BV} = 0. | `SBV`, `gradC`, `gradA`, `gradA'`, `gradC'`, `hamiltonian`, `antibracket`, `hamiltonian_SBV`, `master_equation` — `SDR/TwoTerm.lean` | [42](../cards/42-hamiltonian.md) | Partial gradients with the ghost sign by hand; no super-vector-space formalism. **Audit (Stage 17):** `master_equation` holds for every S in this even (real-vector) model, so it is (c); the content is `hamiltonian_SBV`. "{S,S} = 0 ⇔ Q² = 0" needs Grassmann ghosts (out of reach). | (a) |
 | P2 Rem "Linearity of the inclusion" | i and p are linear; the harmonic projection is additive, so Def_h = 0. | `gaugeFix`, `H0Equiv_mk`, `gaugeFix_mk`, `gaugeFix_section`, `additivityDefect_eq_zero`, `starProjection_add`, `harm_add_mem` — `SDR/TwoTerm.lean` | [43](../cards/43-linearity.md) | h is defined on Ω¹ ⧸ im d. | (a) |
 
 ## P2 §2.3 and §6.6–6.8, P1 Prop 2.5 — the HPL and the pass chain (Stage 5)
@@ -358,6 +377,8 @@ row names the axioms it uses.
 | P3 Thm 4.1 (thm:charge-witness) at U(1) | Φ : ℤ ≅ π₂(K(ℤ,2)), each Φ(n) a 2-loop and a class of pointed maps S² → K(ℤ,2); Φ(−n) = −Φ(n); trivial composite. | `Φ`, `Φ-maps`, `Φ-hom`, `Φf`, `Φ-loop`, `Φ-loop-class`, `Φ-neg`, `Φ-cancel`, `Φ-loop-neg`, `Φ-loop-composite` — `ChargeWitness.agda`; re-based on ʃU(1): `Φʃ`, `isSetΩ²ʃBU1`, `ChargeWitnessʃ` — `Cohesion/Rebase.agda` | [86](../agda/cards/86-charge-as-witness.md) | D^cpt ≅ S² (compactifying the causal diamond) out of reach. Re-based (Stage 13): the corner is ʃBU(1), proved ≃ K(ℤ,2); still restricted by D^cpt. Axioms: crisp Id-, truncation- and S¹-induction; R with char 0; R♭ (both directions). | yes (+ `--cohesion` for the re-base) | (a) |
 | P3 Cor "The computed return path" (thm:caps-as-types) at U(1) | The return 2-cell σ⁻¹ of Thm Bidirectional Stability has class Φ(−n), σ has class Φ(n), and Φ(n)·Φ(−n) = 1 is realized by η̄ · σ⁻¹ = refl. | `charge`, `return-path`, `extracted-path`, `return-cancels` — `ReturnPath.agda`; `Φ-neg`, `Φ-cancel` — `ChargeWitness.agda` | [127](../agda/cards/127-computed-return-path.md), [85](../agda/cards/85-bidirectional-stability.md), [86](../agda/cards/86-charge-as-witness.md) | At U(1), corner K(ℤ,2); Spec(Ê_ω) only as the charge of a gauge transformation on S¹. | yes | (a) |
 | P3 Cor "Resolution of the Witness Claim" (cor:spectrum-as-witness-resolution) at U(1) | For the winding-n gauge transformation, the extracted charge is n, its witness Φ(−n) is the class of the return 2-cell, and it cancels the obstruction. | `witness` — `ReturnPath.agda` | [131](../agda/cards/131-witness-resolution.md) | One step only (the U(1) level); the charge is the H¹(S¹) class, compared with Lean card 30 across systems. | yes | (a) |
+| P3 Cor 4.8 (Structural Verification of the Tower) at U(1) | At the U(1) level: Φ carries the extracted charge n to Φ(−n), the class of the return 2-cell, which cancels the obstruction; the corner is ʃBU(1) ≃∙ K(ℤ,2) and the delooping halts there (τ_{≤2}ʃBU(1) ≃∙ K(ℤ,2)). | `witness` — `ReturnPath.agda`; `halting-U1` — `Cohesion/TowerRegulator.agda`; `ʃBU≃∙K₂` — `Cohesion/ShapeBU1.agda` | [131](../agda/cards/131-witness-resolution.md), [125](../agda/cards/125-halting-and-reg-inter.md), [108](../agda/cards/108-shape-BU1.md) | Restricted: one level (U(1)); "at every level" needs a hexagon per level (card 126 specifies the structural form). | yes (+ `--cohesion` for the corner) | (a) |
+| P3 Cor "Constructive Sufficiency" at U(1) | At the U(1) level the inverse 2-cell is constructed, not posited: σ⁻¹ is built from the computed class [σ] = [η]_O, has class Φ(−n), and η̄ · σ⁻¹ = refl. | `return-path`, `return-cancels` — `ReturnPath.agda`; `σ⁻¹-class`, `bidirectional` — `Bidirectional.agda` | [127](../agda/cards/127-computed-return-path.md), [85](../agda/cards/85-bidirectional-stability.md) | Restricted: one level (U(1)); "operates within standard DCCT, no directed HoTT" is metatheoretic (card 126). | yes | (a) |
 | P3 Thm 4.6 (thm:charge-witness-general), EM part | For abelian E and every k: Φ : E ≅ π_{k+1}(K(E,k+1)), Ω^{k+1}K(E,k+1) ≃ E, (k+1)-loop representatives, trivial bidirectionality composite. | `ΩK≃E`, `isSetΩK`, `Φ`, `Φf`, `Φ-loop`, `Φ-loop-class`, `Φ-neg`, `Φ-cancel`, `Φ-loop-neg`, `Φ-loop-composite`, `cancelling-class` — `ChargeWitnessGeneral.agda` | [87](../agda/cards/87-charge-as-witness-general.md) | G as a Lie group, its Postnikov stage, and Cor 4.8 out of reach. | yes | (a) |
 | P3 Thm 4.6, G a connected H-space | Free = based homotopy classes into a connected H-space; the charge [S^k, G] ≅ π_k(G); Φ_G : [S^k, G] ≅ π_{k+1}(K(E,k+1)) given π_k(G) ≅ E; the U(1) instance. | `leftInv`, `rebase`, `free≅based`, `charge≅π`, `Φ-G`, `Φ-G-hom`, `Φ-U1` — `ChargeWitnessHSpace.agda`; `EH-H`, `EH-H'`, `loop-comm`, `_⋆_`, `χ`, `χ-based`, `χ-hom`, `Φ-G-hom₁`, `π-ab`, `π-ab-iso`, `Φ-G-π` — `ChargeGroup.agda`; `postnikov`, `postnikov-map`, `postnikov-map₁`, `πAb` — `EMCorollaries.agda`; `Ωμ`, `Ωμ∙`, `nat`, `pointwise`, `χ-hom`, `chargeGr`, `chargeGr≅π`, `Φ-G-hom-all`, `Φ-G-grp`, `Φ-U1-grp` — `ChargeGroupAll.agda` | [88](../agda/cards/88-charge-as-witness-hspace.md), [92](../agda/cards/92-charge-group.md), [93](../agda/cards/93-charge-without-hypothesis.md), [98](../agda/cards/98-postnikov-map.md), [100](../agda/cards/100-charge-group-all-k.md) | H-space for the Lie group; X = S^k, P trivial; E := π_k(G) (card 93); Postnikov map (card 98); Φ_G a group iso for every k (card 100). | yes | (a) |
 

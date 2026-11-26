@@ -367,6 +367,26 @@ product context into pointed types (card 125). Nothing else is changed.
 | phase E | cite nothing new: Lurie, cubical Dold–Kan and homotopy transfer would give restatements only. Content forms proposed: master equation ⇔ Q² = 0, 1-categorical Lurie, ℓ₃ at C_N ([`SurveyEF.md`](SurveyEF.md) §1) |
 | phase F | a generated static page from the cards, with `agda --html` links and name checks for Lean and Agda (SurveyEF.md §2) |
 
+## Stage 17: the remaining work. Done (cards 127–133), in review
+
+| Item | Result |
+|---|---|
+| (a) | P3 Cor "The computed return path": row and card 127 (σ⁻¹ has class Φ(−n); Φ(n)·Φ(−n) = 1 by η̄ · σ⁻¹ = refl) |
+| (b) | P1 Lem coefficient-truncated at n = 1 (card 128): ♭BU(1)_conn ≃ K(♭U(1),1), π_{≥2} = 0, π₂(reg^intra) = 0. P3 Cor Φ vs regulator (card 129): Φ does not factor through reg^intra |
+| (c) | J(X) ≅ H¹(X;♭ℝ)/H¹(X;ℤ) as groups with Be(X)'s structure (card 130), via `EMMaps.H-map` |
+| (d) | P3 Cor "Resolution of the Witness Claim" at U(1) (card 131); P3 Cor 4.8 and Constructive Sufficiency at U(1) (rows, cards 131, 127); P2 Cor "Causal time is the valuation" (card 132); P2 Cor "The interaction vertices" through ℓ₃ from the lattice gauge generator (card 133) |
+
+**Not done, and why** (status of all 25 in docs/Audit.md):
+- **Master equation ⇔ Q_BV² = 0:** needs Grassmann ghosts. In the even model, card 42's
+  `master_equation` holds for every S (audit correction).
+- **1-categorical Lurie:** its stated target, "B_ω ≅ k[G^δ]", is not in P2 (flagged for the
+  author).
+- **Specification only:** P1 Props mu-eta and stability-mechanism.
+- **Nothing to prove:** the true-by-definition statements (P2 Prop curvature vanishing, P3 Prop
+  5.3(iii), Cor 5.5(ii), eq. (automaton)).
+- **Out of reach, unchanged:** P1 Thm 5.1 and its corollaries, the compactness lemma, and the
+  homotopy-level CFA props.
+
 ## Deferred (author decisions)
 
 These are not out of reach; the author has deferred them.
