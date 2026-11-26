@@ -66,8 +66,10 @@ correspondence with Lean card 55's hypothesis, not a discharge.
    `Hexagon` goes through two links. The first, J in card 116's hexagon (at Ω²Y₄) against J here,
    is formalized since the Stage 16 review (card 118, `J-link`): J(X) is the image of card 116's
    homomorphism j_* in Be(X). The second, card 116's group structure on Being(X) against the one
-   used here (through H¹(X; ♭U(1))), is not. So this is still a cross-system correspondence for
-   card 55's hypothesis, not a discharge.
+   used here, is formalized since Stage 17 (card 130): J(X) is the image of a homomorphism
+   Φ'' : H¹(X;♭ℝ) → Be(X). Divisibility in Be(X) is then the image of `H¹-div` under Φ''; that
+   step is not stated. So this is still a cross-system correspondence for card 55's hypothesis,
+   not a discharge.
 2. **Positive n only.** Mathlib's `DivisibleBy A ℤ` asks for every n ≠ 0. Negative n follows by
    negation; only n + 1 is stated here.
 3. **Uniquely divisible.** H¹(X; ♭ℝ) is a ℚ-vector space (division is a homomorphism). Only

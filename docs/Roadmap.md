@@ -353,8 +353,8 @@ levels rather than a morphism in a single topos". Formally, reg^inter is a morph
 product context into pointed types (card 125). Nothing else is changed.
 
 **Not formalized in Stage 16.**
-- That J(X) ≅ H¹(X; ♭ℝ)/H¹(X; ℤ) (card 118) is a homomorphism for the group structure J(X)
-  inherits from card 116's Be(X). It needs Ψ : K(♭U(1),1) → BU(1)_conn to be a map of deloopings.
+- ~~That J(X) ≅ H¹(X; ♭ℝ)/H¹(X; ℤ) is a homomorphism for Be(X)'s structure~~: done in Stage 17
+  (card 130), by an H-map lemma rather than a map of deloopings.
 - The H²(ΠBG; π₁G) form of E, and E's group structure (card 124).
 - n ≥ 2 for J (Deligne objects, deferred).
 

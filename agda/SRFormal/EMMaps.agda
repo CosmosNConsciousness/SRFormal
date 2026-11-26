@@ -165,3 +165,45 @@ conj-id : {A B : Pointed ℓ-zero} (e : A ≃∙ B) → isHomogeneous A → (g :
   → Iso.fun (conj e) g ≡ idfun∙ A
 conj-id e hA g h = →∙Homogeneous≡ hA
   (funExt λ z → cong (invEq (fst e)) (funExt⁻ h (equivFun (fst e) z)) ∙ retEq (fst e) z)
+
+------------------------------------------------------------------------
+-- Pointed maps K(A,1) →∙ ΩW into a 1-type are H-maps: ρ(x +ₖ y) ≡ ρ x ∙ ρ y (Stage 17)
+
+open import Cubical.Homotopy.EilenbergMacLane.GroupStructure using (_+ₖ_)
+
+module _ (A : AbGroup ℓ-zero) {W : Type} {w : W} (gpd : isGroupoid (w ≡ w)) where
+  private
+    A₁ : Group ℓ-zero
+    A₁ = AbGroup→Group A
+
+    _+₁_ : EM₁ A₁ → EM₁ A₁ → EM₁ A₁
+    x +₁ y = _+ₖ_ {G = A} {n = 1} x y
+
+  -- for the representative EM₁.rec' (pointed by refl)
+  H-map-rec : (φ : fst A → Path (w ≡ w) refl refl)
+    (hom : (g h : fst A) → φ (AbGroupStr._+_ (snd A) g h) ≡ φ g ∙ φ h)
+    (x y : EM₁ A₁) → EM1.rec' A₁ gpd refl φ hom (x +₁ y)
+      ≡ EM1.rec' A₁ gpd refl φ hom x ∙ EM1.rec' A₁ gpd refl φ hom y
+  H-map-rec φ hom x y = EM1.elimSet A₁ {B = Q} (λ x → isSetΠ λ y → gpd _ _)
+    (λ y → lUnit (ρ y))
+    (λ g i y → loop-case g y i) x y
+    where
+    Q : EM₁ A₁ → Type
+    Q x = (y : EM₁ A₁) → EM1.rec' A₁ gpd refl φ hom (x +₁ y)
+      ≡ EM1.rec' A₁ gpd refl φ hom x ∙ EM1.rec' A₁ gpd refl φ hom y
+    ρ : EM₁ A₁ → w ≡ w
+    ρ = EM1.rec' A₁ gpd refl φ hom
+    loop-case : (g : fst A) (y : EM₁ A₁)
+      → PathP (λ i → ρ (emloop g i +₁ y) ≡ ρ (emloop g i) ∙ ρ y) (lUnit (ρ y)) (lUnit (ρ y))
+    loop-case g = EM1.elimProp A₁
+      {B = λ y → PathP (λ i → ρ (emloop g i +₁ y) ≡ ρ (emloop g i) ∙ ρ y) (lUnit (ρ y)) (lUnit (ρ y))}
+      (λ y → isOfHLevelPathP' 1 (gpd _ _) _ _)
+      (λ i → rUnit (φ g i))
+
+  -- **every pointed map K(A,1) →∙ ΩW into a 1-type is an H-map**
+  H-map : (ρ : (EM₁ A₁ , embase) →∙ ((w ≡ w) , refl)) (x y : EM₁ A₁)
+    → fst ρ (x +₁ y) ≡ fst ρ x ∙ fst ρ y
+  H-map ρ = subst (λ f → (x y : EM₁ A₁) → f (x +₁ y) ≡ f x ∙ f y)
+      (cong fst (Iso.leftInv (EM₁→∙≅ A₁ ((w ≡ w) , refl) gpd) ρ))
+      (H-map-rec (fst (Iso.fun (EM₁→∙≅ A₁ ((w ≡ w) , refl) gpd) ρ))
+                 (snd (Iso.fun (EM₁→∙≅ A₁ ((w ≡ w) , refl) gpd) ρ)))
