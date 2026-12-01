@@ -308,3 +308,9 @@ based ghosts, P2's convention for the forward propagator.
 | 145 | the ghost ϖ is the Maurer–Cartan form of the isotropy and the isotropy component of ω̂ = b − ϖ; [N_gh, s] = s, [N_gh, d] = 0 | (a) |
 | 146 | s b = dϖ and s ϖ = 0 computed from d̂; (d + s)(b − ϖ) = db; horizontality; non-vacuity: s b ≠ 0, F ≠ 0, the wrong ghost sign fails | (a) |
 | 147 | P1 Thm 5.1's patching computation: compatibility with the gluing ⇔ f_i − f_j = i_v d ln g_ij; L_{g_ij} closed under the bracket. Cited-dependent (Atiyah 1957), not counted | (a), cited |
+
+## Stage 26: card 148
+
+| Card | Content | Class |
+|---|---|---|
+| 148 | P3 Prop 5.3(iii), second sentence: the CH does not determine Z_CTQFT — x is not dualizable, and some strong symmetric monoidal Z sends x to a non-dualizable object (Bool in (Type, ×)); the CH cited, its conclusion's form only | (a) |

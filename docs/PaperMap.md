@@ -23,10 +23,10 @@ parameters (README, Foundations).
 | Paper | Statements formalized (rows below) | proved as stated | with an extra hypothesis or in a restricted form | out of reach | specified, not counted |
 |---|---|---|---|---|---|
 | P1 — Spectral Realization | 38 (23 Lean, 15 Agda) | 10 | 28 | 1 | 13 |
-| P2 — Causal Factorization Algebras | 44 (43 Lean, 1 Agda) | 24 | 20 | 5 | 6 |
-| P3 — Causal Topological Quantum Field Theory | 20 (8 Lean, 12 Agda) | 5 | 15 | 2 | 5 |
+| P2 — Causal Factorization Algebras | 44 (43 Lean, 1 Agda) | 24 | 20 | 3 | 6 |
+| P3 — Causal Topological Quantum Field Theory | 21 (9 Lean, 12 Agda) | 6 | 15 | 1 | 5 |
 
-The total is 102 statements formalized across P1–P3 (after Stage 25): 74 in Lean, where 682 results are checked in
+The total is 103 statements formalized across P1–P3 (after Stage 26): 75 in Lean, where 689 results are checked in
 `scripts/Axioms.lean`, and 28 in Cubical Agda, checked with `--cubical --safe --guardedness` by
 `agda/build.sh` (Agda cards 80–89, 91–93, 95–100, 103–131, 134, 135, 142, 143; cards 104–126, 128–130, 134, 135, 143 add `--cohesion` except the generic
 cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are from P4 Thm 8.1 and are not counted above. Twenty-four statements are **specified, not formalized**: their cards define the paper's object but prove nothing beyond definitions and generic facts. The column **Class** of every table gives each row's class: (a) content, (b) specification, (c) restatement. Only (a) rows are counted. See "Specified, not formalized" below, and [`docs/Audit.md`](Audit.md) for the per-card audit.
@@ -63,15 +63,13 @@ cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are 
   - **P1:**
     - Lem "Failure modes of the compactness condition", parts (i) and (ii) (part (iii) is counted,
       card 135);
-  - **P2:**
-    - Thm "Lurie";
-    - Thm "Cubical Dold–Kan";
+  - **P2** (Thm "Lurie" and Thm "Cubical Dold–Kan" are cited theorems since Stage 26, not targets):
     - Main Theorem (iii) (the regulator after rationalization);
     - the HPL on the cofree coalgebra Ŝ(A[1]) (§6.6);
     - the quantum BV pushforward.
   - **P3:**
-    - the directed HoTT comparison (§6);
-    - "the Cobordism Hypothesis does not determine Z_CTQFT".
+    - the directed HoTT comparison (§6) ("the Cobordism Hypothesis does not determine Z_CTQFT" is
+      proved since Stage 26, card 148).
 - Foundational theories that run through a paper without being a single statement (the shape
   modality, Eilenberg–MacLane spaces) are not counted separately.
 - **Changes with Stage 8.**
@@ -254,6 +252,16 @@ cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are 
     The interaction-vertices row stays counted once. The out-of-reach entry is now the
     L∞-relations alone (Grassmann ghosts).
 
+- **Changes with Stage 26** (reclassification, Stage 26 review).
+  - Theorems of others restated in the papers are cited theorems, not targets: P2 Thm "Lurie" and
+    Thm "Cubical Dold–Kan" leave the out-of-reach list for a new section "Cited theorems restated
+    in P1–P3" (not counted).
+  - P3 Prop 5.3(iii), second sentence ("Consequently the Cobordism Hypothesis does not determine
+    the CTQFT functor …") is proved as stated (card 148), with the CH cited; it leaves the
+    out-of-reach list. P3: 21 counted (9 Lean, 12 Agda), 1 out of reach.
+  - Totals: 103 counted (75 Lean, 28 Agda), 24 specified, 5 out of reach (P1 1, P2 3, P3 1); cited
+    rows: P1 4 (hypotheses), P2 2 (cited theorems).
+
 - **Changes with Stage 25** (Deferred items (4) and (8); Stage 24 survey).
   - (4a): the U(1) clause of P1 §3.1.2 is split off the de Rham row and counted, restricted, in
     Cubical Agda (card 143). It is proved without the de Rham hypothesis. The closed-manifold clause
@@ -302,6 +310,7 @@ cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are 
 | P3 Prop 5.3(ii); Cor 5.5(i) | f has no inverse, and End(x) is not a group. | `BordDir.f_not_isIso`, `BordDir.isUnit_end_x_iff`, `BordDir.end_x_not_group` — `Bord/Theorems.lean` | [2](../cards/02-f-not-invertible.md) | "Not a group" means no group structure with the same underlying monoid. | (a) |
 | P3 Prop 5.3(iii) | Hom(x^{⊗m}, x^{⊗n}) is empty when m ≠ n. | `BordDir.isEmpty_hom_xPow`, `BordDir.isEmpty_hom_of_ne` — `Bord/Theorems.lean` | [3](../cards/03-no-duals.md) | Proved by counting points, not by the causal-geometry argument. | (c) |
 | P3 Cor 5.5(iii) | Hom(𝟙, y ⊗ x) is empty for every y, so there is no coevaluation and x has no left or right dual. | `BordDir.isEmpty_hom_unit_tensor_x`, `BordDir.isEmpty_hom_unit_x_tensor`, `BordDir.isEmpty_exactPairing_left`, `BordDir.isEmpty_exactPairing_right`, `BordDir.isEmpty_hasLeftDual_x`, `BordDir.isEmpty_hasRightDual_x` — `Bord/Theorems.lean` | [3](../cards/03-no-duals.md) | "Dual" is Mathlib's `ExactPairing`; both left and right duals are excluded. | (a) |
+| P3 Prop 5.3(iii), second sentence | "Consequently the Cobordism Hypothesis does not determine the CTQFT functor $Z_{\mathrm{CTQFT}}\colon\mathrm{Bord}_1^{\mathrm{dir}}\to\mathcal{C}$, which is accordingly not a fully extended theory." Both halves of the CH's conclusion fail for Bord^dir_1: x is not dualizable, and some strong symmetric monoidal Z sends x to a non-dualizable object (Bool in (Type, ×)). | `Dualizable`, `CHClassifies`, `subsingleton_of_exactPairing`, `not_dualizable_of_nontrivial`, `BordDir.x_not_dualizable`, `BordDir.exists_Z_not_dualizable`, `BordDir.ch_does_not_determine`, `BordDir.ch_does_not_determine'` — `Bord/CobordismHypothesis.lean` | [148](../cards/148-cobordism-hypothesis.md) | As stated. The CH (Lurie 2009) is cited: it enters only as the form of its conclusion (`CHClassifies`); its truth is not used. For n = 1, fully dualizable = dualizable. | (a) |
 | P3 Cor 5.5(ii) | There is no closed causal curve: End(𝟙) is the identity alone, and nothing creates points from, or annihilates them into, the empty set. | `BordDir.end_unit_eq_id`, `BordDir.isEmpty_hom_unit_xPow`, `BordDir.isEmpty_hom_xPow_unit` — `Bord/ClosedCurves.lean` | [7](../cards/07-no-closed-curves.md) | Immediate from the combinatorial definition, which has no components without endpoints. | (c) |
 | P3 Cor 5.5(iv) | Bord^dir_1 carries a dagger with f† = f and σ† = σ⁻¹, and every dagger fixes f (and each fⁿ). | `DaggerStructure`, `BordDir.dagger`, `BordDir.dagger_f`, `BordDir.dagger_perm`, `BordDir.dagger_tensor`, `BordDir.dagger_braiding`, `BordDir.endDagger_f`, `DaggerStructure.dag_f`, `DaggerStructure.dag_f_pow` — `Bord/Dagger.lean` | [8](../cards/08-dagger.md) | Stated geometrically (orientation reversal of bordisms); the Lean states its combinatorial content, that every dagger fixes f. | (a) |
 | P3 Prop 5.4; Cor 5.6, first sentence | Bord^dir_1 is free: evaluation at (x, f) is an equivalence between strong symmetric monoidal functors Bord^dir_1 → 𝒞 and pairs (X, e : X → X). Each pair extends, uniquely up to monoidal isomorphism compatible with the given F(x) ≅ X. | `StrongSymFun`, `EndoPair`, `ev`, `ev_isEquivalence`, `freenessEquivalence`, `extension_unique_at_x` — `Free/Equivalence.lean`; `extension_exists`, `extension_unique`, `extensions_iso` — `Free/Theorem4.lean`; hom-sets End(x^{⊗n}) ≅ ℕ ≀ Sₙ: `Wreath`, `endWreath`, `endWreathPow`, `FreeSym.gen`, `FreeSym.end_decomp`, `FreeSym.end_decomp_unique` — `Bord/Wreath.lean` | [4](../cards/04-freeness.md), [101](../cards/101-wreath-product.md) | Z(x) is 𝟙 ⊗ X, so existence and compatibility with j go through the left unitor. The wreath law is (a, σ)(b, τ) = (b + a ∘ τ, στ), for Mathlib's End convention. | (a) |
@@ -513,13 +522,22 @@ These are the summary's "out of reach" column.
 | Paper and location | Statement | Missing theory | Class |
 |---|---|---|---|
 | P1 Lem "Failure modes of the compactness condition" (lem:compactness-failure), parts (i) and (ii) | (i) non-compact base, continuous spectrum, failure of finite-dimensionality; (ii) non-compact semisimple part, no invariant fiber metric | (i) spectral theory of Laplacians on non-compact manifolds (compact resolvent, continuous spectrum); (ii) invariant forms on non-compact semisimple Lie algebras and gauge-covariant operators on ad P (part (iii) is counted, card 135) | — |
-| P2 Thm "Lurie" (thm:Lurie-equiv) | E₁-algebras in Ch(k) ≃ locally constant factorization algebras on ℝ | ∞-operads, E₁-algebras and factorization algebras in Ch(k) (cited, not formalized) | — |
-| P2 Thm "Cubical Dold–Kan" (thm:cubical-DK) | normalized chains: cubical abelian groups with connections ≃ chain complexes | cubical sets with connections and their normalization | — |
 | P2 Main Theorem (iii) | the regulator after rationalization | rational homotopy theory (𝓜(ΠÊ), K(ℚ,2)) and the shape of Ê | — |
 | P2 §6.6, HPL on the cofree coalgebra | the HPL on Ŝ(A[1]) | completed symmetric coalgebras and coderivations | — |
 | P2 quantum BV pushforward | δ + ħΔ_BV and its homological perturbation | the BV Laplacian and Berezin integration over odd fibres | — |
 | P3 §6, the directed HoTT comparison, apart from Rem 6.3 (card 142) | comparison with directed type theory | the remaining sentences of §6 are metatheoretic (which foundation suffices) or restate formalized results (Stage 22 survey, `SurveyStage22.md`); a Rzk formalization waits for Rzk ≥ 0.10 (Deferred) | — |
-| P3 "the Cobordism Hypothesis does not determine Z_CTQFT" | the remark of §5 | the cobordism hypothesis for (∞,n)-categories | — |
+
+### Cited theorems restated in P1–P3 (cited hypothesis; not formalization targets)
+
+Stage 26 review: theorems of others that the papers restate are never targets. Each enters as a
+cited hypothesis, stated in the definitions it uses (the HCT inventory of `SurveyStage26.md` §3
+says which of those definitions exist), and the author's statements that use it are proved
+conditional on it. Not counted.
+
+| Paper and location | Statement | Agda name(s) and file | Depends on | Class |
+|---|---|---|---|---|
+| P2 Thm "Lurie" (thm:Lurie-equiv) | E₁-algebras in Ch(k) ≃ locally constant factorization algebras on ℝ (Lurie, Higher Algebra, Thm 5.4.5.9) | not yet stated | **Lurie 2017, HA Thm 5.4.5.9**. Stating it needs ∞-operads over Assoc/E₁, E₁-algebras in Ch(k) and locally constant factorization algebras (SurveyStage26 §3). P2 Prop "The causal slice is an E₁-algebra" is proved conditional on it. | — (cited theorem) |
+| P2 Thm "Cubical Dold–Kan" (thm:cubical-DK) | normalized chains: cubical abelian groups with connections ≃ chain complexes (Brown–Higgins) | not yet stated | **Brown–Higgins 2003** (cubical abelian groups with connections are equivalent to crossed complexes / chain complexes). Stating it needs cubical sets with connections and their normalization (SurveyStage26 §3). | — (cited theorem) |
 
 ### Statements that depend on a cited hypothesis (de Rham; form classifiers; Atiyah 1957)
 
