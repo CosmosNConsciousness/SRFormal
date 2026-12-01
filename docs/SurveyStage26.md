@@ -30,7 +30,7 @@ author's statement is proved as written."
 No library code is written here. The one new proof (card 148) was asked for in item 1 of the first
 correction.
 
-**Sources not in the repository.** P4 and P5 are not in `papers/`. Their statements (P4 Thm 3.2,
+**P4–P5 (dropped, Stage 26 review).** P4 and P5 are not in `papers/`. Their statements (P4 Thm 3.2,
 Thm 11.1, Def 10.1, Lem 10.3, Thm 10.4; P5 Prop 6.1, Thm 6.7) are known here only through P1–P3's
 citations of them. They are outside this survey's target. Unlocking them is recorded only where
 P1–P3's own sentences describe them.
@@ -387,8 +387,20 @@ Status is one of:
    - the factorization-homology and geometric-field-theory comparisons (P1 §3.4, P3 §5);
    - P3 §6's "which foundation suffices".
 5. **The order of steps 2–9.** The proposal is by rows served per week: L-T, then L-S, then L-G.
-6. **P4–P5 sources.** P4 and P5 are not in `papers/`. Step 4's every-level rows cite P4 Thm 3.2 and
-   Thm 11.1. Add the P4/P5 texts when P4–P5 begin.
+**Decisions (Stage 26 review).**
+1. "Done" = formally stated and checked. Faithful definitions, and statements that are trivial in the
+   paper itself, are recorded as specified; they are not counted as content.
+2. Non-abelian shapes: cite "the shape of a closed manifold is its homotopy type" as a Layer 2
+   hypothesis, stated formally in the cohesive layer, with the model and citation named; the card
+   records that it implies results open in plain HoTT (e.g. S³ deloops), which hold in the model.
+3. The (∞,1)-layer is built externally in Lean as the last step, after the author has coordinated
+   with the InfinityCosmos project. Until then those sentences are stated at the homotopy-category
+   level as restricted rows.
+4. Interpretive sentences (physical identifications) and metatheoretic ones (P3 §6) are not
+   targets: classes "interpretive" and "metatheoretic". Principles such as Boundary Realization are
+   recorded as framework axioms (specified).
+5. Order: the tower, then spectra, then general G.
+6. P4–P5 are dropped (the former item 6 is removed).
 
 ---
 

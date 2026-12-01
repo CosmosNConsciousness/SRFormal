@@ -497,7 +497,7 @@ with Stage 21's odd ghosts. (8b) is a cited-dependent row (Atiyah 1957), not cou
 - Counts: P1 38 counted, 13 specified, 1 out of reach (Lem compactness (i)–(ii)); totals 102 counted,
   24 specified, 8 out of reach. No P1 §5 sentence was found false as written.
 
-## Stage 26: survey (no library code). In review
+## Stage 26: survey (no library code). Done (PR #35)
 
 [`SurveyStage26.md`](SurveyStage26.md). After the author's two corrections, the target is every
 statement of P1–P3 formally stated, and every author's statement proved as written. Theorems of
@@ -508,7 +508,7 @@ others enter as cited hypotheses, stated in the definitions they use.
   non-abelian layers (§5), and a build order (§6): L-T (tower), L-S (spectra), L-G (general G),
   L-L (Lie algebroids), Lean algebra, cubical sets with connections, rational, E₁/lcFA models;
   then the external (∞,1)-layer.
-- P4–P5 (Deferred item 6) wait.
+- Decisions: see `SurveyStage26.md` §7. P4–P5 (Deferred item 6) are dropped.
 
 ## Deferred work: order (Stage 20 brief)
 
@@ -521,7 +521,7 @@ recorded by number only, as in the brief.
    (1a) deferred, last (Stage 24 review); (1b) and (4b) are research items.
 4. (8) P1 Thm 5.1. **Done in Stage 25** in restricted form ((8a) counted; (8b) cited-dependent);
    Thm 5.1 as stated (8c) stays out of reach.
-5. (6) P4–P5.
+5. (6) P4–P5. **Dropped** (Stage 26 review).
 6. (2, 3, 9, 10), when nearby.
 
 Upstreaming (7) is surveyed in Stage 20, Part B. Whether to submit is the author's decision.
