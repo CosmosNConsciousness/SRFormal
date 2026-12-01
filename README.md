@@ -304,6 +304,9 @@ Stages 1–19, the phase (d) survey and the survey of phases E and F with its fi
     not targets.
 28. **Step 1:** cleanup without a new layer: cards 149–154 and updates to cards 139, 143 (P1–P3
     remark claims, two definitions, the ghost-number grading, the U(1) corner as K(♭ℝ,2)).
+29. **Step 2:** the tower internally (L-T): cards 155–159 (P1 Def mech-obs-gen; the intrinsic
+    cell is invertible exactly when the covering is an equivalence; Prop mu-eta with a
+    non-invertible relational cell; the tower of §2 with slices as families; P3 Def forward-arrow).
 
 The files of each stage:
 

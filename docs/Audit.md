@@ -327,3 +327,13 @@ based ghosts, P2's convention for the forward propagator.
 | 154 | P2 Def complex-B: H ⊕ H with ∂_free = Q_BV restricted, which vanishes | (b) |
 | 139 (update) | the ghost-number derivation N; [N, s] = s | (a) |
 | 143 (update) | q surjective on classes at circle test objects; Π♭_dR Ê_ω ≃∙ K(♭ℝ, 2) | (a) |
+
+## Step 2: cards 155–159
+
+| Card | Content | Class |
+|---|---|---|
+| 155 | P1 Def mech-obs-gen: the cell of q as the unit of q* ⊣ Π_q; on sections it is restriction; ηcov, ηrel on the object of comparisons, the three kinds of q, the test object, the class | (b) |
+| 156 | P1 §2.3.1: the intrinsic cell (unit whiskered by π*) is invertible exactly when q is an equivalence; not invertible for 1 → S¹ | (a) |
+| 157 | P1 Prop mu-eta internally: μ, the Cartesian square, the mate along μ; non-vacuity: the relational cell between the helix and constant ℤ is not invertible | (c) |
+| 158 | P1 §2 tower internally: runs and indices (concatenate), inForce, μrun, towerMap, Tower (input typed), base change strictly functorial, iterated slice, TowerObstructions (obstruction computed) | (b) |
+| 159 | P3 Def forward-arrow: the vacua, the slicing transition carrying one to the other, the cell of the node | (b) |
