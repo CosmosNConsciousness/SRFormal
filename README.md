@@ -5,8 +5,8 @@ three papers of the *Spectral Realization* series:
 P1 (*Spectral Realization*), P2 (*Causal Factorization Algebras*) and P3 (*Causal Topological
 Quantum Field Theory*). The sources are in [`papers/`](papers), in their versions of 21 November
 2026. Every formalized statement has a statement card: Lean cards 00–79 in [`cards/`](cards), and
-Cubical Agda cards 80–89, 91–93, 95–100, 103–131, 134, 135, 142 and 143 in [`agda/cards/`](agda/cards)
-(cards 90, 94, 101, 102, 132, 133, 136–141 and 144–148 are Lean, in `cards/`).
+Cubical Agda cards 80–89, 91–93, 95–100, 103–131, 134, 135, 142, 143 and 149–151 in [`agda/cards/`](agda/cards)
+(cards 90, 94, 101, 102, 132, 133, 136–141, 144–148 and 152–154 are Lean, in `cards/`).
 Each card gives the paper statement in plain language, the Lean or Agda statement, and every
 difference between them. [`docs/PaperMap.md`](docs/PaperMap.md) maps each paper statement to its
 Lean or Agda names and its card, and opens with a count per paper.
@@ -302,6 +302,8 @@ Stages 1–19, the phase (d) survey and the survey of phases E and F with its fi
 27. **Step 0:** the 61 remarks of P1–P3 audited (`docs/RemarkAudit.md`); 8 definitions and 13
     remark claims recorded as pending rows; interpretive and metatheoretic sentences marked as
     not targets.
+28. **Step 1:** cleanup without a new layer: cards 149–154 and updates to cards 139, 143 (P1–P3
+    remark claims, two definitions, the ghost-number grading, the U(1) corner as K(♭ℝ,2)).
 
 The files of each stage:
 

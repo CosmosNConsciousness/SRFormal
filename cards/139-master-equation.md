@@ -30,6 +30,19 @@ theorem master_fails : (Squad 1 1, Squad 1 1) ≠ 0      -- E = G = Unit
 theorem wrong_ghost_sign : with ε = +1 on (c, c‡), s(c‡ g) = -Σ_e D e g • A‡ e
 ```
 
+**Ghost number (Step 1, `SRFormal/BV/GhostNumber.lean`).** The ghost-number derivation N (A ↦ 0,
+c ↦ +1, A‡ ↦ −1, c‡ ↦ −2) is an even superderivation, and the BV differential has ghost number
+one, for every symmetric M:
+
+```lean
+noncomputable def Ngh : OB E G →ₗ[ℚ] OB E G      -- −2 c‡∂/∂c‡ − A‡∂/∂A‡ + c∂/∂c
+theorem Ngh_even : IsEvenDer Ngh
+theorem Ngh_sBV (hM : M.IsSymm) : Ngh ∘ₗ sBV D M - sBV D M ∘ₗ Ngh = sBV D M
+theorem Ngh_sBV_P2 : Ngh ∘ₗ sBV D 0 - sBV D 0 ∘ₗ Ngh = sBV D 0
+```
+
+This removes the restriction "parity only, no ghost-number grading".
+
 ## Non-vacuity
 
 - **Without odd ghosts the statement is empty; with them it can fail.** Card 42's antibracket

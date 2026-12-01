@@ -12,7 +12,8 @@ theorem), and when π₀𝓔_ω(X, Π♭_dR Ê_ω) = 0, as at the U(1) level ove
 H²(S¹;ℝ) = 0." Stage 24 survey, (4a); Stage 24 review, decision 1.
 
 **Agda files:** `agda/SRFormal/Cohesion/CircleClasses.agda` (general),
-`agda/SRFormal/Cohesion/DeRhamU1.agda` (at U(1))
+`agda/SRFormal/Cohesion/DeRhamU1.agda` (at U(1)), `agda/SRFormal/Cohesion/DeRhamU1Lift.agda`
+(surjectivity and K(♭ℝ,2), Step 1)
 
 ## Statement (plain language)
 
@@ -96,16 +97,17 @@ corner-not-contr : ¬ isContr ΠdR
 ## Differences from the paper
 
 1. **Only the U(1) clause.** The closed-manifold clause still needs de Rham's theorem ([My]
-   Conjecture 3.3.8, open) and stays a cited-hypothesis row. The surjectivity of the lift itself is
-   not restated. The card proves the vanishing that P1 gives as the reason for it.
-2. **"This group is H²(S¹; ℝ)".** The card proves that the class set, and the group card 116 puts
-   on it, is trivial. It shows that the corner is connected with Ω ≃ K(♭ℝ, 1), which is the data of
-   a K(♭ℝ, 2). It does not build the equivalence of the corner with K(♭ℝ, 2) as pointed types (card
-   96's recognition would need the H-structure). P1's ℝ is ♭ℝ, ℝ with the discrete topology.
+   Conjecture 3.3.8, open) and stays a cited-hypothesis row. Since Step 1 the U(1) clause's
+   conclusion is proved too: q = σg is surjective on classes at every circle test object
+   (`q-surjective`, `DeRhamU1Lift.agda`).
+2. **"This group is H²(S¹; ℝ)".** Since Step 1 the corner is identified with K(♭ℝ, 2) as a pointed
+   type (`ΠdR≃K♭R₂`, by card 96's EM recognition). The loop-space equivalence is re-pointed by a
+   translation in the abelian H-space K(♭ℝ, 1). So π₀(X → Π♭_dR Ê_ω) = H²(X; ♭ℝ) by definition.
+   P1's ℝ is ♭ℝ, ℝ with the discrete topology.
 3. **Over C_N.** The test object is the circle that realizes C_N (S¹), or the smooth circle R/ℤ. The
    general lemma holds for every X with ʃX ≃ S¹.
 4. **The form classifiers.** BU(1)_conn is defined from the cited form classifiers (card 109), so
    the instance depends on them, as do the other counted U(1) rows (cards 116–120). The Stage 24
    survey said "no form classifiers". That holds for the general lemma, not for the instance.
 
-**Sign-off:** ☒ approved — 2026-11-26
+**Sign-off:** ☒ approved — 2026-11-26 (Step 1 update approved 2026-12-01)

@@ -314,3 +314,16 @@ based ghosts, P2's convention for the forward propagator.
 | Card | Content | Class |
 |---|---|---|
 | 148 | P3 Prop 5.3(iii), second sentence: the CH does not determine Z_CTQFT — x is not dualizable, and some strong symmetric monoidal Z sends x to a non-dualizable object (Bool in (Type, ×)); the CH cited, its conclusion's form only | (a) |
+
+## Step 1: cards 149–154, and updates to 139, 143
+
+| Card | Content | Class |
+|---|---|---|
+| 149 | P3 Def inhabited (Agda): ∥a ≡ b∥₁; loop types inhabited; two inhabitants with different classes | (b) |
+| 150 | P3 Rem compactification-halting: Map(R×R, K(ℤ,2)) ≃ K(ℤ,2), components a point | (a) |
+| 151 | P1 Rem flat-vs-charge: ∥S¹ → K(A,1)∥₂ ≅ A; the flat output's classes ≅ ♭U(1) | (a) |
+| 152 | P2 Rems: ∂_□ x ≠ 0 for distinct edges; C²(HDA) ≠ 0 for two processes, 0 on C_N | (a) |
+| 153 | P1 Rem no-strict-adjunction: no counit S_hA ⇒ id when ker A ≠ 0; at U(1) over C_N | (a) |
+| 154 | P2 Def complex-B: H ⊕ H with ∂_free = Q_BV restricted, which vanishes | (b) |
+| 139 (update) | the ghost-number derivation N; [N, s] = s | (a) |
+| 143 (update) | q surjective on classes at circle test objects; Π♭_dR Ê_ω ≃∙ K(♭ℝ, 2) | (a) |
