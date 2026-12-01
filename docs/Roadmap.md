@@ -541,6 +541,20 @@ external (∞,1)-layer, after the author has coordinated with InfinityCosmos. On
   - Left for Step 4 (general G): "precisely when π₁(G)=0" and E ≅ Hom(π₁G, π₁G); Prop
     stability-mechanism beyond U(1). Internally π₁ of a smooth group is the shape's (ʃG), not the
     truncation of G, so this needs the cited shape hypothesis.
+- **Step 3. Done** (spectra, L-S).
+  - Proved: P1 eq. (u1-shape) as stated, ΠÊ_ω ≃ Σ²Hℤ as spectra (card 163; each level deloops the
+    previous one by card 96's construction).
+  - Specified: P1 Def being-becoming (card 162); its abelian groups proved generically (card 160).
+  - New layer: Ω-spectra, shifts, Hℤ (card 160); ♭ and ʃ levelwise (card 161); the hexagon at
+    every level of Ê_U(1) (card 163).
+  - Moved item done: P1 §3.1.2's closed-manifold clause, conditional on `DeRham` and [My] §3.3's
+    identification (card 164, cited-dependent).
+  - Moved on:
+    - the Stage 6 port to Agda, and Rem no-curvature-detection → Step 4. The class-level hexagon
+      is then ported once and instantiated for general G. Synthesis maps exist only pointwise
+      without choice, so the port states them as data.
+    - Rem left-corner-real → Step 5 (higher Deligne objects from Λⁿ).
+    - Spectrification (fiber = cofiber) stays optional (survey §5.A, S5).
 
 ## Deferred work: order (Stage 20 brief)
 
