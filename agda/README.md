@@ -154,8 +154,12 @@ cards 00–79. Cards 80–89, 91–93, 95–100 and 103 are Agda cards (90, 94, 
 | `SRFormal/Cohesion/DeRhamU1Lift.agda` | P1 §3.1.2 at U(1): q surjective on classes; Π♭_dR Ê_ω ≃∙ K(♭ℝ,2) | 143 |
 | `SRFormal/Cohesion/TowerMechanisms.agda` | P1 Def mech-obs-gen: the cell as the unit, on sections restriction; the intrinsic cell is invertible exactly when q is an equivalence; Prop mu-eta; non-invertible cells of both mechanisms (no `--cohesion`) | 155–157 |
 | `SRFormal/Cohesion/TowerInternal.agda` | P1 §2's tower internally: runs, inForce, μrun, tower map, strict base change, computed obstruction; P3 Def forward-arrow (no `--cohesion`) | 158, 159 |
+| `SRFormal/Spectra.agda` | Ω-spectra, toSpectrum, shifts, H A, Σ²Hℤ, SpEquiv; classes form an abelian group (no `--cohesion`) | 160 |
+| `SRFormal/Cohesion/StableLayer.agda` | ♭ and ʃ on spectra, levelwise; P1 Def being-becoming | 161, 162 |
+| `SRFormal/Cohesion/EhatU1.agda` | Ê_U(1) as a spectrum; ΠÊ ≃ Σ²Hℤ as spectra; the hexagon at every level | 163 |
+| `SRFormal/Cohesion/GaugeFixingLift.agda` | P1 §3.1.2's closed-manifold clause, conditional on de Rham | 164 |
 | `SURVEY.md` | Which statements of P1 and P3 the library makes provable (the accepted survey) | — |
-| `cards/` | Agda cards 80–89, 91–93, 95–100, 103–131, 134, 135, 142, 143, 149–151, 155–159, and the template (cards 90, 94, 101, 102 are Lean, in `cards/`) | — |
+| `cards/` | Agda cards 80–89, 91–93, 95–100, 103–131, 134, 135, 142, 143, 149–151, 155–164, and the template (cards 90, 94, 101, 102 are Lean, in `cards/`) | — |
 | `install.sh`, `build.sh` | Install Agda 2.8.0; check everything | — |
 
 A note on elaboration. The delooping isomorphisms (`πK`, `ΩK`, `πEM`, `ΩEM`), χ₂ and the

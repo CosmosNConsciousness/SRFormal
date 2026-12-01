@@ -29,3 +29,4 @@ import SRFormal.Cohesion.TowerInternal
 import SRFormal.CausalCompleteness
 import SRFormal.Inhabited
 import SRFormal.EM1Classes
+import SRFormal.Spectra

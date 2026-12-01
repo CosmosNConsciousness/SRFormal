@@ -337,3 +337,14 @@ based ghosts, P2's convention for the forward propagator.
 | 157 | P1 Prop mu-eta internally: μ, the Cartesian square, the mate along μ; non-vacuity: the relational cell between the helix and constant ℤ is not invertible | (c) |
 | 158 | P1 §2 tower internally: runs and indices (concatenate), inForce, μrun, towerMap, Tower (input typed), base change strictly functorial, iterated slice, TowerObstructions (obstruction computed) | (b) |
 | 159 | P3 Def forward-arrow: the vacua, the slicing transition carrying one to the other, the cell of the node | (b) |
+
+## Step 3: cards 160–164
+
+| Card | Content | Class |
+|---|---|---|
+| 160 | Ω-spectra, toSpectrum (ℤ-indexed), shifts, H A, Σ²Hℤ, SpEquiv; the classes π₀(X → E₀) form an abelian group | (b); (a) generic |
+| 161 | ♭ and ʃ on crisp spectra, levelwise (ʃ needs connected levels); the zero spectrum is in Becoming | (b) |
+| 162 | P1 Def being-becoming: Being = spectra, Becoming = ♭-modal crisp spectra, Being(X), Becoming(X) | (b) |
+| 163 | P1 eq. (u1-shape): ΠÊ_U(1) ≃ Σ²Hℤ as spectra; the hexagon at every level of Ê_U(1) | (a) |
+| 164 | P1 §3.1.2 closed-manifold clause, conditional on DeRham and [My] §3.3's identification | (a), cited-dependent |
+

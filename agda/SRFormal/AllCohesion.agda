@@ -49,3 +49,6 @@ import SRFormal.Cohesion.DeRhamU1
 import SRFormal.Cohesion.DiamondClasses
 import SRFormal.Cohesion.FlatOutputU1
 import SRFormal.Cohesion.DeRhamU1Lift
+import SRFormal.Cohesion.StableLayer
+import SRFormal.Cohesion.EhatU1
+import SRFormal.Cohesion.GaugeFixingLift

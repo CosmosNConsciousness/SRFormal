@@ -307,6 +307,8 @@ Stages 1–19, the phase (d) survey and the survey of phases E and F with its fi
 29. **Step 2:** the tower internally (L-T): cards 155–159 (P1 Def mech-obs-gen; the intrinsic
     cell is invertible exactly when the covering is an equivalence; Prop mu-eta with a
     non-invertible relational cell; the tower of §2 with slices as families; P3 Def forward-arrow).
+30. **Step 3:** spectra (L-S): cards 160–164 (Ω-spectra and Hℤ; ♭ and ʃ on spectra; P1 Def
+    being-becoming; ΠÊ ≃ Σ²Hℤ as spectra at U(1); the closed-manifold clause conditional on de Rham).
 
 The files of each stage:
 

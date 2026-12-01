@@ -42,8 +42,9 @@ open import Cubical.Data.Sigma
 open import Cubical.Data.Nat using (ℕ ; suc)
 open import Cubical.Algebra.AbGroup
 open import Cubical.HITs.PropositionalTruncation using (∥_∥₁)
+open import Cubical.HITs.SetTruncation as ST using (∥_∥₂)
 open import Cubical.Foundations.Function using (_∘_)
-open import Cubical.Foundations.Equiv using (fiber)
+open import Cubical.Foundations.Equiv using (fiber ; _≃_ ; equivFun)
 open import Cubical.Data.Int using (ℤ ; pos)
 open import Cubical.Algebra.Group using (Group ; GroupStr)
 open import Cubical.Algebra.Group.Morphisms using (GroupHom)
@@ -93,6 +94,19 @@ record DeRhamSetting : Type₂ where
 
   conj→deRham : Conj-3-3-8 → DeRham
   conj→deRham c X m k = ExactAtH♭.vanishes→everyClassClosed (seq X k) (c X m k)
+
+-- [My] §3.3, the identification of P1's gauge-fixing lift with the de Rham map: at a test object
+-- X, the classes of maps into the hexagon's corner ♭_dR (the infinitesimal remainder g) are the
+-- closed forms Λ^{k+1}_cl(X), those into Π♭_dR = ʃg are H^{k+1}(X; ♭ℝ), and the projection
+-- σg : g → ʃg induces [My]'s map `per` on classes. In the model this is [My]'s construction of
+-- the sequence of §3.3 from the hexagon of Thm 2.4.2.
+record GaugeFixingLink (g ʃg : Type) (σg : g → ʃg) (X : Type) (E : ExactAtH♭) : Type₁ where
+  open ExactAtH♭ E
+  field
+    toΛ : ∥ (X → g) ∥₂ → fst Λcl
+    toΛ-surj : (a : fst Λcl) → ∥ Σ[ c ∈ ∥ (X → g) ∥₂ ] toΛ c ≡ a ∥₁
+    toH : ∥ (X → ʃg) ∥₂ ≃ fst H♭
+    comm : (c : ∥ (X → g) ∥₂) → equivFun toH (ST.map (σg ∘_) c) ≡ fst per (toΛ c)
 
 ------------------------------------------------------------------------
 -- Form classifiers ([My] Assumption 1, third item)
