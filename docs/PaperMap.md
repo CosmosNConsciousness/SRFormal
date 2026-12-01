@@ -22,12 +22,12 @@ parameters (README, Foundations).
 
 | Paper | Statements formalized (rows below) | proved as stated | with an extra hypothesis or in a restricted form | out of reach | specified, not counted |
 |---|---|---|---|---|---|
-| P1 — Spectral Realization | 38 (23 Lean, 15 Agda) | 10 | 28 | 1 | 14 |
-| P2 — Causal Factorization Algebras | 44 (43 Lean, 1 Agda) | 24 | 20 | 3 | 6 |
-| P3 — Causal Topological Quantum Field Theory | 21 (9 Lean, 12 Agda) | 6 | 15 | 0 | 5 |
+| P1 — Spectral Realization | 40 (24 Lean, 16 Agda) | 10 | 30 | 1 | 14 |
+| P2 — Causal Factorization Algebras | 45 (44 Lean, 1 Agda) | 25 | 20 | 3 | 7 |
+| P3 — Causal Topological Quantum Field Theory | 22 (9 Lean, 13 Agda) | 6 | 16 | 0 | 6 |
 
-Since Step 0 there are also 21 **pending** rows (8 definitions not yet stated, 13 author's claims in remarks; section "Pending") and 2 rows that are **not targets** (interpretive, metatheoretic). The total is 103 statements formalized across P1–P3 (after Step 0): 75 in Lean, where 689 results are checked in
-`scripts/Axioms.lean`, and 28 in Cubical Agda, checked with `--cubical --safe --guardedness` by
+Since Step 0 there are also **pending** rows (14 after Step 1: definitions not yet stated and author's claims in remarks; section "Pending") and 2 rows that are **not targets** (interpretive, metatheoretic). The total is 107 statements formalized across P1–P3 (after Step 1): 77 in Lean, where 703 results are checked in
+`scripts/Axioms.lean`, and 30 in Cubical Agda, checked with `--cubical --safe --guardedness` by
 `agda/build.sh` (Agda cards 80–89, 91–93, 95–100, 103–131, 134, 135, 142, 143; cards 104–126, 128–130, 134, 135, 143 add `--cohesion` except the generic
 cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are from P4 Thm 8.1 and are not counted above. Twenty-four statements are **specified, not formalized**: their cards define the paper's object but prove nothing beyond definitions and generic facts. The column **Class** of every table gives each row's class: (a) content, (b) specification, (c) restatement. Only (a) rows are counted. See "Specified, not formalized" below, and [`docs/Audit.md`](Audit.md) for the per-card audit.
 
@@ -251,6 +251,14 @@ cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are 
   - P2's ghost–field vertices ℓ_k are formalized at all orders from the Bernoulli series (card 136).
     The interaction-vertices row stays counted once. The out-of-reach entry is now the
     L∞-relations alone (Grassmann ghosts).
+
+- **Changes with Step 1** (cleanup without a new layer).
+  - Counted: P1 Rem flat-vs-charge (card 151), P1 Rem no-strict-adjunction (card 153), P2 Rems on
+    ∂_□ and C²(HDA) (card 152), P3 Rem compactification-halting (card 150).
+  - Specified: P3 Def inhabited (card 149), P2 Def complex-B (card 154).
+  - Updated: card 139 (ghost-number grading), card 143 (q surjective; corner ≃∙ K(♭ℝ,2)).
+  - Counts: 107 counted (77 Lean, 30 Agda), 27 specified, 4 out of reach, 14 pending, 2 not
+    targets, 5 cited rows.
 
 - **Changes with Step 0** (remark audit, `RemarkAudit.md`).
   - The 61 remarks of P1–P3 are classified: 43 carry an author's claim (30 covered by existing
