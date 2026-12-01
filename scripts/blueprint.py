@@ -158,7 +158,11 @@ def parse_papermap():
             continue  # P4 rows and the like
         row = dict(zip(header, c + [""] * (len(header) - len(c))))
         names_col = next((h for h in header if "name" in h.lower()), None)
-        if "Specified" in section:
+        if "Not targets" in section:
+            category = "not a target"
+        elif "Pending" in section:
+            category = "pending"
+        elif "Specified" in section:
             category = "specified"
         elif "Out of reach" in section:
             category = "out of reach"
@@ -230,6 +234,8 @@ def build():
     for r, _, _ in out_rows:
         k = (r["paper"], "counted" if r["category"] == "counted" else
              "out of reach" if r["category"] == "out of reach" else
+             "pending" if r["category"] == "pending" else
+             "not a target" if r["category"] == "not a target" else
              "cited" if r["category"].startswith("cited") else "specified")
         counts[k] = counts.get(k, 0) + 1
 
@@ -253,11 +259,11 @@ tr.oor td.cat { background:var(--oor) } code.bad { color:var(--bad) }
 statement cards. Classes: (a) content, (b) specification, (c) restatement. Only (a) is counted.</p>
 """]
     parts.append("<table><tr><th>Paper</th><th>counted (a)</th><th>specified</th>"
-                 "<th>out of reach</th><th>cited hypothesis</th></tr>")
+                 "<th>out of reach</th><th>pending</th><th>cited hypothesis</th><th>not a target</th></tr>")
     for p in ("P1", "P2", "P3"):
         parts.append("<tr><td>%s</td>%s</tr>" % (p, "".join(
             "<td>%d</td>" % counts.get((p, k), 0)
-            for k in ("counted", "specified", "out of reach", "cited"))))
+            for k in ("counted", "specified", "out of reach", "pending", "cited", "not a target"))))
     parts.append("</table>")
     if problems:
         parts.append('<p class="bad">%d check problems; run with --check.</p>' % len(problems))
@@ -268,7 +274,8 @@ statement cards. Classes: (a) content, (b) specification, (c) restatement. Only 
             if r["paper"] != p:
                 continue
             cat = r["category"]
-            trc = "counted" if cat == "counted" else "oor" if cat == "out of reach" else "specified"
+            trc = ("counted" if cat == "counted" else "oor" if cat in ("out of reach", "pending", "not a target")
+                   else "specified")
             extra = ("<br><small>missing: %s</small>" % md_inline(r["missing"])) if r["missing"] else ""
             parts.append("<tr class=\"%s\"><td>%s</td><td>%s</td><td>%s</td><td class=\"cat\">%s%s</td>"
                          "<td>%s</td><td>%s</td></tr>" % (
