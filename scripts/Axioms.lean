@@ -696,3 +696,17 @@ open SRFormal BordDir
 #print axioms SRFormal.BordDir.exists_Z_not_dualizable
 #print axioms SRFormal.BordDir.ch_does_not_determine
 #print axioms SRFormal.BordDir.ch_does_not_determine'
+#print axioms SRFormal.HDA.bdGen_two_ne_zero
+#print axioms SRFormal.HDA.bdGen_two_ne_zero_of_distinct
+#print axioms SRFormal.HDA.C2_nontrivial
+#print axioms SRFormal.HDA.C2_worldline_trivial
+#print axioms SRFormal.BV.Ngh_even
+#print axioms SRFormal.BV.Ngh_sBV
+#print axioms SRFormal.BV.Ngh_sBV_P2
+#print axioms SRFormal.Classes.Hexagon.counit_is_identity
+#print axioms SRFormal.Classes.Hexagon.SA_id_iff
+#print axioms SRFormal.Classes.Hexagon.no_counit
+#print axioms SRFormal.Classes.Hexagon.u1_no_counit
+#print axioms SRFormal.DEC.QBV_inclBV
+#print axioms SRFormal.DEC.dB_eq_zero
+#print axioms SRFormal.DEC.complexB_is_target

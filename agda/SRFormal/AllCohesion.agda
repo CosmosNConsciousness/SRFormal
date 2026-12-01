@@ -46,3 +46,6 @@ import SRFormal.Cohesion.ExtractE
 import SRFormal.Cohesion.TowerRegulator
 import SRFormal.Cohesion.CircleClasses
 import SRFormal.Cohesion.DeRhamU1
+import SRFormal.Cohesion.DiamondClasses
+import SRFormal.Cohesion.FlatOutputU1
+import SRFormal.Cohesion.DeRhamU1Lift

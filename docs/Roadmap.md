@@ -520,6 +520,17 @@ external (∞,1)-layer, after the author has coordinated with InfinityCosmos. On
   claim (30 covered, 13 pending), 18 only D/C/I/M. 8 definitions without a row added as pending
   (Def FA found in addition). P1 §3.2.1 interpretive and P3 §6 metatheoretic (not targets); the
   Principle of Boundary Realization is a framework axiom (specified).
+- **Step 1. Done** (cleanup, no new layer).
+  - Counted: P3 Rem compactification-halting (card 150); P1 Rem flat-vs-charge (card 151);
+    P2 Rems on ∂_□ of a square and C²(HDA) (card 152); P1 Rem no-strict-adjunction (card 153);
+    ghost number for P2 Prop "Q_BV is Hamiltonian" (card 139); P1 §3.1.2's U(1) clause completed
+    with the surjectivity of q and Π♭_dR Ê_ω ≃∙ K(♭ℝ,2) (card 143).
+  - Specified (definitions): P3 Def inhabited (card 149); P2 Def complex-B (card 154).
+  - Moved: the Stage 6 port to Agda (C) and §3.1.2's closed-manifold clause to Step 3 (both need
+    the stable hexagon's instance, so porting now would be done twice); the SDR in Mathlib's
+    `HomologicalComplex` to Step 6 (Lean algebra); P3 Cor 5.5(iv) as orientation reversal of
+    geometric bordisms to Step 10 (it needs a geometric bordism model; its combinatorial content is
+    card 8 and, by P3's own proof, it reduces to (iii), card 3).
 
 ## Deferred work: order (Stage 20 brief)
 
