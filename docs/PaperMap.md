@@ -22,11 +22,11 @@ parameters (README, Foundations).
 
 | Paper | Statements formalized (rows below) | proved as stated | with an extra hypothesis or in a restricted form | out of reach | specified, not counted |
 |---|---|---|---|---|---|
-| P1 — Spectral Realization | 38 (23 Lean, 15 Agda) | 10 | 28 | 1 | 13 |
+| P1 — Spectral Realization | 38 (23 Lean, 15 Agda) | 10 | 28 | 1 | 14 |
 | P2 — Causal Factorization Algebras | 44 (43 Lean, 1 Agda) | 24 | 20 | 3 | 6 |
-| P3 — Causal Topological Quantum Field Theory | 21 (9 Lean, 12 Agda) | 6 | 15 | 1 | 5 |
+| P3 — Causal Topological Quantum Field Theory | 21 (9 Lean, 12 Agda) | 6 | 15 | 0 | 5 |
 
-The total is 103 statements formalized across P1–P3 (after Stage 26): 75 in Lean, where 689 results are checked in
+Since Step 0 there are also 21 **pending** rows (8 definitions not yet stated, 13 author's claims in remarks; section "Pending") and 2 rows that are **not targets** (interpretive, metatheoretic). The total is 103 statements formalized across P1–P3 (after Step 0): 75 in Lean, where 689 results are checked in
 `scripts/Axioms.lean`, and 28 in Cubical Agda, checked with `--cubical --safe --guardedness` by
 `agda/build.sh` (Agda cards 80–89, 91–93, 95–100, 103–131, 134, 135, 142, 143; cards 104–126, 128–130, 134, 135, 143 add `--cohesion` except the generic
 cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are from P4 Thm 8.1 and are not counted above. Twenty-four statements are **specified, not formalized**: their cards define the paper's object but prove nothing beyond definitions and generic facts. The column **Class** of every table gives each row's class: (a) content, (b) specification, (c) restatement. Only (a) rows are counted. See "Specified, not formalized" below, and [`docs/Audit.md`](Audit.md) for the per-card audit.
@@ -68,8 +68,8 @@ cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are 
     - the HPL on the cofree coalgebra Ŝ(A[1]) (§6.6);
     - the quantum BV pushforward.
   - **P3:**
-    - the directed HoTT comparison (§6) ("the Cobordism Hypothesis does not determine Z_CTQFT" is
-      proved since Stage 26, card 148).
+    - none (the directed HoTT comparison of §6 is metatheoretic, not a target, since Step 0; "the
+      Cobordism Hypothesis does not determine Z_CTQFT" is proved, card 148).
 - Foundational theories that run through a paper without being a single statement (the shape
   modality, Eilenberg–MacLane spaces) are not counted separately.
 - **Changes with Stage 8.**
@@ -251,6 +251,18 @@ cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are 
   - P2's ghost–field vertices ℓ_k are formalized at all orders from the Bernoulli series (card 136).
     The interaction-vertices row stays counted once. The out-of-reach entry is now the
     L∞-relations alone (Grassmann ghosts).
+
+- **Changes with Step 0** (remark audit, `RemarkAudit.md`).
+  - The 61 remarks of P1–P3 are classified: 43 carry an author's claim (30 covered by existing
+    rows, 13 pending), 18 are only definition, cited, interpretive or metatheoretic.
+  - New section "Pending": 8 definitions without a row (P1 Def mech-obs-gen, Def being-becoming;
+    P2 Defs preFA, FA, lcFA, complex-B; P3 Defs inhabited, forward-arrow; Def FA was found in
+    addition to the survey's 8) and the 13 pending remark claims, each with its step.
+  - New section "Not targets": P1 §3.2.1 (interpretive; it left the cited-hypothesis rows) and
+    P3 §6 (metatheoretic; it left the out-of-reach list).
+  - P1 Principle "Boundary Realization" is recorded as a framework axiom (specified).
+  - Counts: P1 14 specified; P3 0 out of reach; totals 103 counted, 25 specified, 4 out of
+    reach, 21 pending, 2 not targets, 5 cited rows.
 
 - **Changes with Stage 26** (reclassification, Stage 26 review).
   - Theorems of others restated in the papers are cited theorems, not targets: P2 Thm "Lurie" and
@@ -510,6 +522,7 @@ statement next to the paper sentence.
 | P1 Def minimal-resolving (promotion datum) | "The minimal resolving classifier of the pair (ω₁,ω₂) is the product A_{ω₁} × A_{ω₂} … The promotion datum is the relational obstruction …: the homotopy fiber of the relational cell at the data the tower has accumulated"; "When the accumulated data extend over the product, the promotion datum is trivial" | `product-universal`, `s`, `promotion-datum`, `datum-trivial`, `TowerSpec` — `TowerCells.agda` | [123](../agda/cards/123-promotion-and-cells.md) | (b) promotion-datum, TowerSpec; (c) product-universal, datum-trivial. |
 | P1 Prop "The relational obstruction is carried by the data" (prop:mu-eta) | "At a promotion the comparison μ_{ω₁,ω₂} is an equivalence …, and so is every cell formed from the classifiers alone … The relational cell η_rel is therefore carried by the accumulated test data, and it is non-invertible exactly where those data do not extend over the product." | `μ` — `Cohesion/TowerContexts.agda`; `equiv→cell-invertible`, `datum-trivial` — `Cohesion/TowerCells.agda` | [121](../agda/cards/121-slices-as-contexts.md), [123](../agda/cards/123-promotion-and-cells.md) | (c): μ is an equivalence because finite products associate; cells of equivalences are invertible by univalence; "non-invertible exactly where the data do not extend" is the definition of isEquiv. |
 | P1 Def reg-inter (the inter-node regulator) | "… and deloop until (halting) holds — is the inter-node regulator reg^inter : Γ(♭Ê_{ω_n}) ↦ ΠÊ_{ω_{n+1}}. It is an assignment between levels rather than a morphism in a single topos: it carries the discrete output of one tower level to the topological input of the next." | `Extraction`, `regInter`, `regInter-halts`, `halting-U1` — `TowerRegulator.agda` | [125](../agda/cards/125-halting-and-reg-inter.md) | (b) Extraction, regInter; (c) regInter-halts and halting-U1 (card 97 instantiated). **Flagged (possible paper change), awaiting the author:** formally a morphism over the product context into pointed types; a candidate rewording is on card 125. |
+| P1 Principle "Boundary Realization" (prin:boundary-realization) | The selection rule of the tower: relational instabilities resolve through boundary conditions, on the base or on the data, that restore compactness. | — (recorded, not formalized) | — | framework axiom (Stage 26 review, decision 4) |
 
 The 22 rows of class (b) or (c) found by the audit of cards 0–117 stay in their tables (Class column) and are listed in the changes note above. Cards 121 and 122 are also specifications (audit sections there). They accompany Lean rows (P1
 §2.1, §2.2, §2.4.3, eq. (laxator), Rem 2.1.1) whose own class is assessed with cards 1–117.
@@ -525,7 +538,48 @@ These are the summary's "out of reach" column.
 | P2 Main Theorem (iii) | the regulator after rationalization | rational homotopy theory (𝓜(ΠÊ), K(ℚ,2)) and the shape of Ê | — |
 | P2 §6.6, HPL on the cofree coalgebra | the HPL on Ŝ(A[1]) | completed symmetric coalgebras and coderivations | — |
 | P2 quantum BV pushforward | δ + ħΔ_BV and its homological perturbation | the BV Laplacian and Berezin integration over odd fibres | — |
-| P3 §6, the directed HoTT comparison, apart from Rem 6.3 (card 142) | comparison with directed type theory | the remaining sentences of §6 are metatheoretic (which foundation suffices) or restate formalized results (Stage 22 survey, `SurveyStage22.md`); a Rzk formalization waits for Rzk ≥ 0.10 (Deferred) | — |
+
+### Pending: definitions not yet stated, and author's claims in remarks (Step 0 audit)
+
+Step 0 of the build order (`SurveyStage26.md` §6; remark audit in [`RemarkAudit.md`](RemarkAudit.md)).
+These are P1–P3 statements with no formal form yet, each assigned to the step that states it.
+Definitions become "specified" when stated faithfully (Stage 26 review, decision 1); claims become
+counted when proved. Not counted.
+
+| Paper and location | Statement | Route | Step | Class |
+|---|---|---|---|---|
+| P1 Def mech-obs-gen (Mechanisms of Obstruction Generation) | the intrinsic (covering) and relational obstructions η_cov, η_rel as Beck–Chevalley failures | the tower internally (L-T) and general G (L-G) | 2, 4 | definition |
+| P1 Def being-becoming | "$\Being_\omega := \mathrm{Stab}(\mathcal{E}_\omega)$ … $\Becoming_\omega := \{A \mid \flat A \to A$ an equivalence$\}$" | spectra in the cohesive layer (L-S) | 3 | definition |
+| P2 Def preFA (Prefactorization Algebra) | values in Ch(k) on opens, structure maps for disjoint configurations, unitality, associativity | Lean, chain complexes (the discrete instance is `CFA/Algebra.lean`) | 9 | definition |
+| P2 Def FA (Factorization Algebra) | multiplicative, local-to-global for Weiss covers | Lean | 9 | definition |
+| P2 Def lcFA (Locally Constant Factorization Algebra) | structure maps between contractible opens are quasi-isomorphisms | Lean | 9 | definition |
+| P2 Def complex-B (The IR Complex B) | the tangent complex of the flat sector, ℋ¹⊗𝔤 with its antifield double, with ∂_free | Lean, Stage 4 SDR data | 1 | definition |
+| P3 Def inhabited (Inhabited Identity Type) | Id_A(a,b) is inhabited when the path space is non-empty | Agda | 1 | definition |
+| P3 Def forward-arrow (Causal Forward Arrow) | the transition Vac_{ω_n} → Vac_{ω_{n+1}} with its Beck–Chevalley 2-cell η | the tower internally (L-T) | 2 | definition |
+| P1 Rem classifying-objects-status | "a classifier that is not simply connected cannot enter with its intrinsic cell silent" | general G (at U(1): card 124) | 4 | author's claim |
+| P1 Rem shape-corner-identification | "Π𝐁G_conn ≃ 𝐁(ΠG), which agrees with the discrete 𝐁^{k+1}E only when ΠG is itself K(E,k)" | general G | 4 | author's claim |
+| P1 Rem left-corner-real | for ordinary differential cohomology the left corner is Hⁿ(X; ℝ) (n = 1: card 118) | spectra | 3 | author's claim |
+| P1 Rem flat-vs-charge | at ΠX ≃ S¹ the flat output's components form Hom(π₁X, U(1)) ≅ U(1) | Agda, U(1) layer | 1 | author's claim |
+| P1 Rem no-curvature-detection | "Any functor factoring through either modality is therefore unable to register θ(𝒪)" | spectra (hexagon) | 3 | author's claim |
+| P1 Rem no-strict-adjunction | a counit 𝕊_h𝔸 ⇒ id of maps into a set forces 𝕊_h𝔸 = id, which fails when ker 𝔸 ≠ 0 | Lean, Stage 6 | 1 | author's claim |
+| P2 Rem concat-is-product | "𝓕 is a factorization algebra in the sense of Definition~\ref{def:FA}" | Lean (Def FA) | 9 | author's claim |
+| P2 Rem (Physical Interpretation of the Cubes) | "∂_□(x) … is non-zero whenever the four edges are distinct" | Lean, cards 69–71 | 1 | author's claim |
+| P2 Rem carrier-grading | "C²(HDA) is in general non-zero" | Lean, HDA | 1 | author's claim |
+| P2 Rem antifield-scope | on a base of dimension ≥ 2 the curvature sector is non-zero and the Koszul–Tate map no longer vanishes | Lean algebra | 6 | author's claim |
+| P2 Rem reg-role-in-HPL | at the U(1) level reg^intra carries no rational content (Thm main (iii)) | rational (ℚ-localization) | 8 | author's claim |
+| P3 Rem compactification-halting | "D ≅ ℝ² is contractible, so Map(D, K(ℤ,2)) ≃ K(ℤ,2), whose set of components is a point" | Agda | 1 | author's claim |
+| P3 Rem postnikov-staging | one Postnikov layer per node; at ΠX ≃ S^k, π₀Gau(P) = [X,G] ≅ π_k(G) (H-space form: cards 92, 93, 100) | general G | 4 | author's claim |
+
+### Not targets (interpretive; metatheoretic)
+
+Stage 26 review, decision 4: interpretive sentences (physical identifications) and metatheoretic
+ones are not formalization targets. Remarks of these classes are listed in
+[`RemarkAudit.md`](RemarkAudit.md). Not counted.
+
+| Paper and location | Statement | Route | Step | Class |
+|---|---|---|---|---|
+| P1 §3.2.1 (Extraction) | "Physically, this isolates the connection forms on trivial bundles." | — | — | interpretive |
+| P3 §6, the directed HoTT comparison, apart from Rem 6.3 (card 142) | which foundation suffices (dHoTT vs. DCCT); Rem 6.3 is counted | — | — | metatheoretic |
 
 ### Cited theorems restated in P1–P3 (cited hypothesis; not formalization targets)
 
@@ -550,7 +604,6 @@ the rows are not counted in the summary (docs/CohesivePlan.md §5).
 | Paper and location | Sentence | Agda name(s) and file | Depends on | Class |
 |---|---|---|---|---|
 | P1 §3.1.2 (The Gauge-Fixing Lift) | "On classes at a test object X it is surjective when X is a closed manifold, every real class having a closed representative (de~Rham's theorem), …" | `DeRhamSetting`, `DeRham`, `Conj-3-3-8`, `conj→deRham` — `Cited.agda` | **de Rham's theorem for closed manifolds** (`DeRham`, implied by `Conj-3-3-8`). This row is now the closed-manifold clause only. Since Stage 25 the clause "π₀𝓔_ω(X, Π♭_dR Ê_ω) = 0, as at the U(1) level over C_N" is a counted row of its own (card 143), proved without this hypothesis. | — (cited hypothesis) |
-| P1 §3.2.1 (Extraction) | "Physically, this isolates the connection forms on trivial bundles." (Π_dR classes read as forms modulo exact forms) | `Conj-3-3-8` — `Cited.agda` | **de Rham's theorem**, in [My]'s form: H^{1,k−1}_∇ and H^{1,k−2}_∇ vanish (`Conj-3-3-8`). | — (cited hypothesis) |
 | P1 Thm 5.1 (thm:lie-diff-BV), restricted to its proof's patching computation | "$\mathfrak{Lie}\bigl(\mathrm{Aut}(\mathcal{O})\bigr) \;\simeq\; \mathcal{A}$, is canonically isomorphic to the \v{C}ech presentation $L_{g_{ij}}$"; proved: local representatives v + f_i ∂_θ respect the gluing (x, u_i) ∼ (x, u_j g_ij) iff "$f_{i} - f_{j} \;=\; i_{v}\,d\ln g_{ij}$", so the compatible families are exactly L_{g_ij}, closed under the Atiyah bracket, consistent on triple overlaps (card [147](../cards/147-patching-condition.md)) | `compatible_iff`, `thm51_local`, `Lg_bracket`, `patching_cocycle`, `lift_emb`, `glue_emb`, `not_compatible_equal`, `compatible_shift`, `vertical_iff` — `Atiyah/Patching.lean`; the citation — `Cited.agda` (section "Atiyah 1957") | **Atiyah 1957**, the classical description of infinitesimal bundle automorphisms (locally v + f_i ∂_θ), taken as the definition of a local representative; the Lie functor itself is not constructed. Polynomial charts, U(1). Not counted (Stage 24 review, decision 3). | — (cited hypothesis) |
 | P1 eq. (u1-shape) for BU(1)_conn (card 111); P1 §3.3.2 at U(1) (card 112) | the form classifiers Λᵏ and d : U(1) → Λ¹ | `FormClassifiers.FormData`, `FormResolution` — `Cited.agda`; [My] Lemma 3.1.5 `Λ-contractible` — `Forms.agda` (card 109) | **[My] Assumption 1, form classifiers** (cited because [My] Rem 3.1.2 defers its construction to future work; CohesivePlan §7). Card 111 uses only the data; card 112 also uses exactness at ♭U(1). These rows *are* counted (above): they are proved from the hypothesis. | — (cited hypothesis) |
 

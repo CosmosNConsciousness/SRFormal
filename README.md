@@ -299,6 +299,9 @@ Stages 1–19, the phase (d) survey and the survey of phases E and F with its fi
 26. **Stage 26:** survey (no library code): the exact remaining list, the HCT inventory and the
     build order (`docs/SurveyStage26.md`). Cited theorems reclassified; P3 Prop 5.3(iii)'s
     Cobordism-Hypothesis sentence proved (card 148).
+27. **Step 0:** the 61 remarks of P1–P3 audited (`docs/RemarkAudit.md`); 8 definitions and 13
+    remark claims recorded as pending rows; interpretive and metatheoretic sentences marked as
+    not targets.
 
 The files of each stage:
 

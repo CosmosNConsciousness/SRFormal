@@ -510,6 +510,17 @@ others enter as cited hypotheses, stated in the definitions they use.
   then the external (∞,1)-layer.
 - Decisions: see `SurveyStage26.md` §7. P4–P5 (Deferred item 6) are dropped.
 
+## Build order (SurveyStage26 §6; Stage 26 review)
+
+Order: 0 audit; 1 cleanup; 2 the tower (L-T); 3 spectra (L-S); 4 general G (L-G); 5 Lie algebroids
+(L-L); 6 Lean algebra; 7 cubical sets with connections; 8 rational; 9 E₁/lcFA models; 10 the
+external (∞,1)-layer, after the author has coordinated with InfinityCosmos. One stage per step.
+
+- **Step 0. Done** (remark audit, `RemarkAudit.md`). 61 remarks classified: 43 with an author's
+  claim (30 covered, 13 pending), 18 only D/C/I/M. 8 definitions without a row added as pending
+  (Def FA found in addition). P1 §3.2.1 interpretive and P3 §6 metatheoretic (not targets); the
+  Principle of Boundary Realization is a framework axiom (specified).
+
 ## Deferred work: order (Stage 20 brief)
 
 The author's order for the Deferred list. The numbers are the author's; items 2, 3, 9 and 10 are
