@@ -147,8 +147,15 @@ cards 00–79. Cards 80–89, 91–93, 95–100 and 103 are Agda cards (90, 94, 
 | `SRFormal/Cohesion/CircleClasses.agda` | classes at a circle test object (ʃX ≃ S¹) into a discrete, simply connected Z are trivial; the corner ʃg of every crisp hexagon is connected; S¹ → S¹ shows the loop hypothesis is needed | 143 |
 | `SRFormal/Cohesion/DeRhamU1.agda` | P1 §3.1.2 at U(1): π₀(X → Π♭_dR Ê_ω) = 0 at the circle (S¹, R/ℤ), no de Rham hypothesis; Ω(Π♭_dR Ê_ω) ≃ K(♭ℝ,1); the corner is not contractible | 143 |
 | `SRFormal/Cohesion/TowerVerification.agda` | P3 Cor 4.8 structurally; Constructive Sufficiency (no `--cohesion`) | 126 |
+| `SRFormal/Inhabited.agda` | P3 Def inhabited: ∥a ≡ b∥₁; loop types inhabited; inhabitation does not fix the class (no `--cohesion`) | 149 |
+| `SRFormal/Cohesion/DiamondClasses.agda` | P3 Rem compactification-halting: Map(R×R, K(ℤ,2)) ≃ K(ℤ,2) | 150 |
+| `SRFormal/EM1Classes.agda` | ∥S¹ → K(A,1)∥₂ ≅ A (no `--cohesion`) | 151 |
+| `SRFormal/Cohesion/FlatOutputU1.agda` | P1 Rem flat-vs-charge at U(1): the flat output's classes ≅ ♭U(1) | 151 |
+| `SRFormal/Cohesion/DeRhamU1Lift.agda` | P1 §3.1.2 at U(1): q surjective on classes; Π♭_dR Ê_ω ≃∙ K(♭ℝ,2) | 143 |
+| `SRFormal/Cohesion/TowerMechanisms.agda` | P1 Def mech-obs-gen: the cell as the unit, on sections restriction; the intrinsic cell is invertible exactly when q is an equivalence; Prop mu-eta; non-invertible cells of both mechanisms (no `--cohesion`) | 155–157 |
+| `SRFormal/Cohesion/TowerInternal.agda` | P1 §2's tower internally: runs, inForce, μrun, tower map, strict base change, computed obstruction; P3 Def forward-arrow (no `--cohesion`) | 158, 159 |
 | `SURVEY.md` | Which statements of P1 and P3 the library makes provable (the accepted survey) | — |
-| `cards/` | Agda cards 80–89, 91–93, 95–100, 103–126, and the template (cards 90, 94, 101, 102 are Lean, in `cards/`) | — |
+| `cards/` | Agda cards 80–89, 91–93, 95–100, 103–131, 134, 135, 142, 143, 149–151, 155–159, and the template (cards 90, 94, 101, 102 are Lean, in `cards/`) | — |
 | `install.sh`, `build.sh` | Install Agda 2.8.0; check everything | — |
 
 A note on elaboration. The delooping isomorphisms (`πK`, `ΩK`, `πEM`, `ΩEM`), χ₂ and the

@@ -531,6 +531,16 @@ external (∞,1)-layer, after the author has coordinated with InfinityCosmos. On
     `HomologicalComplex` to Step 6 (Lean algebra); P3 Cor 5.5(iv) as orientation reversal of
     geometric bordisms to Step 10 (it needs a geometric bordism model; its combinatorial content is
     card 8 and, by P3's own proof, it reduces to (iii), card 3).
+- **Step 2. Done** (the tower internally, L-T; Agda, generic).
+  - Proved: P1 §2.3.1 "It is an equivalence precisely when c_ω is" for every map of classifiers
+    (card 156; the row stays restricted at "precisely when π₁(G)=0", which is Step 4).
+  - Specified (definitions): P1 Def mech-obs-gen (card 155); P3 Def forward-arrow (card 159).
+  - Restated internally: P1 Prop mu-eta (card 157, with a non-invertible relational cell as
+    non-vacuity); the Lean rows of cards 10–14 (card 158): slices as families, pullback coherence
+    on the nose, the obstruction of Rem 2.1.1 computed as the failure of a cell.
+  - Left for Step 4 (general G): "precisely when π₁(G)=0" and E ≅ Hom(π₁G, π₁G); Prop
+    stability-mechanism beyond U(1). Internally π₁ of a smooth group is the shape's (ʃG), not the
+    truncation of G, so this needs the cited shape hypothesis.
 
 ## Deferred work: order (Stage 20 brief)
 
