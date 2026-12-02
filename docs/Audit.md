@@ -348,3 +348,12 @@ based ghosts, P2's convention for the forward propagator.
 | 163 | P1 eq. (u1-shape): ΠÊ_U(1) ≃ Σ²Hℤ as spectra; the hexagon at every level of Ê_U(1) | (a) |
 | 164 | P1 §3.1.2 closed-manifold clause, conditional on DeRham and [My] §3.3's identification | (a), cited-dependent |
 
+## Step 4: cards 165–168
+
+| Card | Content | Class |
+|---|---|---|
+| 165 | universal covers through a shape map; the cover is an equivalence iff π₁(ΩX) is trivial | (a), generic |
+| 166 | the intrinsic cell of every crisp G is invertible iff π₁(ʃG) is trivial; Rem classifying-objects-status; Rem shape-corner-identification; U(1) not silent, R silent | (a) |
+| 167 | cited: the shape of a closed manifold is its homotopy type (spheres); a G with the 3-sphere as manifold is silent | cited |
+| 168 | Stage 6's choice-free class-level theorems in Agda; Rem no-curvature-detection | (a), (c) |
+

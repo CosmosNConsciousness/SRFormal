@@ -309,6 +309,9 @@ Stages 1–19, the phase (d) survey and the survey of phases E and F with its fi
     non-invertible relational cell; the tower of §2 with slices as families; P3 Def forward-arrow).
 30. **Step 3:** spectra (L-S): cards 160–164 (Ω-spectra and Hℤ; ♭ and ʃ on spectra; P1 Def
     being-becoming; ΠÊ ≃ Σ²Hℤ as spectra at U(1); the closed-manifold clause conditional on de Rham).
+31. **Step 4:** general G (L-G): cards 165–168 (universal covers through the shape; the intrinsic
+    cell is invertible exactly when π₁(ʃG) = 0, for every crisp G; the cited shape of closed
+    manifolds; Stage 6's class-level theorems in Agda).
 
 The files of each stage:
 
