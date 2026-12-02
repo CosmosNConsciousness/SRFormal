@@ -687,6 +687,11 @@ open SRFormal BordDir
 #print axioms SRFormal.Atiyah.Patching.Lg_bracket
 #print axioms SRFormal.Atiyah.Patching.patching_cocycle
 #print axioms SRFormal.Atiyah.Patching.not_compatible_equal
+#print axioms SRFormal.Atiyah.Patching.dθ_eq_zero_iff
+#print axioms SRFormal.Atiyah.Patching.lift_isInfAut
+#print axioms SRFormal.Atiyah.Patching.isInfAut_iff
+#print axioms SRFormal.Atiyah.Patching.lift_injective
+#print axioms SRFormal.Atiyah.Patching.thm51
 #print axioms SRFormal.Atiyah.Patching.compatible_shift
 #print axioms SRFormal.Atiyah.Patching.vertical_iff
 #print axioms SRFormal.subsingleton_of_exactPairing

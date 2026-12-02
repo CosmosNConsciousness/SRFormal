@@ -357,3 +357,9 @@ based ghosts, P2's convention for the forward propagator.
 | 167 | cited: the shape of a closed manifold is its homotopy type (spheres); a G with the 3-sphere as manifold is silent | cited |
 | 168 | Stage 6's choice-free class-level theorems in Agda; Rem no-curvature-detection | (a), (c) |
 
+## Step 5: card 169
+
+| Card | Content | Class |
+|---|---|---|
+| 169 | P1 Thm 5.1 on the chart model: invariant derivations are exactly v + f ∂_θ (Atiyah, proved); gluing-compatible families are exactly L_{g_ij} | (a) |
+

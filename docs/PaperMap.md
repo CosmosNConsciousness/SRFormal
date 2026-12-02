@@ -22,11 +22,11 @@ parameters (README, Foundations).
 
 | Paper | Statements formalized (rows below) | proved as stated | with an extra hypothesis or in a restricted form | out of reach | specified, not counted |
 |---|---|---|---|---|---|
-| P1 — Spectral Realization | 42 (24 Lean, 18 Agda) | 12 | 30 | 1 | 17 |
+| P1 — Spectral Realization | 43 (25 Lean, 18 Agda) | 12 | 31 | 1 | 17 |
 | P2 — Causal Factorization Algebras | 45 (44 Lean, 1 Agda) | 25 | 20 | 3 | 7 |
 | P3 — Causal Topological Quantum Field Theory | 22 (9 Lean, 13 Agda) | 6 | 16 | 0 | 7 |
 
-Since Step 0 there are also **pending** rows (8 after Step 4: definitions not yet stated and author's claims in remarks; section "Pending") and 2 rows that are **not targets** (interpretive, metatheoretic). The total is 109 statements formalized across P1–P3 (after Step 4): 77 in Lean, where 703 results are checked in
+Since Step 0 there are also **pending** rows (8 after Step 5: definitions not yet stated and author's claims in remarks; section "Pending") and 2 rows that are **not targets** (interpretive, metatheoretic). The total is 110 statements formalized across P1–P3 (after Step 5): 78 in Lean, where 708 results are checked in
 `scripts/Axioms.lean`, and 32 in Cubical Agda, checked with `--cubical --safe --guardedness` by
 `agda/build.sh` (Agda cards 80–89, 91–93, 95–100, 103–131, 134, 135, 142, 143, 149–151, 155–168; cards 104–126, 128–130, 134, 135, 143, 150, 151, 161–164, 166, 167 add `--cohesion` except the generic
 cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are from P4 Thm 8.1 and are not counted above. Thirty-one statements are **specified, not formalized**: their cards define the paper's object but prove nothing beyond definitions and generic facts. The column **Class** of every table gives each row's class: (a) content, (b) specification, (c) restatement. Only (a) rows are counted. See "Specified, not formalized" below, and [`docs/Audit.md`](Audit.md) for the per-card audit.
@@ -251,6 +251,21 @@ cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are 
   - P2's ghost–field vertices ℓ_k are formalized at all orders from the Bernoulli series (card 136).
     The interaction-vertices row stays counted once. The out-of-reach entry is now the
     L∞-relations alone (Grassmann ghosts).
+
+- **Changes with Step 5** (Lie algebroids, L-L).
+  - P1 Thm 5.1 is counted, in restricted form (card 169). It leaves the cited-dependent rows.
+    - On the chart model, Atiyah's local description of infinitesimal bundle automorphisms is
+      proved: the U(1)-invariant vector fields are exactly the v + f ∂_θ.
+    - The families of them that respect the gluing are exactly L_{g_ij}.
+    - Atiyah 1957 is no longer a cited input.
+  - Not reached:
+    - the Lie differentiation of the automorphism groupoid through 𝔻 (synthetic);
+    - the corollaries BRST, ghost and Russian beyond one patch;
+    - Rem left-corner-real (higher Deligne objects).
+
+    These are recorded in the Roadmap with Step 10's remaining items.
+  - Counts: 110 counted (78 Lean, 32 Agda), 31 specified, 4 out of reach, 8 pending, 2 not
+    targets, 5 cited rows.
 
 - **Changes with Step 4** (general G, L-G).
   - Counted:
@@ -513,6 +528,7 @@ review, decision 2).
 | P1 Cor "Emergence of the BRST Operator" (cor:BRST) | "the Lie algebroid differential $\hat{d}$ of $\mathcal{A}$ decomposes in the consistent splitting as: $\hat{d} \;=\; d + s$": d̂ = d + s, with d de Rham and s the CE differential along the isotropy; d̂² = d² = s² = 0, ds + sd = 0. The local Atiyah algebroid is a Lie algebroid with abelian isotropy acting by δ_f b = −df. | `anchor_br`, `br_skew`, `br_jacobi`, `br_leibniz`, `br_iso`, `lieDeriv_iso`, `lieDeriv_iso_gauge` — `Atiyah/Local.lean`; `dhat_eq`, `dhat_sq`, `dR_sq`, `sB_sq`, `dR_sB_anticomm`, `vf_sq_zero`, `derivModes` — `Atiyah/BRST.lean` | [144](../cards/144-brst-operator.md) | Restricted: one patch (trivial bundle), polynomial coefficients (finitely many gauge and field modes), abelian; the algebroid is base directions × (connections ⋊ isotropy sections), P1 §5.2's action on the connection data; the diffeomorphism ghosts are not included; Thm 5.1's identification with L_{g_ij} is not used. | (a) |
 | P1 Cor "Emergence of the Ghost Field" (cor:ghost) | "The Maurer--Cartan form on the isotropy bundle $\mathfrak{l}$ of~$\mathcal{A}$ … is the \emph{ghost field}": ϖ = Σ c_k φ_k returns every isotropy section; it is the isotropy component of ω̂ = b − ϖ; the ghost number is the isotropy degree, raised by one by s and kept by d. | `ϖ_MC`, `ωh_iso`, `ωh_base`, `Ngh_sB`, `Ngh_dR`, `Ngh_ϖ`, `Ngh_bF`, `comm_isSDer` — `Atiyah/BRST.lean` | [145](../cards/145-ghost-field.md) | Restricted as card 144. | (a) |
 | P1 Cor "The Russian Formula" (cor:russian) | "$(d + s)(b_{i} - \varpi) \;=\; F_{i}, \qquad F_{i} \;:=\; db_{i}$", with "the BRST transformation laws $sb_{i} = d\varpi$, $s\varpi = 0$" computed from d̂; the curvature d̂ω̂ is horizontal; F_{μν} = ∂_μ b_ν − ∂_ν b_μ. | `s_b`, `s_ϖ`, `ρD_bμ`, `russian`, `russian_dhat`, `Ω_horizontal`, `db_coeff`, `NF_coeff`, `s_b_ne_zero`, `russian_wrong_sign`, `M₂_s_b_ne_zero`, `M₂_F_ne_zero`, `M₂_wrong_sign` — `Atiyah/BRST.lean` | [146](../cards/146-russian-formula.md) | Restricted as card 144. The BRST laws are theorems, not inputs; horizontality is proved after the formula (in the abelian case they are equivalent). | (a) |
+| P1 Thm 5.1 (thm:lie-diff-BV) | "the Lie algebroid obtained by applying the Lie differentiation functor: $\mathfrak{Lie}\bigl(\mathrm{Aut}(\mathcal{O})\bigr) \simeq \mathcal{A}$, is canonically isomorphic to the \v{C}ech presentation $L_{g_{ij}}$": on the chart model, the infinitesimal automorphisms of a trivial U(1)-bundle (U(1)-invariant vector fields, derivations commuting with ∂_θ) are exactly v + f ∂_θ, uniquely (Atiyah's description, proved); families of them respecting the gluing θ_i = θ_j + λ_ij are exactly L_{g_ij}, through (v, {f_i}) ↦ {v + f_i ∂_θ}; L_{g_ij} is closed under the Atiyah bracket and consistent on triple overlaps | `IsInfAut`, `dθ_eq_zero_iff`, `lift_isInfAut`, `isInfAut_iff`, `lift_injective`, `RespectsGluing`, `thm51` — `Atiyah/Invariant.lean`; `compatible_iff`, `thm51_local`, `Lg_bracket`, `patching_cocycle`, `lift_emb`, `glue_emb`, `not_compatible_equal`, `compatible_shift`, `vertical_iff` — `Atiyah/Patching.lean` | [169](../cards/169-atiyah-invariant.md), [147](../cards/147-patching-condition.md) | Restricted: polynomial charts over ℚ (not a smooth manifold with a good cover); U(1); 𝔏𝔦𝔢 taken as the invariant vector fields, not the Lie differentiation of the groupoid through 𝔻. Atiyah 1957 is no longer cited: its local description is proved (Step 5). | (a) |
 
 ## P1 and P3 — the homotopy layer in Cubical Agda (Stage 8)
 
@@ -659,7 +675,6 @@ the rows are not counted in the summary (docs/CohesivePlan.md §5).
 | Paper and location | Sentence | Agda name(s) and file | Depends on | Class |
 |---|---|---|---|---|
 | P1 §3.1.2 (The Gauge-Fixing Lift) | "On classes at a test object X it is surjective when X is a closed manifold, every real class having a closed representative (de~Rham's theorem), …" | `DeRhamSetting`, `DeRham`, `Conj-3-3-8`, `conj→deRham`, `GaugeFixingLink` — `Cited.agda`; conditional proof (Step 3, card [164](../agda/cards/164-closed-manifold-clause.md)): `lift-surjective`, `closed-manifold-clause`, `U1.u1-closed-manifold-clause` — `Cohesion/GaugeFixingLift.agda` | **de Rham's theorem for closed manifolds** (`DeRham`, implied by `Conj-3-3-8`). This row is now the closed-manifold clause only. Since Step 3 it is proved conditional on `DeRham` and on [My] §3.3's identification of the projection with the de Rham map (`GaugeFixingLink`, cited). Since Stage 25 the clause "π₀𝓔_ω(X, Π♭_dR Ê_ω) = 0, as at the U(1) level over C_N" is a counted row of its own (card 143), proved without this hypothesis. | — (cited hypothesis) |
-| P1 Thm 5.1 (thm:lie-diff-BV), restricted to its proof's patching computation | "$\mathfrak{Lie}\bigl(\mathrm{Aut}(\mathcal{O})\bigr) \;\simeq\; \mathcal{A}$, is canonically isomorphic to the \v{C}ech presentation $L_{g_{ij}}$"; proved: local representatives v + f_i ∂_θ respect the gluing (x, u_i) ∼ (x, u_j g_ij) iff "$f_{i} - f_{j} \;=\; i_{v}\,d\ln g_{ij}$", so the compatible families are exactly L_{g_ij}, closed under the Atiyah bracket, consistent on triple overlaps (card [147](../cards/147-patching-condition.md)) | `compatible_iff`, `thm51_local`, `Lg_bracket`, `patching_cocycle`, `lift_emb`, `glue_emb`, `not_compatible_equal`, `compatible_shift`, `vertical_iff` — `Atiyah/Patching.lean`; the citation — `Cited.agda` (section "Atiyah 1957") | **Atiyah 1957**, the classical description of infinitesimal bundle automorphisms (locally v + f_i ∂_θ), taken as the definition of a local representative; the Lie functor itself is not constructed. Polynomial charts, U(1). Not counted (Stage 24 review, decision 3). | — (cited hypothesis) |
 | P1 eq. (u1-shape) for BU(1)_conn (card 111); P1 §3.3.2 at U(1) (card 112) | the form classifiers Λᵏ and d : U(1) → Λ¹ | `FormClassifiers.FormData`, `FormResolution` — `Cited.agda`; [My] Lemma 3.1.5 `Λ-contractible` — `Forms.agda` (card 109) | **[My] Assumption 1, form classifiers** (cited because [My] Rem 3.1.2 defers its construction to future work; CohesivePlan §7). Card 111 uses only the data; card 112 also uses exactness at ♭U(1). These rows *are* counted (above): they are proved from the hypothesis. | — (cited hypothesis) |
 | P1 §2.3.1 ("precisely when π₁(G)=0") for G a closed manifold; P3 at SU(2) | the shape of a closed manifold is its homotopy type (Layer 2) | `ClosedManifoldShape`, `Sph` — `Cited.agda`; `manifold-cell≃π₁`, `S³-silent` — `Cohesion/GeneralG.agda` (card [167](../agda/cards/167-closed-manifold-shape.md)) | **Schreiber, arXiv:1310.7930 §4.4; Shulman, arXiv:1509.07584 §8–9** (Stage 26 review, decision 2). It implies results open in plain HoTT, e.g. that S³ deloops (with a crisp group structure on the 3-sphere); these hold in the model. The counted general-G rows do not use it: they are stated with π₁(ʃG). | — (cited hypothesis) |
 

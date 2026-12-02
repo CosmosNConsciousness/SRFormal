@@ -287,4 +287,9 @@ module FormClassifiers
   (`compatible_iff`, `thm51_local`). Because the identification of 𝔏𝔦𝔢(Aut 𝒪) with such pairs is
   cited, P1 Thm 5.1's row is a cited-dependent row and is not counted (PaperMap). Nothing is
   postulated here: the statement concerns smooth manifolds, and is recorded only.
+
+  Since Step 5 (card 169) the local description is *proved* in the chart model of card 147
+  (`SRFormal/Atiyah/Invariant.lean`, `isInfAut_iff`, `thm51`): the U(1)-invariant vector fields on
+  a chart are exactly the v + f ∂_θ. Atiyah 1957 is no longer an input of P1 Thm 5.1's row; this
+  note is kept as the record of the classical statement.
 -}
