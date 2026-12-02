@@ -26,7 +26,7 @@ parameters (README, Foundations).
 | P2 — Causal Factorization Algebras | 45 (44 Lean, 1 Agda) | 25 | 20 | 3 | 7 |
 | P3 — Causal Topological Quantum Field Theory | 22 (9 Lean, 13 Agda) | 6 | 16 | 0 | 7 |
 
-Since Step 0 there are also **pending** rows (8 after Step 5: definitions not yet stated and author's claims in remarks; section "Pending") and 2 rows that are **not targets** (interpretive, metatheoretic). The total is 110 statements formalized across P1–P3 (after Step 5): 78 in Lean, where 708 results are checked in
+Since Step 0 there are also **pending** rows (8 after Step 6: definitions not yet stated and author's claims in remarks; section "Pending") and 2 rows that are **not targets** (interpretive, metatheoretic). The total is 110 statements formalized across P1–P3 (after Step 6): 78 in Lean, where 711 results are checked in
 `scripts/Axioms.lean`, and 32 in Cubical Agda, checked with `--cubical --safe --guardedness` by
 `agda/build.sh` (Agda cards 80–89, 91–93, 95–100, 103–131, 134, 135, 142, 143, 149–151, 155–168; cards 104–126, 128–130, 134, 135, 143, 150, 151, 161–164, 166, 167 add `--cohesion` except the generic
 cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are from P4 Thm 8.1 and are not counted above. Thirty-one statements are **specified, not formalized**: their cards define the paper's object but prove nothing beyond definitions and generic facts. The column **Class** of every table gives each row's class: (a) content, (b) specification, (c) restatement. Only (a) rows are counted. See "Specified, not formalized" below, and [`docs/Audit.md`](Audit.md) for the per-card audit.
@@ -252,6 +252,19 @@ cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are 
     The interaction-vertices row stays counted once. The out-of-reach entry is now the
     L∞-relations alone (Grassmann ghosts).
 
+- **Changes with Step 6** (Lean algebra).
+  - P2 Def SDR is stated on Mathlib's `HomologicalComplex` with a Mathlib `Homotopy` (card 170,
+    moved from Step 1). An SDR is a homotopy equivalence. The row stays specified.
+  - Not reached (Step 6's other items, 8–10 weeks in the survey):
+    - all-orders ℓ_k on the HDA;
+    - BCH in Banach algebras;
+    - Ŝ(A[1]) with coderivations;
+    - the BV Laplacian and Berezin integration;
+    - pass-filtration terms k ≥ 3;
+    - transfer of P2's SDR instances to the Mathlib form.
+
+    They are recorded in the Roadmap with Step 10's remaining items. Counts unchanged.
+
 - **Changes with Step 5** (Lie algebroids, L-L).
   - P1 Thm 5.1 is counted, in restricted form (card 169). It leaves the cited-dependent rows.
     - On the chart model, Atiyah's local description of infinitesimal bundle automorphisms is
@@ -444,7 +457,7 @@ cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are 
 
 | Paper and location | Statement (plain) | Lean name(s) and file | Card | Difference from the paper | Class |
 |---|---|---|---|---|---|
-| P2 Def "Strong Deformation Retract", eqs. (SDR1)–(SDR3) | Chain maps i, p and a degree −1 map K with p i = id, id − i p = ∂K + K∂, K i = p K = K K = 0. | `SDR`, `Grading`, `Grading.HasDegree`, `SDR.IsGraded` — `SDR/Basic.lean` | [32](../cards/32-sdr-definition.md) | Complexes as total modules with square-zero differentials; degrees recorded by a separate grading. | (b) |
+| P2 Def "Strong Deformation Retract", eqs. (SDR1)–(SDR3) | Chain maps i, p and a degree −1 map K with p i = id, id − i p = ∂K + K∂, K i = p K = K K = 0. | `SDR`, `Grading`, `Grading.HasDegree`, `SDR.IsGraded` — `SDR/Basic.lean`; on Mathlib's homological complexes (Step 6): `SDRC`, `SDRC.toHomotopyEquiv`, `SDRC.refl` — `SDR/Homological.lean` | [32](../cards/32-sdr-definition.md), [170](../cards/170-sdr-homological.md) | Card 32: total modules with a separate grading. Since Step 6 also stated on `HomologicalComplex V c` with a Mathlib `Homotopy` (card 170), which removes the modelling gap of the definition; P2's instances are still on total modules. | (b) |
 | P2 §6.2 (sec:dec-disc-hodge) | d, d* = dᵀ, Δ₀ = d*d, Δ₁ = dd*, ℋ⁰, ℋ¹, the projections, Ω⁰_red = im d* = (ℋ⁰)^⊥. | `FinGraph`, `FinGraph.d`, `d_apply`, `dstar`, `dstar_eq_transpose`, `dstar_apply`, `lap0`, `lap1`, `H0`, `H1`, `pr0`, `pr1`, `Omega0red`, `Omega0red_eq_orthogonal`, `Omega0red_eq_ker_pr0`, `cycle`, `cycle_incidence` — `SDR/Graph.lean` | [33](../cards/33-discrete-hodge.md) | d* defined as the adjoint and proved to be the transpose; Euclidean cochain spaces. | (a) |
 | P2 Lem "Finite Green's Operators" | G₀, G₁ well defined, symmetric, G₀Δ₀ = Δ₀G₀ = id − pr_ℋ⁰, likewise G₁. | `green`, `green_lap`, `lap_green`, `green_isSymmetric` — `SDR/Green.lean`; `G0_lap0`, `lap0_G0`, `G1_lap1`, `lap1_G1`, `G0_isSymmetric`, `G1_isSymmetric`, `lap0_add_pr0_bijective` — `SDR/Graph.lean` | [34](../cards/34-green-operators.md) | Proved for any T : X → Y; invertibility by injectivity, not the spectral theorem. | (a) |
 | P2 Lem "Commutation" | dG₀ = G₁d and d*G₁ = G₀d*. | `T_green`, `adjoint_green`, `FinGraph.d_G0`, `FinGraph.dstar_G1` | [35](../cards/35-commutation.md) | Different proof (intertwining Δ + pr). | (a) |

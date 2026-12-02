@@ -715,3 +715,6 @@ open SRFormal BordDir
 #print axioms SRFormal.DEC.QBV_inclBV
 #print axioms SRFormal.DEC.dB_eq_zero
 #print axioms SRFormal.DEC.complexB_is_target
+#print axioms SRFormal.SDRC.toHomotopyEquiv
+#print axioms SRFormal.SDRC.refl
+#print axioms SRFormal.SDRC.refl_K_hom
