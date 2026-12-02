@@ -573,6 +573,19 @@ external (∞,1)-layer, after the author has coordinated with InfinityCosmos. On
     - Prop stability-mechanism beyond U(1).
 
     They stay restricted rows at U(1). They are listed again with Step 10's remaining items.
+- **Step 5. Done** (Lie algebroids, L-L; Lean).
+  - Proved: P1 Thm 5.1 on the chart model (card 169).
+    - Atiyah's local description is a theorem: an infinitesimal automorphism (a U(1)-invariant
+      vector field, i.e. a derivation commuting with ∂_θ) is exactly v + f ∂_θ, uniquely.
+    - Families respecting the gluing are exactly L_{g_ij}.
+    - The row moves from cited-dependent to counted (restricted: polynomial charts, U(1)).
+  - Not reached:
+    - Lie differentiation of the automorphism groupoid through 𝔻 in the synthetic layer (survey's
+      L-L route);
+    - global forms of the corollaries BRST, ghost and Russian (gluing the local complexes);
+    - Rem left-corner-real (higher Deligne objects from Λⁿ).
+
+    They are listed with Step 10's remaining items.
 
 ## Deferred work: order (Stage 20 brief)
 
