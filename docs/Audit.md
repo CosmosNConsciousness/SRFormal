@@ -379,7 +379,15 @@ based ghosts, P2's convention for the forward propagator.
 
 | Card | Content | Class |
 |---|---|---|
-| 172 | P2 Main Theorem (iii) at U(1) stated; zero on homotopy groups; the null-homotopy not proved (needs choice) | statement; (c) |
+| 172 | P2 Main Theorem (iii) at U(1) stated; zero on homotopy groups; since the review of Steps 1–9 the null-homotopy is proved from `QInjective` (Baer; the one use of choice) | (a), extra hypothesis; (c) for the homotopy-group part |
+
+## Review of Steps 1–9: cards 172 (proof), 174; card 171 (Grandis–Mauri)
+
+| Card | Content | Class |
+|---|---|---|
+| 172 | the null-homotopy of P2 Main Theorem (iii) at U(1), from `QInjective` (decision 1) | (a), extra hypothesis |
+| 174 | the null criterion for maps out of K(A,1) (generic; supporting, not counted) | (a), supporting |
+| 171 | the concrete site compared with Grandis–Mauri Thm 5.2 (decision 2): it is their description (a) | (b); unchanged |
 
 ## Step 9: card 173
 

@@ -13,9 +13,10 @@
   • **`MainThm-iii`**: P2's claim, as a type: the composite is pointed null-homotopic;
   • `rationalized-reg-π`: the part that holds for every map of this shape: on every homotopy group
     the composite is zero (its source has π_{≥2} = 0 by card 128, its target π₁ = 0);
-  • not proved: the null-homotopy itself. The composite classifies the extension of ♭U(1) by Q
-    pushed out from 0 → ℤ → ♭ℝ → ♭U(1) → 0 (card 118's left corner); it is null iff that extension
-    splits, which for Q = ℚ is Baer's theorem (ℚ divisible, hence injective), a use of choice.
+  • the null-homotopy itself, for Q = ℚ and every r, is `MainThm-iii-holds` in
+    RationalRegulatorProof.agda (review of Steps 1–9, decision 1). It uses the injectivity of ℚ
+    among crisp discrete abelian groups (`QInjective`, Cited.agda: Baer's theorem, which uses
+    choice) for the one divisibility step.
 -}
 open import Cubical.Foundations.Prelude
 open import Cubical.Foundations.Equiv

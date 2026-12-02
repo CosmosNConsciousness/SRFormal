@@ -23,12 +23,12 @@ parameters (README, Foundations).
 | Paper | Statements formalized (rows below) | proved as stated | with an extra hypothesis or in a restricted form | out of reach | specified, not counted |
 |---|---|---|---|---|---|
 | P1 — Spectral Realization | 43 (25 Lean, 18 Agda) | 12 | 31 | 1 | 17 |
-| P2 — Causal Factorization Algebras | 45 (44 Lean, 1 Agda) | 25 | 20 | 3 | 9 |
+| P2 — Causal Factorization Algebras | 46 (44 Lean, 2 Agda) | 25 | 21 | 2 | 9 |
 | P3 — Causal Topological Quantum Field Theory | 22 (9 Lean, 13 Agda) | 6 | 16 | 0 | 7 |
 
-Since Step 0 there are also **pending** rows (6 after Step 9: definitions not yet stated and author's claims in remarks; section "Pending") and 2 rows that are **not targets** (interpretive, metatheoretic). The total is 110 statements formalized across P1–P3 (after Step 9): 78 in Lean, where 715 results are checked in
-`scripts/Axioms.lean`, and 32 in Cubical Agda, checked with `--cubical --safe --guardedness` by
-`agda/build.sh` (Agda cards 80–89, 91–93, 95–100, 103–131, 134, 135, 142, 143, 149–151, 155–168, 172; cards 104–126, 128–130, 134, 135, 143, 150, 151, 161–164, 166, 167, 172 add `--cohesion` except the generic
+Since Step 0 there are also **pending** rows (6 after Step 9: definitions not yet stated and author's claims in remarks; section "Pending") and 2 rows that are **not targets** (interpretive, metatheoretic). The total is 111 statements formalized across P1–P3 (after the review of Steps 1–9): 78 in Lean, where 715 results are checked in
+`scripts/Axioms.lean`, and 33 in Cubical Agda, checked with `--cubical --safe --guardedness` by
+`agda/build.sh` (Agda cards 80–89, 91–93, 95–100, 103–131, 134, 135, 142, 143, 149–151, 155–168, 172, 174; cards 104–126, 128–130, 134, 135, 143, 150, 151, 161–164, 166, 167, 172 add `--cohesion` except the generic
 cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are from P4 Thm 8.1 and are not counted above. Thirty-three statements are **specified, not formalized**: their cards define the paper's object but prove nothing beyond definitions and generic facts. The column **Class** of every table gives each row's class: (a) content, (b) specification, (c) restatement. Only (a) rows are counted. See "Specified, not formalized" below, and [`docs/Audit.md`](Audit.md) for the per-card audit.
 
 **How the rows are counted.**
@@ -252,6 +252,20 @@ cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are 
     The interaction-vertices row stays counted once. The out-of-reach entry is now the
     L∞-relations alone (Grassmann ghosts).
 
+- **Changes with the review of Steps 1–9** (decisions 1 and 2).
+  - Decision 1: the injectivity of ℚ among crisp discrete abelian groups (`QInjective`, Baer's
+    theorem) is a module parameter, recorded with the axioms (README, Foundations). It is the one
+    use of choice. No choice-free version exists: a φ : ♭ℝ → ℚ with φ(1) = 1 is necessarily
+    non-constructive.
+  - P2 Main Theorem (iii) at U(1) is proved from it (card 172; the null criterion, card 174). The
+    row leaves "out of reach" and is counted, in the column "with an extra hypothesis".
+  - Decision 2: card 171's concrete site was compared with Grandis–Mauri, *Cubical sets and their
+    site*, TAC 11 (2003), Thm 5.2: it is their description (a) of the intermediate site 𝕁, and our
+    generators are their formulas (12), (4), (15). The presentation (c) by the cocubical relations
+    is their theorem; it is not formalized.
+  - Counts: 111 counted (78 Lean, 33 Agda), 33 specified, 3 out of reach, 6 pending, 2 not
+    targets, 5 cited rows.
+
 - **Changes with Step 9** (E₁/lcFA models).
   - Specified: P2 Def preFA and Def lcFA (card 173), on the causal interval site and valued in
     k-modules. The discrete model is a locally constant prefactorization algebra.
@@ -283,7 +297,8 @@ cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are 
     - the proof of Dold–Kan (optional, 6–8 weeks);
     - Grandis–Mauri's presentation of the site by the cubical identities. The identities could
       not be checked against a source in this session (ncatlab.org is not reachable), so they
-      were not transcribed.
+      were not transcribed. (Since the review of Steps 1–9 the concrete site is checked against
+      Grandis–Mauri Thm 5.2; see the changes with the review.)
 
     Counts unchanged.
 
@@ -548,7 +563,7 @@ cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are 
 | P2 Prop "Local Constancy" | Each ι between nonempty intervals is an equivalence; it is ν with a unit factor. | `ι_bijective`, `ν_unit_right` — `CFA/Algebra.lean` | [66](../cards/66-cfa-local-constancy.md) | Isomorphism of algebras, in the discrete model. | (c) |
 | P2 Def "Binary structure maps" (commutativity sentence) | The product is commutative exactly when G is abelian. | `ν_comm_iff` — `CFA/Algebra.lean` | [67](../cards/67-cfa-commutativity.md) | Extra hypothesis: k nontrivial. | (a) |
 | P2 Prop "The causal slice is an E₁-algebra" | The structure on intervals is an E₁-algebra with product ν and unit F(∅) ≃ k. | `E1_discrete` — `CFA/Algebra.lean` | [68](../cards/68-e1-discrete.md) | Discrete content only: the associative unital algebra k[G]; Lurie's theorem out of reach. **Stage 18:** the 1-categorical form (algebra from the CFA, multiplication = concatenation, unit = F(∅)) is a restatement here: ν is defined as the product of k[G] and `E1_discrete` is `rfl`, so it stays (c). Lurie's ∞-categorical equivalence stays cited. | (c) |
-| P2 Def "Higher-Dimensional Automaton", eq. (precubical-id) | Precubical sets; pass graphs are 1-dimensional; C_N has no cubes above dimension 1. | `Precubical`, `oneDim`, `oneDim_no_higher`, `cycle`, `cycle_no_higher`, `point` — `HDA/Precubical.lean`; the cubical completion (Step 7): `BoxC`, `BoxP`, `CubicalSetConn`, `PrecubicalSet`, `forget`, `completion`, `completion_adj` — `HDA/Connections.lean` | [69](../cards/69-precubical-hda.md), [171](../cards/171-cubical-connections.md) | 0-indexed faces. Since Step 7 the cubical completion X^Γ is stated: the left adjoint of the forgetful functor from cubical sets with connections (presheaves on the concrete box category with connections) to precubical sets (card 171); the explicit `Precubical` structure is not yet identified with a presheaf. | (b) |
+| P2 Def "Higher-Dimensional Automaton", eq. (precubical-id) | Precubical sets; pass graphs are 1-dimensional; C_N has no cubes above dimension 1. | `Precubical`, `oneDim`, `oneDim_no_higher`, `cycle`, `cycle_no_higher`, `point` — `HDA/Precubical.lean`; the cubical completion (Step 7): `BoxC`, `BoxP`, `CubicalSetConn`, `PrecubicalSet`, `forget`, `completion`, `completion_adj` — `HDA/Connections.lean` | [69](../cards/69-precubical-hda.md), [171](../cards/171-cubical-connections.md) | 0-indexed faces. Since Step 7 the cubical completion X^Γ is stated: the left adjoint of the forgetful functor from cubical sets with connections (presheaves on the concrete box category with connections) to precubical sets (card 171); the concrete site is Grandis–Mauri's (TAC 11 (2003), Thm 5.2 (a), checked on card 171); the explicit `Precubical` structure is not yet identified with a presheaf. | (b) |
 | P2 Def "Higher-Dimensional Automaton" (𝒢₁ ⊗ ⋯ ⊗ 𝒢_r) | The HDA of concurrent processes is the product of their pass graphs; its n-cubes are passes of n distinct processes with a state of each of the others. | `TX`, `TX.face`, `tensorOne`, `tensor2`, `tensor2_cubes` — `HDA/Precubical.lean`; `Precubical.sq`, `Precubical.tensor2_square_edges` — `HDA/Brackets.lean`; `edges`, `Cubes`, `edges_cons`, `cubesZero`, `cubesSucc`, `tensorN`, `cubesNil`, `tensorN_cubes`, `tensorN_no_higher` — `HDA/Product.lean` | [70](../cards/70-tensor-pass-graphs.md), [90](../cards/90-rfold-cubes.md) | As stated for every r (card 90); built one pass graph at a time. | (a) |
 | P2 Def "Cubical Chain Complex", Lem "∂_□² = 0" | ∂_□ = Σ(−1)^{i−1}(∂¹_i − ∂⁰_i) on ℤ[X_n], and ∂_□² = 0. | `Precubical.C`, `Precubical.bdGen`, `Precubical.bd`, `Precubical.eps`, `Precubical.bdGen_eq`, `Precubical.bd_bdGen`, `Precubical.bd_bd` — `HDA/Precubical.lean` | [71](../cards/71-cubical-chains.md) | Cubical Dold–Kan (Brown–Higgins) is stated as a cited theorem (card 171); the identification of this complex with the normalized complex of the completion is not. | (a) |
 | P2 Def "The tangent L∞-algebra of the HDA"; Thm "The brackets" (i), eq. (brackets) | L = C^• ⊗ 𝔤; ℓ₁ = d_□; ℓ₂ by the Serre-diagonal cup; ℓ₁² = 0, ℓ₂ graded antisymmetric, ℓ₁ a derivation of ℓ₂. | `Precubical.src`, `tgt`, `ea`, `eb`, `ea'`, `eb'`, `v00`, `v11`, `src_ea`, `tgt_ea`, `tgt_eb`, `tgt_eb'`, `vertex_nf`, `d0`, `d1`, `d1_d0`, `cup00`…`cup20`, `l00`…`l20`, `l00_antisymm`, `l10_antisymm`, `l11_symm`, `l20_antisymm`, `leibniz00`, `leibniz01`, `leibniz10`, `pure`, `l01_pure`, `l11_pure` — `HDA/Brackets.lean` | [72](../cards/72-brackets-i.md) | Degrees 0–2 only; Leibniz in the degree-≤ 2 cases. | (a) |
@@ -633,6 +648,7 @@ arXiv:1509.07584v3.
 | P3 Cor "Φ and the regulator close the pass on different data" (cor:phi-vs-reg), at U(1) | reg^intra is zero on π₂ while Φ : ℤ ≅ π₂(ΠÊ); Φ does not factor through reg^intra. | `reg-π₂-zero`, `Φʃ`, `no-factorization` — `CoefficientTruncated.agda` | [129](../agda/cards/129-phi-vs-regulator.md) | Restricted: U(1), unstable; the other half (reg returns the shape datum) is the roundtrip, cards 62 and 120. | those of card 118 | (a) |
 | P3 Rem compactification-halting | "D ≅ ℝ² is contractible, so Map(D, K(ℤ,2)) ≃ K(ℤ,2), whose set of components is a point." | `plane-maps`, `K₂-null`, `diamond-maps`, `diamond-classes`, `K₂-not-contr`, `diamond-maps-not-contr` — `Cohesion/DiamondClasses.agda` | [150](../agda/cards/150-diamond-classes.md) | D is R × R on the synthetic line; "contractible" is shape-contractible. | crisp Id-, ♭-, truncation- and S¹-induction; R♭; char 0 (card 108). | (a) |
 | P1 Rem flat-vs-charge | "for ΠX ≃ S¹ and Ω^∞Ê_ω ≃ 𝐁U(1)_conn its components form Hom(π₁(X),U(1)) ≅ U(1)": ∥S¹ → ΓÊ∥₂ ≅ ♭U(1); generically ∥S¹ → K(A,1)∥₂ ≅ A | `EM₁-HSpace`, `S¹-classes-EM₁` — `EM1Classes.agda`; `flat-output-classes` — `Cohesion/FlatOutputU1.agda` | [151](../agda/cards/151-flat-output-classes.md) | X = S¹; "a continuum" interpretive (♭U(1) is the discrete group). | as card 128, with the form classifiers (card 109) through BU(1)_conn. | (a) |
+| P2 Main Theorem (iii) (thm:main (iii)), at U(1) | "At the U(1) level the composite of reg^intra with the rationalization K(ℤ,2) → K(ℚ,2) of its target is null-homotopic": for every homomorphism r : ℤ → ℚ, reg^intra (card 128) followed by ʃBU(1)_conn ≃∙ K(ℤ,2) and K(r,2) is merely pointed null-homotopic. Proof: the composite is null on the cover K(♭ℝ,1) (ʃBℝ ≃ 1); the kernel ♭ℤ gives λ : ♭ℤ → ℚ; it extends to ♭ℝ by `QInjective`; the null criterion (card 174) concludes. | `MainThm-iii`, `rationalized-reg` — `Cohesion/RationalRegulator.agda`; `MainThm-iii-holds` — `Cohesion/RationalRegulatorProof.agda`; `null-criterion` — `NullCriterion.agda` | [172](../agda/cards/172-rational-regulator.md), [174](../agda/cards/174-null-criterion.md) | Extra hypothesis: `QInjective` (Baer's theorem, the one use of choice, scoped to crisp discrete groups; no choice-free version exists, since a φ : ♭ℝ → ℚ with φ(1) = 1 is non-constructive). r is any homomorphism (the library has no ℤ → ℚ); merely null. | those of card 128, and `QInjective` | (a) |
 
 ### Specified, not formalized (Stage 16 audit)
 
@@ -669,7 +685,6 @@ These are the summary's "out of reach" column.
 | Paper and location | Statement | Missing theory | Class |
 |---|---|---|---|
 | P1 Lem "Failure modes of the compactness condition" (lem:compactness-failure), parts (i) and (ii) | (i) non-compact base, continuous spectrum, failure of finite-dimensionality; (ii) non-compact semisimple part, no invariant fiber metric | (i) spectral theory of Laplacians on non-compact manifolds (compact resolvent, continuous spectrum); (ii) invariant forms on non-compact semisimple Lie algebras and gauge-covariant operators on ad P (part (iii) is counted, card 135) | — |
-| P2 Main Theorem (iii) | the regulator after rationalization: at U(1), reg^intra followed by K(ℤ,2) → K(ℚ,2) is null-homotopic | **stated** since Step 8 (`MainThm-iii`, `rationalized-reg`, card [172](../agda/cards/172-rational-regulator.md)); the null-homotopy needs the splitting of an extension of ♭U(1) by ℚ (Baer: ℚ injective, which uses choice), not available in the choice-free layer — a decision for the author (choice as a module parameter) | — |
 | P2 §6.6, HPL on the cofree coalgebra | the HPL on Ŝ(A[1]) | completed symmetric coalgebras and coderivations | — |
 | P2 quantum BV pushforward | δ + ħΔ_BV and its homological perturbation | the BV Laplacian and Berezin integration over odd fibres | — |
 
@@ -732,7 +747,7 @@ the rows are not counted in the summary (docs/CohesivePlan.md §5).
 |---|---|---|
 | (i) Causal factorization structure | The discrete model F(I) = k[G]. The causal domain and no spacelike separation (63); unit, functoriality, associativity (65); local constancy (66); commutativity iff G abelian (67); the E₁ content on intervals (68); finite causal covers contain J (64). | The homotopy-level F(I) = C_•(ΩΓ(♭Ê\|_I); k), with ι as the inverse of a restriction; Prop CFA-ltg for infinite causal covers (Čech complex, nerve theorem); the extension to finite disjoint unions; Lurie's theorem. |
 | (ii) Cubical cochains and their brackets | Precubical sets, products of pass graphs (every r, 90), ∂_□² = 0 (69–71); ℓ₁, ℓ₂ and Thm "The brackets" (i)–(iii) (72–74); the plaquette formula to second order (with an O(t³) remainder in a Banach algebra, 94), flatness ⇔ ℓ₂(A,A)(x) = 0, the curvature, the interaction vertices, and the abelian sector (75–79). | The cubical completion with connections and cubical Dold–Kan; the general-degree cup and Leibniz rule; ℓ_k for k ≥ 3 and the extending L∞-structure; the full BCH series (second order is proved exactly where O(A³) = 0, and with an O(t³) remainder in a Banach algebra, card 94). |
-| (iii) The regulator after rationalization | Only the U(1) ingredients: the exact sequence 0 → ℤ → ℋ¹⊗𝔲(1) → U(1) → 1 with ker Hol ≅ ℤ (27); the discretization ℋ¹⊗𝔲(1)/ℤ ≅ U(1) (28); the class-level U(1) instance (61) and the roundtrip on classes (62). | The rational model 𝓜(Π Ê) and the factorization through ℚ (P4); the null-homotopy of reg^intra composed with K(ℤ,2) → K(ℚ,2); the suspension isomorphism. These need EM spaces, the shape modality and rational homotopy. |
+| (iii) The regulator after rationalization | Only the U(1) ingredients: the exact sequence 0 → ℤ → ℋ¹⊗𝔲(1) → U(1) → 1 with ker Hol ≅ ℤ (27); the discretization ℋ¹⊗𝔲(1)/ℤ ≅ U(1) (28); the class-level U(1) instance (61) and the roundtrip on classes (62). Since the review of Steps 1–9: the claim itself at U(1), reg^intra composed with K(ℤ,2) → K(ℚ,2) is null-homotopic (172, 174), from the injectivity of ℚ (`QInjective`, Baer). | The rational model 𝓜(Π Ê) and the factorization through ℚ (P4); the suspension isomorphism. These need rational homotopy theory. |
 | (iv) The HPL identification | The SDR and DEC-level BV complex (32–43); the HPL, its series, the interaction filtration, the pass chain and its convergence (44–50); causality (51); the dictionary i_δ = ι_int, p_δ = π_int and "SR is the geometric HPL" (52); the lift to tensor powers (53); δ = ½ℓ₂(A,A) through second order (78). | Lie differentiation of the cohesive data (the tangent complexes as Lie derivatives of the stacks); the quantum BV pushforward; the symmetric coalgebra and the k ≥ 3 terms of δ. |
 
 ## P3 Thm 4.9 at U(1) (Stage 3)

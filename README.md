@@ -40,6 +40,7 @@ axioms are parameters, not fields (card 104).
 | Real cohesion (R♭): a crisp type is discrete iff it is R-null | [Sh] §8 Axiom R♭; [My] Axiom ℝ♭ | types `R♭→`, `R♭←`; crisp module parameters | `R♭→`: cards 106, 108, 110–117; `R♭←`: cards 108, 110–117 |
 | The only crisp infinitesimal is 0: ♭𝔻 ≃ 1 | P1 §2.2 ("a map from an ordinary Cartesian space into D factors uniquely through its point"); model: global points of 𝔻 in the Cahiers topos are {0} | type `♭𝔻≃1`; crisp module parameter | Stage 16 |
 | R is a ℚ-algebra | standard in SDG; model: C^∞(ℝ) ⊇ ℚ | type `ℚAlgebra`; crisp module parameter | Stage 16 (card 119) |
+| ℚ is injective among crisp discrete abelian groups (Baer) | Baer, Bull. AMS 46 (1940): divisible groups are injective; proof by Zorn's lemma. Model: crisp discrete abelian groups are ordinary abelian groups, where choice holds. No choice-free version exists (a φ : ♭ℝ → ℚ with φ(1) = 1 is necessarily non-constructive) | type `QInjective` in `Cited.agda`; crisp module parameter of `RationalRegulatorProof.agda` only | card 172 (P2 Main Theorem (iii)), the divisibility step only |
 | Unity of Opposites | [My] Axiom 2 | not an axiom: it follows from R♭ once ʃ is R-nullification (card 104; `UoO` in `Hexagon.agda`) | derived, used by card 110 |
 
 The shape ʃ is *defined* as nullification at R (the library's `Null`), not assumed. Stage 13 (b)
@@ -65,6 +66,9 @@ The second is Myers' Assumption 1, the form classifiers Λᵏ with the resolutio
 0 → ♭U(1) → U(1) → Λ¹ → Λ² → ⋯ (card 109). It is a hypothesis because Myers defers its
 construction to future work (Rem 3.1.2); docs/CohesivePlan.md §7 assesses deriving it. Cards 111
 and 112 depend on it.
+The injectivity of ℚ among crisp discrete abelian groups (`QInjective`, Baer's theorem; see the
+table above) is also a type in `Cited.agda`. It is the only use of choice, scoped to ♭-modal groups,
+and enters P2 Main Theorem (iii) (card 172) for one divisibility step.
 
 ## What is formalized
 
@@ -318,8 +322,9 @@ Stages 1–19, the phase (d) survey and the survey of phases E and F with its fi
     Lean algebra is recorded as remaining in the Roadmap.
 34. **Step 7:** card 171 (cubical sets with connections; P2's cubical completion HDA^Γ as a left
     adjoint; P2 Thm Cubical Dold–Kan stated, cited).
-35. **Step 8 (partly):** card 172 (P2 Main Theorem (iii) at U(1) stated; the null-homotopy needs
-    choice, a decision for the author).
+35. **Step 8:** card 172 (P2 Main Theorem (iii) at U(1): stated in Step 8; the null-homotopy
+    proved after the review of Steps 1–9 from the injectivity of ℚ, `QInjective`, Baer's theorem
+    as a module parameter) and card 174 (the null criterion it uses).
 36. **Step 9 (partly):** card 173 (P2 Defs preFA and lcFA on the causal interval site; the discrete
     model is a locally constant prefactorization algebra).
 
