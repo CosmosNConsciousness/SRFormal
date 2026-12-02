@@ -26,7 +26,7 @@ parameters (README, Foundations).
 | P2 — Causal Factorization Algebras | 45 (44 Lean, 1 Agda) | 25 | 20 | 3 | 7 |
 | P3 — Causal Topological Quantum Field Theory | 22 (9 Lean, 13 Agda) | 6 | 16 | 0 | 7 |
 
-Since Step 0 there are also **pending** rows (8 after Step 6: definitions not yet stated and author's claims in remarks; section "Pending") and 2 rows that are **not targets** (interpretive, metatheoretic). The total is 110 statements formalized across P1–P3 (after Step 6): 78 in Lean, where 711 results are checked in
+Since Step 0 there are also **pending** rows (8 after Step 7: definitions not yet stated and author's claims in remarks; section "Pending") and 2 rows that are **not targets** (interpretive, metatheoretic). The total is 110 statements formalized across P1–P3 (after Step 7): 78 in Lean, where 713 results are checked in
 `scripts/Axioms.lean`, and 32 in Cubical Agda, checked with `--cubical --safe --guardedness` by
 `agda/build.sh` (Agda cards 80–89, 91–93, 95–100, 103–131, 134, 135, 142, 143, 149–151, 155–168; cards 104–126, 128–130, 134, 135, 143, 150, 151, 161–164, 166, 167 add `--cohesion` except the generic
 cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are from P4 Thm 8.1 and are not counted above. Thirty-one statements are **specified, not formalized**: their cards define the paper's object but prove nothing beyond definitions and generic facts. The column **Class** of every table gives each row's class: (a) content, (b) specification, (c) restatement. Only (a) rows are counted. See "Specified, not formalized" below, and [`docs/Audit.md`](Audit.md) for the per-card audit.
@@ -251,6 +251,21 @@ cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are 
   - P2's ghost–field vertices ℓ_k are formalized at all orders from the Bernoulli series (card 136).
     The interaction-vertices row stays counted once. The out-of-reach entry is now the
     L∞-relations alone (Grassmann ghosts).
+
+- **Changes with Step 7** (cubical sets with connections, L-C).
+  - P2 Def HDA's cubical completion HDA^Γ is stated (card 171). It is the left adjoint of the
+    forgetful functor from cubical sets with connections to precubical sets (Mathlib's left Kan
+    extension), on the concrete box category with connections. The row stays specified.
+  - P2 Thm "Cubical Dold–Kan" is stated (cited theorem, Brown–Higgins 2003).
+  - Not reached:
+    - identifying cards 69–71's `Precubical` with a presheaf;
+    - the normalized complex;
+    - the proof of Dold–Kan (optional, 6–8 weeks);
+    - Grandis–Mauri's presentation of the site by the cubical identities. The identities could
+      not be checked against a source in this session (ncatlab.org is not reachable), so they
+      were not transcribed.
+
+    Counts unchanged.
 
 - **Changes with Step 6** (Lean algebra).
   - P2 Def SDR is stated on Mathlib's `HomologicalComplex` with a Mathlib `Homotopy` (card 170,
@@ -513,9 +528,9 @@ cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are 
 | P2 Prop "Local Constancy" | Each ι between nonempty intervals is an equivalence; it is ν with a unit factor. | `ι_bijective`, `ν_unit_right` — `CFA/Algebra.lean` | [66](../cards/66-cfa-local-constancy.md) | Isomorphism of algebras, in the discrete model. | (c) |
 | P2 Def "Binary structure maps" (commutativity sentence) | The product is commutative exactly when G is abelian. | `ν_comm_iff` — `CFA/Algebra.lean` | [67](../cards/67-cfa-commutativity.md) | Extra hypothesis: k nontrivial. | (a) |
 | P2 Prop "The causal slice is an E₁-algebra" | The structure on intervals is an E₁-algebra with product ν and unit F(∅) ≃ k. | `E1_discrete` — `CFA/Algebra.lean` | [68](../cards/68-e1-discrete.md) | Discrete content only: the associative unital algebra k[G]; Lurie's theorem out of reach. **Stage 18:** the 1-categorical form (algebra from the CFA, multiplication = concatenation, unit = F(∅)) is a restatement here: ν is defined as the product of k[G] and `E1_discrete` is `rfl`, so it stays (c). Lurie's ∞-categorical equivalence stays cited. | (c) |
-| P2 Def "Higher-Dimensional Automaton", eq. (precubical-id) | Precubical sets; pass graphs are 1-dimensional; C_N has no cubes above dimension 1. | `Precubical`, `oneDim`, `oneDim_no_higher`, `cycle`, `cycle_no_higher`, `point` — `HDA/Precubical.lean` | [69](../cards/69-precubical-hda.md) | 0-indexed faces; the cubical completion X^Γ is not constructed. | (b) |
+| P2 Def "Higher-Dimensional Automaton", eq. (precubical-id) | Precubical sets; pass graphs are 1-dimensional; C_N has no cubes above dimension 1. | `Precubical`, `oneDim`, `oneDim_no_higher`, `cycle`, `cycle_no_higher`, `point` — `HDA/Precubical.lean`; the cubical completion (Step 7): `BoxC`, `BoxP`, `CubicalSetConn`, `PrecubicalSet`, `forget`, `completion`, `completion_adj` — `HDA/Connections.lean` | [69](../cards/69-precubical-hda.md), [171](../cards/171-cubical-connections.md) | 0-indexed faces. Since Step 7 the cubical completion X^Γ is stated: the left adjoint of the forgetful functor from cubical sets with connections (presheaves on the concrete box category with connections) to precubical sets (card 171); the explicit `Precubical` structure is not yet identified with a presheaf. | (b) |
 | P2 Def "Higher-Dimensional Automaton" (𝒢₁ ⊗ ⋯ ⊗ 𝒢_r) | The HDA of concurrent processes is the product of their pass graphs; its n-cubes are passes of n distinct processes with a state of each of the others. | `TX`, `TX.face`, `tensorOne`, `tensor2`, `tensor2_cubes` — `HDA/Precubical.lean`; `Precubical.sq`, `Precubical.tensor2_square_edges` — `HDA/Brackets.lean`; `edges`, `Cubes`, `edges_cons`, `cubesZero`, `cubesSucc`, `tensorN`, `cubesNil`, `tensorN_cubes`, `tensorN_no_higher` — `HDA/Product.lean` | [70](../cards/70-tensor-pass-graphs.md), [90](../cards/90-rfold-cubes.md) | As stated for every r (card 90); built one pass graph at a time. | (a) |
-| P2 Def "Cubical Chain Complex", Lem "∂_□² = 0" | ∂_□ = Σ(−1)^{i−1}(∂¹_i − ∂⁰_i) on ℤ[X_n], and ∂_□² = 0. | `Precubical.C`, `Precubical.bdGen`, `Precubical.bd`, `Precubical.eps`, `Precubical.bdGen_eq`, `Precubical.bd_bdGen`, `Precubical.bd_bd` — `HDA/Precubical.lean` | [71](../cards/71-cubical-chains.md) | Cubical Dold–Kan (Brown–Higgins) is out of reach. | (a) |
+| P2 Def "Cubical Chain Complex", Lem "∂_□² = 0" | ∂_□ = Σ(−1)^{i−1}(∂¹_i − ∂⁰_i) on ℤ[X_n], and ∂_□² = 0. | `Precubical.C`, `Precubical.bdGen`, `Precubical.bd`, `Precubical.eps`, `Precubical.bdGen_eq`, `Precubical.bd_bdGen`, `Precubical.bd_bd` — `HDA/Precubical.lean` | [71](../cards/71-cubical-chains.md) | Cubical Dold–Kan (Brown–Higgins) is stated as a cited theorem (card 171); the identification of this complex with the normalized complex of the completion is not. | (a) |
 | P2 Def "The tangent L∞-algebra of the HDA"; Thm "The brackets" (i), eq. (brackets) | L = C^• ⊗ 𝔤; ℓ₁ = d_□; ℓ₂ by the Serre-diagonal cup; ℓ₁² = 0, ℓ₂ graded antisymmetric, ℓ₁ a derivation of ℓ₂. | `Precubical.src`, `tgt`, `ea`, `eb`, `ea'`, `eb'`, `v00`, `v11`, `src_ea`, `tgt_ea`, `tgt_eb`, `tgt_eb'`, `vertex_nf`, `d0`, `d1`, `d1_d0`, `cup00`…`cup20`, `l00`…`l20`, `l00_antisymm`, `l10_antisymm`, `l11_symm`, `l20_antisymm`, `leibniz00`, `leibniz01`, `leibniz10`, `pure`, `l01_pure`, `l11_pure` — `HDA/Brackets.lean` | [72](../cards/72-brackets-i.md) | Degrees 0–2 only; Leibniz in the degree-≤ 2 cases. | (a) |
 | P2 Thm "The brackets" (ii) | 𝔤 abelian ⇒ ℓ₂ = 0. | `Precubical.l2_abelian` — `HDA/Brackets.lean` | [73](../cards/73-brackets-ii.md) | No ℓ_k for k ≥ 3 are constructed. | (a) |
 | P2 Thm "The brackets" (iii) | The Jacobiator on an edge is ¼ α (d_□f)(d_□g) ⊗ [[Y,Z],X], non-zero when [[Y,Z],X] ≠ 0. | `Precubical.jacobiator`, `jacobiator_edge`, `jacobiator_ne_zero` — `HDA/Brackets.lean` | [74](../cards/74-brackets-iii.md) | 2 ≠ 0 in K; the example uses characteristic 0. | (a) |
@@ -675,7 +690,7 @@ conditional on it. Not counted.
 | Paper and location | Statement | Agda name(s) and file | Depends on | Class |
 |---|---|---|---|---|
 | P2 Thm "Lurie" (thm:Lurie-equiv) | E₁-algebras in Ch(k) ≃ locally constant factorization algebras on ℝ (Lurie, Higher Algebra, Thm 5.4.5.9) | not yet stated | **Lurie 2017, HA Thm 5.4.5.9**. Stating it needs ∞-operads over Assoc/E₁, E₁-algebras in Ch(k) and locally constant factorization algebras (SurveyStage26 §3). P2 Prop "The causal slice is an E₁-algebra" is proved conditional on it. | — (cited theorem) |
-| P2 Thm "Cubical Dold–Kan" (thm:cubical-DK) | normalized chains: cubical abelian groups with connections ≃ chain complexes (Brown–Higgins) | not yet stated | **Brown–Higgins 2003** (cubical abelian groups with connections are equivalent to crossed complexes / chain complexes). Stating it needs cubical sets with connections and their normalization (SurveyStage26 §3). | — (cited theorem) |
+| P2 Thm "Cubical Dold–Kan" (thm:cubical-DK) | normalized chains: cubical abelian groups with connections ≃ chain complexes (Brown–Higgins) | `CubicalDoldKan`, `CubicalAbConn` — `HDA/Connections.lean` (card [171](../cards/171-cubical-connections.md)); stated since Step 7 | **Brown–Higgins 2003** (Thm B3 ≃ B1). Stated as `Nonempty (CubicalAbConn ≌ ChainComplex AddCommGrp ℕ)`; the normalization functor is not stated. | — (cited theorem) |
 
 ### Statements that depend on a cited hypothesis (de Rham; form classifiers; Atiyah 1957)
 

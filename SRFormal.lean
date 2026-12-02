@@ -62,6 +62,7 @@ import SRFormal.Atiyah.Patching
 import SRFormal.Atiyah.Invariant
 import SRFormal.Bord.CobordismHypothesis
 import SRFormal.HDA.Remarks
+import SRFormal.HDA.Connections
 import SRFormal.BV.GhostNumber
 import SRFormal.Classes.Adjunction
 import SRFormal.SDR.ComplexB

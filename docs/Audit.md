@@ -369,3 +369,9 @@ based ghosts, P2's convention for the forward propagator.
 |---|---|---|
 | 170 | P2 Def SDR on `HomologicalComplex V c` with a Mathlib `Homotopy`; an SDR is a homotopy equivalence; the identity SDR | (b) |
 
+## Step 7: card 171
+
+| Card | Content | Class |
+|---|---|---|
+| 171 | cubical sets with connections (concrete site); HDA^Γ as the left adjoint of the forgetful functor; Cubical Dold–Kan stated (cited) | (b); cited |
+

@@ -718,3 +718,5 @@ open SRFormal BordDir
 #print axioms SRFormal.SDRC.toHomotopyEquiv
 #print axioms SRFormal.SDRC.refl
 #print axioms SRFormal.SDRC.refl_K_hom
+#print axioms SRFormal.HDA.Conn.gen_mono
+#print axioms SRFormal.HDA.Conn.completion_adj
