@@ -381,3 +381,9 @@ based ghosts, P2's convention for the forward propagator.
 |---|---|---|
 | 172 | P2 Main Theorem (iii) at U(1) stated; zero on homotopy groups; the null-homotopy not proved (needs choice) | statement; (c) |
 
+## Step 9: card 173
+
+| Card | Content | Class |
+|---|---|---|
+| 173 | P2 Defs preFA and lcFA on the causal interval site, in k-modules; the discrete model is an instance | (b) |
+
