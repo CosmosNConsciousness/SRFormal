@@ -23,13 +23,13 @@ parameters (README, Foundations).
 | Paper | Statements formalized (rows below) | proved as stated | with an extra hypothesis or in a restricted form | out of reach | specified, not counted |
 |---|---|---|---|---|---|
 | P1 — Spectral Realization | 43 (25 Lean, 18 Agda) | 12 | 31 | 1 | 17 |
-| P2 — Causal Factorization Algebras | 45 (44 Lean, 1 Agda) | 25 | 20 | 3 | 7 |
+| P2 — Causal Factorization Algebras | 45 (44 Lean, 1 Agda) | 25 | 20 | 3 | 9 |
 | P3 — Causal Topological Quantum Field Theory | 22 (9 Lean, 13 Agda) | 6 | 16 | 0 | 7 |
 
-Since Step 0 there are also **pending** rows (8 after Step 8: definitions not yet stated and author's claims in remarks; section "Pending") and 2 rows that are **not targets** (interpretive, metatheoretic). The total is 110 statements formalized across P1–P3 (after Step 8): 78 in Lean, where 713 results are checked in
+Since Step 0 there are also **pending** rows (6 after Step 9: definitions not yet stated and author's claims in remarks; section "Pending") and 2 rows that are **not targets** (interpretive, metatheoretic). The total is 110 statements formalized across P1–P3 (after Step 9): 78 in Lean, where 715 results are checked in
 `scripts/Axioms.lean`, and 32 in Cubical Agda, checked with `--cubical --safe --guardedness` by
 `agda/build.sh` (Agda cards 80–89, 91–93, 95–100, 103–131, 134, 135, 142, 143, 149–151, 155–168, 172; cards 104–126, 128–130, 134, 135, 143, 150, 151, 161–164, 166, 167, 172 add `--cohesion` except the generic
-cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are from P4 Thm 8.1 and are not counted above. Thirty-one statements are **specified, not formalized**: their cards define the paper's object but prove nothing beyond definitions and generic facts. The column **Class** of every table gives each row's class: (a) content, (b) specification, (c) restatement. Only (a) rows are counted. See "Specified, not formalized" below, and [`docs/Audit.md`](Audit.md) for the per-card audit.
+cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are from P4 Thm 8.1 and are not counted above. Thirty-three statements are **specified, not formalized**: their cards define the paper's object but prove nothing beyond definitions and generic facts. The column **Class** of every table gives each row's class: (a) content, (b) specification, (c) restatement. Only (a) rows are counted. See "Specified, not formalized" below, and [`docs/Audit.md`](Audit.md) for the per-card audit.
 
 **How the rows are counted.**
 - Each table row below counts once, under the paper named first in its location. Three rows are
@@ -251,6 +251,18 @@ cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are 
   - P2's ghost–field vertices ℓ_k are formalized at all orders from the Bernoulli series (card 136).
     The interaction-vertices row stays counted once. The out-of-reach entry is now the
     L∞-relations alone (Grassmann ghosts).
+
+- **Changes with Step 9** (E₁/lcFA models).
+  - Specified: P2 Def preFA and Def lcFA (card 173), on the causal interval site and valued in
+    k-modules. The discrete model is a locally constant prefactorization algebra.
+  - Not reached:
+    - Def FA (it needs the Čech complex of chain complexes);
+    - Rem concat-is-product (it depends on Def FA);
+    - Lurie's theorem, stated at the homotopy-category level.
+
+    These are reassigned to Step 10.
+  - Counts: 110 counted (78 Lean, 32 Agda), 33 specified, 4 out of reach, 6 pending, 2 not
+    targets, 5 cited rows.
 
 - **Changes with Step 8** (rational).
   - P2 Main Theorem (iii) is stated at U(1) (card 172). The part true of every map of that shape
@@ -637,6 +649,8 @@ statement next to the paper sentence.
 | P3 Def forward-arrow (Causal Forward Arrow) | "When the generative tower appends a new slice … it creates a causal forward arrow … where A = Vac_{ω_n} and B = Vac_{ω_{n+1}} denote the respective vacuum states, the terminal objects of the two levels. The topological obstruction the tower must discharge at this transition is … the functorial Beck–Chevalley base-change 2-cell η, of either mechanism" | `ForwardArrow` (`Vac₀`, `Vac₁`, `slice`, `arrow`, `Vac₀-terminal`, `Vac₁-terminal`, `cellη`) — `Cohesion/TowerInternal.agda` | [159](../agda/cards/159-forward-arrow.md) | (b) definition. Step 2. |
 | P1 Def being-becoming (Being and Becoming) | "Let Being_ω := Stab(𝓔_ω), and let Becoming_ω := {A ∈ Stab(𝓔_ω) \| the counit ♭A → A is an equivalence} … Being_ω(X) := 𝓔_ω(X, Ê_ω), Becoming_ω(X) := 𝓔_ω(X, ΠÊ_ω) … these are abelian groups" | `Being`, `isBecoming`, `Becoming`, `Being-at`, `Becoming-at`, `♭Sp`, `ʃSp`, `0Sp-becoming` — `Cohesion/StableLayer.agda`; `ΩSpectrum`, `classesAb`, `classes≅` — `Spectra.agda` | [162](../agda/cards/162-being-becoming.md), [160](../agda/cards/160-spectra.md), [161](../agda/cards/161-flat-shape-spectra.md) | (b) definition; (a) generic: the classes form an abelian group. Step 3. |
 | P1 Rem no-curvature-detection (Where curvature is recorded) | "Any functor factoring through either modality is therefore unable to register θ(𝒪), and Theorem~\ref{thm:unit} holds for every choice of section for that reason." | `A-blind`, `θ-gap`, `residual`, `A-S` — `Cohesion/Stage6Port.agda` | [168](../agda/cards/168-stage6-port.md) | (c): a map factoring through A takes the same value on O and S_h A O, while θ differs by the residual; true by the definitions. Step 4. |
+| P2 Def preFA (Prefactorization Algebra) | "For each open set U ⊆ X, a cochain complex F(U) … For each configuration of pairwise disjoint open subsets U₁, …, U_m ↪ V …, a structure map … Unitality: F(∅) ≃ k … Associativity" | `PreFA`, `discrete` — `CFA/Prefactorization.lean` | [173](../cards/173-prefactorization.md) | (b) definition, on the causal interval site, valued in k-modules (degree 0). Step 9. |
+| P2 Def lcFA (Locally Constant Factorization Algebra) | "for any inclusion U ↪ V of open contractible subsets of M, the structure map F(U) → F(V) is a quasi-isomorphism" | `PreFA.IsLocallyConstant`, `discrete_locallyConstant` — `CFA/Prefactorization.lean` | [173](../cards/173-prefactorization.md) | (b) definition (the local-constancy condition), degree 0; the discrete model satisfies it. Step 9. |
 | P1 Def minimal-resolving (promotion datum) | "The minimal resolving classifier of the pair (ω₁,ω₂) is the product A_{ω₁} × A_{ω₂} … The promotion datum is the relational obstruction …: the homotopy fiber of the relational cell at the data the tower has accumulated"; "When the accumulated data extend over the product, the promotion datum is trivial" | `product-universal`, `s`, `promotion-datum`, `datum-trivial`, `TowerSpec` — `TowerCells.agda` | [123](../agda/cards/123-promotion-and-cells.md) | (b) promotion-datum, TowerSpec; (c) product-universal, datum-trivial. |
 | P1 Prop "The relational obstruction is carried by the data" (prop:mu-eta) | "At a promotion the comparison μ_{ω₁,ω₂} is an equivalence …, and so is every cell formed from the classifiers alone: the Cartesian square … detects nothing, and neither does the mate along μ. The relational cell η_rel is therefore carried by the accumulated test data, and it is non-invertible exactly where those data do not extend over the product." | `μ` — `Cohesion/TowerContexts.agda`; `μ-mate-invertible`, `cartesian`, `ηrel`, `helix-not-invertible`, `passive-invertible` — `Cohesion/TowerMechanisms.agda`; `extends-uniquely`, `datum-trivial` — `Cohesion/TowerCells.agda` | [157](../agda/cards/157-mu-eta-internal.md), [121](../agda/cards/121-slices-as-contexts.md), [123](../agda/cards/123-promotion-and-cells.md) | (c): the paper's proof is "Since μ is an equivalence … The remaining statements are Definition". μ-mate-invertible and cartesian are definitional; "non-invertible exactly where the data do not extend" is the definition of isEquiv. Non-vacuity (Step 2): the relational cell between the helix and constant ℤ is not invertible. |
 | P1 Def reg-inter (the inter-node regulator) | "… and deloop until (halting) holds — is the inter-node regulator reg^inter : Γ(♭Ê_{ω_n}) ↦ ΠÊ_{ω_{n+1}}. It is an assignment between levels rather than a morphism in a single topos: it carries the discrete output of one tower level to the topological input of the next." | `Extraction`, `regInter`, `regInter-halts`, `halting-U1` — `TowerRegulator.agda` | [125](../agda/cards/125-halting-and-reg-inter.md) | (b) Extraction, regInter; (c) regInter-halts and halting-U1 (card 97 instantiated). **Flagged (possible paper change), awaiting the author:** formally a morphism over the product context into pointed types; a candidate rewording is on card 125. |
@@ -668,11 +682,9 @@ counted when proved. Not counted.
 
 | Paper and location | Statement | Route | Step | Class |
 |---|---|---|---|---|
-| P2 Def preFA (Prefactorization Algebra) | values in Ch(k) on opens, structure maps for disjoint configurations, unitality, associativity | Lean, chain complexes (the discrete instance is `CFA/Algebra.lean`) | 9 | definition |
-| P2 Def FA (Factorization Algebra) | multiplicative, local-to-global for Weiss covers | Lean | 9 | definition |
-| P2 Def lcFA (Locally Constant Factorization Algebra) | structure maps between contractible opens are quasi-isomorphisms | Lean | 9 | definition |
+| P2 Def FA (Factorization Algebra) | multiplicative, local-to-global for Weiss covers | Lean: the Čech complex of chain complexes (not reached in Step 9; preFA and lcFA are card 173) | 10 | definition |
 | P1 Rem left-corner-real | for ordinary differential cohomology the left corner is Hⁿ(X; ℝ) (n = 1: card 118) | spectra (Step 3) and higher Deligne objects from the form classifiers Λⁿ: Ê_U(1)'s deloopings Y_k reach Ĥ² only | 5 | author's claim |
-| P2 Rem concat-is-product | "𝓕 is a factorization algebra in the sense of Definition~\ref{def:FA}" | Lean (Def FA) | 9 | author's claim |
+| P2 Rem concat-is-product | "𝓕 is a factorization algebra in the sense of Definition~\ref{def:FA}" | Lean (Def FA, not reached in Step 9) | 10 | author's claim |
 | P2 Rem antifield-scope | on a base of dimension ≥ 2 the curvature sector is non-zero and the Koszul–Tate map no longer vanishes | Lean algebra | 6 | author's claim |
 | P2 Rem reg-role-in-HPL | at the U(1) level reg^intra carries no rational content (Thm main (iii)) | rational (ℚ-localization) | 8 | author's claim |
 | P3 Rem postnikov-staging | one Postnikov layer per node; at ΠX ≃ S^k, π₀Gau(P) = [X,G] ≅ π_k(G) (H-space form: cards 92, 93, 100) | general G | 4 | author's claim |

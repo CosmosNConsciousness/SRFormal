@@ -720,3 +720,5 @@ open SRFormal BordDir
 #print axioms SRFormal.SDRC.refl_K_hom
 #print axioms SRFormal.HDA.Conn.gen_mono
 #print axioms SRFormal.HDA.Conn.completion_adj
+#print axioms SRFormal.CFA.discrete
+#print axioms SRFormal.CFA.discrete_locallyConstant

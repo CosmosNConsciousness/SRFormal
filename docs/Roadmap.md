@@ -618,6 +618,36 @@ external (∞,1)-layer, after the author has coordinated with InfinityCosmos. On
     Baer's theorem (choice).
   - **Decision for the author:** whether choice may enter as a module parameter. Its use would be
     limited to such divisibility arguments.
+- **Step 9. Partly done** (E₁/lcFA models).
+  - Specified: P2 Def preFA and Def lcFA, on the causal interval site, in k-modules (card 173).
+    The discrete model k[G] is a locally constant prefactorization algebra.
+  - Not reached: Def FA (Čech complexes of chain complexes), Rem concat-is-product, and Lurie's
+    theorem at the homotopy-category level. These move to Step 10.
+
+**Remaining after Steps 0–9 (for Step 10 and later).**
+- External (∞,1)-layer (decision 3): ∞-operads, chains on loop spaces (the homotopy-level F(I)),
+  Lurie's theorem, factorization homology.
+- Spectral theory: P1 §4.8 continuum limit, Lem compactness (i), (ii).
+- Lean algebra (from Step 6):
+  - all-orders ℓ_k;
+  - BCH in a Banach algebra;
+  - Ŝ(A[1]) and coderivations;
+  - the BV Laplacian and Berezin integration;
+  - pass-filtration k ≥ 3;
+  - SDR instances in Mathlib form.
+- General G (from Step 4):
+  - SU(2), SO(3) as crisp groups;
+  - P3 Thm 3.5, 4.1, 4.6, Cor 4.8 at a second level;
+  - E ≅ Hom(π₁G, π₁G);
+  - Prop stability-mechanism beyond U(1).
+- Lie algebroids (from Step 5): Lie differentiation through 𝔻; global BRST/ghost/Russian.
+- Higher Deligne objects: Rem left-corner-real.
+- Cubical (from Step 7): `Precubical` as a presheaf; normalization; the identities' presentation.
+- Spectrification (fiber = cofiber), optional.
+- Decisions for the author:
+  - choice as a module parameter (P2 Main Thm (iii), Step 8);
+  - P1 Def reg-inter (flagged since Stage 16, card 125);
+  - the lattice master action finding (card 141).
 
 ## Deferred work: order (Stage 20 brief)
 
