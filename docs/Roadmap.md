@@ -555,6 +555,24 @@ external (∞,1)-layer, after the author has coordinated with InfinityCosmos. On
       without choice, so the port states them as data.
     - Rem left-corner-real → Step 5 (higher Deligne objects from Λⁿ).
     - Spectrification (fiber = cofiber) stays optional (survey §5.A, S5).
+- **Step 4. Done** (general G, L-G).
+  - Proved:
+    - P1 §2.3.1 "precisely when π₁(G)=0" for every crisp G (π₁ = π₁(ʃG); cards 165, 166);
+    - Rem classifying-objects-status;
+    - Rem shape-corner-identification, with BG for BG_conn.
+    - Instances: U(1) is not silent; the additive line is silent.
+  - Cited (decision 2): "the shape of a closed manifold is its homotopy type", with the spheres as
+    instance (card 167). A G with the 3-sphere as manifold enters silently. The card records that
+    the hypothesis implies S³ deloops, which is open in plain HoTT.
+  - The Stage 6 port (card 168): unit, residual and split idempotent in Agda over the hexagon
+    record; Rem no-curvature-detection specified (c).
+  - Left (no step change; they need the crisp quaternion group and the general E):
+    - SU(2) and SO(3) as crisp groups;
+    - P3 Thm 3.5, 4.1, 4.6 and Cor 4.8 at a second level;
+    - E ≅ Hom(π₁G, π₁G);
+    - Prop stability-mechanism beyond U(1).
+
+    They stay restricted rows at U(1). They are listed again with Step 10's remaining items.
 
 ## Deferred work: order (Stage 20 brief)
 

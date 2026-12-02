@@ -158,8 +158,11 @@ cards 00–79. Cards 80–89, 91–93, 95–100 and 103 are Agda cards (90, 94, 
 | `SRFormal/Cohesion/StableLayer.agda` | ♭ and ʃ on spectra, levelwise; P1 Def being-becoming | 161, 162 |
 | `SRFormal/Cohesion/EhatU1.agda` | Ê_U(1) as a spectrum; ΠÊ ≃ Σ²Hℤ as spectra; the hexagon at every level | 163 |
 | `SRFormal/Cohesion/GaugeFixingLift.agda` | P1 §3.1.2's closed-manifold clause, conditional on de Rham | 164 |
+| `SRFormal/UniversalCover.agda` | universal covers through a shape map; equivalence iff π₁ trivial (no `--cohesion`) | 165 |
+| `SRFormal/Cohesion/GeneralG.agda` | the intrinsic cell for every crisp G; Rems classifying-objects-status and shape-corner; instances; closed-manifold corollaries | 166, 167 |
+| `SRFormal/Cohesion/Stage6Port.agda` | Stage 6's class-level theorems over the Agda hexagon record (no `--cohesion`) | 168 |
 | `SURVEY.md` | Which statements of P1 and P3 the library makes provable (the accepted survey) | — |
-| `cards/` | Agda cards 80–89, 91–93, 95–100, 103–131, 134, 135, 142, 143, 149–151, 155–164, and the template (cards 90, 94, 101, 102 are Lean, in `cards/`) | — |
+| `cards/` | Agda cards 80–89, 91–93, 95–100, 103–131, 134, 135, 142, 143, 149–151, 155–168, and the template (cards 90, 94, 101, 102 are Lean, in `cards/`) | — |
 | `install.sh`, `build.sh` | Install Agda 2.8.0; check everything | — |
 
 A note on elaboration. The delooping isomorphisms (`πK`, `ΩK`, `πEM`, `ΩEM`), χ₂ and the

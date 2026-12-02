@@ -109,6 +109,43 @@ record GaugeFixingLink (g ʃg : Type) (σg : g → ʃg) (X : Type) (E : ExactAtH
     comm : (c : ∥ (X → g) ∥₂) → equivFun toH (ST.map (σg ∘_) c) ≡ fst per (toΛ c)
 
 ------------------------------------------------------------------------
+-- Layer 2: the shape of a closed manifold is its homotopy type (Stage 26 review, decision 2)
+{-
+  Cited: "the shape of a closed manifold is its homotopy type". In the model (smooth ∞-groupoids,
+  Sh_∞(CartSp) or P1's 𝓔_dSt) the shape ʃ = Π of a manifold M is the homotopy type of its
+  underlying topological space: Schreiber, *Differential cohomology in a cohesive ∞-topos*,
+  arXiv:1310.7930, §4.4 (Prop 4.4.6, Π of a paracompact manifold is its singular ∞-groupoid);
+  Shulman, arXiv:1509.07584, §8–9 (real cohesion: ʃ is R-localization, and on topological spaces
+  presented by the model it is the homotopy type). Stated for a predicate "M is a crisp closed
+  manifold" and a homotopy type assigned to it, with the spheres Sⁿ ⊂ Rⁿ⁺¹ as the instance P1–P3 use.
+
+  It implies results that are open in plain HoTT, which hold in the model: for instance, a crisp
+  group structure on the unit 3-sphere (SU(2)) with delooping BSU(2) would make ʃBSU(2) a delooping
+  of ʃSU(2) ≃ S³ ([My] Lemma 2.4.1), and the delooping of S³ is open in plain HoTT (survey §5.B).
+-}
+module _ (R : CommRing ℓ-zero) where
+  open CommRingStr (snd R)
+  open import Cubical.Data.Vec using (Vec ; [] ; _∷_)
+  open import Cubical.HITs.Sn using (S₊)
+
+  sumSq : {n : ℕ} → Vec (fst R) n → fst R
+  sumSq [] = 0r
+  sumSq (x ∷ v) = x · x + sumSq v
+
+  -- the unit n-sphere in Rⁿ⁺¹
+  Sph : ℕ → Type
+  Sph n = Σ[ x ∈ Vec (fst R) (suc n) ] sumSq x ≡ 1r
+
+  record ClosedManifoldShape (ʃ : Type → Type) : Type₂ where
+    field
+      ClosedManifold : Type → Type₁
+      homotopyType : (M : Type) → ClosedManifold M → Type
+      shape : (M : Type) (m : ClosedManifold M) → ʃ M ≃ homotopyType M m
+      -- the instance: the unit spheres are closed manifolds with the homotopy type of Sⁿ
+      sphere : (n : ℕ) → ClosedManifold (Sph n)
+      sphere-type : (n : ℕ) → homotopyType (Sph n) (sphere n) ≡ S₊ n
+
+------------------------------------------------------------------------
 -- Form classifiers ([My] Assumption 1, third item)
 {-
   [My] §3.1, Assumption 1, verbatim:
