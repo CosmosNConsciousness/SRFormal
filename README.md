@@ -318,6 +318,8 @@ Stages 1–19, the phase (d) survey and the survey of phases E and F with its fi
     Lean algebra is recorded as remaining in the Roadmap.
 34. **Step 7:** card 171 (cubical sets with connections; P2's cubical completion HDA^Γ as a left
     adjoint; P2 Thm Cubical Dold–Kan stated, cited).
+35. **Step 8 (partly):** card 172 (P2 Main Theorem (iii) at U(1) stated; the null-homotopy needs
+    choice, a decision for the author).
 
 The files of each stage:
 
