@@ -6,7 +6,7 @@ P1 (*Spectral Realization*), P2 (*Causal Factorization Algebras*) and P3 (*Causa
 Quantum Field Theory*). The sources are in [`papers/`](papers), in their versions of 21 November
 2026. Every formalized statement has a statement card: Lean cards 00–79 in [`cards/`](cards), and
 Cubical Agda cards 80–89, 91–93, 95–100, 103–131, 134, 135, 142, 143 and 149–151 in [`agda/cards/`](agda/cards)
-(cards 90, 94, 101, 102, 132, 133, 136–141, 144–148, 152–154, 169 and 170 are Lean, in `cards/`).
+(cards 90, 94, 101, 102, 132, 133, 136–141, 144–148, 152–154 and 169–171 are Lean, in `cards/`).
 Each card gives the paper statement in plain language, the Lean or Agda statement, and every
 difference between them. [`docs/PaperMap.md`](docs/PaperMap.md) maps each paper statement to its
 Lean or Agda names and its card, and opens with a count per paper.
@@ -316,6 +316,8 @@ Stages 1–19, the phase (d) survey and the survey of phases E and F with its fi
     model; P1 Thm 5.1 counted in restricted form).
 33. **Step 6 (partly):** card 170 (P2 Def SDR on Mathlib's homological complexes); the rest of the
     Lean algebra is recorded as remaining in the Roadmap.
+34. **Step 7:** card 171 (cubical sets with connections; P2's cubical completion HDA^Γ as a left
+    adjoint; P2 Thm Cubical Dold–Kan stated, cited).
 
 The files of each stage:
 
