@@ -722,3 +722,17 @@ open SRFormal BordDir
 #print axioms SRFormal.HDA.Conn.completion_adj
 #print axioms SRFormal.CFA.discrete
 #print axioms SRFormal.CFA.discrete_locallyConstant
+#print axioms SRFormal.higherPart_raises2
+#print axioms SRFormal.deltaAll_raises1
+#print axioms SRFormal.PassChain.pass_increment_all_orders
+#print axioms SRFormal.PassChain.ell2_alone_all_orders
+#print axioms SRFormal.PassChain.pass_increment_fact
+#print axioms SRFormal.SDR.conj
+#print axioms SRFormal.SDR.avgSDR
+#print axioms SRFormal.avg_idem
+#print axioms SRFormal.SDR.Equivariant.conjData
+#print axioms SRFormal.Super.bvΔ_sq
+#print axioms SRFormal.Super.bvΔ_mul_even
+#print axioms SRFormal.Super.bvΔ_mul_odd
+#print axioms SRFormal.Super.berezin_dθ
+#print axioms SRFormal.Super.berezin_bvΔ

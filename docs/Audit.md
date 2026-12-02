@@ -381,6 +381,14 @@ based ghosts, P2's convention for the forward propagator.
 |---|---|---|
 | 172 | P2 Main Theorem (iii) at U(1) stated; zero on homotopy groups; since the review of Steps 1–9 the null-homotopy is proved from `QInjective` (Baer; the one use of choice) | (a), extra hypothesis; (c) for the homotopy-group part |
 
+## Step 10a (b): cards 178–180
+
+| Card | Content | Class |
+|---|---|---|
+| 178 | P2's δ = Σ_{k≥2} κ^{k−1}/k! ℓ_k(x, …, x) for multilinear ℓ_k of every arity; card 48's estimates proved for it; Thm pass-filtration and "built from ℓ₂ alone" for this δ | (a); completes the counted rows of cards 47 and 48 (no new row) |
+| 179 | Conjugating an SDR by retractions whose idempotents commute with ∂, i, p, then K ↦ K∂K; averaging over a finite group with \|G\| invertible | (a); extends the counted sdr-lift row (card 53), still restricted (no Koszul-signed S_m action, no Sym^m, no coderivations) |
+| 180 | The BV Laplacian on the odd model: Δ² = 0, the BV relation with the antibracket, Berezin integration, odd Stokes, ∫ΔF = 0 | (a) as mathematics, supporting only: the quantum BV pushforward row stays out of reach |
+
 ## Step 10a (a): cards 175–177
 
 | Card | Content | Class |
