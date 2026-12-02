@@ -69,6 +69,10 @@ and 112 depend on it.
 The injectivity of ℚ among crisp discrete abelian groups (`QInjective`, Baer's theorem; see the
 table above) is also a type in `Cited.agda`. It is the only use of choice, scoped to ♭-modal groups,
 and enters P2 Main Theorem (iii) (card 172) for one divisibility step.
+The shape of a closed manifold is its homotopy type (`ClosedManifoldShape`, card 167; Schreiber
+§4.4, Shulman §8–9), with the spheres and, since Step 10a, SO(3) ≅ ℝP³ as instances (Bröcker–tom
+Dieck I (6.18); the type `RP 3` of Buchholtz–Rijke). Cards 175 and 176 (the SU(2) and SO(3)
+levels) depend on it and are not counted.
 
 ## What is formalized
 
@@ -327,6 +331,10 @@ Stages 1–19, the phase (d) survey and the survey of phases E and F with its fi
     as a module parameter) and card 174 (the null criterion it uses).
 36. **Step 9 (partly):** card 173 (P2 Defs preFA and lcFA on the causal interval site; the discrete
     model is a locally constant prefactorization algebra).
+37. **Step 10a (a):** cards 175 (SU(2) as unit quaternions; silent; τ_{≤4}ΠBSU(2) ≃∙ K(ℤ,4) and P3
+    Thm 4.6 at SU(2), cited-dependent), 176 (SO(3) = SU(2)/±1; ℝP³ not simply connected; SO(3) not
+    silent, cited-dependent) and 177 (H²(ΠBG; π₁G) ≅ Hom(π₁G, π₁G) with id the obstruction, for
+    every crisp G with connected shape; no hypothesis).
 
 The files of each stage:
 

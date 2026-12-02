@@ -164,8 +164,15 @@ cards 00–79. Cards 80–89, 91–93, 95–100 and 103 are Agda cards (90, 94, 
 | `SRFormal/Cohesion/RationalRegulator.agda` | P2 Main Theorem (iii) at U(1), stated; zero on homotopy groups | 172 |
 | `SRFormal/NullCriterion.agda` | a null-homotopy criterion for maps out of K(A,1): the fibre group, its centrality, extension along the kernel (no `--cohesion`) | 174 |
 | `SRFormal/Cohesion/RationalRegulatorProof.agda` | P2 Main Theorem (iii) at U(1), proved from `QInjective` (Baer; the one use of choice) | 172 |
+| `SRFormal/Quaternions.agda` | the Hamilton product on R⁴ and the group SU(2) on the unit 3-sphere, for every commutative ring (`--cohesion` only because Cited's spheres are imported) | 175 |
+| `SRFormal/Cohesion/SU2Level.agda` | BSU(2); SU(2) silent; τ_{≤4}ΠBSU(2) ≃∙ K(ℤ,4); P3 Thm 4.6's Φ at SU(2) (cited shape hypothesis) | 175 |
+| `SRFormal/SO3.agda` | SO(3) = SU(2)/±1 as a group; the double cover is a homomorphism | 176 |
+| `SRFormal/RP3.agda` | RP 3 is connected with π₁ ≠ 0 at every point (no `--cohesion`) | 176 |
+| `SRFormal/Cohesion/SO3Level.agda` | BSO(3); SO(3) not silent; E's second isomorphism at SO(3) (cited instance SO(3) ≅ ℝP³) | 176 |
+| `SRFormal/EMMapsGeneral.agda` | (K(A,2) →∙ K(B,2)) ≅ Hom(A,B) with id ↦ id; H²(X;A) ≅ Hom(π₂X, A) for 1-connected X, fundamental class ↦ id (no `--cohesion`) | 177 |
+| `SRFormal/Cohesion/EGeneral.agda` | ΠBG 1-connected, π₂ΠBG ≅ π₁ΠG, H²(ΠBG; π₂ΠBG) ≅ Hom with the obstruction ↦ id, for every crisp G with connected shape | 177 |
 | `SURVEY.md` | Which statements of P1 and P3 the library makes provable (the accepted survey) | — |
-| `cards/` | Agda cards 80–89, 91–93, 95–100, 103–131, 134, 135, 142, 143, 149–151, 155–168, 172, 174, and the template (cards 90, 94, 101, 102 are Lean, in `cards/`) | — |
+| `cards/` | Agda cards 80–89, 91–93, 95–100, 103–131, 134, 135, 142, 143, 149–151, 155–168, 172, 174–177, and the template (cards 90, 94, 101, 102 are Lean, in `cards/`) | — |
 | `install.sh`, `build.sh` | Install Agda 2.8.0; check everything | — |
 
 A note on elaboration. The delooping isomorphisms (`πK`, `ΩK`, `πEM`, `ΩEM`), χ₂ and the

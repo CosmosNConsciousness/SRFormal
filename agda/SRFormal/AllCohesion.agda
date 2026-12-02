@@ -55,3 +55,8 @@ import SRFormal.Cohesion.GaugeFixingLift
 import SRFormal.Cohesion.GeneralG
 import SRFormal.Cohesion.RationalRegulator
 import SRFormal.Cohesion.RationalRegulatorProof
+import SRFormal.Quaternions
+import SRFormal.SO3
+import SRFormal.Cohesion.SU2Level
+import SRFormal.Cohesion.SO3Level
+import SRFormal.Cohesion.EGeneral

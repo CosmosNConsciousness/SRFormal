@@ -39,8 +39,9 @@ topological π₁.
 
 ## Differences from the paper
 
-1. **Instances.** Only the spheres are named as closed manifolds. The quaternion group structure
-   on Sph 3 is not constructed here, so `S³-silent` takes a crisp delooping of G and an
-   equivalence G ≃ Sph 3 as inputs.
+1. **Instances.** The spheres are named as closed manifolds, and since Step 10a (a) also
+   SO(3) ≅ ℝP³ (`so3`, `so3-type`, card 176). `S³-silent` takes a crisp delooping of G and an
+   equivalence G ≃ Sph 3 as inputs; the quaternion group structure on Sph 3 is constructed in
+   card 175 (`SU2`), which applies it.
 
 **Sign-off:** ☒ approved — 2026-12-02

@@ -573,6 +573,13 @@ external (∞,1)-layer, after the author has coordinated with InfinityCosmos. On
     - Prop stability-mechanism beyond U(1).
 
     They stay restricted rows at U(1). They are listed again with Step 10's remaining items.
+  - **Step 10a (a). Done.** SU(2) (unit quaternions) and SO(3) = SU(2)/±1 as crisp groups
+    (cards 175, 176). From the cited shape hypothesis (with the instance SO(3) ≅ ℝP³): SU(2)
+    silent, SO(3) not; at SU(2) the halting form τ_{≤4}ΠBSU(2) ≃∙ K(ℤ,4) and P3 Thm 4.6's Φ
+    (k = 3). Without hypothesis: H²(ΠBG; π₂ΠBG) ≅ Hom(π₂ΠBG, π₂ΠBG) with the obstruction class
+    ↦ id, π₂ΠBG ≅ π₁ΠG, for every crisp G with connected shape (card 177). P3 Thm 3.5 and 4.1 are
+    U(1)-specific in the paper; Thm 4.6 is their second-level form. Left: E = π₀ hofib ≅ H² beyond
+    U(1); π₁(SO(3)) ≅ ℤ/2; Prop stability-mechanism beyond U(1).
 - **Step 5. Done** (Lie algebroids, L-L; Lean).
   - Proved: P1 Thm 5.1 on the chart model (card 169).
     - Atiyah's local description is a theorem: an infinitesimal automorphism (a U(1)-invariant
@@ -635,10 +642,11 @@ external (∞,1)-layer, after the author has coordinated with InfinityCosmos. On
   - the BV Laplacian and Berezin integration;
   - pass-filtration k ≥ 3;
   - SDR instances in Mathlib form.
-- General G (from Step 4):
-  - SU(2), SO(3) as crisp groups;
-  - P3 Thm 3.5, 4.1, 4.6, Cor 4.8 at a second level;
-  - E ≅ Hom(π₁G, π₁G);
+- General G (from Step 4; Step 10a (a) did SU(2), SO(3), P3 Thm 4.6 / Cor 4.8 at SU(2), and
+  H²(ΠBG; π₁G) ≅ Hom(π₁G, π₁G) for every G, cards 175–177):
+  - E = π₀ hofib(Γη) ≅ H²(ΠBG; π₁G) beyond U(1) (pullback-stability of ʃ-connected maps, RSS
+    Thm 1.32, or ʃBG̃ contractible);
+  - π₁(SO(3)) ≅ ℤ/2;
   - Prop stability-mechanism beyond U(1).
 - Lie algebroids (from Step 5): Lie differentiation through 𝔻; global BRST/ghost/Russian.
 - Higher Deligne objects: Rem left-corner-real.
