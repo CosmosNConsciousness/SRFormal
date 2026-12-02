@@ -123,11 +123,24 @@ record GaugeFixingLink (g ʃg : Type) (σg : g → ʃg) (X : Type) (E : ExactAtH
   It implies results that are open in plain HoTT, which hold in the model: for instance, a crisp
   group structure on the unit 3-sphere (SU(2)) with delooping BSU(2) would make ʃBSU(2) a delooping
   of ʃSU(2) ≃ S³ ([My] Lemma 2.4.1), and the delooping of S³ is open in plain HoTT (survey §5.B).
+
+  Second instance (Step 10a (a), card 176): SO(3). The unit quaternions modulo ±1 are SO(3)
+  (SU(2) → SO(3) is the double cover; e.g. Bröcker–tom Dieck, *Representations of Compact Lie
+  Groups*, I (6.18)), and SO(3) is diffeomorphic to ℝP³ = S³/±1, a closed 3-manifold. Its homotopy
+  type is real projective 3-space, which agda/cubical defines as `RP 3` (Buchholtz–Rijke, "The
+  real projective spaces in homotopy type theory", LICS 2017: RP n with its double cover, whose
+  total space is Sⁿ). In the model, ʃ of the crisp quotient is the homotopy type of ℝP³ by the
+  same citation as above.
 -}
 module _ (R : CommRing ℓ-zero) where
   open CommRingStr (snd R)
   open import Cubical.Data.Vec using (Vec ; [] ; _∷_)
   open import Cubical.HITs.Sn using (S₊)
+  open import Cubical.Data.Sum using (_⊎_)
+  open import Cubical.HITs.PropositionalTruncation using (∥_∥₁)
+  open import Cubical.HITs.SetQuotients using (_/_)
+  open import Cubical.HITs.RPn using (RP)
+  open import Cubical.Data.NatMinusOne using (ℕ→ℕ₋₁)
 
   sumSq : {n : ℕ} → Vec (fst R) n → fst R
   sumSq [] = 0r
@@ -137,6 +150,17 @@ module _ (R : CommRing ℓ-zero) where
   Sph : ℕ → Type
   Sph n = Σ[ x ∈ Vec (fst R) (suc n) ] sumSq x ≡ 1r
 
+  -- SO(3) as a manifold: the unit 3-sphere with antipodal points identified (Step 10a (a); card 176)
+  vneg : {n : ℕ} → Vec (fst R) n → Vec (fst R) n
+  vneg [] = []
+  vneg (x ∷ v) = (- x) ∷ vneg v
+
+  _∼±_ : Sph 3 → Sph 3 → Type
+  p ∼± q = ∥ (fst p ≡ fst q) ⊎ (fst p ≡ vneg (fst q)) ∥₁
+
+  RPSph3 : Type
+  RPSph3 = Sph 3 / _∼±_
+
   record ClosedManifoldShape (ʃ : Type → Type) : Type₂ where
     field
       ClosedManifold : Type → Type₁
@@ -145,6 +169,10 @@ module _ (R : CommRing ℓ-zero) where
       -- the instance: the unit spheres are closed manifolds with the homotopy type of Sⁿ
       sphere : (n : ℕ) → ClosedManifold (Sph n)
       sphere-type : (n : ℕ) → homotopyType (Sph n) (sphere n) ≡ S₊ n
+      -- the instance SO(3) ≅ ℝP³ (Step 10a (a); card 176): the unit quaternions modulo ±1 form a
+      -- closed manifold whose homotopy type is real projective 3-space (agda/cubical's `RP 3`)
+      so3 : ClosedManifold RPSph3
+      so3-type : homotopyType RPSph3 so3 ≡ RP (ℕ→ℕ₋₁ 3)
 
 ------------------------------------------------------------------------
 -- Injectivity of ℚ among crisp discrete abelian groups (review of Steps 1–9, decision 1)

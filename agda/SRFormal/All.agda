@@ -33,3 +33,5 @@ import SRFormal.Spectra
 import SRFormal.UniversalCover
 import SRFormal.Cohesion.Stage6Port
 import SRFormal.NullCriterion
+import SRFormal.RP3
+import SRFormal.EMMapsGeneral

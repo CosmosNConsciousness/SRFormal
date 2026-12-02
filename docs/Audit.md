@@ -381,6 +381,14 @@ based ghosts, P2's convention for the forward propagator.
 |---|---|---|
 | 172 | P2 Main Theorem (iii) at U(1) stated; zero on homotopy groups; since the review of Steps 1–9 the null-homotopy is proved from `QInjective` (Baer; the one use of choice) | (a), extra hypothesis; (c) for the homotopy-group part |
 
+## Step 10a (a): cards 175–177
+
+| Card | Content | Class |
+|---|---|---|
+| 175 | SU(2) as unit quaternions (no hypothesis); SU(2) silent, τ_{≤4}ΠBSU(2) ≃∙ K(ℤ,4), P3 Thm 4.6's Φ at SU(2) | (b) for the group; (a) cited-dependent, not counted |
+| 176 | SO(3) = SU(2)/±1, ℝP³ connected with π₁ ≠ 0 (no hypothesis); SO(3) not silent, E at SO(3) | (b) for the group; (a) for RP3; (a) cited-dependent, not counted |
+| 177 | K(A,2)-maps ≅ Hom, H²(X;A) ≅ Hom(π₂X, A), obstruction ↦ id; at ΠBG for every crisp G with connected shape | (a); extends the counted row P1 §2.3.1 / §2.4.4, still restricted (E = π₀ hofib ≅ H² is U(1) only) |
+
 ## Review of Steps 1–9: cards 172 (proof), 174; card 171 (Grandis–Mauri)
 
 | Card | Content | Class |
