@@ -363,3 +363,9 @@ based ghosts, P2's convention for the forward propagator.
 |---|---|---|
 | 169 | P1 Thm 5.1 on the chart model: invariant derivations are exactly v + f ∂_θ (Atiyah, proved); gluing-compatible families are exactly L_{g_ij} | (a) |
 
+## Step 6: card 170
+
+| Card | Content | Class |
+|---|---|---|
+| 170 | P2 Def SDR on `HomologicalComplex V c` with a Mathlib `Homotopy`; an SDR is a homotopy equivalence; the identity SDR | (b) |
+

@@ -586,6 +586,19 @@ external (∞,1)-layer, after the author has coordinated with InfinityCosmos. On
     - Rem left-corner-real (higher Deligne objects from Λⁿ).
 
     They are listed with Step 10's remaining items.
+- **Step 6. Partly done** (Lean algebra).
+  - Done: P2 Def SDR on Mathlib's `HomologicalComplex`, with a Mathlib `Homotopy`, and
+    SDR ⇒ homotopy equivalence (card 170; moved from Step 1).
+  - Not reached (survey estimate 8–10 weeks):
+    - all-orders ℓ_k on the HDA;
+    - BCH in a Banach algebra;
+    - Ŝ(A[1]) and its coderivations (the sdr-lift row);
+    - the BV Laplacian and Berezin integration (the quantum BV pushforward, Cattaneo cited);
+    - pass-filtration terms k ≥ 3;
+    - transfer of the SDR instances to the Mathlib form.
+
+    These T and N rows stay restricted or out of reach. They are listed with Step 10's remaining
+    items.
 
 ## Deferred work: order (Stage 20 brief)
 
