@@ -26,9 +26,9 @@ parameters (README, Foundations).
 | P2 — Causal Factorization Algebras | 45 (44 Lean, 1 Agda) | 25 | 20 | 3 | 7 |
 | P3 — Causal Topological Quantum Field Theory | 22 (9 Lean, 13 Agda) | 6 | 16 | 0 | 7 |
 
-Since Step 0 there are also **pending** rows (8 after Step 7: definitions not yet stated and author's claims in remarks; section "Pending") and 2 rows that are **not targets** (interpretive, metatheoretic). The total is 110 statements formalized across P1–P3 (after Step 7): 78 in Lean, where 713 results are checked in
+Since Step 0 there are also **pending** rows (8 after Step 8: definitions not yet stated and author's claims in remarks; section "Pending") and 2 rows that are **not targets** (interpretive, metatheoretic). The total is 110 statements formalized across P1–P3 (after Step 8): 78 in Lean, where 713 results are checked in
 `scripts/Axioms.lean`, and 32 in Cubical Agda, checked with `--cubical --safe --guardedness` by
-`agda/build.sh` (Agda cards 80–89, 91–93, 95–100, 103–131, 134, 135, 142, 143, 149–151, 155–168; cards 104–126, 128–130, 134, 135, 143, 150, 151, 161–164, 166, 167 add `--cohesion` except the generic
+`agda/build.sh` (Agda cards 80–89, 91–93, 95–100, 103–131, 134, 135, 142, 143, 149–151, 155–168, 172; cards 104–126, 128–130, 134, 135, 143, 150, 151, 161–164, 166, 167, 172 add `--cohesion` except the generic
 cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are from P4 Thm 8.1 and are not counted above. Thirty-one statements are **specified, not formalized**: their cards define the paper's object but prove nothing beyond definitions and generic facts. The column **Class** of every table gives each row's class: (a) content, (b) specification, (c) restatement. Only (a) rows are counted. See "Specified, not formalized" below, and [`docs/Audit.md`](Audit.md) for the per-card audit.
 
 **How the rows are counted.**
@@ -251,6 +251,14 @@ cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are 
   - P2's ghost–field vertices ℓ_k are formalized at all orders from the Bernoulli series (card 136).
     The interaction-vertices row stays counted once. The out-of-reach entry is now the
     L∞-relations alone (Grassmann ghosts).
+
+- **Changes with Step 8** (rational).
+  - P2 Main Theorem (iii) is stated at U(1) (card 172). The part true of every map of that shape
+    is proved: zero on all homotopy groups.
+  - The null-homotopy is not proved. It needs the splitting of the extension of ♭U(1) by ℚ
+    (Baer's theorem, choice). The row stays out of reach, now with a formal statement. Choice as
+    a module parameter is a decision for the author.
+  - Counts unchanged.
 
 - **Changes with Step 7** (cubical sets with connections, L-C).
   - P2 Def HDA's cubical completion HDA^Γ is stated (card 171). It is the left adjoint of the
@@ -647,7 +655,7 @@ These are the summary's "out of reach" column.
 | Paper and location | Statement | Missing theory | Class |
 |---|---|---|---|
 | P1 Lem "Failure modes of the compactness condition" (lem:compactness-failure), parts (i) and (ii) | (i) non-compact base, continuous spectrum, failure of finite-dimensionality; (ii) non-compact semisimple part, no invariant fiber metric | (i) spectral theory of Laplacians on non-compact manifolds (compact resolvent, continuous spectrum); (ii) invariant forms on non-compact semisimple Lie algebras and gauge-covariant operators on ad P (part (iii) is counted, card 135) | — |
-| P2 Main Theorem (iii) | the regulator after rationalization | rational homotopy theory (𝓜(ΠÊ), K(ℚ,2)) and the shape of Ê | — |
+| P2 Main Theorem (iii) | the regulator after rationalization: at U(1), reg^intra followed by K(ℤ,2) → K(ℚ,2) is null-homotopic | **stated** since Step 8 (`MainThm-iii`, `rationalized-reg`, card [172](../agda/cards/172-rational-regulator.md)); the null-homotopy needs the splitting of an extension of ♭U(1) by ℚ (Baer: ℚ injective, which uses choice), not available in the choice-free layer — a decision for the author (choice as a module parameter) | — |
 | P2 §6.6, HPL on the cofree coalgebra | the HPL on Ŝ(A[1]) | completed symmetric coalgebras and coderivations | — |
 | P2 quantum BV pushforward | δ + ħΔ_BV and its homological perturbation | the BV Laplacian and Berezin integration over odd fibres | — |
 

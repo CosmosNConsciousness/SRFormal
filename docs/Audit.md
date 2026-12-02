@@ -375,3 +375,9 @@ based ghosts, P2's convention for the forward propagator.
 |---|---|---|
 | 171 | cubical sets with connections (concrete site); HDA^Γ as the left adjoint of the forgetful functor; Cubical Dold–Kan stated (cited) | (b); cited |
 
+## Step 8: card 172
+
+| Card | Content | Class |
+|---|---|---|
+| 172 | P2 Main Theorem (iii) at U(1) stated; zero on homotopy groups; the null-homotopy not proved (needs choice) | statement; (c) |
+

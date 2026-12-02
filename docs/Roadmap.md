@@ -612,6 +612,12 @@ external (∞,1)-layer, after the author has coordinated with InfinityCosmos. On
     - the Dold–Kan proof (optional);
     - the presentation of the site by the identities (Grandis–Mauri). The sources could not be
       fetched (no network change, Stage 22).
+- **Step 8. Partly done** (rational).
+  - Stated: P2 Main Theorem (iii) at U(1) (card 172). Proved: the homotopy-group part.
+  - Not proved: the null-homotopy. It needs the push-out extension of ♭U(1) by ℚ to split, which is
+    Baer's theorem (choice).
+  - **Decision for the author:** whether choice may enter as a module parameter. Its use would be
+    limited to such divisibility arguments.
 
 ## Deferred work: order (Stage 20 brief)
 
