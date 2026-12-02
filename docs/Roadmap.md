@@ -63,7 +63,7 @@ is proved here.
 |---|---|---|
 | a. The HPL with (id + δK)⁻¹; series forms (δK nilpotent; complete filtration) | P2 Thm "HPL", Rem "Smallness" | done (cards 44, 45) |
 | b. V⟦κ⟧ as sequences, F^m; the perturbation raises filtration degree | P2 Def "filtration", Lem "filtration-raise" | done (card 46) |
-| c. O_{n+1} − O_n ∈ F^{n+1} for a non-linear δ; the linear closed form; the leading coefficient from ℓ₂ alone | P2 Thm "pass-filtration" | done (cards 47, 48); the k ≥ 3 bracket terms are not constructed |
+| c. O_{n+1} − O_n ∈ F^{n+1} for a non-linear δ; the linear closed form; the leading coefficient from ℓ₂ alone | P2 Thm "pass-filtration" | done (cards 47, 48); the k ≥ 3 bracket terms since Step 10a (b) (card 178) |
 | d. The action of (ℕ, +, 0); the automaton out of Bord^dir_1 in Type | P2 Cor "valuation", P3 Cor 5.6 | done (card 49) |
 | e. Convergence (i)–(v); linear case i^{(n)} → i_δ | P2 Prop "convergence" = P1 Prop 2.5 | done (card 50) |
 | f. "Pass n finishes edge n"; the forward K | P2 §6.7 | done with K(0) = 0; the forward K is strictly forward only with Ā fixed (card 51) |
@@ -596,16 +596,25 @@ external (∞,1)-layer, after the author has coordinated with InfinityCosmos. On
 - **Step 6. Partly done** (Lean algebra).
   - Done: P2 Def SDR on Mathlib's `HomologicalComplex`, with a Mathlib `Homotopy`, and
     SDR ⇒ homotopy equivalence (card 170; moved from Step 1).
-  - Not reached (survey estimate 8–10 weeks):
+  - Not reached in Step 6 (survey estimate 8–10 weeks):
     - all-orders ℓ_k on the HDA;
     - BCH in a Banach algebra;
     - Ŝ(A[1]) and its coderivations (the sdr-lift row);
     - the BV Laplacian and Berezin integration (the quantum BV pushforward, Cattaneo cited);
     - pass-filtration terms k ≥ 3;
     - transfer of the SDR instances to the Mathlib form.
-
-    These T and N rows stay restricted or out of reach. They are listed with Step 10's remaining
-    items.
+  - **Step 10a (b)** (the remainder):
+    - Done: the pass-filtration terms k ≥ 3, i.e. P2's δ = Σ_{k≥2} κ^{k−1}/k! ℓ_k(x, …, x) for
+      multilinear brackets of every arity, with Thm pass-filtration and its second sentence for it
+      (card 178); the symmetrization step of the lift to Ŝ(A[1]) in general (card 179); the BV
+      Laplacian on the odd model, Δ² = 0, the BV relation, Berezin integration and ∫ΔF = 0
+      (card 180, supporting).
+    - Not targets: the full BCH series (P2 uses BCH only in Prop prop:bch, through O(A³), card 94)
+      and all-orders ℓ_k on the HDA beyond the lattice master action (cards 136, 140, 141). Neither
+      is a separate P2 statement.
+    - Not reached: the S_m action with Koszul signs on the tensor powers, Ŝ = Π_m Sym^m and
+      coderivations (so the HPL on Ŝ(A[1]) stays out of reach); the BV pushforward along a
+      gauge-fixing Lagrangian (cited); transfer of the SDR instances to the Mathlib form.
 - **Step 7. Done (statements)** (cubical sets with connections, L-C).
   - Stated:
     - cubical sets with connections, as presheaves on the box category with connections (the
@@ -635,12 +644,11 @@ external (∞,1)-layer, after the author has coordinated with InfinityCosmos. On
 - External (∞,1)-layer (decision 3): ∞-operads, chains on loop spaces (the homotopy-level F(I)),
   Lurie's theorem, factorization homology.
 - Spectral theory: P1 §4.8 continuum limit, Lem compactness (i), (ii).
-- Lean algebra (from Step 6):
-  - all-orders ℓ_k;
-  - BCH in a Banach algebra;
-  - Ŝ(A[1]) and coderivations;
-  - the BV Laplacian and Berezin integration;
-  - pass-filtration k ≥ 3;
+- Lean algebra (from Step 6; Step 10a (b) did the pass-filtration terms k ≥ 3, the symmetrization
+  step and the BV Laplacian with Berezin integration, cards 178–180; the full BCH series and
+  all-orders ℓ_k on the HDA are not P2 statements):
+  - the Koszul-signed S_m action on tensor powers, Ŝ(A[1]) = Π_m Sym^m and coderivations;
+  - the BV pushforward along a gauge-fixing Lagrangian (cited, Cattaneo 2026);
   - SDR instances in Mathlib form.
 - General G (from Step 4; Step 10a (a) did SU(2), SO(3), P3 Thm 4.6 / Cor 4.8 at SU(2), and
   H²(ΠBG; π₁G) ≅ Hom(π₁G, π₁G) for every G, cards 175–177):

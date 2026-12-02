@@ -26,7 +26,7 @@ parameters (README, Foundations).
 | P2 — Causal Factorization Algebras | 46 (44 Lean, 2 Agda) | 25 | 21 | 2 | 9 |
 | P3 — Causal Topological Quantum Field Theory | 22 (9 Lean, 13 Agda) | 6 | 16 | 0 | 7 |
 
-Since Step 0 there are also **pending** rows (6 after Step 9: definitions not yet stated and author's claims in remarks; section "Pending") and 2 rows that are **not targets** (interpretive, metatheoretic). The total is 111 statements formalized across P1–P3 (after the review of Steps 1–9): 78 in Lean, where 715 results are checked in
+Since Step 0 there are also **pending** rows (6 after Step 9: definitions not yet stated and author's claims in remarks; section "Pending") and 2 rows that are **not targets** (interpretive, metatheoretic). The total is 111 statements formalized across P1–P3 (after the review of Steps 1–9): 78 in Lean, where 729 results are checked in
 `scripts/Axioms.lean`, and 33 in Cubical Agda, checked with `--cubical --safe --guardedness` by
 `agda/build.sh` (Agda cards 80–89, 91–93, 95–100, 103–131, 134, 135, 142, 143, 149–151, 155–168, 172, 174–177; cards 104–126, 128–130, 134, 135, 143, 150, 151, 161–164, 166, 167, 172, 175–177 add `--cohesion` except the generic
 cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are from P4 Thm 8.1 and are not counted above. Thirty-three statements are **specified, not formalized**: their cards define the paper's object but prove nothing beyond definitions and generic facts. The column **Class** of every table gives each row's class: (a) content, (b) specification, (c) restatement. Only (a) rows are counted. See "Specified, not formalized" below, and [`docs/Audit.md`](Audit.md) for the per-card audit.
@@ -251,6 +251,23 @@ cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are 
   - P2's ghost–field vertices ℓ_k are formalized at all orders from the Bernoulli series (card 136).
     The interaction-vertices row stays counted once. The out-of-reach entry is now the
     L∞-relations alone (Grassmann ghosts).
+
+- **Changes with Step 10a (b)** (the remainder of Step 6).
+  - P2's δ(x) = Σ_{k≥2} κ^{k−1}/k! ℓ_k(x, …, x) is constructed from multilinear ℓ_k of every arity,
+    and card 48's estimates are proved for it. Thm pass-filtration and its second sentence hold for
+    this δ (card 178). The rows of cards 47 and 48 gain card 178.
+  - The symmetrization step of P2 §sec:sdr-lift is proved in general: conjugating an SDR by
+    retractions whose idempotents commute with ∂, i, p gives an SDR after K ↦ K∂K, and a finite group
+    with |G| invertible supplies them (card 179). The sdr-lift row gains card 179 and stays
+    restricted; the HPL on Ŝ(A[1]) stays out of reach (Koszul-signed S_m action, Π_m, coderivations).
+  - The BV Laplacian on card 137's odd model: Δ² = 0, the BV relation with card 138's antibracket,
+    Berezin integration, odd Stokes and ∫ΔF = 0 (card 180, supporting). The quantum BV pushforward
+    stays out of reach (gauge-fixing pushforward and its HPL, cited).
+  - Not targets of Step 6 after all: the full BCH series (P2 uses BCH only in Prop prop:bch, through
+    O(A³), card 94) and all-orders ℓ_k on the HDA beyond the lattice master action (cards 136, 140,
+    141). Neither is a separate P2 statement.
+  - Counts unchanged: 111 counted, 33 specified, 3 out of reach, 6 pending, 2 not targets, 7 cited
+    rows.
 
 - **Changes with Step 10a (a)** (the remainder of Step 4).
   - SU(2) as the unit quaternions over the line, and SO(3) = SU(2)/±1, as explicit crisp groups
@@ -543,13 +560,13 @@ cards 121, 123 and 126; card 109 is a cited hypothesis). Three further rows are 
 | P2 Thm "HPL" | For an SDR and δ with (∂+δ)² = 0 and id + δK invertible, i_δ, p_δ, K_δ, ∂_B^δ form an SDR between the perturbed complexes. | `SDR.Perturbation`, `SDR.Perturbation.key`, `perturbed`, `iδ`, `pδ`, `Kδ`, `dBδ`, `iδ_inverse_form`, `pδ_eq`, `Kδ_eq`, `dBδ_eq` — `HPL/Lemma.lean` | [44](../cards/44-hpl.md) | Inverses in place of the series; Mathlib has no HPL. | (a) |
 | P2 Thm "HPL" (series), Rem "Smallness" | When δK is small the geometric series converge and are those inverses; each coefficient is a finite sum. | `ofNilpotent`, `ofNilpotent_iδ`, `ofNilpotent_pδ`, `ofNilpotent_Kδ`, `ofNilpotent_dBδ` — `HPL/Lemma.lean`; `geomInv`, `one_add_geomInv`, `geomInv_one_add`, `geomInv_coeff_finite`, `filteredPerturbation`, `filtered_iδ`, `filtered_pδ`, `filtered_Kδ` — `HPL/Filtration.lean` | [45](../cards/45-hpl-series.md) | Two forms of "small": nilpotent, or raising a complete filtration. | (a) |
 | P2 Def "The interaction filtration", Lem "The perturbation raises filtration degree" | F^m = κ^m V^κ; δ raises degree by ≥ 1, K preserves it. | `Fil`, `RaisesBy`, `ext`, `ext_raises`, `SDR.ext`, `kappa`, `kappa_mem_Fil_iff`, `kappa_ext_raises`, `filtration_raise` — `HPL/Filtration.lean` | [46](../cards/46-interaction-filtration.md) | V⟦κ⟧ as sequences; the lemma in abstract form. | (a) |
-| P2 Thm "The n-th pass contributes at filtration degree n" | O_{n+1} − O_n ∈ F^{n+1}; linear closed form i^{(n+1)} − i^{(n)} = (−Kδ)^{n+1} i. | `Raises1`, `PassChain.T`, `PassChain.O`, `T_sub`, `increment`, `iLin`, `iLin_closed`, `iLin_increment`, `iLin_eq_O` — `HPL/PassChain.lean` | [47](../cards/47-pass-filtration.md) | Non-linear δ with only the two estimates. | (a) |
-| P2 Thm "pass-filtration", second sentence | The κ^{n+1}-coefficient of the increment is built from ℓ₂ alone. | `BilinRaises`, `Raises2`, `ell2_alone`, `cauchyKappa`, `cauchyKappa_raises` — `HPL/Ell2.lean` | [48](../cards/48-ell2-alone.md) | Stated by comparison with δ₂ = B(x,x); k ≥ 3 terms not constructed. | (a) |
+| P2 Thm "The n-th pass contributes at filtration degree n" | O_{n+1} − O_n ∈ F^{n+1}; linear closed form i^{(n+1)} − i^{(n)} = (−Kδ)^{n+1} i. | `Raises1`, `PassChain.T`, `PassChain.O`, `T_sub`, `increment`, `iLin`, `iLin_closed`, `iLin_increment`, `iLin_eq_O` — `HPL/PassChain.lean`; `PassChain.pass_increment_all_orders`, `PassChain.pass_increment_fact` — `HPL/AllOrders.lean` | [47](../cards/47-pass-filtration.md), [178](../cards/178-pass-filtration-all-orders.md) | Non-linear δ with only the two estimates; since Step 10a (b) also P2's δ = Σ_{k≥2} κ^{k−1}/k! ℓ_k(x, …, x) itself (card 178). | (a) |
+| P2 Thm "pass-filtration", second sentence | The κ^{n+1}-coefficient of the increment is built from ℓ₂ alone. | `BilinRaises`, `Raises2`, `ell2_alone`, `cauchyKappa`, `cauchyKappa_raises` — `HPL/Ell2.lean`; `kappaPow`, `higherPart`, `higherPart_raises2`, `deltaAll`, `deltaFact`, `PassChain.ell2_alone_all_orders` — `HPL/AllOrders.lean` | [48](../cards/48-ell2-alone.md), [178](../cards/178-pass-filtration-all-orders.md) | Stated by comparison with δ₂ = B(x,x). Since Step 10a (b) the k ≥ 3 terms are constructed from multilinear ℓ_k of every arity, at P2's weights 1/k! (card 178); the tree expansion is not formalized. | (a) |
 | P2 Cor "Causal time is the valuation"; P3 Cor 5.6 | (ℕ, +, 0) acts by T_aⁿ, O_n = n·O₀; the automaton Z with Z(f) = T_a, Z(fⁿ) = T_aⁿ. | `passAction`, `O_eq_vadd`, `vadd_const_of_zero` — `HPL/PassChain.lean`; `automaton`, `automaton_f`, `automaton_f_pow`, `O_eq_automaton` — `HPL/Automaton.lean`; `HasOrder`, `hasOrder_iff`, `increment_coeff_ell2`, `order_eq_iff_ell2`, `order_gt_iff_ell2` — `HPL/Valuation.lean` | [49](../cards/49-valuation-automaton.md), [132](../cards/132-valuation-order.md) | The automaton lives in Type (T_a is affine). | (a) |
 | P2 Prop "Convergence of the intra-node chain" = P1 Prop 2.5 | (i) finiteness, (ii) Cauchy, (iii) convergence to the unique fixed point, (iv) non-attainment, (v) gauge-fixed; linear case i^{(n)} → i_δ. | `coeff_stable`, `cauchy`, `Olim`, `tendsto`, `Olim_fixed`, `fixed_unique`, `nonattainment`, `constant_of_zero`, `Olim_gauge_fixed`, `O_gauge_fixed`, `iLin_tendsto_iδ` — `HPL/PassChain.lean` | [50](../cards/50-convergence.md) | (i) as coefficient stabilization; convergence is κ-adic. | (a) |
 | P2 §6.7 (pass n finishes edge n) | With δ local and K strictly forward, O_n and O_m agree on τ ≤ n; stationary from pass N. | `AgreeLe`, `AgreeLt`, `LocalIn`, `StrictlyForward`, `Tc_forward`, `Oc_agree`, `Oc_stationary`, `DEC.fwdK_not_strictlyForward`, `DEC.fwdKc`, `DEC.fwdK_eq_fwdKc`, `DEC.fwdKc_strictlyForward`, `DEC.fwdK_forward_of_mean` — `HPL/Causality.lean` | [51](../cards/51-causality.md) | Needs K(0) = 0; the forward K is strictly forward only with Ā fixed. | (a) |
 | P2 Cors "Synthesis Lift = ι_int", "Analysis Projection = π_int"; Thm "SR is the Geometric HPL" | i_δ = ι_int, p_δ = π_int, (p_int 𝓕)(a) = 𝓕(i_δ a); the passes iterate T_a and converge to ι_int. | `iotaInt`, `piInt`, `Kint`, `pushforward`, `interactingSDR`, `SR_is_HPL` — `HPL/Dictionary.lean` | [52](../cards/52-dictionary.md) | Corollaries as definitions; geometric reading not formalized. | (a) |
-| P2 §6.6 (sec:sdr-lift) | The SDR lifts to A^{⊗m} by the telescoping identity; K ↦ K∂K secures K² = 0. | `SDR.ofNoKK`, `SDR.Sign`, `SDR.tensor`, `SDR.tensorSign`, `SignedSDR`, `SignedSDR.pow`, `SignedSDR.pow_succ_K_tmul` — `HPL/Tensor.lean` | [53](../cards/53-tensor-lift.md) | Unsymmetrized, with Koszul signs; Sym^m and coderivations not formalized. | (a) |
+| P2 §6.6 (sec:sdr-lift) | The SDR lifts to A^{⊗m} by the telescoping identity; K ↦ K∂K secures K² = 0. | `SDR.ofNoKK`, `SDR.Sign`, `SDR.tensor`, `SDR.tensorSign`, `SignedSDR`, `SignedSDR.pow`, `SignedSDR.pow_succ_K_tmul` — `HPL/Tensor.lean`; `SDR.ConjData`, `SDR.conj`, `avg`, `avg_idem`, `SDR.Equivariant`, `SDR.avgSDR` — `HPL/SymLift.lean` | [53](../cards/53-tensor-lift.md), [179](../cards/179-sym-lift.md) | Unsymmetrized, with Koszul signs. The symmetrization step (conjugating by π_m, ι_m; averaging over a finite group with \|G\| invertible) is proved in general (card 179, Step 10a (b)); the S_m action on the signed tensor powers, Sym^m itself and coderivations are not formalized. | (a) |
 
 ## P1 §3.3 and P3 Lem roundtrip — Spectral Realization on classes (Stage 6)
 
@@ -700,8 +717,8 @@ These are the summary's "out of reach" column.
 | Paper and location | Statement | Missing theory | Class |
 |---|---|---|---|
 | P1 Lem "Failure modes of the compactness condition" (lem:compactness-failure), parts (i) and (ii) | (i) non-compact base, continuous spectrum, failure of finite-dimensionality; (ii) non-compact semisimple part, no invariant fiber metric | (i) spectral theory of Laplacians on non-compact manifolds (compact resolvent, continuous spectrum); (ii) invariant forms on non-compact semisimple Lie algebras and gauge-covariant operators on ad P (part (iii) is counted, card 135) | — |
-| P2 §6.6, HPL on the cofree coalgebra | the HPL on Ŝ(A[1]) | completed symmetric coalgebras and coderivations | — |
-| P2 quantum BV pushforward | δ + ħΔ_BV and its homological perturbation | the BV Laplacian and Berezin integration over odd fibres | — |
+| P2 §6.6, HPL on the cofree coalgebra | the HPL on Ŝ(A[1]) | the S_m action with Koszul signs on the tensor powers, the completed product Ŝ = Π_m Sym^m, and coderivations (the symmetrization step itself is proved in general, card 179) | — |
+| P2 quantum BV pushforward | δ + ħΔ_BV and its homological perturbation | the pushforward along a Lagrangian with a gauge-fixing fermion, and the homological perturbation for δ + ħΔ (cited, Cattaneo 2026); the BV Laplacian, Δ² = 0, the BV relation and Berezin integration with odd Stokes are proved on the odd model (card 180, supporting) | — |
 
 ### Pending: definitions not yet stated, and author's claims in remarks (Step 0 audit)
 
@@ -765,7 +782,7 @@ the rows are not counted in the summary (docs/CohesivePlan.md §5).
 | (i) Causal factorization structure | The discrete model F(I) = k[G]. The causal domain and no spacelike separation (63); unit, functoriality, associativity (65); local constancy (66); commutativity iff G abelian (67); the E₁ content on intervals (68); finite causal covers contain J (64). | The homotopy-level F(I) = C_•(ΩΓ(♭Ê\|_I); k), with ι as the inverse of a restriction; Prop CFA-ltg for infinite causal covers (Čech complex, nerve theorem); the extension to finite disjoint unions; Lurie's theorem. |
 | (ii) Cubical cochains and their brackets | Precubical sets, products of pass graphs (every r, 90), ∂_□² = 0 (69–71); ℓ₁, ℓ₂ and Thm "The brackets" (i)–(iii) (72–74); the plaquette formula to second order (with an O(t³) remainder in a Banach algebra, 94), flatness ⇔ ℓ₂(A,A)(x) = 0, the curvature, the interaction vertices, and the abelian sector (75–79). | The cubical completion with connections and cubical Dold–Kan; the general-degree cup and Leibniz rule; ℓ_k for k ≥ 3 and the extending L∞-structure; the full BCH series (second order is proved exactly where O(A³) = 0, and with an O(t³) remainder in a Banach algebra, card 94). |
 | (iii) The regulator after rationalization | Only the U(1) ingredients: the exact sequence 0 → ℤ → ℋ¹⊗𝔲(1) → U(1) → 1 with ker Hol ≅ ℤ (27); the discretization ℋ¹⊗𝔲(1)/ℤ ≅ U(1) (28); the class-level U(1) instance (61) and the roundtrip on classes (62). Since the review of Steps 1–9: the claim itself at U(1), reg^intra composed with K(ℤ,2) → K(ℚ,2) is null-homotopic (172, 174), from the injectivity of ℚ (`QInjective`, Baer). | The rational model 𝓜(Π Ê) and the factorization through ℚ (P4); the suspension isomorphism. These need rational homotopy theory. |
-| (iv) The HPL identification | The SDR and DEC-level BV complex (32–43); the HPL, its series, the interaction filtration, the pass chain and its convergence (44–50); causality (51); the dictionary i_δ = ι_int, p_δ = π_int and "SR is the geometric HPL" (52); the lift to tensor powers (53); δ = ½ℓ₂(A,A) through second order (78). | Lie differentiation of the cohesive data (the tangent complexes as Lie derivatives of the stacks); the quantum BV pushforward; the symmetric coalgebra and the k ≥ 3 terms of δ. |
+| (iv) The HPL identification | The SDR and DEC-level BV complex (32–43); the HPL, its series, the interaction filtration, the pass chain and its convergence (44–50); causality (51); the dictionary i_δ = ι_int, p_δ = π_int and "SR is the geometric HPL" (52); the lift to tensor powers (53); δ = ½ℓ₂(A,A) through second order (78). | Lie differentiation of the cohesive data (the tangent complexes as Lie derivatives of the stacks); the quantum BV pushforward; the symmetric coalgebra (the symmetrization step is card 179); the k ≥ 3 terms of δ are constructed since Step 10a (b) (card 178). |
 
 ## P3 Thm 4.9 at U(1) (Stage 3)
 
@@ -823,8 +840,8 @@ Further items that the cards mark as not formalized or out of scope:
 - In the SDR cards (32–43): the SO(1,3) level (P2 Rem
   "SDR Verification across Continuum Levels"); the non-abelian consequences of the linearity remark
   (card 43).
-- In the HPL cards (44–53): the symmetric coalgebra and coderivations, the k ≥ 3 bracket terms of δ,
-  the Koszul sign from a grading, the quantum pushforward, and the tree formulas (cards 48, 50,
+- In the HPL cards (44–53): the symmetric coalgebra and coderivations (the k ≥ 3 bracket terms of δ
+  are constructed in card 178; the symmetrization step in card 179), the Koszul sign from a grading, the quantum pushforward, and the tree formulas (cards 48, 50,
   52, 53).
 - In the class-level cards (54–62): the ∞-categorical inputs (exactness from the fracture squares,
   the homotopy-level roundtrip, Cor "Constructive Sufficiency"), and the identifications of J(X)
