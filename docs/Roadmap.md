@@ -610,14 +610,14 @@ external (∞,1)-layer, after the author has coordinated with InfinityCosmos. On
     - cards 69–71's `Precubical` as a presheaf;
     - the normalized complex;
     - the Dold–Kan proof (optional);
-    - the presentation of the site by the identities (Grandis–Mauri). The sources could not be
-      fetched (no network change, Stage 22).
-- **Step 8. Partly done** (rational).
-  - Stated: P2 Main Theorem (iii) at U(1) (card 172). Proved: the homotopy-group part.
-  - Not proved: the null-homotopy. It needs the push-out extension of ♭U(1) by ℚ to split, which is
-    Baer's theorem (choice).
-  - **Decision for the author:** whether choice may enter as a module parameter. Its use would be
-    limited to such divisibility arguments.
+    - the presentation of the site by the identities (Grandis–Mauri Thm 5.2 (c)). Since the
+      review of Steps 1–9 the concrete site is checked against Grandis–Mauri (attached by the
+      author): it is their Thm 5.2 (a) (card 171).
+- **Step 8. Done** (rational).
+  - Stated: P2 Main Theorem (iii) at U(1) (card 172). Proved in Step 8: the homotopy-group part.
+  - Proved after the review of Steps 1–9 (decision 1): the null-homotopy, from the injectivity of
+    ℚ among crisp discrete abelian groups (`QInjective`, Baer's theorem, a module parameter; the
+    one use of choice), with the null criterion of card 174.
 - **Step 9. Partly done** (E₁/lcFA models).
   - Specified: P2 Def preFA and Def lcFA, on the causal interval site, in k-modules (card 173).
     The discrete model k[G] is a locally constant prefactorization algebra.
@@ -642,10 +642,10 @@ external (∞,1)-layer, after the author has coordinated with InfinityCosmos. On
   - Prop stability-mechanism beyond U(1).
 - Lie algebroids (from Step 5): Lie differentiation through 𝔻; global BRST/ghost/Russian.
 - Higher Deligne objects: Rem left-corner-real.
-- Cubical (from Step 7): `Precubical` as a presheaf; normalization; the identities' presentation.
+- Cubical (from Step 7): `Precubical` as a presheaf; normalization; the identities' presentation
+  (Grandis–Mauri Thm 5.2 (c); the concrete site is checked against their Thm 5.2 (a)).
 - Spectrification (fiber = cofiber), optional.
 - Decisions for the author:
-  - choice as a module parameter (P2 Main Thm (iii), Step 8);
   - P1 Def reg-inter (flagged since Stage 16, card 125);
   - the lattice master action finding (card 141).
 

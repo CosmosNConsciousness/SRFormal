@@ -44,7 +44,8 @@ open import Cubical.Algebra.AbGroup
 open import Cubical.HITs.PropositionalTruncation using (∥_∥₁)
 open import Cubical.HITs.SetTruncation as ST using (∥_∥₂)
 open import Cubical.Foundations.Function using (_∘_)
-open import Cubical.Foundations.Equiv using (fiber ; _≃_ ; equivFun)
+open import Cubical.Foundations.Equiv using (fiber ; _≃_ ; equivFun ; isEquiv)
+open import Cubical.Algebra.CommRing.Instances.Rationals using (ℚCommRing)
 open import Cubical.Data.Int using (ℤ ; pos)
 open import Cubical.Algebra.Group using (Group ; GroupStr)
 open import Cubical.Algebra.Group.Morphisms using (GroupHom)
@@ -144,6 +145,29 @@ module _ (R : CommRing ℓ-zero) where
       -- the instance: the unit spheres are closed manifolds with the homotopy type of Sⁿ
       sphere : (n : ℕ) → ClosedManifold (Sph n)
       sphere-type : (n : ℕ) → homotopyType (Sph n) (sphere n) ≡ S₊ n
+
+------------------------------------------------------------------------
+-- Injectivity of ℚ among crisp discrete abelian groups (review of Steps 1–9, decision 1)
+{-
+  Baer's theorem for ℚ: ℚ is divisible, hence an injective abelian group, so every homomorphism
+  B → ℚ from a subgroup B ⊆ E extends to E. Baer, "Abelian groups that are direct summands of every
+  containing abelian group", Bull. AMS 46 (1940); its proof uses Zorn's lemma. Here it is a module
+  parameter, scoped to crisp discrete (♭-modal) abelian groups. In the model these are ordinary
+  (discrete) abelian groups of the classical metatheory, where choice holds, so the parameter holds.
+
+  It is used only for the divisibility step of P2 Main Theorem (iii) (card 172): a homomorphism
+  φ : ♭ℝ → ℚ with φ(1) = 1 (extending ℤ ↪ ℚ along ℤ ↪ ♭ℝ). No choice-free version exists: such a φ
+  is necessarily non-constructive (ℝ as a ℚ-vector space has no definable ℚ-linear functional with
+  φ(1) = 1 without choice).
+-}
+ℚAb : AbGroup ℓ-zero
+ℚAb = CommRing→AbGroup ℚCommRing
+
+QInjective : Type₁
+QInjective = (@♭ B E : AbGroup ℓ-zero) → isEquiv (ε {A = fst B}) → isEquiv (ε {A = fst E})
+  → (@♭ i : AbGroupHom B E) → ((b b' : fst B) → fst i b ≡ fst i b' → b ≡ b')
+  → (f : AbGroupHom B ℚAb)
+  → ∥ Σ[ g ∈ AbGroupHom E ℚAb ] ((b : fst B) → fst g (fst i b) ≡ fst f b) ∥₁
 
 ------------------------------------------------------------------------
 -- Form classifiers ([My] Assumption 1, third item)
