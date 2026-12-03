@@ -96,7 +96,7 @@ cards 00–79. Cards 80–89, 91–93, 95–100 and 103 are Agda cards (90, 94, 
 | `SRFormal/LargeGauge.agda` | P1 Lem large-gauge-charge, homotopy form: π₀(S¹ → K(ℤ,1)) ≅ H¹(S¹) ≅ ℤ | 82 |
 | `SRFormal/Delooping.agda` | P3 Lem 3.1: E ≅ π_{k+1}(K(E,k+1)), generic over loop spectra | 83 |
 | `SRFormal/Witness.agda` | Generic lemmas on a group isomorphism G ≅ π_{k+1}(A) (classes, loops, inverses, cancellation) | 84–87 |
-| `SRFormal/Defect.agda` | P3 Prop 2.5: Ω²K(ℤ,2) ≅ ℤ, refl ↦ 0, −n cancels n | 84 |
+| `SRFormal/Defect.agda` | P3 Prop 2.6: Ω²K(ℤ,2) ≅ ℤ, refl ↦ 0, −n cancels n | 84 |
 | `SRFormal/Bidirectional.agda` | P3 Thm 3.5 at U(1): the class equation, σ⁻¹, η̄ · σ⁻¹ = refl | 85 |
 | `SRFormal/ChargeWitness.agda` | P3 Thm 4.1 at U(1): Φ : ℤ ≅ π₂(K(ℤ,2)), 2-loops, Φ(−n) = −Φ(n) | 86 |
 | `SRFormal/ChargeConcat.agda` | P3: Φ(n) = f₁ⁿ, the class determines the term; Thm 4.6 at k = 0 for any group; k ≥ 1 forces the group abelian | 186 |

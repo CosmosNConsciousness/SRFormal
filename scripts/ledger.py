@@ -570,7 +570,7 @@ def render_html(B):
     o = ["<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">\n"
          "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
          "<title>SRFormal Axiom Ledger</title>\n", bp.STYLE, "</head><body>\n",
-         '<p class="muted"><a href="index.html">Blueprint</a> · Axiom ledger</p>\n']
+         '<p class="muted"><a href="index.html">Blueprint</a> · <a href="p3.html">P3</a> · Axiom ledger</p>\n']
     for b in B:
         if b[0] == "h":
             o.append("<h%d>%s</h%d>\n" % (b[1], bp.md_inline(b[2]), b[1]))
