@@ -634,8 +634,13 @@ external (∞,1)-layer, after the author has coordinated with InfinityCosmos. On
 - **Step 8. Done** (rational).
   - Stated: P2 Main Theorem (iii) at U(1) (card 172). Proved in Step 8: the homotopy-group part.
   - Proved after the review of Steps 1–9 (decision 1): the null-homotopy, from the injectivity of
-    ℚ among crisp discrete abelian groups (`QInjective`, Baer's theorem, a module parameter; the
-    one use of choice), with the null criterion of card 174.
+    ℚ among crisp discrete abelian groups (`QInjective`), with the null criterion of card 174.
+  - Decisions of 3 December: `QInjective` is removed and no choice is used. The null-homotopy is
+    proved for the restriction to every finitely generated group, by explicit division in ℚ
+    (`FGExtension.agda`, card 172); the torus ℤ² is the case with content. The case of all of
+    ♭U(1) (Baer) is not a target. Likewise P1 Thm 3.3(i) is proved for finitely generated
+    π₀Becoming(X) by explicit division in J(X), with the non-additive Synthesis map explicit
+    (card 183).
 - **Step 9. Partly done** (E₁/lcFA models).
   - Specified: P2 Def preFA and Def lcFA, on the causal interval site, in k-modules (card 173).
     The discrete model k[G] is a locally constant prefactorization algebra.
@@ -647,8 +652,8 @@ external (∞,1)-layer, after the author has coordinated with InfinityCosmos. On
       covers containing V (an extra degeneracy), so for every finite causal cover.
     - Proved: every locally constant prefactorization algebra is a factorization algebra, for every
       causal cover (card 182). The Weiss condition replaces the nerve theorem. So the discrete
-      model F(I) = k[G] is one: P2 Rem concat-is-product (counted, restricted to degree 0 and the
-      discrete model) and Prop CFA-ltg in degree 0.
+      model F(I) = k[G] is one, and Prop CFA-ltg holds in degree 0. P2 Rem concat-is-product is
+      pending again until Step 10 (decision of 3 December).
     - Not reached (the (∞,1)-layer, Step 10): P2's F(I) = C_•(ΩΓ(♭Ê|_I); k) and Lurie's theorem.
 
 **Remaining after Steps 0–9 (for Step 10 and later).**

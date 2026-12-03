@@ -52,7 +52,7 @@ A remark with several kinds of sentence gets several classes; the A-part is list
 | 2 | The Directed Causal Base and DEC (rem:recap-DEC) | A, I | A: Δ₀ = 2I − Adj, λ_k = 4 sin²(πk/N). **Covered**: P1 §4.3 rows. I: "requires no analytic continuum limit" |
 | 3 | Notation of Cattaneo2026 (rem:CM-notation) | D, C | — |
 | 4 | The structure maps of 𝓕 (rem:shape-mismatch) | A | A1: eq. (preFA-mult) never applies to a causally disconnected pair (**covered**, Lem no-perp, card 63). A2: no canonical ΠÊ\|_I ≃ Γ(♭Ê\|_I) (**covered** at U(1), card 129) |
-| 5 | Concatenation is the source of the algebra structure (rem:concat-is-product) | A | "𝓕 is a factorization algebra in the sense of Definition~\ref{def:FA}". **Covered** in degree 0 for the discrete model (and every locally constant prefactorization algebra), cards 181, 182 (Step 10a (c)); P2's F with chains on loop spaces needs the (∞,1)-layer |
+| 5 | Concatenation is the source of the algebra structure (rem:concat-is-product) | A | "𝓕 is a factorization algebra in the sense of Definition~\ref{def:FA}". **Pending until Step 10** (decision of 3 December). Cards 181, 182 prove it in degree 0 for the discrete model (and every locally constant prefactorization algebra); P2's F with chains on loop spaces needs the (∞,1)-layer |
 | 6 | Physical Interpretation of the Cubes | A, I | A: "∂_□(x) … is non-zero whenever the four edges are distinct". **Pending (step 1)**. I: particles, forces |
 | 7 | Grading and the causal base (rem:carrier-grading) | A, I | A: "C²(HDA) is in general non-zero". **Pending (step 1)** |
 | 8 | Physical Summary of the Linearization (rem:DK-summary) | I | — (a summary of formalized results) |

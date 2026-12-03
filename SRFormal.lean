@@ -38,6 +38,7 @@ import SRFormal.HPL.Tensor
 import SRFormal.HPL.SymLift
 import SRFormal.Classes.Basic
 import SRFormal.Classes.U1
+import SRFormal.Classes.Explicit
 import SRFormal.Classes.Roundtrip
 import SRFormal.CFA.Domain
 import SRFormal.CFA.Algebra

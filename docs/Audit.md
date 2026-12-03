@@ -379,14 +379,22 @@ based ghosts, P2's convention for the forward propagator.
 
 | Card | Content | Class |
 |---|---|---|
-| 172 | P2 Main Theorem (iii) at U(1) stated; zero on homotopy groups; since the review of Steps 1–9 the null-homotopy is proved from `QInjective` (Baer; the one use of choice) | (a), extra hypothesis; (c) for the homotopy-group part |
+| 172 | P2 Main Theorem (iii) at U(1) stated; zero on homotopy groups; since the decisions of 3 December the null-homotopy is proved on every finitely generated subgroup by explicit division in ℚ (no choice; `QInjective` removed) | (a), restricted form; (c) for the homotopy-group part |
+
+## Decisions of 3 December: card 183; cards 172, 174 revised
+
+| Card | Content | Class |
+|---|---|---|
+| 183 | P1 Thm 3.3(i) for finitely generated π₀Becoming(X): the splitting on cyclic generators by explicit division in J (a quotient of a real vector space), additive Synthesis maps; the explicit non-additive Synthesis map S₀ + a∘K∘(h∘ch − θ∘S₀) from the hexagon's diagonal and a Hodge section of d; a torsion hexagon for non-vacuity | (a), restricted (finitely generated); updates the counted Thm "Analysis retracts Synthesis" row |
+| 172 | the null-homotopy of P2 Main Theorem (iii) on every finitely generated subgroup of ♭U(1) (torus ℤ² as the case with content); `QInjective` removed | (a), restricted form; the case of all of ♭U(1) is not a target |
+| 174 | the null criterion; non-vacuity now through `fincyc-extends` | (a), supporting |
 
 ## Step 10a (c): cards 181, 182
 
 | Card | Content | Class |
 |---|---|---|
 | 181 | P2 Def FA on the causal interval site in k-modules: the Čech simplicial module, its alternating face map complex, the local-to-global axiom as `QuasiIso`; an extra degeneracy for covers containing V, so every finite causal cover | (b) for the definition (specified row); (a) for the finite-cover theorem |
-| 182 | Every locally constant prefactorization algebra satisfies the local-to-global axiom for every causal cover (Weiss condition, local cones; no nerve theorem); the discrete model is a factorization algebra | (a); P2 Rem concat-is-product counted (restricted: degree 0, the discrete model); extends the counted Prop CFA-ltg row (card 64) |
+| 182 | Every locally constant prefactorization algebra satisfies the local-to-global axiom for every causal cover (Weiss condition, local cones; no nerve theorem); the discrete model is a factorization algebra | (a); extends the counted Prop CFA-ltg row (card 64). P2 Rem concat-is-product is pending again until Step 10 (decision of 3 December) |
 
 ## Step 10a (b): cards 178–180
 
@@ -408,7 +416,7 @@ based ghosts, P2's convention for the forward propagator.
 
 | Card | Content | Class |
 |---|---|---|
-| 172 | the null-homotopy of P2 Main Theorem (iii) at U(1), from `QInjective` (decision 1) | (a), extra hypothesis |
+| 172 | the null-homotopy of P2 Main Theorem (iii) at U(1), from `QInjective` (decision 1; superseded on 3 December by the finitely generated proof) | (a), extra hypothesis at the time |
 | 174 | the null criterion for maps out of K(A,1) (generic; supporting, not counted) | (a), supporting |
 | 171 | the concrete site compared with Grandis–Mauri Thm 5.2 (decision 2): it is their description (a) | (b); unchanged |
 

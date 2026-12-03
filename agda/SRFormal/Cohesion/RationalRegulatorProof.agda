@@ -1,19 +1,25 @@
 {-# OPTIONS --cubical --safe --guardedness --cohesion #-}
 {-
-  P2 Main Theorem (iii) at U(1), proved from the injectivity of ℚ (card 172).
+  P2 Main Theorem (iii) at U(1), on finitely generated groups, by explicit division (card 172).
 
   P2 Thm main (iii): "At the U(1) level the composite of reg^intra with the rationalization
   K(ℤ,2) → K(ℚ,2) of its target is null-homotopic".
 
-  Proof (`MainThm-iii-holds`):
-  • the composite factors as Γ(♭Ê) = ♭BU(1)_conn → ♭BU(1) → K(ℚ,2), u ↦ ratK(h ∣ε u∣), with
-    h : ʃBU(1) ≃ K(ℤ,2) (card 108); precomposed with K(♭U(1),1) ≃ ♭BU(1) (card 118) it is
-    f : K(♭U(1),1) → K(ℚ,2);
-  • on the cover K(♭ℝ,1) → K(♭U(1),1) the map f is null, because ʃBℝ is contractible (card 108) and
-    ♭ is natural (cards 105, 118);
-  • the kernel of ♭ℝ → ♭U(1) is ♭ℤ (card 107); the homomorphism ♭ℤ → Ω(fibre) ≅ ℚ that the cover
-    null-homotopy determines extends to ♭ℝ by `QInjective` (Cited.agda; Baer's theorem, the only use
-    of choice), so `null-criterion` (NullCriterion) makes f null.
+  • `rationalized-reg-factors`: the composite factors as Γ(♭Ê) = ♭BU(1)_conn → ♭BU(1) ≃ K(♭U(1),1)
+    → K(ℚ,2); the last map is `rreg`, u ↦ ratK(h ∣ε u∣) with h : ʃBU(1) ≃ K(ℤ,2) (card 108),
+    precomposed with K(♭U(1),1) ≃ ♭BU(1) (card 118);
+  • `rreg-cover-null`: on the cover K(♭ℝ,1) → K(♭U(1),1) the map is null, because ʃBℝ is
+    contractible (card 108) and ♭ is natural (cards 105, 118); the kernel of ♭ℝ → ♭U(1) is ♭ℤ
+    (card 107);
+  • **`MainThm-iii-fg`**: for every finitely generated abelian group A', given as a finite direct
+    sum of cyclic groups (`FinCyc`, FGExtension.agda), and every homomorphism ψ : A' → ♭U(1), the
+    composite K(A',1) → K(♭U(1),1) → K(ℚ,2) is null. Proof: pull the cover back along ψ to
+    ♭ℤ ↪ E' ↠ A'; extend the homomorphism ♭ℤ → ℚ that the cover null-homotopy determines along
+    ♭ℤ ↪ E' by explicit division in ℚ (`fincyc-extends`); conclude by `null-criterion` (card 174).
+    No choice is used.
+
+  The fully general case, ψ the identity of ♭U(1) (not finitely generated), needs a homomorphism
+  ♭ℝ → ℚ with 1 ↦ 1. That is Baer's theorem; it is not a target.
 -}
 open import Cubical.Foundations.Prelude
 open import Cubical.Foundations.Isomorphism
@@ -36,7 +42,7 @@ open import Cubical.Algebra.AbGroup.Instances.Int using (ℤAbGroup)
 open import Cubical.HITs.PropositionalTruncation as PT using (∥_∥₁ ; ∣_∣₁ ; squash₁)
 open import Cubical.HITs.Truncation as T using (∣_∣ₕ ; isOfHLevelTrunc)
 open import Cubical.HITs.Nullification using (∣_∣)
-open import Cubical.HITs.EilenbergMacLane1 using (EM₁ ; embase ; emsquash)
+open import Cubical.HITs.EilenbergMacLane1 using (EM₁ ; embase ; emsquash ; emloop)
 import Cubical.HITs.EilenbergMacLane1 as EM₁
 open import Cubical.Homotopy.EilenbergMacLane.Base using (EM ; EM∙ ; 0ₖ ; hLevelEM)
 open import Cubical.Homotopy.EilenbergMacLane.Properties
@@ -46,6 +52,7 @@ open import SRFormal.Cohesion.Flat
 open import SRFormal.Cohesion.Axioms
 open import SRFormal.Cohesion.Cited
 open import SRFormal.NullCriterion
+open import SRFormal.FGExtension using (ℚAb ; SES ; FinCyc ; fincyc-extends ; ℚ-div ; ℤ² ; ℤ²-fincyc ; pairHom)
 
 module SRFormal.Cohesion.RationalRegulatorProof
   (@♭ J♭crisp : J♭Crisp)
@@ -58,7 +65,6 @@ module SRFormal.Cohesion.RationalRegulatorProof
   (@♭ r♭← : R♭← Rring)
   (@♭ D : FormClassifiers.FormData Rring char0)
   (@♭ res : FormClassifiers.FormResolution Rring char0 D)
-  (@♭ qinj : QInjective)
   where
 
 open import SRFormal.Cohesion.RationalRegulator J♭crisp ♭crisp ∥∥crisp S¹crisp Rring char0 r♭→ r♭← D res
@@ -70,7 +76,7 @@ open import SRFormal.Cohesion.U1Group Rring char0 using (ιhom ; ι-inj ; πhom 
 open import SRFormal.Cohesion.DeloopU1 J♭crisp ♭crisp ∥∥crisp S¹crisp Rring char0 r♭→ r♭← D using (U1ab)
 open import SRFormal.Cohesion.U1Fibre Rring char0 using (BR ; BU)
 open import SRFormal.Cohesion.ShapeBU1 J♭crisp ∥∥crisp S¹crisp Rring char0 r♭→ r♭← using (ʃBU≃∙K₂ ; ʃBR-isContr)
-open import SRFormal.Cohesion.BU1Conn J♭crisp ∥∥crisp S¹crisp Rring char0 r♭→ r♭← D using (BU1conn ; forget)
+open import SRFormal.Cohesion.BU1Conn J♭crisp ∥∥crisp S¹crisp Rring char0 r♭→ r♭← D using (BU1conn ; forget ; ʃforget)
 open import SRFormal.Cohesion.GoodFib J♭crisp ∥∥crisp Rring r♭→ r♭← using (S ; ʃ ; ʃ-map)
 
 ------------------------------------------------------------------------
@@ -170,14 +176,51 @@ private
   j₂⁻-hom : (c d : Ω²ℚ) → invEq j₂≃ (c ∙ d) ≡ invEq j₂≃ c +ℚ invEq j₂≃ d
   j₂⁻-hom = invEq-hom j₂≃ _+ℚ_ _∙_ j₂-hom
 
+
+------------------------------------------------------------------------
+-- ℚ ≅ the group of fibre loops, for any map into K(ℚ,2)
+
+module FibreQ {X : Type} (g : X → EM ℚAb 2) (t : Fibre.T g (0ₖ {G = ℚAb} 2)) where
+  private
+    module Fb = Fibre g (0ₖ {G = ℚAb} 2)
+
+  Θ : Fb.Fam t → fst ℚAb
+  Θ q = invEq j₂≃ (Fb.κ t q)
+
+  Θ⁻ : fst ℚAb → Fb.Fam t
+  Θ⁻ x = invEq (Fb.κ≃ t) (equivFun j₂≃ x)
+
+  Θ-hom : (q q' : Fb.Fam t) → Θ (q ∙ q') ≡ Θ q +ℚ Θ q'
+  Θ-hom q q' = cong (invEq j₂≃) (Fb.κ-hom t q q') ∙ j₂⁻-hom (Fb.κ t q) (Fb.κ t q')
+
+  Θ⁻-hom : (x y : fst ℚAb) → Θ⁻ (x +ℚ y) ≡ Θ⁻ x ∙ Θ⁻ y
+  Θ⁻-hom x y = cong (invEq (Fb.κ≃ t)) (j₂-hom x y)
+    ∙ invEq-hom (Fb.κ≃ t) _∙_ _∙_ (Fb.κ-hom t) (equivFun j₂≃ x) (equivFun j₂≃ y)
+
+  Θ⁻Θ : (q : Fb.Fam t) → Θ⁻ (Θ q) ≡ q
+  Θ⁻Θ q = cong (invEq (Fb.κ≃ t)) (secEq j₂≃ (Fb.κ t q)) ∙ retEq (Fb.κ≃ t) q
+
+------------------------------------------------------------------------
+
 module _ (r : AbGroupHom ℤAbGroup ℚAb) where
 
   private
     g₀ : ♭ BU → EM ℚAb 2
     g₀ w = fst (ratK ℚAb r) (h ∣ ε w ∣)
 
-    f : EM₁ (AbGroup→Group A) → EM ℚAb 2
-    f y = g₀ (♭EM₁-map U1ab y)
+  -- the rationalized regulator on K(♭U(1),1) ≃ ♭BU(1)
+  rreg : EM₁ (AbGroup→Group (♭Ab U1ab)) → EM ℚAb 2
+  rreg y = g₀ (♭EM₁-map U1ab y)
+
+  -- reg^intra followed by K(ℤ,2) → K(ℚ,2) factors through rreg
+  rationalized-reg-factors : (u : ♭ BU1conn)
+    → fst (rationalized-reg ℚAb r) u ≡ rreg (invEq (♭EM₁ U1ab) (♭-map forget u))
+  rationalized-reg-factors u =
+      cong (fst (ratK ℚAb r))
+        (invEq-comp (fst ʃBU≃∙K₂) (invEquiv ʃforget) ∣ ε u ∣
+         ∙ h-def _
+         ∙ cong h (invEq-inv ʃforget ∣ ε u ∣ ∙ cong ∣_∣ (sym (ε-natural forget u))))
+    ∙ cong g₀ (sym (secEq (♭EM₁ U1ab) (♭-map forget u)))
 
   private
     -- the two deloopings of p agree (NullCriterion's and FlatEM's are the same recursion)
@@ -185,9 +228,10 @@ module _ (r : AbGroupHom ℤAbGroup ℚAb) where
     B≡ = EM₁.elimSet (AbGroup→Group E) {B = λ y → Bhom {E} {A} p y ≡ FBhom {E} {A} p y}
       (λ _ → emsquash _ _) refl (λ g i → refl)
 
+  -- on the cover K(♭ℝ,1) → K(♭U(1),1) the rationalized regulator is null
   opaque
-    N : (y : EM₁ (AbGroup→Group E)) → f (Bhom {E} {A} p y) ≡ 0ₖ {G = ℚAb} 2
-    N y = cong f (B≡ y) ∙ cong g₀ step1 ∙ cong (λ z → fst (ratK ℚAb r) (h z)) step2
+    rreg-cover-null : (y : EM₁ (AbGroup→Group E)) → rreg (Bhom {E} {A} p y) ≡ 0ₖ {G = ℚAb} 2
+    rreg-cover-null y = cong rreg (B≡ y) ∙ cong g₀ step1 ∙ cong (λ z → fst (ratK ℚAb r) (h z)) step2
         ∙ cong (fst (ratK ℚAb r)) h₀ ∙ snd (ratK ℚAb r)
       where
       x : EM₁ (AbGroup→Group Rab)
@@ -202,59 +246,85 @@ module _ (r : AbGroupHom ℤAbGroup ℚAb) where
       step2 : Path (ʃ BU) ∣ ε (♭-map Bπ (♭EM₁-map Rab y)) ∣ ∣ embase ∣
       step2 = cong ∣_∣ (ε-natural Bπ (♭EM₁-map Rab y)) ∙ contr
 
-  module C = Criterion E A B p i psurj pi0 ker (hLevelEM ℚAb 2) (0ₖ {G = ℚAb} 2) f N
+  -- the restriction along a homomorphism ψ : A' → ♭U(1)
+  module Restrict (A' : AbGroup ℓ-zero) (ψ : AbGroupHom A' A) where
+    private
+      module A' = AbGroupStr (snd A')
+      module Aᵍ = AbGroupStr (snd A)
+      module Eᵍ = AbGroupStr (snd E)
 
-  private
-    module Fb = Fibre f (0ₖ {G = ℚAb} 2)
-    t₀ : Fb.T
-    t₀ = embase , N embase
+      pp : {x : fst A' × fst E} → isProp (fst ψ (fst x) ≡ fst p (snd x))
+      pp = Aᵍ.is-set _ _
 
-    κ≃₀ = Fb.κ≃ t₀
+    -- the pulled-back cover E' = A' ×_{♭U(1)} ♭ℝ
+    E' : AbGroup ℓ-zero
+    E' = makeAbGroup {G = Σ[ x ∈ fst A' × fst E ] fst ψ (fst x) ≡ fst p (snd x)}
+      ((A'.0g , Eᵍ.0g) , IsGroupHom.pres1 (snd ψ) ∙ sym (IsGroupHom.pres1 (snd p)))
+      (λ ((a , e) , s) ((a' , e') , s') → ((a A'.+ a') , (e Eᵍ.+ e')) ,
+         IsGroupHom.pres· (snd ψ) a a' ∙ cong₂ Aᵍ._+_ s s' ∙ sym (IsGroupHom.pres· (snd p) e e'))
+      (λ ((a , e) , s) → ((A'.- a) , (Eᵍ.- e)) ,
+         IsGroupHom.presinv (snd ψ) a ∙ cong Aᵍ.-_ s ∙ sym (IsGroupHom.presinv (snd p) e))
+      (isSetΣ (isSet× A'.is-set Eᵍ.is-set) (λ _ → isProp→isSet pp))
+      (λ x y z → Σ≡Prop (λ _ → pp) (ΣPathP (A'.+Assoc (fst (fst x)) (fst (fst y)) (fst (fst z))
+                                          , Eᵍ.+Assoc (snd (fst x)) (snd (fst y)) (snd (fst z)))))
+      (λ x → Σ≡Prop (λ _ → pp) (ΣPathP (A'.+IdR (fst (fst x)) , Eᵍ.+IdR (snd (fst x)))))
+      (λ x → Σ≡Prop (λ _ → pp) (ΣPathP (A'.+InvR (fst (fst x)) , Eᵍ.+InvR (snd (fst x)))))
+      (λ x y → Σ≡Prop (λ _ → pp) (ΣPathP (A'.+Comm (fst (fst x)) (fst (fst y))
+                                       , Eᵍ.+Comm (snd (fst x)) (snd (fst y)))))
 
-    -- Θ : F ≅ ℚ, as groups
-    Θ : C.F → fst ℚAb
-    Θ q = invEq j₂≃ (Fb.κ t₀ q)
+    p' : AbGroupHom E' A'
+    p' = (λ x → fst (fst x)) , makeIsGroupHom (λ _ _ → refl)
 
-    Θ⁻ : fst ℚAb → C.F
-    Θ⁻ x = invEq κ≃₀ (equivFun j₂≃ x)
+    π₂ : AbGroupHom E' E
+    π₂ = (λ x → snd (fst x)) , makeIsGroupHom (λ _ _ → refl)
 
-    κ₀ : C.F → Ω²ℚ
-    κ₀ = Fb.κ t₀
+    i' : AbGroupHom B E'
+    i' = (λ b → (A'.0g , fst i b) , IsGroupHom.pres1 (snd ψ) ∙ sym (pi0 b)) ,
+         makeIsGroupHom (λ b b' → Σ≡Prop (λ _ → pp) (ΣPathP (sym (A'.+IdR _) , IsGroupHom.pres· (snd i) b b')))
 
-    κ₀-hom : (q q' : C.F) → κ₀ (q ∙ q') ≡ κ₀ q ∙ κ₀ q'
-    κ₀-hom = Fb.κ-hom t₀
+    S' : SES B E' A'
+    SES.i S' = i'
+    SES.p S' = p'
+    SES.psurj S' a = PT.map (λ (e , q) → ((a , e) , sym q) , refl) (psurj (fst ψ a))
+    SES.pi0 S' b = refl
+    SES.ker S' ((a , e) , s) q = PT.map (λ (b , ib) → b , Σ≡Prop (λ _ → pp) (ΣPathP (sym q , ib)))
+      (ker e (sym s ∙ cong (fst ψ) q ∙ IsGroupHom.pres1 (snd ψ)))
+    SES.iinj S' b b' q = i-inj b b' (cong (λ x → snd (fst x)) q)
 
-    Θ-hom : (q q' : C.F) → Θ (q ∙ q') ≡ Θ q +ℚ Θ q'
-    Θ-hom q q' = cong (invEq j₂≃) (κ₀-hom q q') ∙ j₂⁻-hom (κ₀ q) (κ₀ q')
+    comm : (y : EM₁ (AbGroup→Group E'))
+      → Bhom {A'} {A} ψ (Bhom {E'} {A'} p' y) ≡ Bhom {E} {A} p (Bhom {E'} {E} π₂ y)
+    comm = EM₁.elimSet (AbGroup→Group E') (λ _ → emsquash _ _) refl (λ g i j → emloop (snd g j) i)
 
-    Θ⁻-hom : (x y : fst ℚAb) → Θ⁻ (x +ℚ y) ≡ Θ⁻ x ∙ Θ⁻ y
-    Θ⁻-hom x y = cong (invEq κ≃₀) (j₂-hom x y) ∙ invEq-hom κ≃₀ _∙_ _∙_ κ₀-hom (equivFun j₂≃ x) (equivFun j₂≃ y)
+    f' : EM₁ (AbGroup→Group A') → EM ℚAb 2
+    f' x = rreg (Bhom {A'} {A} ψ x)
 
-    Θ⁻Θ : (q : C.F) → Θ⁻ (Θ q) ≡ q
-    Θ⁻Θ q = cong (invEq κ≃₀) (secEq j₂≃ (κ₀ q)) ∙ retEq κ≃₀ q
+    N' : (y : EM₁ (AbGroup→Group E')) → f' (Bhom {E'} {A'} p' y) ≡ 0ₖ {G = ℚAb} 2
+    N' y = cong rreg (comm y) ∙ rreg-cover-null (Bhom {E'} {E} π₂ y)
+
+    module C' = Criterion E' A' B p' i' (SES.psurj S') (SES.pi0 S') (SES.ker S')
+      (hLevelEM ℚAb 2) (0ₖ {G = ℚAb} 2) f' N'
+    module Q' = FibreQ f' (embase , N' embase)
 
     λℚ : AbGroupHom B ℚAb
-    λℚ = (λ b → Θ (C.λB b)) , makeIsGroupHom (λ b b' → cong Θ (C.λB-hom b b') ∙ Θ-hom _ _)
+    λℚ = (λ b → Q'.Θ (C'.λB b)) , makeIsGroupHom (λ b b' → cong Q'.Θ (C'.λB-hom b b') ∙ Q'.Θ-hom _ _)
 
-    ext : ∥ Σ[ φ ∈ (fst E → C.F) ] ((e e' : fst E) → φ (AbGroupStr._+_ (snd E) e e') ≡ φ e ∙ φ e')
-                                 × ((b : fst B) → φ (fst i b) ≡ C.λB b) ∥₁
-    ext = PT.map (λ (g , g-ext) → (λ e → Θ⁻ (fst g e))
-                  , (λ e e' → cong Θ⁻ (IsGroupHom.pres· (snd g) e e') ∙ Θ⁻-hom _ _)
-                  , (λ b → cong Θ⁻ (g-ext b) ∙ Θ⁻Θ (C.λB b)))
-      (qinj (♭Ab ℤAbGroup) (♭Ab Rab) ♭-discrete ♭-discrete (♭Hom ιab) i-inj λℚ)
+    null : FinCyc A' → ∥ ((x : EM₁ (AbGroup→Group A')) → f' x ≡ 0ₖ {G = ℚAb} 2) ∥₁
+    null X = C'.null-criterion (PT.map
+      (λ (φ , φ-ext) → (λ e → Q'.Θ⁻ (fst φ e))
+                     , (λ e e' → cong Q'.Θ⁻ (IsGroupHom.pres· (snd φ) e e') ∙ Q'.Θ⁻-hom _ _)
+                     , (λ b → cong Q'.Θ⁻ (φ-ext b) ∙ Q'.Θ⁻Θ (C'.λB b)))
+      (fincyc-extends X ℚAb ℚ-div B E' S' λℚ))
 
-  -- **P2 Main Theorem (iii) at U(1)**: reg^intra followed by K(ℤ,2) → K(ℚ,2) is null-homotopic
-  MainThm-iii-holds : ∥ MainThm-iii ℚAb r ∥₁
-  MainThm-iii-holds = PT.map (λ nf → →∙Homogeneous≡ (isHomogeneousEM {G = ℚAb} 2) (funExt λ u → H u nf))
-    (C.null-criterion ext)
-    where
-    H : (u : ♭ BU1conn) → ((x : EM₁ (AbGroup→Group A)) → f x ≡ 0ₖ {G = ℚAb} 2)
-      → fst (rationalized-reg ℚAb r) u ≡ 0ₖ {G = ℚAb} 2
-    H u nf = cong (fst (ratK ℚAb r))
-               (invEq-comp (fst ʃBU≃∙K₂) (invEquiv ʃforget) ∣ ε u ∣
-                ∙ h-def _
-                ∙ cong h (invEq-inv ʃforget ∣ ε u ∣ ∙ cong ∣_∣ (sym (ε-natural forget u))))
-           ∙ cong g₀ (sym (secEq (♭EM₁ U1ab) (♭-map forget u)))
-           ∙ nf (invEq (♭EM₁ U1ab) (♭-map forget u))
-      where
-      open import SRFormal.Cohesion.BU1Conn J♭crisp ∥∥crisp S¹crisp Rring char0 r♭→ r♭← D using (ʃforget)
+  -- **P2 Main Theorem (iii) at U(1), on finitely generated groups**: for every finite direct sum
+  -- of cyclic groups A' and every homomorphism ψ : A' → ♭U(1), the rationalized regulator
+  -- restricted along K(ψ,1) : K(A',1) → K(♭U(1),1) is null
+  MainThm-iii-fg : (A' : AbGroup ℓ-zero) (ψ : AbGroupHom A' (♭Ab U1ab)) → FinCyc A'
+    → ∥ ((x : EM₁ (AbGroup→Group A')) → rreg (Bhom {A'} {♭Ab U1ab} ψ x) ≡ 0ₖ {G = ℚAb} 2) ∥₁
+  MainThm-iii-fg A' ψ = Restrict.null A' ψ
+
+  -- non-vacuity, the case with content: any two classes u, v ∈ ♭U(1) span ℤ² → ♭U(1), and the
+  -- rationalized regulator on the torus K(ℤ²,1) is null (H²(T²;ℚ) = ℚ, so this is not automatic)
+  MainThm-iii-torus : (u v : fst (♭Ab U1ab))
+    → ∥ ((x : EM₁ (AbGroup→Group ℤ²)) → rreg (Bhom {ℤ²} {♭Ab U1ab} (pairHom (♭Ab U1ab) u v) x)
+                                          ≡ 0ₖ {G = ℚAb} 2) ∥₁
+  MainThm-iii-torus u v = MainThm-iii-fg ℤ² (pairHom (♭Ab U1ab) u v) ℤ²-fincyc

@@ -13,10 +13,11 @@
   • **`MainThm-iii`**: P2's claim, as a type: the composite is pointed null-homotopic;
   • `rationalized-reg-π`: the part that holds for every map of this shape: on every homotopy group
     the composite is zero (its source has π_{≥2} = 0 by card 128, its target π₁ = 0);
-  • the null-homotopy itself, for Q = ℚ and every r, is `MainThm-iii-holds` in
-    RationalRegulatorProof.agda (review of Steps 1–9, decision 1). It uses the injectivity of ℚ
-    among crisp discrete abelian groups (`QInjective`, Cited.agda: Baer's theorem, which uses
-    choice) for the one divisibility step.
+  • the null-homotopy on finitely generated groups is `MainThm-iii-fg` in
+    RationalRegulatorProof.agda: for Q = ℚ, every r, every finite direct sum of cyclic groups A' and
+    every ψ : A' → ♭U(1), the composite restricted along K(ψ,1) is null, by explicit division in ℚ.
+    `MainThm-iii` itself (A' = ♭U(1), not finitely generated) needs Baer's theorem and is not a
+    target.
 -}
 open import Cubical.Foundations.Prelude
 open import Cubical.Foundations.Equiv

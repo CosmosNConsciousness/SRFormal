@@ -47,8 +47,11 @@ module Criterion (E A B : AbGroup) (p : E → A) (i : B → E)
 |---|---|---|
 | `null-criterion` | (a), supporting | the splitting of the pushed-out extension makes the composite null (card 172's proof) |
 
-**Non-vacuity.** It is used in card 172 with E = ♭ℝ, A = ♭U(1), B = ♭ℤ and Y = K(ℚ,2), where its
-hypothesis is met by `QInjective`.
+**Non-vacuity.** It is used in card 172 with Y = K(ℚ,2), B = ♭ℤ, A' any finite direct sum of
+cyclic groups with a homomorphism ψ : A' → ♭U(1), and E' the pull-back of ♭ℝ → ♭U(1) along ψ. Its
+hypothesis is met by explicit division in ℚ (`fincyc-extends`, `FGExtension.agda`); the torus
+case A' = ℤ² is not automatic, since H²(T²; ℚ) = ℚ. (Until 3 December the hypothesis was met on
+A = ♭U(1) itself by `QInjective`, Baer's theorem, now removed.)
 
 ## Differences from the paper
 

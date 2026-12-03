@@ -31,6 +31,11 @@ theorem A_S (S) (p) : A (S.S p) = p                                             
 
 ## Differences from the paper
 
+0. **The finitely generated case without Baer (card 183).** When π₀Becoming(X) is finitely
+   generated and J is a quotient of a real vector space, card 183 builds additive Synthesis maps
+   on the cyclic generators by explicit division in J, and makes the non-additive Synthesis map
+   explicit. The general statement below (`additive_synthesis_exists`) is kept.
+
 1. **Additive Synthesis maps need J divisible (an extra hypothesis).** The paper proves this case
    by splitting 0 → J → G → Bc → 0, and gets the splitting from "J is a quotient of a real vector
    space, hence divisible, hence injective". In the abstract setting J carries no such structure.
