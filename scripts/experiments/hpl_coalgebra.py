@@ -8,7 +8,8 @@ K̂ is P2's symmetrized homotopy  π_m (Σ (ip)^{⊗r} ⊗ K ⊗ 1^{⊗s}) ι_m,
   K̂(x1⋯xm) = Σ_j ± Σ_R w(|R|) (Π_R ip x)(K x_j)(Π_rest x),  w(r) = r!(m-1-r)!/m!.
 δ = coderivation of ℓ2 (décalage of the bracket), ∂ = derivation of ℓ1 = -d.
 Checks: (∂+δ)² = 0; the SDR identity and K̂² = 0 on Sym; then whether i_δ, p_δ are coalgebra maps
-and ∂_B^δ is a coderivation.
+and ∂_B^δ is a coderivation. Then the lemmas of docs/HPLCoalgebra.md: K̂·N = D_K (N the number of
+factors in ker p), p_δ K̂ = 0, and i_δ = the coalgebra map of the tree recursion g_m = −K pr₁ δ G.
 
   usage: [PMAX=3] python3 scripts/experiments/hpl_coalgebra.py MAXM {aff|sl2} N SEED
   e.g.   python3 scripts/experiments/hpl_coalgebra.py 4 aff 2 7
@@ -315,3 +316,58 @@ for m in range(2, min(MAXM, 3) + 1):
         y = add(p_delta({mono: Fr(1)}), p_hat({mono: Fr(1)}), Fr(-1))
         for mo in y: cnt[len(mo)] += 1
     print("  p_δ − p̂ on Sym^%d(A): nonzero terms by target arity %s" % (m, dict(cnt)))
+
+# ---- the lemmas of docs/HPLCoalgebra.md (Lemma 1, Lemma 2, Prop A) ----
+# N = even derivation extension of π_W = 1 − ip (counts factors in W = ker p); D_K = odd derivation of K.
+piW = [add(e(n), ipA[n], Fr(-1)) for n in range(NA)]
+def even_derivation(f):
+    def D(mono):
+        out = {}
+        for j in range(len(mono)):
+            vecs = [e(x) for x in mono]; vecs[j] = f(mono[j])
+            out = add(out, prod(vecs))
+        return out
+    return linext(D)
+Nop = even_derivation(lambda n: piW[n])
+DK = odd_derivation(lambda n: KA[n])
+bad = [0, 0, 0]
+for m in range(1, MAXM + 1):
+    for mono in all_monos(m, range(NA)):
+        x = {mono: Fr(1)}
+        if add(Khat(Nop(x)), DK(x), Fr(-1)): bad[0] += 1                    # Lemma 1: K̂ N = D_K
+        if p_delta(Khat(x)): bad[1] += 1                                    # Lemma 2: p_δ K̂ = 0
+print("Lemma 1 (K̂·N = D_K) failures:", bad[0], "  Lemma 2 (p_δ K̂ = 0) failures:", bad[1])
+# Prop A: i_δ equals the coalgebra map G whose corestriction g satisfies the tree recursion
+#   g = i on Sym¹,  g = −K pr₁ δ G on Sym^{≥2}.
+from functools import lru_cache
+def pr1(el): return {k: v for k, v in el.items() if len(k) == 1}
+def vec_of(el): return {k[0]: v for k, v in el.items()}
+@lru_cache(maxsize=None)
+def g_mono(mono):
+    if len(mono) == 1: return tuple(iB[mono[0]].items())
+    y = vec_of(pr1(delta(dict(G_mono_t(mono, True)))))   # δ has no linear part: the one-block term drops
+    out = defaultdict(Fr)
+    for k, v in y.items():
+        for k2, v2 in KA[k].items(): out[k2] -= v * v2
+    return tuple((k, v) for k, v in out.items() if v != 0)
+def partitions(s):
+    if not s: yield []; return
+    first, rest = s[0], s[1:]
+    for p in partitions(rest):
+        for j in range(len(p)): yield p[:j] + [[first] + p[j]] + p[j + 1:]
+        yield [[first]] + p
+@lru_cache(maxsize=None)
+def G_mono_t(mono, proper=False):
+    out = {}
+    for P in partitions(list(range(len(mono)))):
+        if proper and len(P) == 1: continue
+        order = [l for B in P for l in B]
+        s = perm_sign(order, mono)
+        out = add(out, prod([dict(g_mono(tuple(mono[l] for l in B))) for B in P]), Fr(s))
+    return tuple(out.items())
+def G_mono(mono): return dict(G_mono_t(mono))
+badA = 0
+for m in range(1, MAXM + 1):
+    for mono in all_monos(m, Hb):
+        if add(i_delta({mono: Fr(1)}), G_mono(mono), Fr(-1)): badA += 1
+print("Prop A (i_δ = tree-recursion coalgebra map) failures:", badA)
