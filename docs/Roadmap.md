@@ -739,6 +739,9 @@ external (∞,1)-layer, after the author has coordinated with InfinityCosmos. On
   (a) 80, (b) 13, (c) 17, (d) 5 (the two rows are now a+b). Not done: the
   general (Baer) case of P1 Thm 3.3 (i), not a target (decisions of 3 December); w(θ) for
   real-valued lifts (the cubical library has no ℝ).
+- **Item 5 after the review of #55–#58. Drafted** (not published):
+  [`ReleaseNote.md`](ReleaseNote.md), one consolidated release note for the author's review:
+  counts, the ledger summary, the P3 page, and the four findings sent back to the papers.
 
 **Remaining after Steps 0–9 (for Step 10 and later).**
 - External (∞,1)-layer (decision 3): ∞-operads, chains on loop spaces (the homotopy-level F(I)),
