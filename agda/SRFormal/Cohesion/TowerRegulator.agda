@@ -3,17 +3,20 @@
   Phase (d), items 6 and 7: halting via card 97 applied to ʃ, and the inter-node regulator
   (Stage 16; card 125).
 
-  P1 eq. (halting): "𝐁^{k+1}E ≃ τ_{≤k+1}ΠÊ_ω". P1 Def reg-inter: "The composite assignment just
-  described — extract E := π₀(hofib(Γη_X)) by the long exact sequence for the cell η seeding level
-  ω_{n+1} at its test object X (…), which for a relational cell is built from the spectral data
-  σ_{≤n} the tower has accumulated, select the minimal resolving classifier, and deloop until
-  (halting) holds — is the inter-node regulator reg^inter : Γ(♭Ê_{ω_n}) ↦ ΠÊ_{ω_{n+1}}. It is an
-  assignment between levels rather than a morphism in a single topos: it carries the discrete
-  output of one tower level to the topological input of the next."
+  P1 eq. (halting): "𝐁^{k+1}E ≃ τ_{≤k+1}ΠÊ_ω". P1 Def reg-inter (text of 2 December): "The
+  composite assignment just described --- extract by the long exact sequence the invariant E (the
+  lowest homotopy group of the fiber of the comparison, whose identity is the class in
+  π₀hofib(Γη_X) ≅ Hom(E,E), §sec:deloop_detect) for the cell η seeding level ω_{n+1} at its test
+  object X (…), which for a relational cell is built from the spectral data σ_{≤n} the tower has
+  accumulated, select the minimal resolving classifier, and deloop until (halting) holds --- is
+  the inter-node regulator reg^inter : Γ(♭Ê_{ω_n}) ↦ ΠÊ_{ω_{n+1}}. It is an assignment between
+  levels rather than a morphism in a single topos: it carries the discrete output of one tower
+  level to the topological input of the next."
 
   Formal object. For a relational cell, the data are a family X over the product context
   A₁ × A₂ and the accumulated section σ along the base-point section s (card 123). The extraction
-  is an abelian group E with π₀(promotion datum) ≃ E, and a degree k. Then
+  is an abelian group E and a degree k, with π₀(promotion datum) ≃ Hom(E,E) carrying the class of
+  the cell to id_E. Then
       regInter X σ ext = K(E, k+1),
   a function from data over the product context into pointed types. With the next shape corner
   satisfying card 97's hypotheses, it is τ_{≤k+1} of that corner (`regInter-halts`).
@@ -27,6 +30,7 @@ open import Cubical.Data.Nat using (ℕ ; suc ; _+_)
 open import Cubical.Data.Int using (ℤ ; pos)
 open import Cubical.Algebra.Group
 open import Cubical.Algebra.Group.Morphisms
+open import Cubical.Algebra.Group.MorphismProperties using (idGroupHom)
 open import Cubical.Algebra.AbGroup
 open import Cubical.Algebra.AbGroup.Instances.Int using (ℤAbGroup)
 open import Cubical.Algebra.CommRing
@@ -67,13 +71,16 @@ halting-U1 = halting ℤAbGroup 1 ʃBU∙ ʃBU-isConnected π₂ʃBU≅ℤ
 
 module _ {A₁ A₂ : Type} (a₂ : A₂) (X : Fam (A₁ × A₂)) where
 
-  -- what the long exact sequence returns for the cell at (X, σ): a discrete group E, identified
-  -- with π₀ of the promotion datum, and the degree k of the obstruction
+  -- what the long exact sequence returns for the cell at (X, σ): the invariant E (the lowest
+  -- homotopy group of the fiber of the comparison) and its degree k, with π₀ of the promotion
+  -- datum identified with Hom(E,E) and the class of the cell going to id_E
   record Extraction (σ : Γ/ (q* (s a₂) X)) : Type₁ where
     field
       E : AbGroup ℓ-zero
       k : ℕ
-      E≃π₀ : ∥ promotion-datum a₂ X σ ∥₂ ≃ fst E
+      π₀≃Hom : ∥ promotion-datum a₂ X σ ∥₂ ≃ AbGroupHom E E
+      cls : ∥ promotion-datum a₂ X σ ∥₂
+      cls↦id : fst π₀≃Hom cls ≡ idGroupHom
 
   -- **reg^inter**: extract E, deloop k+1 times
   regInter : (σ : Γ/ (q* (s a₂) X)) → Extraction σ → Pointed ℓ-zero

@@ -44,7 +44,7 @@ Already on card 86: `Φ-neg : Φf (− n) ≡ −Φf n` and `Φ-cancel : Φf n �
    formalized beyond this.
 3. **Axioms used:** none (plain HoTT, agda/cubical).
 
-## Paper finding (Stage 23, awaiting the author)
+## Paper finding (Stage 23; resolved in the text of 2 December)
 
 **P3 Rem 6.1 (`prop:distinction`):** "The inverse $2$-cell is not \emph{given for free}, which would
 require dHoTT or a change of axioms."
@@ -59,5 +59,10 @@ class, the specific term Φ(−n) that cancels the obstruction, is produced by p
 which uses only standard DCCT and the cohesive modalities."
 
 This changes no class: the card's content is the computed class, which the finding does not touch.
+
+**Resolved.** The text of 2 December adopts the rewording: "Path induction gives every $2$-cell an
+inverse; the specific term $\Phi(-n)$ that cancels the obstruction is \emph{produced by physical
+computation}, which uses only standard DCCT and the cohesive modalities." (P3 Rem 6.1.) Step 1 of
+3 December.
 
 **Sign-off:** ☒ approved — 2026-11-26

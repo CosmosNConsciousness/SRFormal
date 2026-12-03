@@ -29,7 +29,18 @@ theorem GF_fibres (S) : (∀ p, ∃ O ∈ GF σ, A O = p) ∧                   
 noncomputable def gfQuotientEquiv (σ) (hadd) :                                           -- (2)
     (residualHom σ hadd).ker ⧸ (H.J.addSubgroupOf _) ≃+ Bc
 theorem mutually_inverse_iff (S) : (∀ O ∈ GF σ, S.S (A O) = O) ↔ H.J = ⊥                 -- (3)
+-- Step 1 of 3 December: (2) for any h, as a bijection of sets
+def gfSetoid (σ) : Setoid (GF σ)                       -- O ~ O' iff O − O' ∈ J
+noncomputable def gfQuotientEquivSet (σ) : Quotient (gfSetoid σ) ≃ Bc                    -- (2)
+theorem gfQuotientEquivSet_mk (O) : gfQuotientEquivSet σ (Quotient.mk _ O) = A O
 ```
+
+P1 Thm 3.5(2), text of 2 December: "$\mathbb{A}$ maps $\Being^{\mathrm{gf}}_\omega(X)$ onto
+$\pi_0\Becoming_\omega(X)$, its fibers are the cosets of $J(X)$, and $\mathbb{S}_h$ is a section:
+Synthesis and Analysis are mutually inverse on gauge-fixed classes modulo the flat holonomy,
+$\Being^{\mathrm{gf}}_\omega(X)/J(X)\cong\pi_0\Becoming_\omega(X)$, an isomorphism of groups
+when $h$ is additive and a bijection of sets otherwise". The group form
+is `gfQuotientEquiv`; the set form, for any h, is `gfQuotientEquivSet`.
 
 ## Differences from the paper
 
@@ -38,7 +49,8 @@ theorem mutually_inverse_iff (S) : (∀ O ∈ GF σ, S.S (A O) = O) ↔ H.J = �
    only for GF to be a subgroup (the kernel of the homomorphism ε, `residualHom`).
 2. **(2) in two forms.** For any h the statement is set-level: A is onto, and its fibres on GF are
    the cosets of J. When h is additive, GF is a group and A induces a group isomorphism
-   GF/J ≅ Bc (`gfQuotientEquiv`).
+   GF/J ≅ Bc (`gfQuotientEquiv`). For any h, A induces a bijection of sets from GF modulo J
+   onto Bc (`gfQuotientEquivSet`), as the text of 2 December says.
 3. **(3) is stated as S_h A = id on GF.** This is equivalent to "mutually inverse bijections",
    given A S_h = id (card 55) and im S_h ⊆ GF.
 

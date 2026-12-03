@@ -11,6 +11,7 @@ import SRFormal.LargeGauge
 import SRFormal.Defect
 import SRFormal.Bidirectional
 import SRFormal.ChargeWitness
+import SRFormal.ChargeConcat
 import SRFormal.ChargeWitnessGeneral
 import SRFormal.ChargeWitnessHSpace
 import SRFormal.DeloopingNonAbelian

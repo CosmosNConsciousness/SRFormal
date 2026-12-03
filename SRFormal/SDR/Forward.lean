@@ -259,4 +259,36 @@ theorem fwd_adjd_apply (A : (cycle N).Omega1) (v : Fin N) :
     · simp [hv]
   rw [h]
 
+/-! ### The transpose runs backward (P2 §6.7, text of 2 December) -/
+
+/-- The backward partial sums `Σ_{j>i} c_j`. -/
+noncomputable def bwdVal (c : (cycle N).Omega0) (i : Fin N) : ℝ :=
+  ∑ j ∈ Finset.univ.filter (fun j : Fin N => i < j), c j
+
+/-- **The transpose of the forward propagator**: `⟨K A, c⟩ = ⟨A, Kᵀ c⟩` with
+`(Kᵀ c)_i = Σ_{j>i} c_j − mean_k Σ_{j>k} c_j`. -/
+theorem fwdK_transpose (A : (cycle N).Omega1) (c : (cycle N).Omega0) :
+    ∑ j, (fwdK N A : (cycle N).Omega0) j * c j =
+      ∑ i, A i * (bwdVal c i - U1.mean (bwdVal c)) := by
+  have h1 : ∑ j, (fwdK N A : (cycle N).Omega0) j * c j =
+      ∑ i, (A i - meanE A) * bwdVal c i := by
+    simp only [fwdK_apply, bwdVal, Finset.sum_mul, Finset.mul_sum, Finset.sum_filter]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+    split_ifs <;> simp
+  rw [h1]
+  have hN : (N : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne N)
+  simp only [meanE, U1.mean, mul_sub, sub_mul, Finset.sum_sub_distrib, ← Finset.sum_mul,
+    ← Finset.mul_sum]
+  field_simp
+
+/-- **The transpose runs backward**: once `mean_k Σ_{j>k} c_j` is fixed, `(Kᵀ c)_i` depends only
+on the `c_j` with `j > i`. -/
+theorem fwdKt_backward (c c' : (cycle N).Omega0) (i : Fin N) (h : ∀ j, i < j → c j = c' j)
+    (hm : U1.mean (bwdVal c) = U1.mean (bwdVal c')) :
+    bwdVal c i - U1.mean (bwdVal c) = bwdVal c' i - U1.mean (bwdVal c') := by
+  rw [hm, bwdVal, bwdVal]
+  congr 1
+  exact Finset.sum_congr rfl fun j hj => h j (Finset.mem_filter.mp hj).2
+
 end SRFormal.DEC

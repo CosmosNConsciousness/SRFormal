@@ -381,6 +381,19 @@ based ghosts, P2's convention for the forward propagator.
 |---|---|---|
 | 172 | P2 Main Theorem (iii) at U(1) stated; zero on homotopy groups; since the decisions of 3 December the null-homotopy is proved on every finitely generated subgroup by explicit division in ℚ (no choice; `QInjective` removed) | (a), restricted form; (c) for the homotopy-group part |
 
+## Step 1 of 3 December: cards 184–187; cards 41, 57, 125, 127 updated
+
+| Card | Content | Class |
+|---|---|---|
+| 184 | P2 Prop 6.31(v), Maurer–Cartan clause: the fixed point's residual dA x + δx = i(dB a + pδx) + K(dA δx); (⇒) from p i = 1, p K = 0; (⇐) from the curvature identity with D_x raising the filtration, by separatedness; non-vacuous for linear δ | (a); updates the counted Convergence row |
+| 185 | P2 §6.6: p_δ i_δ = 1 + p𝒜K²𝒜i without K² = 0, and a 6-dimensional counterexample over ℚ with p_δ i_δ = ½ (chain maps, (∂_B^δ)² = 0 and SDR2 hold) | (a), refutes a paper sentence; in the sdr-lift row |
+| 186 | P3 Φ(n) = f₁ⁿ with class n, the class determines the term; Thm 4.6 at k = 0 for any group (Φ₀-cancel content, Φ₀-identity restatement); k ≥ 1 forces abelian (Eckmann–Hilton) | (a) (Φ₀, Φ₀-loop (c)); in the Thm 4.1, 4.6, Lem 3.1, halting rows |
+| 187 | P1 Lem dcart: cited (Layer 2), not formalized | cited hypothesis |
+| 41 | the transpose of the forward propagator, explicit; it runs backward | supporting |
+| 57 | P1 Thm 3.5(2) as a bijection of sets for every h | (a) |
+| 125 | `Extraction` carries E, π₀ ≅ Hom(E, E) and the class ↦ id_E (the 2 December definition); signed off | (b) |
+| 127 | the Rem 6.1 finding resolved by the 2 December text | (a), unchanged |
+
 ## Decisions of 3 December: card 183; cards 172, 174 revised
 
 | Card | Content | Class |

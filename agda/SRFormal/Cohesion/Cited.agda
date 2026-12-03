@@ -33,6 +33,15 @@
   The groups and the exact sequence are data of a `DeRhamSetting`, the setting of [My] §3.3; the
   predicate "X is a crisp closed smooth manifold" is a field. In the model all of it is
   [My]'s construction.
+  ── P1 Lemma "The site dCart" (lem:dcart; text of 2 December; card 187) ───────────────────────
+
+  "Every object of dCart has a point and a contractible underlying space, dCart is closed under
+  finite products, and a good open cover has a Čech nerve that is degreewise a coproduct of
+  representables and has contractible realization." With the Assumption that follows it in P1,
+  this makes Sh_∞(dCart) an ∞-cohesive (and differentially cohesive) ∞-topos [Schreiber
+  Prop 4.4.8, Prop 3.4.18]. It is a statement about the model, cited and not formalized (no
+  derived manifolds, no nerve theorem in the libraries). It enters only as the model of the
+  cohesion axioms, which are module parameters of `Cohesion/Axioms.agda`; no term here uses it.
 -}
 module SRFormal.Cohesion.Cited where
 

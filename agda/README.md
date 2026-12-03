@@ -95,6 +95,7 @@ cards 00–79. Cards 80–89, 91–93, 95–100 and 103 are Agda cards (90, 94, 
 | `SRFormal/Defect.agda` | P3 Prop 2.5: Ω²K(ℤ,2) ≅ ℤ, refl ↦ 0, −n cancels n | 84 |
 | `SRFormal/Bidirectional.agda` | P3 Thm 3.5 at U(1): the class equation, σ⁻¹, η̄ · σ⁻¹ = refl | 85 |
 | `SRFormal/ChargeWitness.agda` | P3 Thm 4.1 at U(1): Φ : ℤ ≅ π₂(K(ℤ,2)), 2-loops, Φ(−n) = −Φ(n) | 86 |
+| `SRFormal/ChargeConcat.agda` | P3: Φ(n) = f₁ⁿ, the class determines the term; Thm 4.6 at k = 0 for any group; k ≥ 1 forces the group abelian | 186 |
 | `SRFormal/ChargeWitnessGeneral.agda` | P3 Thm 4.6, EM part: any abelian E, every k | 87 |
 | `SRFormal/ChargeWitnessHSpace.agda` | P3 Thm 4.6, G a connected H-space: free = based, [S^k, G] ≅ π_k(G), Φ_G | 88 |
 | `SRFormal/DeloopingNonAbelian.agda` | P3 Lem 3.1 at k = 0: E ≅ π₁(B E) for any group E | 89 |

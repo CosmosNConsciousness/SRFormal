@@ -461,9 +461,9 @@ built", with no network changes.
 - **Rem 6.3 in Cubical Agda** (card 142, `CausalCompleteness.agda`). The one-object category of a
   monoid is univalent iff the unit is its only invertible element. So B(ℕ,+,0) is univalent and
   B(ℤ/2) is not. The arithmetic link is Lean card 2.
-- **Paper finding, awaiting the author** (card 127): Rem 6.1, "The inverse 2-cell is not given for
+- **Paper finding** (card 127): Rem 6.1, "The inverse 2-cell is not given for
   free, which would require dHoTT or a change of axioms". A candidate rewording is recorded on the
-  card. No class changes.
+  card. No class changes. *Resolved:* the text of 2 December adopts the rewording.
 
 ## Stage 24: survey of Deferred items (1)+(4) and (8) (no code). Done (PR #33)
 
@@ -656,6 +656,19 @@ external (∞,1)-layer, after the author has coordinated with InfinityCosmos. On
       pending again until Step 10 (decision of 3 December).
     - Not reached (the (∞,1)-layer, Step 10): P2's F(I) = C_•(ΩΓ(♭Ê|_I); k) and Lurie's theorem.
 
+- **Step 1 of 3 December. Done** (quote sync to the text of 2 December).
+  - Quotes synced in PaperMap (P1 Def reg-inter, §2.4.4, Thm 3.3(i), 3.5(2), C_N with N ≥ 2;
+    P2 based ghosts, antifield formula, causality, Bernoulli, K̂², Prop 6.31(v); P3 Lem 3.1,
+    Thm 3.5 Steps 2 and 2′, Cor 3.6, Thm 4.6 (k = 0), Cor 4.8, Thm 4.9, Cor 5.6, Rem 6.1).
+  - New: P2 Prop 6.31(v), Maurer–Cartan clause, both directions (card 184); the perturbed
+    retract without K̂² = 0, a counterexample to P2's K̂² sentence for p_δ i_δ = id (card 185);
+    P3 Φ(n) = f₁ⁿ, Thm 4.6 at k = 0, "k ≥ 1 forces abelian" (card 186); P1 Thm 3.5(2) as a
+    bijection of sets (card 57); the transpose of the forward propagator (card 41); card 125's
+    extraction with π₀ ≅ Hom(E, E). P1 Lem dcart is cited (Layer 2, card 187).
+  - Paper findings: P2's K̂² sentence (card 185); P1 §2.4.4's "intrinsic class" display and P3
+    Lem 3.1 use π₀hofib where the new text's E is meant (they agree for cyclic E); P1 Thm 3.3(i)
+    still reads "free". P3 Rem 6.1's finding (card 127) is resolved.
+
 **Remaining after Steps 0–9 (for Step 10 and later).**
 - External (∞,1)-layer (decision 3): ∞-operads, chains on loop spaces (the homotopy-level F(I)),
   Lurie's theorem, factorization homology. (Def FA and the local-to-global axiom in degree 0 are
@@ -669,7 +682,8 @@ external (∞,1)-layer, after the author has coordinated with InfinityCosmos. On
   - SDR instances in Mathlib form.
 - General G (from Step 4; Step 10a (a) did SU(2), SO(3), P3 Thm 4.6 / Cor 4.8 at SU(2), and
   H²(ΠBG; π₁G) ≅ Hom(π₁G, π₁G) for every G, cards 175–177):
-  - E = π₀ hofib(Γη) ≅ H²(ΠBG; π₁G) beyond U(1) (pullback-stability of ʃ-connected maps, RSS
+  - E = π₀ hofib(Γη) ≅ H²(ΠBG; π₁G) beyond U(1), with the new E (lowest homotopy group of the
+    fiber; π₀hofib ≅ Hom(E, E)), next (Step 2 of 3 December) (pullback-stability of ʃ-connected maps, RSS
     Thm 1.32, or ʃBG̃ contractible);
   - π₁(SO(3)) ≅ ℤ/2;
   - Prop stability-mechanism beyond U(1).
