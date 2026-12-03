@@ -73,48 +73,7 @@ open import SRFormal.Cohesion.FlatHolonomyJ J♭crisp ♭crisp ∥∥crisp S¹cr
 ΓÊ≃B♭U : ♭ BU1conn ≃ K♭U
 ΓÊ≃B♭U = compEquiv ♭fstU (invEquiv (♭EM₁ U1ab))
 
--- **the coefficient object is 1-truncated**
-isGroupoid-ΓÊ : isGroupoid (♭ BU1conn)
-isGroupoid-ΓÊ = isOfHLevelRespectEquiv 3 (invEquiv ΓÊ≃B♭U) emsquash
-
-ΓÊ∙ : Pointed ℓ-zero
-ΓÊ∙ = ♭ BU1conn , con b₀
-
-------------------------------------------------------------------------
--- π_k(ΓÊ) = 0 for k ≥ 2
-
-private
-  Ω-contr : (k : ℕ) → isContr (typ ((Ω^ (2 + k)) ΓÊ∙))
-  Ω-contr zero = refl , λ q → isGroupoid-ΓÊ _ _ _ _ refl q
-  Ω-contr (suc k) = isContr→isContrPath (Ω-contr k) _ _
-
-π-vanish : (k : ℕ) → isContr (π (2 + k) ΓÊ∙)
-π-vanish k = ∣ fst (Ω-contr k) ∣₂ ,
-  ST.elim (λ _ → isProp→isSet (squash₂ _ _)) (λ x → cong ∣_∣₂ (snd (Ω-contr k) x))
-
-------------------------------------------------------------------------
--- reg^intra = σε : ♭Ê → ʃÊ, and its effect on π₂
-
-reg∙ : ΓÊ∙ →∙ ʃBU1conn∙
-reg∙ = (λ u → ∣ ε u ∣) , refl
-
--- **the map π₂(ΓÊ) → π₂(ΠÊ) induced by reg^intra is zero**
-reg-π₂-zero : (x : π 2 ΓÊ∙) → fst (πHom 1 reg∙) x ≡ GroupStr.1g (snd (πGr 1 ʃBU1conn∙))
-reg-π₂-zero x = cong (fst (πHom 1 reg∙)) (isContr→isProp (π-vanish 0) x (GroupStr.1g (snd (πGr 1 ΓÊ∙))))
-  ∙ IsGroupHom.pres1 (snd (πHom 1 reg∙))
-
-------------------------------------------------------------------------
--- Φ : ℤ ≅ π₂(ΠÊ): the target is not trivial
-
-opaque
-  Φʃ : GroupIso (AbGroup→Group ℤAbGroup) (πGr 1 ʃBU1conn∙)
-  Φʃ = compGroupIso (πEM ℤAbGroup 1) (GroupEquiv→GroupIso (πIso ʃBU1conn≃∙K₂ 1))
-
--- **P3: Φ and reg^intra close the pass on different data**: Φ does not factor through reg on π₂
-no-factorization : ¬ (Σ[ h ∈ (ℤ → π 2 ΓÊ∙) ] ((n : ℤ) → fst (πHom 1 reg∙) (h n) ≡ Iso.fun (fst Φʃ) n))
-no-factorization (h , p) = znots (injPos (sym one≡zero))
-  where
-  Φ1≡Φ0 : Iso.fun (fst Φʃ) (pos 1) ≡ Iso.fun (fst Φʃ) (pos 0)
-  Φ1≡Φ0 = sym (p (pos 1)) ∙ reg-π₂-zero (h (pos 1)) ∙ sym (IsGroupHom.pres1 (snd Φʃ))
-  one≡zero : pos 1 ≡ pos 0
-  one≡zero = sym (Iso.leftInv (fst Φʃ) (pos 1)) ∙ cong (Iso.inv (fst Φʃ)) Φ1≡Φ0 ∙ Iso.leftInv (fst Φʃ) (pos 0)
+-- ΓÊ∙, isGroupoid-ΓÊ, π-vanish, reg∙, reg-π₂-zero, Φʃ and no-factorization do not use the form
+-- resolution; since item 3 after the review of #55–#58 they are stated in RegIntraU1.agda
+-- (isGroupoid-ΓÊ there from the h-level of BU(1)_conn, not from ΓÊ≃B♭U) and re-exported here.
+open import SRFormal.Cohesion.RegIntraU1 J♭crisp ♭crisp ∥∥crisp S¹crisp Rring char0 r♭→ r♭← D public

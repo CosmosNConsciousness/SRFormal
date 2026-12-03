@@ -52,12 +52,11 @@ module SRFormal.Cohesion.RationalRegulator
   (@♭ r♭→ : R♭→ Rring)
   (@♭ r♭← : R♭← Rring)
   (@♭ D : FormClassifiers.FormData Rring char0)
-  (@♭ res : FormClassifiers.FormResolution Rring char0 D)
   where
 
 open import SRFormal.Cohesion.BU1Conn J♭crisp ∥∥crisp S¹crisp Rring char0 r♭→ r♭← D
   using (BU1conn ; ʃBU1conn∙ ; ʃBU1conn≃∙K₂)
-open import SRFormal.Cohesion.CoefficientTruncated J♭crisp ♭crisp ∥∥crisp S¹crisp Rring char0 r♭→ r♭← D res
+open import SRFormal.Cohesion.RegIntraU1 J♭crisp ♭crisp ∥∥crisp S¹crisp Rring char0 r♭→ r♭← D
   using (ΓÊ∙ ; reg∙ ; π-vanish)
 
 module _ (Q : AbGroup ℓ-zero) (r : AbGroupHom ℤAbGroup Q) where

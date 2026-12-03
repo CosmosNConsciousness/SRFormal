@@ -64,10 +64,9 @@ module SRFormal.Cohesion.RationalRegulatorProof
   (@♭ r♭→ : R♭→ Rring)
   (@♭ r♭← : R♭← Rring)
   (@♭ D : FormClassifiers.FormData Rring char0)
-  (@♭ res : FormClassifiers.FormResolution Rring char0 D)
   where
 
-open import SRFormal.Cohesion.RationalRegulator J♭crisp ♭crisp ∥∥crisp S¹crisp Rring char0 r♭→ r♭← D res
+open import SRFormal.Cohesion.RationalRegulator J♭crisp ♭crisp ∥∥crisp S¹crisp Rring char0 r♭→ r♭← D
   using (ratK ; rationalized-reg ; MainThm-iii)
 open import SRFormal.Cohesion.FlatEM J♭crisp ♭crisp ∥∥crisp using (♭Ab ; ♭Hom ; ♭EM₁ ; ♭EM₁-map ; ♭EM₁-nat)
 open import SRFormal.Cohesion.FlatFib J♭crisp ♭crisp using (♭-discrete)

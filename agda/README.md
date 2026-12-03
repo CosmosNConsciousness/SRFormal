@@ -144,7 +144,8 @@ cards 00–79. Cards 80–89, 91–93, 95–100 and 103 are Agda cards (90, 94, 
 | `SRFormal/Cohesion/HexagonLink.agda` | BU(1)_conn ≃ Ω³Y₄ crisp and pointed, carrying the hexagon's left half; card 118's J(X) is the image of card 116's j_* | 116, 118 |
 | `SRFormal/CausalCompleteness.agda` | P3 Rem 6.3: the one-object category of (ℕ,+,0) is univalent; B(ℤ/2) is not (no `--cohesion`) | 142 |
 | `SRFormal/ReturnPath.agda` | the computed return path at U(1); the witness resolution (no `--cohesion`) | 127, 131 |
-| `SRFormal/Cohesion/CoefficientTruncated.agda` | ♭BU(1)_conn ≃ K(♭U(1),1), π_{≥2} = 0, π₂(reg^intra) = 0; Φ does not factor through reg | 128, 129 |
+| `SRFormal/Cohesion/CoefficientTruncated.agda` | ♭BU(1)_conn ≃ K(♭U(1),1) (uses ♭Λ¹ = ∗); re-exports RegIntraU1 | 128 |
+| `SRFormal/Cohesion/RegIntraU1.agda` | reg^intra at U(1) without the form resolution: ♭BU(1)_conn 1-truncated, π_{≥2} = 0, π₂(reg^intra) = 0; Φ does not factor through reg | 128, 129, 172 |
 | `SRFormal/Cohesion/JGroup.agda` | J(X) ≅ H¹(X;♭ℝ)/H¹(X;ℤ) as groups with Be(X)'s structure | 130 |
 | `SRFormal/Cohesion/Stability.agda` | P1 Prop "Stability is a property of the seeding mechanism" at U(1): the intrinsic cell's class is constant across passes; the relational part varies | 134 |
 | `SRFormal/Cohesion/VectorFactor.agda` | P1 Lem compactness (iii): ʃRᵐ ≃ 1; vector factors carry no class and no charge | 135 |

@@ -29,10 +29,10 @@ ledger group and one line in plain language, the directed-cobordism results firs
 |---|---|---|
 | (a) | Lean, with at most propext, Quot.sound and Classical.choice | 80 |
 | (b) | Agda, with at most the cohesion layer: ♭ (--cohesion), the crisp induction principles, and ʃ as nullification at a crisp ring R with real cohesion R♭ | 11 |
-| (c) | Agda, (b) plus an axiom about the line R: characteristic 0 or Kock–Lawvere (`LineAxioms`), R a ℚ-algebra, ♭𝔻 ≃ 1 | 13 |
-| (d) | Agda, (b) or (c) plus a cited hypothesis of `Cohesion/Cited.agda`: the shape of closed manifolds, de Rham / Myers Conj 3.3.8, Myers' form classifiers | 9 |
+| (c) | Agda, (b) plus an axiom about the line R: characteristic 0 or Kock–Lawvere (`LineAxioms`), R a ℚ-algebra, ♭𝔻 ≃ 1 | 17 |
+| (d) | Agda, (b) or (c) plus a cited hypothesis of `Cohesion/Cited.agda`: the shape of closed manifolds, de Rham / Myers Conj 3.3.8, Myers' form classifiers | 5 |
 
-A row with Lean and Agda names counts under both letters. Lean: 80 counted rows (propext 80, Quot.sound 79, Classical.choice 79, none 0). Agda: 33 counted rows, 9 of them without `--cohesion`; 18 have Agda names in more than one group and are counted under the highest. Full table: [`docs/Ledger.md`](docs/Ledger.md), and `site/ledger.html` in the blueprint.
+A row with Lean and Agda names counts under both letters. Lean: 80 counted rows (propext 80, Quot.sound 79, Classical.choice 79, none 0). Agda: 33 counted rows, 9 of them without `--cohesion`; 19 have Agda names in more than one group and are counted under the highest. Full table: [`docs/Ledger.md`](docs/Ledger.md), and `site/ledger.html` in the blueprint.
 <!-- LEDGER:END -->
 
 **Where constructivity is certified.** Cubical Agda without postulates is constructive, so
@@ -459,6 +459,11 @@ Stages 1–19, the phase (d) survey and the survey of phases E and F with its fi
     as {a} ×^h_A {b} and as the fiber of the path object A^I → A × A) and 195 (the charge of a
     level, π₀ of the sections of Ad P; [X, G] for trivial Ad P; ℤ at U(1) on S¹). Both specified,
     not counted.
+48. **Item 3 after the review of #55–#58 (the ledger's (d) rows):** P2 Main Theorem (iii) at
+    U(1) and P3 Cor phi-vs-reg do not need Myers' form classifiers (reg^intra restated in
+    `agda/SRFormal/Cohesion/RegIntraU1.agda`); with the intrinsic cell and Rem
+    classifying-objects-status (whose cited instances are listed under the cited rows) they move
+    to group (c). Five rows stay (d), with the hypothesis essential (`docs/Audit.md`).
 
 The files of each stage:
 
