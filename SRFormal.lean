@@ -42,6 +42,8 @@ import SRFormal.Classes.Roundtrip
 import SRFormal.CFA.Domain
 import SRFormal.CFA.Algebra
 import SRFormal.CFA.Prefactorization
+import SRFormal.CFA.Factorization
+import SRFormal.CFA.LocalToGlobal
 import SRFormal.HDA.Precubical
 import SRFormal.HDA.Brackets
 import SRFormal.HDA.GaugeVertex

@@ -736,3 +736,14 @@ open SRFormal BordDir
 #print axioms SRFormal.Super.bvΔ_mul_odd
 #print axioms SRFormal.Super.berezin_dθ
 #print axioms SRFormal.Super.berezin_bvΔ
+#print axioms SRFormal.CFA.cechSimplicial
+#print axioms SRFormal.CFA.cech
+#print axioms SRFormal.CFA.PreFA.IsFactorization
+#print axioms SRFormal.CFA.cechExtraDegeneracy
+#print axioms SRFormal.CFA.cech_quasiIso_of_mem
+#print axioms SRFormal.CFA.cech_quasiIso_of_finite
+#print axioms SRFormal.CFA.quasiIso_ε_of_elementwise
+#print axioms SRFormal.CFA.homotopy_of_good
+#print axioms SRFormal.CFA.homotopy_of_good_zero
+#print axioms SRFormal.CFA.PreFA.isFactorization_of_isLocallyConstant
+#print axioms SRFormal.CFA.discrete_isFactorization

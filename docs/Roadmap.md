@@ -136,7 +136,9 @@ Out of reach from Stage 7:
 
 - **Prop CFA-ltg for infinite causal covers.** It needs the Čech complex of a factorization algebra
   and the nerve theorem (Hatcher Cor. 4G.3). Neither is in Mathlib. For finite covers it is not
-  needed (card 64).
+  needed (card 64). *Since Step 10a (c):* done in degree 0 for every locally constant
+  prefactorization algebra (cards 181, 182), with the Weiss condition in place of the nerve
+  theorem.
 - **The homotopy-level local observables** F(I) = C_•(ΩΓ(♭Ê|_I); k), with ι as the inverse of
   a restriction proved to be an equivalence. They need the flat moduli stack, based loop spaces
   and singular chains as E₁-algebras.
@@ -637,12 +639,22 @@ external (∞,1)-layer, after the author has coordinated with InfinityCosmos. On
 - **Step 9. Partly done** (E₁/lcFA models).
   - Specified: P2 Def preFA and Def lcFA, on the causal interval site, in k-modules (card 173).
     The discrete model k[G] is a locally constant prefactorization algebra.
-  - Not reached: Def FA (Čech complexes of chain complexes), Rem concat-is-product, and Lurie's
-    theorem at the homotopy-category level. These move to Step 10.
+  - Not reached in Step 9: Def FA (Čech complexes of chain complexes), Rem concat-is-product, and
+    Lurie's theorem at the homotopy-category level.
+  - **Step 10a (c)** (the remainder):
+    - Specified: P2 Def FA on the causal interval site in k-modules, with the Čech complex as
+      Mathlib's alternating face map complex and the axiom as `QuasiIso` (card 181). It holds for
+      covers containing V (an extra degeneracy), so for every finite causal cover.
+    - Proved: every locally constant prefactorization algebra is a factorization algebra, for every
+      causal cover (card 182). The Weiss condition replaces the nerve theorem. So the discrete
+      model F(I) = k[G] is one: P2 Rem concat-is-product (counted, restricted to degree 0 and the
+      discrete model) and Prop CFA-ltg in degree 0.
+    - Not reached (the (∞,1)-layer, Step 10): P2's F(I) = C_•(ΩΓ(♭Ê|_I); k) and Lurie's theorem.
 
 **Remaining after Steps 0–9 (for Step 10 and later).**
 - External (∞,1)-layer (decision 3): ∞-operads, chains on loop spaces (the homotopy-level F(I)),
-  Lurie's theorem, factorization homology.
+  Lurie's theorem, factorization homology. (Def FA and the local-to-global axiom in degree 0 are
+  done, cards 181, 182, Step 10a (c).)
 - Spectral theory: P1 §4.8 continuum limit, Lem compactness (i), (ii).
 - Lean algebra (from Step 6; Step 10a (b) did the pass-filtration terms k ≥ 3, the symmetrization
   step and the BV Laplacian with Berezin integration, cards 178–180; the full BCH series and
