@@ -5,7 +5,7 @@
 
 **Paper reference:** P2 §6.6 (sec:sdr-lift). Text of 2 December. Step 1 of 3 December.
 
-**Lean file:** `SRFormal/HPL/NoKK.lean`
+**Lean files:** `SRFormal/HPL/NoKK.lean`, `SRFormal/HPL/HEData.lean`
 
 ## Paper statement
 
@@ -35,6 +35,11 @@ theorem dBδ_sq : dBδ * dBδ = 0                                    -- holds
 theorem homotopyδ : 1 - iδ * pδ = (d + δ) * Kδ + Kδ * (d + δ)     -- (SDR2) holds
 theorem pδ_iδ : pδ * iδ = (1 / 2 : ℚ) • 1                         -- (SDR1) fails
 theorem pδ_iδ_ne_one : pδ * iδ ≠ 1
+theorem Kδ_iδ_ne_zero : Kδ * iδ ≠ 0                              -- (SDR3) fails too
+theorem pδ_Kδ_ne_zero : pδ * Kδ ≠ 0
+theorem Kδ_sq_ne_zero : Kδ * Kδ ≠ 0
+-- HPL/HEData.lean: the general statement without (SDR1), (SDR3)
+def HEData.Perturbation.perturbed : HEData (dA + P.δ) P.dBδ
 ```
 
 The data: ∂ b₀ = b₁, ∂ u = v, ∂ s = t; K v = u, K s = v, K t = s (so K² s = u, K² t = v);
@@ -74,6 +79,23 @@ uses it." The paper's previous sentence, the replacement K̂ ↦ K̂∂K̂ (card
 supplies K̂² = 0, so the construction of §6.6 is not affected. On Ŝ(A[1]) the replacement is
 built into `SDR.symSDR` (card 190); card 191 shows K∂K = K − K²∂ and settles when the
 replacement preserves a coalgebra homotopy.
+
+## Wording check (after Step 7 of 3 December)
+
+A proposed replacement for the sentence: "Without K̂²=0 the perturbed i_δ and p_δ are still chain
+maps, ∂_B^δ still squares to zero and K_δ is still a homotopy; the identity p_δ i_δ=1 uses K̂²=0,
+which the replacement supplies."
+
+- **"still chain maps", "still squares to zero", "still a homotopy"**: proved in general,
+  `HPL/HEData.lean`. `HEData.Perturbation.perturbed` assumes only chain complexes, chain maps
+  i, p, K with 1 − ip = ∂K + K∂ and a perturbation; no (SDR1), no Ki = 0, pK = 0, no K² = 0.
+  It returns i_δ, p_δ chain maps, (∂_B^δ)² = 0 and 1 − i_δ p_δ = (∂ + δ)K_δ + K_δ(∂ + δ).
+- **"p_δ i_δ = 1 uses K̂² = 0"**: `pδ_iδ_of_noKK` (the defect is p𝒜K²𝒜i) and `pδ_iδ_ne_one`.
+- **Not in the draft:** the side conditions (SDR3) also use K̂² = 0. In the counterexample
+  K_δ i_δ ≠ 0, p_δ K_δ ≠ 0 and K_δ² ≠ 0 (`Kδ_iδ_ne_zero`, `pδ_Kδ_ne_zero`, `Kδ_sq_ne_zero`).
+  Since P2's Def SDR includes (SDR3), "K_δ is still a homotopy" is right only in the sense of
+  (SDR2). Suggested completion: "… the identity p_δ i_δ = 1 and the side conditions
+  K_δ i_δ = 0, p_δ K_δ = 0, K_δ² = 0 use K̂² = 0, which the replacement supplies."
 
 ## Differences from the paper
 

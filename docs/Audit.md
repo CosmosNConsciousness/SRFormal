@@ -381,6 +381,17 @@ based ghosts, P2's convention for the forward propagator.
 |---|---|---|
 | 172 | P2 Main Theorem (iii) at U(1) stated; zero on homotopy groups; since the decisions of 3 December the null-homotopy is proved on every finitely generated subgroup by explicit division in ℚ (no choice; `QInjective` removed) | (a), restricted form; (c) for the homotopy-group part |
 
+## Wording check after Step 7 of 3 December (drafted paper fixes; papers not edited)
+
+| Draft | Verdict | Basis |
+|---|---|---|
+| (a) P2 §6.6 (sec:sdr-lift): "Without K̂²=0 the perturbed i_δ and p_δ are still chain maps, ∂_B^δ still squares to zero and K_δ is still a homotopy; the identity p_δ i_δ=1 uses K̂²=0, which the replacement supplies." | correct as far as it goes; incomplete: the side conditions (SDR3) of the perturbed data also use K̂² = 0 | `HEData.Perturbation.perturbed` (the four "still" facts, in general); `pδ_iδ_of_noKK`, `pδ_iδ_ne_one`; `Kδ_iδ_ne_zero`, `pδ_Kδ_ne_zero`, `Kδ_sq_ne_zero` (card 185) |
+| (b) P1 §2.4.4: drop "E =" from π₀hofib(Γη_{X_G}) ≅ H²(ΠBG;π₁G) ≅ Hom(π₁G,π₁G); add "The invariant is E = π₁G, with which this group coincides when π₁(G) is cyclic." | correct; "coincides" is an isomorphism fixed by a choice of generator. Other places that put [η] in E or deloop π₀hofib: P1 line "the obstruction class [η] ∈ π₀(hofib(Γη_X)), an element of the discrete group E" (sec:slice_stab, with S_N among "the groups of this series", which is not cyclic); P3 Lem delooping-id (display and proof); P3 Thm bidirectional Step 1 ("[η] ∈ π₀(hofib(Γη_X)) ≃ ℤ", fine at U(1)); P3 §3 intro ("a discrete topological invariant in the homotopy fiber … shifted into … [η]", loose) | cards 124 (U(1), id ↦ 1), 177, 188 (k = 1, general G with ʃBG̃ 2-connected, discrete test object) |
+| (c) P3 Lem 3.1: τ_{≤k+1}ΠÊ ≃ B^{k+1}E; E ≅ π_{k+1}(ΠÊ); class id_E in π₀hofib ≅ Hom(E,E); for cyclic E evaluation at a generator carries id_E to that generator, written [η] | correct as worded (generator-relative). Formalized: k = 0 (card 186, any group, pointed maps), k = 1 (cards 177, 188), U(1) (card 124: Hom(ℤ,ℤ) ≅ ℤ by evaluation at 1, id ↦ 1). Not formalized: the hofib identification for k ≥ 2. **The generator is not the one fixed by the causal orientation in the formalization**: it is 1 ∈ ℤ through ʃ(ℝ/ℤ) ≃ S¹ (orientation of the line ℝ, card 106); the causal orientation fixes the generator of π₁(C_N) (card 91, once round ↦ 1); no formal statement relates the two | cards 86, 91, 106, 124, 177, 186, 188 |
+| lem:dcart (card 187) | out of reach: the author's lemma verifying the conditions of Schreiber Prop 4.4.8, plus an Assumption; not exactly a cited result | card 187 |
+
+Only P1–P3 are in the repository; P0 and P4–P9 were not searched.
+
 ## Step 7 of 3 December: card 192
 
 | Card | Content | Class |
