@@ -216,4 +216,4 @@ plain: The one-object category of (ℕ, +, 0) is Rezk-complete.
 
 ## rem:bhk-interpretation
 rows: P3 §6, the directed HoTT comparison, apart from Rem 6.3 (card 142)
-plain: The inverse 2-cell is constructed, not merely shown to exist, and the charge is a computable winding number; certified constructively by the Agda rows of Thm 3.5, Thm 4.1 and Constructive Sufficiency (README, "Where constructivity is certified").
+plain: The inverse 2-cell is constructed, not merely shown to exist, and the charge is a computable winding number; certified constructively by the Agda rows of Thm 3.5, Thm 4.1, Constructive Sufficiency and, for the winding number, Thm 4.9 (card 196) (README, "Where constructivity is certified"; ledger column *constructive (Agda)*).

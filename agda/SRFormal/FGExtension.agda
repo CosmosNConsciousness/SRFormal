@@ -2,8 +2,9 @@
 {-
   Extensions along finitely generated quotients, by explicit division (card 172).
 
-  Let B ↪ E ↠ A be a short exact sequence of abelian groups and F an abelian group with explicit
-  division by every positive integer (`Div F`). If A is finitely generated, given as a finite
+  Let B ↪ E ↠ A be a short exact sequence of abelian groups and F an abelian group with division
+  by every positive integer (`Div F`, explicit; `MDiv F`, mere: an n-th part merely exists, as in
+  a quotient of a divisible group, card 197). If A is finitely generated, given as a finite
   direct sum of cyclic groups (`FinCyc A`), every homomorphism λ : B → F extends along B ↪ E
   (`fincyc-extends`). This is the finitely generated case of Baer's theorem, and it uses no choice:
   • `cyclic-extends`: A cyclic with generator g of order n (n = 0: infinite cyclic). Lift g to
@@ -14,6 +15,8 @@
     p⁻¹(A₁ ⊕ 0) ↪ E;
   • `iso-extends`: invariance under isomorphism of the quotient.
   `ℚ-div`: ℚ has explicit division, y = [1/n]·x.
+  `fincyc-splits` (card 197): with F = B and λ = id, the extension is a retraction, so the
+  sequence splits: E ↠ A has a homomorphic section.
 
   A finite direct sum of cyclic groups is what "finitely generated" means constructively: the
   structure theorem gives this form classically, and at the levels of the series the groups come
@@ -30,11 +33,11 @@ open import Cubical.Data.NatPlusOne using (ℕ₊₁ ; 1+_)
 open import Cubical.Data.Int as Int using (ℤ ; pos ; negsuc) renaming (_+_ to _+ℤ_ ; _·_ to _·ℤ_)
 open import Cubical.Algebra.Group
 open import Cubical.Algebra.Group.Morphisms
-open import Cubical.Algebra.Group.MorphismProperties using (makeIsGroupHom ; invGroupIso ; GroupIso→GroupHom ; compGroupHom)
+open import Cubical.Algebra.Group.MorphismProperties using (makeIsGroupHom ; invGroupIso ; GroupIso→GroupHom ; compGroupHom ; idGroupHom)
 open import Cubical.Algebra.Group.ZAction using (_ℤ[_]·_ ; homPresℤ· ; distrℤ· ; rUnitℤ· ; ℤ·≡· ; rUnitℤ·ℤ)
 open import Cubical.Algebra.Group.Instances.Int using (ℤGroup)
 open import Cubical.Algebra.AbGroup
-open import Cubical.Algebra.AbGroup.Properties using (ℤ·isHom ; module AbGroupTheory)
+open import Cubical.Algebra.AbGroup.Properties using (ℤ·isHom ; module AbGroupTheory ; subtrGroupHom)
 open import Cubical.Algebra.AbGroup.Instances.Int using (ℤAbGroup)
 open import Cubical.Algebra.CommRing
 open import Cubical.Algebra.CommRing.Instances.Rationals using (ℚCommRing)
@@ -91,6 +94,13 @@ record SES (B E A : AbGroup ℓ-zero) : Type where
 Div : AbGroup ℓ-zero → Type
 Div F = (m : ℕ) (x : fst F) → Σ[ y ∈ fst F ] pos (suc m) ⋆⟨ F ⟩ y ≡ x
 
+-- mere division: an (m+1)-th part merely exists (division in a quotient of a divisible group)
+MDiv : AbGroup ℓ-zero → Type
+MDiv F = (m : ℕ) (x : fst F) → ∥ Σ[ y ∈ fst F ] pos (suc m) ⋆⟨ F ⟩ y ≡ x ∥₁
+
+Div→MDiv : {F : AbGroup ℓ-zero} → Div F → MDiv F
+Div→MDiv div m x = ∣ div m x ∣₁
+
 -- a cyclic group: a generator g of order n (n = 0: infinite cyclic)
 record Cyclic (A : AbGroup ℓ-zero) : Type where
   field
@@ -102,14 +112,14 @@ record Cyclic (A : AbGroup ℓ-zero) : Type where
 
 -- the extension property along every short exact sequence with quotient A
 Extends : AbGroup ℓ-zero → Type₁
-Extends A = (F : AbGroup ℓ-zero) → Div F → (B E : AbGroup ℓ-zero) → (S : SES B E A)
+Extends A = (F : AbGroup ℓ-zero) → MDiv F → (B E : AbGroup ℓ-zero) → (S : SES B E A)
   → (λ' : AbGroupHom B F)
   → ∥ Σ[ φ ∈ AbGroupHom E F ] ((b : fst B) → fst φ (fst (SES.i S) b) ≡ fst λ' b) ∥₁
 
 ------------------------------------------------------------------------
 -- The cyclic case
 
-module CyclicExt {A : AbGroup ℓ-zero} (C : Cyclic A) (F : AbGroup ℓ-zero) (div : Div F)
+module CyclicExt {A : AbGroup ℓ-zero} (C : Cyclic A) (F : AbGroup ℓ-zero) (div : MDiv F)
   (B E : AbGroup ℓ-zero) (S : SES B E A) (λ' : AbGroupHom B F) where
   open Cyclic C
   open SES S
@@ -138,91 +148,93 @@ module CyclicExt {A : AbGroup ℓ-zero} (C : Cyclic A) (F : AbGroup ℓ-zero) (d
     ib₀ : fst i b₀ ≡ pos ord ⋆⟨ E ⟩ ẽ
     ib₀ = snd (kerB (pos ord ⋆⟨ E ⟩ ẽ) (pc (pos ord) ∙ ord-gen))
 
-    -- the explicit division: γ with n·γ = λ(n·ẽ)
-    mkγ : (n : ℕ) (b : fst B) → fst i b ≡ pos n ⋆⟨ E ⟩ ẽ → Σ[ γ ∈ fst F ] pos n ⋆⟨ F ⟩ γ ≡ fst λ' b
-    mkγ zero b r = F.0g , sym (cong (fst λ') (iinj b B.0g (r ∙ sym (IsGroupHom.pres1 (snd i))))
-                             ∙ IsGroupHom.pres1 (snd λ'))
+    -- the division: γ with n·γ = λ(n·ẽ) (merely; explicit when F has `Div`)
+    mkγ : (n : ℕ) (b : fst B) → fst i b ≡ pos n ⋆⟨ E ⟩ ẽ → ∥ Σ[ γ ∈ fst F ] pos n ⋆⟨ F ⟩ γ ≡ fst λ' b ∥₁
+    mkγ zero b r = ∣ F.0g , sym (cong (fst λ') (iinj b B.0g (r ∙ sym (IsGroupHom.pres1 (snd i))))
+                               ∙ IsGroupHom.pres1 (snd λ')) ∣₁
     mkγ (suc m) b r = div m (fst λ' b)
 
-    γ : fst F
-    γ = fst (mkγ ord b₀ ib₀)
+    mγ : ∥ Σ[ γ ∈ fst F ] pos ord ⋆⟨ F ⟩ γ ≡ fst λ' b₀ ∥₁
+    mγ = mkγ ord b₀ ib₀
 
-    γ-spec : pos ord ⋆⟨ F ⟩ γ ≡ fst λ' b₀
-    γ-spec = snd (mkγ ord b₀ ib₀)
+    module WithΓ (γ : fst F) (γ-spec : pos ord ⋆⟨ F ⟩ γ ≡ fst λ' b₀) where
 
-    -- decompositions e = i b + c·ẽ
-    Dec : fst E → Type
-    Dec e = Σ[ bc ∈ fst B × ℤ ] fst i (fst bc) E.+ (snd bc ⋆⟨ E ⟩ ẽ) ≡ e
+      -- decompositions e = i b + c·ẽ
+      Dec : fst E → Type
+      Dec e = Σ[ bc ∈ fst B × ℤ ] fst i (fst bc) E.+ (snd bc ⋆⟨ E ⟩ ẽ) ≡ e
 
-    val : {e : fst E} → Dec e → fst F
-    val ((b , c) , _) = fst λ' b F.+ (c ⋆⟨ F ⟩ γ)
+      val : {e : fst E} → Dec e → fst F
+      val ((b , c) , _) = fst λ' b F.+ (c ⋆⟨ F ⟩ γ)
 
-    dec-p : {e : fst E} (D : Dec e) → snd (fst D) ⋆⟨ A ⟩ gen ≡ fst p e
-    dec-p ((b , c) , r) =
-        sym (A.+IdL _) ∙ cong₂ A._+_ (sym (pi0 b)) (sym (pc c))
-      ∙ sym (IsGroupHom.pres· (snd p) _ _) ∙ cong (fst p) r
+      dec-p : {e : fst E} (D : Dec e) → snd (fst D) ⋆⟨ A ⟩ gen ≡ fst p e
+      dec-p ((b , c) , r) =
+          sym (A.+IdL _) ∙ cong₂ A._+_ (sym (pi0 b)) (sym (pc c))
+        ∙ sym (IsGroupHom.pres· (snd p) _ _) ∙ cong (fst p) r
 
-    val-const : {e : fst E} (D D' : Dec e) → val D ≡ val D'
-    val-const D@((b , c) , r) D'@((b' , c') , r') =
-      PT.rec (F.is-set _ _) go (rel c c' (dec-p D ∙ sym (dec-p D')))
-      where
-      go : Σ[ d ∈ ℤ ] c ≡ (d ·ℤ pos ord) +ℤ c' → val D ≡ val D'
-      go (d , q) = sym step
+      val-const : {e : fst E} (D D' : Dec e) → val D ≡ val D'
+      val-const D@((b , c) , r) D'@((b' , c') , r') =
+        PT.rec (F.is-set _ _) go (rel c c' (dec-p D ∙ sym (dec-p D')))
         where
-        cẽ : c ⋆⟨ E ⟩ ẽ ≡ fst i (d ⋆⟨ B ⟩ b₀) E.+ (c' ⋆⟨ E ⟩ ẽ)
-        cẽ = cong (_⋆⟨ E ⟩ ẽ) q ∙ EL.⋆-+ _ c' ẽ
-           ∙ cong (E._+ (c' ⋆⟨ E ⟩ ẽ)) (EL.⋆-assoc d (pos ord) ẽ ∙ cong (d ⋆⟨ E ⟩_) (sym ib₀)
-                                       ∙ sym (homPresℤ· i b₀ d))
+        go : Σ[ d ∈ ℤ ] c ≡ (d ·ℤ pos ord) +ℤ c' → val D ≡ val D'
+        go (d , q) = sym step
+          where
+          cẽ : c ⋆⟨ E ⟩ ẽ ≡ fst i (d ⋆⟨ B ⟩ b₀) E.+ (c' ⋆⟨ E ⟩ ẽ)
+          cẽ = cong (_⋆⟨ E ⟩ ẽ) q ∙ EL.⋆-+ _ c' ẽ
+             ∙ cong (E._+ (c' ⋆⟨ E ⟩ ẽ)) (EL.⋆-assoc d (pos ord) ẽ ∙ cong (d ⋆⟨ E ⟩_) (sym ib₀)
+                                         ∙ sym (homPresℤ· i b₀ d))
 
-        bb : b B.+ (d ⋆⟨ B ⟩ b₀) ≡ b'
-        bb = iinj _ _ (IsGroupHom.pres· (snd i) _ _
-               ∙ EL.cancelR (sym (E.+Assoc _ _ _) ∙ cong (fst i b E.+_) (sym cẽ) ∙ r ∙ sym r'))
+          bb : b B.+ (d ⋆⟨ B ⟩ b₀) ≡ b'
+          bb = iinj _ _ (IsGroupHom.pres· (snd i) _ _
+                 ∙ EL.cancelR (sym (E.+Assoc _ _ _) ∙ cong (fst i b E.+_) (sym cẽ) ∙ r ∙ sym r'))
 
-        step : val D' ≡ val D
-        step = cong (λ x → fst λ' x F.+ (c' ⋆⟨ F ⟩ γ)) (sym bb)
-             ∙ cong (F._+ (c' ⋆⟨ F ⟩ γ))
-                 (IsGroupHom.pres· (snd λ') _ _
-                  ∙ cong (fst λ' b F.+_) (homPresℤ· λ' b₀ d ∙ cong (d ⋆⟨ F ⟩_) (sym γ-spec)
-                                          ∙ sym (FL.⋆-assoc d (pos ord) γ)))
-             ∙ sym (F.+Assoc _ _ _)
-             ∙ cong (fst λ' b F.+_) (sym (FL.⋆-+ _ c' γ) ∙ cong (_⋆⟨ F ⟩ γ) (sym q))
+          step : val D' ≡ val D
+          step = cong (λ x → fst λ' x F.+ (c' ⋆⟨ F ⟩ γ)) (sym bb)
+               ∙ cong (F._+ (c' ⋆⟨ F ⟩ γ))
+                   (IsGroupHom.pres· (snd λ') _ _
+                    ∙ cong (fst λ' b F.+_) (homPresℤ· λ' b₀ d ∙ cong (d ⋆⟨ F ⟩_) (sym γ-spec)
+                                            ∙ sym (FL.⋆-assoc d (pos ord) γ)))
+               ∙ sym (F.+Assoc _ _ _)
+               ∙ cong (fst λ' b F.+_) (sym (FL.⋆-+ _ c' γ) ∙ cong (_⋆⟨ F ⟩ γ) (sym q))
 
-    dec-exists : (e : fst E) → ∥ Dec e ∥₁
-    dec-exists e = PT.map mk (span (fst p e))
-      where
-      mk : Σ[ c ∈ ℤ ] c ⋆⟨ A ⟩ gen ≡ fst p e → Dec e
-      mk (c , r) = (fst kb , c) , cong (E._+ (c ⋆⟨ E ⟩ ẽ)) (snd kb) ∙ EL.subAdd e _
+      dec-exists : (e : fst E) → ∥ Dec e ∥₁
+      dec-exists e = PT.map mk (span (fst p e))
         where
-        pk : fst p (e E.+ (E.- (c ⋆⟨ E ⟩ ẽ))) ≡ A.0g
-        pk = IsGroupHom.pres· (snd p) _ _
-           ∙ cong (fst p e A.+_) (IsGroupHom.presinv (snd p) _ ∙ cong A.-_ (pc c ∙ r))
-           ∙ A.+InvR _
-        kb = kerB _ pk
+        mk : Σ[ c ∈ ℤ ] c ⋆⟨ A ⟩ gen ≡ fst p e → Dec e
+        mk (c , r) = (fst kb , c) , cong (E._+ (c ⋆⟨ E ⟩ ẽ)) (snd kb) ∙ EL.subAdd e _
+          where
+          pk : fst p (e E.+ (E.- (c ⋆⟨ E ⟩ ẽ))) ≡ A.0g
+          pk = IsGroupHom.pres· (snd p) _ _
+             ∙ cong (fst p e A.+_) (IsGroupHom.presinv (snd p) _ ∙ cong A.-_ (pc c ∙ r))
+             ∙ A.+InvR _
+          kb = kerB _ pk
 
-    φ₀ : fst E → fst F
-    φ₀ e = SetElim.rec→Set F.is-set val val-const (dec-exists e)
+      φ₀ : fst E → fst F
+      φ₀ e = SetElim.rec→Set F.is-set val val-const (dec-exists e)
 
-    φ-spec : (e : fst E) (D : Dec e) → φ₀ e ≡ val D
-    φ-spec e D = PT.elim {P = λ t → SetElim.rec→Set F.is-set val val-const t ≡ val D}
-      (λ _ → F.is-set _ _) (λ D' → val-const D' D) (dec-exists e)
+      φ-spec : (e : fst E) (D : Dec e) → φ₀ e ≡ val D
+      φ-spec e D = PT.elim {P = λ t → SetElim.rec→Set F.is-set val val-const t ≡ val D}
+        (λ _ → F.is-set _ _) (λ D' → val-const D' D) (dec-exists e)
 
-    φ-hom : (e e' : fst E) → φ₀ (e E.+ e') ≡ φ₀ e F.+ φ₀ e'
-    φ-hom e e' = PT.rec2 (F.is-set _ _) go (dec-exists e) (dec-exists e')
-      where
-      go : Dec e → Dec e' → φ₀ (e E.+ e') ≡ φ₀ e F.+ φ₀ e'
-      go D@((b , c) , r) D'@((b' , c') , r') =
-          φ-spec _ ((b B.+ b' , c +ℤ c') ,
-                    cong₂ E._+_ (IsGroupHom.pres· (snd i) b b') (EL.⋆-+ c c' ẽ)
-                    ∙ AbGroupTheory.comm-4 E _ _ _ _ ∙ cong₂ E._+_ r r')
-        ∙ cong₂ F._+_ (IsGroupHom.pres· (snd λ') b b') (FL.⋆-+ c c' γ)
-        ∙ AbGroupTheory.comm-4 F _ _ _ _
-        ∙ cong₂ F._+_ (sym (φ-spec e D)) (sym (φ-spec e' D'))
+      φ-hom : (e e' : fst E) → φ₀ (e E.+ e') ≡ φ₀ e F.+ φ₀ e'
+      φ-hom e e' = PT.rec2 (F.is-set _ _) go (dec-exists e) (dec-exists e')
+        where
+        go : Dec e → Dec e' → φ₀ (e E.+ e') ≡ φ₀ e F.+ φ₀ e'
+        go D@((b , c) , r) D'@((b' , c') , r') =
+            φ-spec _ ((b B.+ b' , c +ℤ c') ,
+                      cong₂ E._+_ (IsGroupHom.pres· (snd i) b b') (EL.⋆-+ c c' ẽ)
+                      ∙ AbGroupTheory.comm-4 E _ _ _ _ ∙ cong₂ E._+_ r r')
+          ∙ cong₂ F._+_ (IsGroupHom.pres· (snd λ') b b') (FL.⋆-+ c c' γ)
+          ∙ AbGroupTheory.comm-4 F _ _ _ _
+          ∙ cong₂ F._+_ (sym (φ-spec e D)) (sym (φ-spec e' D'))
 
-    φ-ext : (b : fst B) → φ₀ (fst i b) ≡ fst λ' b
-    φ-ext b = φ-spec (fst i b) ((b , pos 0) , E.+IdR _) ∙ F.+IdR _
+      φ-ext : (b : fst B) → φ₀ (fst i b) ≡ fst λ' b
+      φ-ext b = φ-spec (fst i b) ((b , pos 0) , E.+IdR _) ∙ F.+IdR _
 
   cyclic-ext : ∥ Σ[ φ ∈ AbGroupHom E F ] ((b : fst B) → fst φ (fst i b) ≡ fst λ' b) ∥₁
-  cyclic-ext = PT.map (λ (ẽ , pẽ) → let open LiftE ẽ pẽ in (φ₀ , makeIsGroupHom φ-hom) , φ-ext)
+  cyclic-ext = PT.rec squash₁
+    (λ (ẽ , pẽ) → PT.map (λ (γ , γ-spec) → let open LiftE.WithΓ ẽ pẽ γ γ-spec
+                                            in (φ₀ , makeIsGroupHom φ-hom) , φ-ext)
+                         (LiftE.mγ ẽ pẽ))
     (psurj gen)
 
 cyclic-extends : {A : AbGroup ℓ-zero} → Cyclic A → Extends A
@@ -232,7 +244,7 @@ cyclic-extends C F div B E S λ' = CyclicExt.cyclic-ext C F div B E S λ'
 -- Direct sums
 
 module ProdExt {A₁ A₂ : AbGroup ℓ-zero} (X₁ : Extends A₁) (X₂ : Extends A₂)
-  (F : AbGroup ℓ-zero) (div : Div F) (B E : AbGroup ℓ-zero) (S : SES B E (dirProdAb A₁ A₂))
+  (F : AbGroup ℓ-zero) (div : MDiv F) (B E : AbGroup ℓ-zero) (S : SES B E (dirProdAb A₁ A₂))
   (λ' : AbGroupHom B F) where
   open SES S
   private
@@ -315,6 +327,73 @@ fincyc-extends : {A : AbGroup ℓ-zero} → FinCyc A → Extends A
 fincyc-extends (cyc C) = cyclic-extends C
 fincyc-extends (prod X Y) = prod-extends (fincyc-extends X) (fincyc-extends Y)
 fincyc-extends (iso e X) = iso-extends e (fincyc-extends X)
+
+------------------------------------------------------------------------
+-- Splitting (card 197): with F = B and λ = id the extension is a retraction r, and
+-- t = id − i∘r descends to a homomorphic section of E ↠ A
+
+module Split {A B E : AbGroup ℓ-zero} (S : SES B E A) (r : AbGroupHom E B)
+  (r-ret : (b : fst B) → fst r (fst (SES.i S) b) ≡ b) where
+  open SES S
+  private
+    module A = AbGroupStr (snd A)
+    module E = AbGroupStr (snd E)
+
+  t : AbGroupHom E E
+  t = subtrGroupHom E E idGroupHom (compGroupHom r i)
+
+  t-i : (b : fst B) → fst t (fst i b) ≡ E.0g
+  t-i b = cong (λ x → fst i b E.+ (E.- fst i x)) (r-ret b) ∙ E.+InvR _
+
+  p-t : (e : fst E) → fst p (fst t e) ≡ fst p e
+  p-t e = IsGroupHom.pres· (snd p) _ _
+        ∙ cong (fst p e A.+_) (IsGroupHom.presinv (snd p) _ ∙ cong A.-_ (pi0 (fst r e))
+                                ∙ GroupTheory.inv1g (AbGroup→Group A))
+        ∙ A.+IdR _
+
+  t-const : (e e' : fst E) → fst p e ≡ fst p e' → fst t e ≡ fst t e'
+  t-const e e' q = PT.rec (E.is-set _ _) go (ker (e E.+ (E.- e')) pk)
+    where
+    pk : fst p (e E.+ (E.- e')) ≡ A.0g
+    pk = IsGroupHom.pres· (snd p) _ _ ∙ cong (fst p e A.+_) (IsGroupHom.presinv (snd p) e')
+       ∙ cong (λ x → x A.+ (A.- fst p e')) q ∙ A.+InvR _
+    go : Σ[ k ∈ fst B ] fst i k ≡ e E.+ (E.- e') → fst t e ≡ fst t e'
+    go (k , ik) = cong (fst t) (sym (⋆L.subAdd E e e'))
+                ∙ IsGroupHom.pres· (snd t) _ _
+                ∙ cong (E._+ fst t e') (cong (fst t) (sym ik) ∙ t-i k)
+                ∙ E.+IdL _
+
+  LiftOf : fst A → Type
+  LiftOf a = Σ[ e ∈ fst E ] fst p e ≡ a
+
+  s₀ : (a : fst A) → fst E
+  s₀ a = SetElim.rec→Set E.is-set (λ x → fst t (fst x))
+           (λ x y → t-const (fst x) (fst y) (snd x ∙ sym (snd y))) (psurj a)
+
+  s-spec : (a : fst A) (x : LiftOf a) → s₀ a ≡ fst t (fst x)
+  s-spec a x = PT.elim {P = λ u → SetElim.rec→Set E.is-set (λ x → fst t (fst x))
+                                     (λ x y → t-const (fst x) (fst y) (snd x ∙ sym (snd y))) u
+                                   ≡ fst t (fst x)}
+    (λ _ → E.is-set _ _) (λ y → t-const (fst y) (fst x) (snd y ∙ sym (snd x))) (psurj a)
+
+  s-sec : (a : fst A) → fst p (s₀ a) ≡ a
+  s-sec a = PT.rec (A.is-set _ _) (λ x → cong (fst p) (s-spec a x) ∙ p-t (fst x) ∙ snd x) (psurj a)
+
+  s-hom : (a a' : fst A) → s₀ (a A.+ a') ≡ s₀ a E.+ s₀ a'
+  s-hom a a' = PT.rec2 (E.is-set _ _)
+    (λ x y → s-spec (a A.+ a') (fst x E.+ fst y ,
+                                IsGroupHom.pres· (snd p) _ _ ∙ cong₂ A._+_ (snd x) (snd y))
+           ∙ IsGroupHom.pres· (snd t) _ _
+           ∙ cong₂ E._+_ (sym (s-spec a x)) (sym (s-spec a' y)))
+    (psurj a) (psurj a')
+
+-- **a short exact sequence with finitely generated quotient and kernel with (mere) division
+-- splits**: E ↠ A has a homomorphic section, merely
+fincyc-splits : {A B E : AbGroup ℓ-zero} → FinCyc A → MDiv B → (S : SES B E A)
+  → ∥ Σ[ s ∈ AbGroupHom A E ] ((a : fst A) → fst (SES.p S) (fst s a) ≡ a) ∥₁
+fincyc-splits {A} {B} {E} X div S =
+  PT.map (λ (r , r-ret) → let open Split S r r-ret in (s₀ , makeIsGroupHom s-hom) , s-sec)
+         (fincyc-extends X B div B E S idGroupHom)
 
 -- ℤ is cyclic (generator 1, infinite order), so ℤ^k is a finite direct sum of cyclic groups
 ℤ-cyclic : Cyclic ℤAbGroup

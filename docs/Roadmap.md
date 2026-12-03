@@ -732,6 +732,13 @@ external (∞,1)-layer, after the author has coordinated with InfinityCosmos. On
   Thm (iii) at U(1), P3 Cor phi-vs-reg, the intrinsic cell, Rem classifying-objects-status); five
   stay (d) with the hypothesis essential (`Audit.md`). Groups: (a) 80, (b) 11, (c) 17, (d) 5.
   Open: no section without exactness at ♭U(1); the U(1) clause and J(X) without ♭Λ¹ = ∗.
+- **Item 2 after the review of #55–#58. Done** (constructivity on the Agda side): Agda cards 196
+  (`WindingConstructive.agda`, w(θ) by unique choice) and 197 (`HexagonSynthesis.agda`,
+  `Z2Cyclic.agda`, and `fincyc-splits` with mere division in `FGExtension.agda`). Ledger column
+  *constructive (Agda)*: six rows claim constructivity, all certified in Agda. Groups by letter:
+  (a) 80, (b) 13, (c) 17, (d) 5 (the two rows are now a+b). Not done: the
+  general (Baer) case of P1 Thm 3.3 (i), not a target (decisions of 3 December); w(θ) for
+  real-valued lifts (the cubical library has no ℝ).
 
 **Remaining after Steps 0–9 (for Step 10 and later).**
 - External (∞,1)-layer (decision 3): ∞-operads, chains on loop spaces (the homotopy-level F(I)),

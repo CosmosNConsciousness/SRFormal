@@ -26,6 +26,10 @@ Groups, assigned from the extracted dependencies (see AXIOM_TYPES for the vocabu
       ♭𝔻 ≃ 1;
   (d) (b) or (c) plus a cited hypothesis from SRFormal/Cohesion/Cited.agda.
 
+Constructivity: the rows whose paper statement claims constructivity (CONSTRUCTIVE_CLAIMS, kept by
+hand) get a column "constructive (Agda)": yes when the row has Agda results and no binder of their
+types names a choice principle.
+
 Written files: docs/Ledger.md (the full table), site/ledger.html (the same, in the blueprint),
 scripts/Ledger.lean, the summary table between the LEDGER markers of README.md, and a
 "**Ledger:**" line in every card that a PaperMap row cites.
@@ -75,6 +79,33 @@ AXIOM_TYPES = [
     (CI + "FormClassifiers.LongExact", "Myers' form classifiers", "d"),
     (CI + "FormClassifiers.Infinitesimal", "Myers' form classifiers", "d"),
 ]
+# Rows whose paper statement (the statement, its proof, or a remark about it) claims
+# constructivity, keyed by PaperMap location, with the claim. Kept by hand: the claims are prose,
+# not markup. The column "constructive (Agda)" is "yes" when the row has Agda results (every
+# library file is --safe, which the script checks) and no binder of their types names a choice
+# principle (CHOICE); otherwise it says why not.
+CONSTRUCTIVE_CLAIMS = {
+    'P1 Thm "Analysis retracts Synthesis"':
+        'P1 Thm 3.3 (i): additive Synthesis maps exist, "which holds constructively when '
+        '$\\pi_0\\Becoming_\\omega(X)$ is free" (finitely generated, decision of 3 December)',
+    'P3 Thm 3.5 (thm:bidirectional) at U(1)':
+        'P3 Thm 4.9, proof: "the proof of Theorem~\\ref{thm:bidirectional} is constructive, not classical"',
+    'P3 Thm 4.1 (thm:charge-witness) at U(1)':
+        'P3 Thm 4.1, proof: "Construction of $\\Phi$"; Rem bhk-interpretation: Φ constructs the '
+        'identity proof term from the computed integer',
+    'P3 Cor "The computed return path" (thm:caps-as-types) at U(1)':
+        'P3 Cor caps-as-types: the return 2-cell is "computed rather than posited"',
+    'P3 Cor "Constructive Sufficiency", at U(1); every level specified (card 126)':
+        'P3 Cor DCCT-suffices ("Constructive Sufficiency"): Spectral Realization "constructs the term '
+        'whose class cancels" the obstruction',
+    'P3 Thm 4.9, proof at U(1)':
+        'P3 Thm 4.9: "The pass is a computation, not an existence claim"; the charge is the winding '
+        'w(θ) = (θ_N − θ_0)/2π, "computable" (Rem bhk-interpretation); "the inhabitant is exhibited '
+        'rather than merely shown to exist"',
+}
+# a choice principle passed as a binder (none occurs in the library; the check guards the column)
+CHOICE = re.compile(r"(?<![\w-])(AxiomOfChoice|Choice|QInjective|Baer|ExcludedMiddle|LEM|WLPO|LPO)(?![\w-])")
+
 # characteristic 0 passed on its own, as the binder `(n : ℤ) → fromℤ R n ≡ 0r → n ≡ pos 0`
 CHAR0 = re.compile(r"Axioms\.fromℤ \S+ \S+ \S*≡ \S*0r [^→]*→ \S+ \S*≡ \S*pos 0")
 
@@ -366,6 +397,8 @@ def build(rows):
                 continue
             facts_p = facts[p]
             agda_detail.append((n, mod, sorted(agda_deps(term)), "--cohesion" in facts_p["options"]))
+            if CHOICE.search(term):
+                r.setdefault("agda_choice", []).append(n)
         r["agda_detail"] = agda_detail
         if r["agda"] and not agda_detail:
             problems.append("no Agda name of row %s is exported" % r["location"])
@@ -376,6 +409,10 @@ def build(rows):
             r["agda_spread"][g] = r["agda_spread"].get(g, 0) + 1
         if not r["lean"] and not r["agda"]:
             r["group"] = ""
+
+    locs = {r["location"] for r in rows}
+    problems += ["constructivity claim for a location the PaperMap does not have: %s" % l
+                 for l in CONSTRUCTIVE_CLAIMS if l not in locs]
 
     libflags = library_flags()
     file_rows = []
@@ -425,6 +462,16 @@ def agda_cell(r):
                                          "; " + ", ".join(deps) if deps else "")
 
 
+def constructive_cell(r):
+    if r["location"] not in CONSTRUCTIVE_CLAIMS:
+        return "—"
+    if r.get("agda_choice"):
+        return "**no**: choice in %s" % ", ".join("`%s`" % n for n in r["agda_choice"])
+    if not r["agda_detail"]:
+        return "**no**: Lean only"
+    return "yes"
+
+
 def gtag(r):
     return "(%s)" % r["group"] if r["group"] else "—"
 
@@ -447,6 +494,8 @@ def summary(rows):
     S["mixed"] = [r for r in S["agda"] if len(r["agda_spread"]) > 1]
     S["lean_names"] = sum(len(r["lean_detail"]) for r in S["lean"])
     S["agda_names"] = sum(len(r["agda_detail"]) for r in S["agda"])
+    S["claims"] = [r for r in rows if r["location"] in CONSTRUCTIVE_CLAIMS]
+    S["claims_yes"] = sum(1 for r in S["claims"] if constructive_cell(r) == "yes")
     return S
 
 
@@ -500,13 +549,29 @@ def blocks(rows, file_rows, libflags, local):
             ", ".join("`%s` (%s)" % (n, agda_group(d)) for n, _, d, _ in r["agda_detail"]
                       if agda_group(d) > min(r["agda_spread"]))]
            for r in S["mixed"]])]
+    B.append(("h", 2, "Rows whose paper statement claims constructivity"))
+    B.append(("p", "Cubical Agda with `--safe` and no postulates is constructive: a result can use "
+                   "a choice principle only as a parameter, which would show in its type. The column "
+                   "*constructive (Agda)* is \"yes\" when the row has Agda results and none of their "
+                   "types has a choice principle among its binders; Lean results do not count, since "
+                   "Mathlib's `Classical.choice` appears in `#print axioms` whatever the proof does. "
+                   "The rows are those whose statement, proof or a remark about it claims "
+                   "constructivity (kept by hand in `CONSTRUCTIVE_CLAIMS`); the abstracts' and "
+                   "conclusions' general description of Spectral Realization as \"constructive\" is "
+                   "carried by these rows. %d rows, %d of them certified in Agda."
+              % (len(S["claims"]), S["claims_yes"])))
+    B.append(("table", ["Row", "Location", "Claim", "Group", "Constructive (Agda)", "Agda results"],
+              [[r["id"], r["location"], CONSTRUCTIVE_CLAIMS[r["location"]], gtag(r),
+                constructive_cell(r), ", ".join("`%s`" % n for n, *_ in r["agda_detail"]) or "—"]
+               for r in S["claims"]]))
     hdr = ["Row", "Paper and location", "Category", "Cards", "Group", "propext", "Quot.sound",
-           "Classical.choice", "Agda"]
+           "Classical.choice", "Agda", "Constructive (Agda)"]
     for title, pred in (("Counted rows", lambda r: r["category"] == "counted"),
                         ("Other rows (not counted)", lambda r: r["category"] != "counted")):
         B.append(("h", 2, title))
         B.append(("table", hdr, [[("@" + r["id"]), r["location"], r["category"],
-                                  ("cards", r["cards"]), gtag(r)] + lean_cells(r) + [agda_cell(r)]
+                                  ("cards", r["cards"]), gtag(r)] + lean_cells(r) + [agda_cell(r),
+                                                                                    constructive_cell(r)]
                                  for r in rows if pred(r)]))
     B.append(("h", 2, "Agda results of counted rows, with the axiom types in their statements"))
     B.append(("table", ["Row", "Name", "Module", "Group", "Axiom types in the type"],
@@ -605,11 +670,12 @@ def readme_table(rows):
     o += ["", "A row with Lean and Agda names counts under both letters. Lean: %d counted rows "
           "(propext %d, Quot.sound %d, Classical.choice %d, none %d). Agda: %d counted rows, %d of "
           "them without `--cohesion`; %d have Agda names in more than one group and are counted "
-          "under the highest. Full table: [`docs/Ledger.md`](docs/Ledger.md), and "
-          "`site/ledger.html` in the blueprint."
+          "under the highest. Constructivity: %d rows claim it in the paper, and %d of them are "
+          "certified by Agda results with no choice principle (column *constructive (Agda)*). "
+          "Full table: [`docs/Ledger.md`](docs/Ledger.md), and `site/ledger.html` in the blueprint."
           % (len(S["lean"]), S["by_ax"]["propext"], S["by_ax"]["Quot.sound"],
              S["by_ax"]["Classical.choice"], S["no_ax"], len(S["agda"]), S["plain"],
-             len(S["mixed"])),
+             len(S["mixed"]), len(S["claims"]), S["claims_yes"]),
           "<!-- LEDGER:END -->"]
     return "\n".join(o)
 

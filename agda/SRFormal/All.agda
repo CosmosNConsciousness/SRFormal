@@ -37,6 +37,9 @@ import SRFormal.UniversalCover
 import SRFormal.Cohesion.Stage6Port
 import SRFormal.NullCriterion
 import SRFormal.FGExtension
+import SRFormal.WindingConstructive
+import SRFormal.Z2Cyclic
+import SRFormal.HexagonSynthesis
 import SRFormal.RP3
 import SRFormal.EMMapsGeneral
 import SRFormal.RP3Pi1

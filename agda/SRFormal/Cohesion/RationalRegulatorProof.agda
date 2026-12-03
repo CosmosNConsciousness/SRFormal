@@ -52,7 +52,7 @@ open import SRFormal.Cohesion.Flat
 open import SRFormal.Cohesion.Axioms
 open import SRFormal.Cohesion.Cited
 open import SRFormal.NullCriterion
-open import SRFormal.FGExtension using (ℚAb ; SES ; FinCyc ; fincyc-extends ; ℚ-div ; ℤ² ; ℤ²-fincyc ; pairHom)
+open import SRFormal.FGExtension using (ℚAb ; SES ; FinCyc ; fincyc-extends ; ℚ-div ; Div→MDiv ; ℤ² ; ℤ²-fincyc ; pairHom)
 
 module SRFormal.Cohesion.RationalRegulatorProof
   (@♭ J♭crisp : J♭Crisp)
@@ -312,7 +312,7 @@ module _ (r : AbGroupHom ℤAbGroup ℚAb) where
       (λ (φ , φ-ext) → (λ e → Q'.Θ⁻ (fst φ e))
                      , (λ e e' → cong Q'.Θ⁻ (IsGroupHom.pres· (snd φ) e e') ∙ Q'.Θ⁻-hom _ _)
                      , (λ b → cong Q'.Θ⁻ (φ-ext b) ∙ Q'.Θ⁻Θ (C'.λB b)))
-      (fincyc-extends X ℚAb ℚ-div B E' S' λℚ))
+      (fincyc-extends X ℚAb (Div→MDiv {ℚAb} ℚ-div) B E' S' λℚ))
 
   -- **P2 Main Theorem (iii) at U(1), on finitely generated groups**: for every finite direct sum
   -- of cyclic groups A' and every homomorphism ψ : A' → ♭U(1), the rationalized regulator

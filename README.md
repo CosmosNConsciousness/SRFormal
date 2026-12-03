@@ -28,22 +28,22 @@ ledger group and one line in plain language, the directed-cobordism results firs
 | Group | What a result in it may depend on | Counted rows |
 |---|---|---|
 | (a) | Lean, with at most propext, Quot.sound and Classical.choice | 80 |
-| (b) | Agda, with at most the cohesion layer: ♭ (--cohesion), the crisp induction principles, and ʃ as nullification at a crisp ring R with real cohesion R♭ | 11 |
+| (b) | Agda, with at most the cohesion layer: ♭ (--cohesion), the crisp induction principles, and ʃ as nullification at a crisp ring R with real cohesion R♭ | 13 |
 | (c) | Agda, (b) plus an axiom about the line R: characteristic 0 or Kock–Lawvere (`LineAxioms`), R a ℚ-algebra, ♭𝔻 ≃ 1 | 17 |
 | (d) | Agda, (b) or (c) plus a cited hypothesis of `Cohesion/Cited.agda`: the shape of closed manifolds, de Rham / Myers Conj 3.3.8, Myers' form classifiers | 5 |
 
-A row with Lean and Agda names counts under both letters. Lean: 80 counted rows (propext 80, Quot.sound 79, Classical.choice 79, none 0). Agda: 33 counted rows, 9 of them without `--cohesion`; 19 have Agda names in more than one group and are counted under the highest. Full table: [`docs/Ledger.md`](docs/Ledger.md), and `site/ledger.html` in the blueprint.
+A row with Lean and Agda names counts under both letters. Lean: 80 counted rows (propext 80, Quot.sound 79, Classical.choice 79, none 0). Agda: 35 counted rows, 11 of them without `--cohesion`; 19 have Agda names in more than one group and are counted under the highest. Constructivity: 6 rows claim it in the paper, and 6 of them are certified by Agda results with no choice principle (column *constructive (Agda)*). Full table: [`docs/Ledger.md`](docs/Ledger.md), and `site/ledger.html` in the blueprint.
 <!-- LEDGER:END -->
 
 **Where constructivity is certified.** Cubical Agda without postulates is constructive, so
 the Agda rows carry the series' constructive claims. P3's BHK claim (Rem bhk-interpretation:
 the witness σ is exhibited, "the proof of Theorem 3.5 is constructive") is certified at U(1)
 by the Agda rows of Thm 3.5, Thm 4.1 and Cor "Constructive Sufficiency" (cards 85, 86, 127),
-groups (b)–(c). Two constructive claims live only in Lean, where Mathlib's classical axioms
-appear in `#print axioms` whatever the proof does: the winding number w(θ) = (θ_N − θ_0)/2π
-that the BHK remark relies on (P3 Thm 4.9 at U(1), card 30), and P1 Thm 3.3(i) for finitely
-generated π₀Becoming_ω(X) (explicit division in J(X), card 183). The Agda port of Stage 6
-(card 168) takes Synthesis maps as data and does not certify the latter.
+groups (b)–(c). The winding number w(θ) = (θ_N − θ_0)/2π that the BHK remark relies on (P3
+Thm 4.9 at U(1)) and P1 Thm 3.3(i) for finitely generated π₀Becoming_ω(X) were certified only in
+Lean, where Mathlib's classical axioms appear in `#print axioms` whatever the proof does (cards
+30, 183). Both are now proved in Agda with no choice principle (cards 196, 197). The ledger's
+column *constructive (Agda)* marks every row whose paper statement claims constructivity.
 
 ## The Agda–Lean seam
 
@@ -464,6 +464,12 @@ Stages 1–19, the phase (d) survey and the survey of phases E and F with its fi
     `agda/SRFormal/Cohesion/RegIntraU1.agda`); with the intrinsic cell and Rem
     classifying-objects-status (whose cited instances are listed under the cited rows) they move
     to group (c). Five rows stay (d), with the hypothesis essential (`docs/Audit.md`).
+49. **Item 2 after the review of #55–#58 (constructivity on the Agda side):** Agda cards 196 (the
+    winding w(θ) by unique choice from a mere lift, P3 Thm 4.9 at U(1)) and 197 (P1 Thm 3.3 (i)
+    for finitely generated π₀Becoming: additive and explicit Synthesis maps, no choice; torsion
+    example ℤ/2). The two claims that were certified only in Lean are now certified in Agda. The
+    ledger has a column *constructive (Agda)* for the six rows whose statement claims
+    constructivity.
 
 The files of each stage:
 

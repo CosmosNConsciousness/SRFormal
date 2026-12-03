@@ -171,7 +171,10 @@ cards 00–79. Cards 80–89, 91–93, 95–100 and 103 are Agda cards (90, 94, 
 | `SRFormal/Cohesion/Stage6Port.agda` | Stage 6's class-level theorems over the Agda hexagon record (no `--cohesion`) | 168 |
 | `SRFormal/Cohesion/RationalRegulator.agda` | P2 Main Theorem (iii) at U(1), stated; zero on homotopy groups | 172 |
 | `SRFormal/NullCriterion.agda` | a null-homotopy criterion for maps out of K(A,1): the fibre group, its centrality, extension along the kernel (no `--cohesion`) | 174 |
-| `SRFormal/FGExtension.agda` | extension along a finite direct sum of cyclic groups by explicit division (the finitely generated case of Baer's theorem, no choice); division in ℚ; ℤ² (no `--cohesion`) | 172 |
+| `SRFormal/FGExtension.agda` | extension along a finite direct sum of cyclic groups by division, explicit (`Div`) or mere (`MDiv`) (the finitely generated case of Baer's theorem, no choice); the splitting `fincyc-splits`; division in ℚ; ℤ² (no `--cohesion`) | 172, 197 |
+| `SRFormal/WindingConstructive.agda` | P3 Thm 4.9 at U(1): the winding w(θ) of a lift in rational turns, extracted by unique choice from a mere witness; n on θ⁽ⁿ⁾ by `refl` (no `--cohesion`) | 196 |
+| `SRFormal/HexagonSynthesis.agda` | P1 Thm 3.3 (i), finitely generated case, without choice: the class-level hexagon of abelian groups, additive Synthesis maps for h additive, the explicit Synthesis map and the additive lift; a torsion example (π₀Becoming = ℤ/2) (no `--cohesion`) | 197 |
+| `SRFormal/Z2Cyclic.agda` | ℤ/2 is cyclic (generator 1, order 2), by division with remainder by 2 (no `--cohesion`) | 197 |
 | `SRFormal/Cohesion/RationalRegulatorProof.agda` | P2 Main Theorem (iii) at U(1) on finitely generated groups: the rationalized regulator restricted along any ψ : A' → ♭U(1) is null; the torus example | 172 |
 | `SRFormal/Quaternions.agda` | the Hamilton product on R⁴ and the group SU(2) on the unit 3-sphere, for every commutative ring (`--cohesion` only because Cited's spheres are imported) | 175 |
 | `SRFormal/Cohesion/SU2Level.agda` | BSU(2); SU(2) silent; τ_{≤4}ΠBSU(2) ≃∙ K(ℤ,4); P3 Thm 4.6's Φ at SU(2) (cited shape hypothesis) | 175 |
@@ -183,7 +186,7 @@ cards 00–79. Cards 80–89, 91–93, 95–100 and 103 are Agda cards (90, 94, 
 | `SRFormal/EMMapsGeneral.agda` | (K(A,2) →∙ K(B,2)) ≅ Hom(A,B) with id ↦ id; H²(X;A) ≅ Hom(π₂X, A) for 1-connected X, fundamental class ↦ id (no `--cohesion`) | 177 |
 | `SRFormal/Cohesion/EGeneral.agda` | ΠBG 1-connected, π₂ΠBG ≅ π₁ΠG, H²(ΠBG; π₂ΠBG) ≅ Hom with the obstruction ↦ id, for every crisp G with connected shape | 177 |
 | `SURVEY.md` | Which statements of P1 and P3 the library makes provable (the accepted survey) | — |
-| `cards/` | Agda cards 80–89, 91–93, 95–100, 103–131, 134, 135, 142, 143, 149–151, 155–168, 172, 174–177, 194, 195, and the template (cards 90, 94, 101, 102 are Lean, in `cards/`) | — |
+| `cards/` | Agda cards 80–89, 91–93, 95–100, 103–131, 134, 135, 142, 143, 149–151, 155–168, 172, 174–177, 194–197, and the template (cards 90, 94, 101, 102 are Lean, in `cards/`) | — |
 | `install.sh`, `build.sh` | Install Agda 2.8.0; check everything | — |
 
 A note on elaboration. The delooping isomorphisms (`πK`, `ΩK`, `πEM`, `ΩEM`), χ₂ and the
