@@ -32,9 +32,10 @@ rationalized-reg-π-source : (k : ℕ) → isContr (π (2 + k) ΓÊ∙)     -- c
 -- FGExtension (no --cohesion)
 record SES B E A        -- i : B ↪ E, p : E ↠ A, ker p = im i
 Div F = (m : ℕ) (x : F) → Σ[ y ∈ F ] (m+1)·y ≡ x                     -- explicit division
+MDiv F = (m : ℕ) (x : F) → ∥ Σ[ y ∈ F ] (m+1)·y ≡ x ∥₁               -- mere division (card 197)
 record Cyclic A         -- generator g, order n (0: infinite), every a merely c·g, c·g = c'·g ⇒ c ≡ c' mod n
 data FinCyc : AbGroup → Type₁   -- cyc, prod (A ⊕ A'), iso: finite direct sums of cyclic groups
-Extends A = ∀ F → Div F → ∀ B E (S : SES B E A) (λ : B → F) → ∥ Σ φ : E → F , φ ∘ i ≡ λ ∥₁
+Extends A = ∀ F → MDiv F → ∀ B E (S : SES B E A) (λ : B → F) → ∥ Σ φ : E → F , φ ∘ i ≡ λ ∥₁
 cyclic-extends : Cyclic A → Extends A
 prod-extends : Extends A₁ → Extends A₂ → Extends (A₁ ⊕ A₂)
 iso-extends : A ≅ A' → Extends A → Extends A'
@@ -114,6 +115,10 @@ case is not a target and choice is not added as a parameter.
    all for every form data D. One sentence still uses the hypothesis, outside the theorem. With
    the resolution, ♭BU(1)_conn → K(♭U(1),1) is an equivalence (card 128). This is what makes the
    restrictions along K(ψ,1) restrictions of P2's composite on its source.
+
+5. **Mere division (card 197).** `Extends` takes `MDiv F` (an (m+1)-th part merely exists)
+   instead of `Div F`, so that card 197 can extend into J(X), a quotient of a divisible group.
+   ℚ's explicit division enters through `Div→MDiv ℚ-div`; nothing else changes.
 
 History: statement 2026-12-02; finitely generated proof without choice, decisions of 3 December.
 
