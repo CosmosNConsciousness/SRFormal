@@ -168,7 +168,7 @@ S¹ ≃ K(ℤ,1), and the shape corner is K(ℤ,2), or K(E, k+1) in general.
 | 2. H̃¹(S¹) ≅ H̃²(S²) by suspension, with naturality; π₂(K(ℤ,2)) ≅ ℤ | P1 Lem two-Z | done (card 81) |
 | 3. π₀(S¹ → K(ℤ,1)) ≅ H¹(S¹) ≅ ℤ with the winding reading | P1 Lem large-gauge-charge (homotopy form) | done (card 82) |
 | 4. E ≅ π_{k+1}(K(E,k+1)), abelian E, every k | P3 Lem 3.1 | done (card 83) |
-| 5. Ω²K(ℤ,2) ≅ ℤ, refl ↦ 0, −n cancels n | P3 Prop 2.5 | done (card 84); "no term from the tower data" is Lean card 1 |
+| 5. Ω²K(ℤ,2) ≅ ℤ, refl ↦ 0, −n cancels n | P3 Prop 2.6 | done (card 84); "no term from the tower data" is Lean card 1 |
 | 6. The class equation [σ] = Σ(charge) = [η]_O; σ ∙ σ⁻¹-composite = refl | P3 Thm 3.5 at U(1) | done (card 85) |
 | 7. Φ : ℤ ≅ π₂(K(ℤ,2)), 2-loops, Φ(−n) = −Φ(n) | P3 Thm 4.1 at U(1) | done (card 86) |
 | 8. The Eilenberg–MacLane part for any abelian E | P3 Thm 4.6 | done (card 87) |
@@ -702,6 +702,11 @@ external (∞,1)-layer, after the author has coordinated with InfinityCosmos. On
     `site/ledger.html`; README summary and "The Agda–Lean seam"; a ledger line in every card;
     `scripts/check.sh` runs `ledger.py --check`.
   - Groups of the 113 counted rows: (a) 80, (b) 11, (c) 13, (d) 9.
+
+- **Item 2 after Step 7 of 3 December. Done** (the P3 page, `site/p3.html`).
+  - Every numbered P3 statement (42) with its rows, status, ledger group, cards, a plain line and
+    the text of 2 December; `blueprint.py --check` fails if a statement or a P3 row is unassigned.
+  - Open: Defs 2.1 and 2.3 have no PaperMap row (not classified).
 
 **Remaining after Steps 0–9 (for Step 10 and later).**
 - External (∞,1)-layer (decision 3): ∞-operads, chains on loop spaces (the homotopy-level F(I)),
