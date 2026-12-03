@@ -96,7 +96,12 @@ All hold, with the corrections non-zero (for example, 224 terms of i_δ − î f
 The symmetrized condition itself fails generically from arity 3 on. A likely reason: P2's
 weights are r!s!/m! = ∫₀¹ t^r(1−t)^s dt, so K̂ = ∫₀¹ H_t dt, where H_t is the coderivation of K
 along the coalgebra maps Ŝ((1−t) + t·ip). That makes K̂ an integral of coalgebra homotopies, not
-one coalgebra homotopy. This mechanism is not proved here.
+one coalgebra homotopy. This mechanism is not formalized. It is proved on paper in
+[`docs/HPLCoalgebra.md`](../docs/HPLCoalgebra.md) (follow-up, 3 December): under P2's Def SDR,
+K̂ = D_K/N with N the number of factors in ker p, and from this i_δ, p_δ are coalgebra maps and
+∂_B^δ is a coderivation in every arity. The same note identifies P2's K̂ with Berglund's
+symmetrized tensor-trick homotopy (AGT 14 (2014), Def. 5.1, Prop. 5.2), so Berglund's Thm 1.5
+covers the claim.
 
 ## Fidelity audit
 
@@ -115,10 +120,9 @@ condition holds for K = 0, so it is a genuine restriction.
 1. **Normalization of the coproduct.** Sym is P2's symmetric tensors, and Δ is the
    deconcatenation restricted to them. This is the unshuffle coproduct up to C(p+q, p) per
    component, which the homogeneous condition does not see.
-2. **The L∞-morphism claim itself is not formalized.** The computation above is evidence that
-   it holds for P2's K̂. A proof needs either an argument for this K̂ (for instance via the
-   integral form) or a citation that proves the HPL on Sym with this homotopy yields
-   ∞-morphisms. P2's citation of Cattaneo–Mnev concerns their maps ι_int, π_int; P2 identifies
+2. **The L∞-morphism claim itself is not formalized.** It is proved on paper for P2's K̂ in
+   [`docs/HPLCoalgebra.md`](../docs/HPLCoalgebra.md), via the integral form, and covered by
+   Berglund's Thm 1.5 under the identification stated there. P2's citation of Cattaneo–Mnev concerns their maps ι_int, π_int; P2 identifies
    i_δ, p_δ with them without that argument.
 3. **K_δ is a homotopy, not a morphism.** P2's sentence lists K_δ among "the L∞-morphisms".
 

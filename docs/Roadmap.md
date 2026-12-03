@@ -717,7 +717,13 @@ external (∞,1)-layer, after the author has coordinated with InfinityCosmos. On
   - Answer to the question: P2's L∞-morphism claim needs more than the Cattaneo–Mnev citation,
     namely an argument that the HPL with this K̂ yields coalgebra maps, or a source that proves it.
   - Left: a proof of that (a candidate mechanism: K̂ = ∫₀¹ H_t dt, H_t the coderivation of K
-    along Ŝ((1−t) + t·ip)).
+    along Ŝ((1−t) + t·ip)). Done on paper in the next item.
+
+- **Item 1 after the review of #55–#58. Done on paper, not formalized** (P2's L∞-morphism
+  claim): [`HPLCoalgebra.md`](HPLCoalgebra.md). K̂ = D_K/N; i_δ, p_δ coalgebra maps and ∂_B^δ a
+  coderivation in all arities; Berglund (AGT 2014) Thm 1.5 covers P2's construction exactly; the
+  replacement K̂ ↦ K̂∂K̂ is never necessary. Left: the Lean proof (coalgebra maps on Sym, the
+  number operator, the arity-k coderivations of the ℓ_k).
 
 **Remaining after Steps 0–9 (for Step 10 and later).**
 - External (∞,1)-layer (decision 3): ∞-operads, chains on loop spaces (the homotopy-level F(I)),
@@ -730,7 +736,8 @@ external (∞,1)-layer, after the author has coordinated with InfinityCosmos. On
   - the arity-k coderivations of the ℓ_k on Sym, and D² = 0 ⇔ the L∞ relations (Step 6 of
     3 December did the S_m action, Ŝ(A[1]) and the tensor coalgebra, cards 190, 191; item 3
     after Step 7 the coproduct on Sym and the symmetrized condition, which fails, card 193);
-    a proof that the HPL with P2's K̂ yields coalgebra maps (true in the computed examples);
+    a Lean proof that the HPL with P2's K̂ yields coalgebra maps (proved on paper,
+    `HPLCoalgebra.md`);
   - the BV pushforward along a gauge-fixing Lagrangian (cited, Cattaneo 2026);
   - SDR instances in Mathlib form.
 - General G (from Step 4; Step 10a (a) did SU(2), SO(3), P3 Thm 4.6 / Cor 4.8 at SU(2), and

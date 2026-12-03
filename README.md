@@ -450,6 +450,11 @@ Stages 1–19, the phase (d) survey and the survey of phases E and F with its fi
     coalgebra-homotopy condition on Sym³, 1/3 against 1/2). By exact computation, not formalized,
     i_δ and p_δ are nonetheless coalgebra maps in the examples tried
     (`scripts/experiments/hpl_coalgebra.py`).
+46. **Item 1 after the review of #55–#58 (P2's L∞-morphism claim):** a paper proof, not
+    formalized, in [`docs/HPLCoalgebra.md`](docs/HPLCoalgebra.md): under P2's Def SDR, K̂ = D_K/N
+    (N counts the factors in ker p), so i_δ and p_δ are coalgebra maps and ∂_B^δ a coderivation
+    in every arity; the source that covers P2's construction exactly is Berglund (AGT 2014)
+    Thm 1.5 with his symmetrized tensor-trick homotopy, which is P2's K̂.
 
 The files of each stage:
 
