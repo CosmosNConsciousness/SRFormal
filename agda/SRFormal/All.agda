@@ -29,6 +29,8 @@ import SRFormal.Cohesion.TowerMechanisms
 import SRFormal.Cohesion.TowerInternal
 import SRFormal.CausalCompleteness
 import SRFormal.Inhabited
+import SRFormal.IdentityType
+import SRFormal.ChargeOfLevel
 import SRFormal.EM1Classes
 import SRFormal.Spectra
 import SRFormal.UniversalCover

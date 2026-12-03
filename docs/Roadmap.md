@@ -706,7 +706,8 @@ external (∞,1)-layer, after the author has coordinated with InfinityCosmos. On
 - **Item 2 after Step 7 of 3 December. Done** (the P3 page, `site/p3.html`).
   - Every numbered P3 statement (42) with its rows, status, ledger group, cards, a plain line and
     the text of 2 December; `blueprint.py --check` fails if a statement or a P3 row is unassigned.
-  - Open: Defs 2.1 and 2.3 have no PaperMap row (not classified).
+  - Open: Defs 2.1 and 2.3 have no PaperMap row (not classified). Done in item 4 after the
+    review of #55–#58 (cards 194, 195, specified).
 
 - **Item 3 after Step 7 of 3 December. Done** (Step 6's open question).
   - Card 193 (`SymCoproduct`): block permutations and deconcatenation; the coproduct on Sym
@@ -724,6 +725,9 @@ external (∞,1)-layer, after the author has coordinated with InfinityCosmos. On
   coderivation in all arities; Berglund (AGT 2014) Thm 1.5 covers P2's construction exactly; the
   replacement K̂ ↦ K̂∂K̂ is never necessary. Left: the Lean proof (coalgebra maps on Sym, the
   number operator, the arity-k coderivations of the ℓ_k).
+- **Item 4 after the review of #55–#58. Done** (P3 Defs 2.1, 2.3): Agda cards 194
+  (`IdentityType.agda`) and 195 (`ChargeOfLevel.agda`), both (b) definitions, specified. Every
+  numbered P3 statement now has a PaperMap row or a remark-audit status.
 
 **Remaining after Steps 0–9 (for Step 10 and later).**
 - External (∞,1)-layer (decision 3): ∞-operads, chains on loop spaces (the homotopy-level F(I)),

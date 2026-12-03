@@ -24,12 +24,12 @@ parameters (README, Foundations).
 |---|---|---|---|---|---|
 | P1 — Spectral Realization | 43 (25 Lean, 18 Agda) | 12 | 31 | 2 | 17 |
 | P2 — Causal Factorization Algebras | 48 (46 Lean, 2 Agda) | 25 | 23 | 1 | 10 |
-| P3 — Causal Topological Quantum Field Theory | 22 (9 Lean, 13 Agda) | 6 | 16 | 0 | 7 |
+| P3 — Causal Topological Quantum Field Theory | 22 (9 Lean, 13 Agda) | 6 | 16 | 0 | 9 |
 
-Since Step 0 there are also **pending** rows (5 after the decisions of 3 December: definitions not yet stated and author's claims in remarks; section "Pending") and 3 rows that are **not targets** (interpretive, metatheoretic, or needing choice). The total is 113 statements formalized across P1–P3 (after Step 6 of 3 December): 80 in Lean, where 847 results are checked in
+Since Step 0 there are also **pending** rows (5 after the decisions of 3 December: definitions not yet stated and author's claims in remarks; section "Pending") and 3 rows that are **not targets** (interpretive, metatheoretic, or needing choice). The total is 113 statements formalized across P1–P3 (after Step 6 of 3 December): 80 in Lean, where 868 results are checked in
 `scripts/Axioms.lean`, and 33 in Cubical Agda, checked with `--cubical --safe --guardedness` by
 `agda/build.sh` (Agda cards 80–89, 91–93, 95–100, 103–131, 134, 135, 142, 143, 149–151, 155–168, 172, 174–177, 186, 188, 189; cards 104–126, 128–130, 134, 135, 143, 150, 151, 161–164, 166, 167, 172, 175–177, 188, 189 add `--cohesion` except the generic
-cards 121, 123 and 126 and the generic files of cards 188 (`ExtractEGeneral.agda`) and 189 (`RP3Pi1.agda`); card 109 is a cited hypothesis; card 187 is out of reach). Three further rows are from P4 Thm 8.1 and are not counted above. Thirty-four statements are **specified, not formalized**: their cards define the paper's object but prove nothing beyond definitions and generic facts. The column **Class** of every table gives each row's class: (a) content, (b) specification, (c) restatement. Only (a) rows are counted. See "Specified, not formalized" below, and [`docs/Audit.md`](Audit.md) for the per-card audit.
+cards 121, 123 and 126 and the generic files of cards 188 (`ExtractEGeneral.agda`) and 189 (`RP3Pi1.agda`); card 109 is a cited hypothesis; card 187 is out of reach). Three further rows are from P4 Thm 8.1 and are not counted above. Thirty-six statements are **specified, not formalized**: their cards define the paper's object but prove nothing beyond definitions and generic facts. The column **Class** of every table gives each row's class: (a) content, (b) specification, (c) restatement. Only (a) rows are counted. See "Specified, not formalized" below, and [`docs/Audit.md`](Audit.md) for the per-card audit.
 
 **How the rows are counted.**
 - Each table row below counts once, under the paper named first in its location. Three rows are
@@ -286,6 +286,15 @@ cards 121, 123 and 126 and the generic files of cards 188 (`ExtractEGeneral.agda
   - Two P3 definitions have no row: Def 2.1 (identity type, its semantics) and Def 2.3 (the
     charge of a level, π₀ of the gauge group; its U(1) value is P1 Lem large-gauge-charge, cards
     24, 82). They are listed on the page as "no PaperMap row", not classified.
+
+- **Changes with item 4 after the review of #55–#58** (P3 Defs 2.1 and 2.3).
+  - Specified: P3 Def identity-type (card 194, `IdentityType.agda`: the path object A^I → A × A,
+    {a} ×^h_A {b} ≃ (a ≡ b), the fiber of the endpoint map ≃ (a ≡ b), identity types of a set are
+    propositions) and P3 Def spec (card 195, `ChargeOfLevel.agda`: π₀ of the sections of Ad P;
+    [X, G] when Ad P is trivial; ≅ ℤ at U(1) on S¹ via card 82). Both are (b) definitions.
+  - The P3 page lists them with their rows instead of "no PaperMap row".
+  - Counts: 113 counted (80 Lean, 33 Agda), 36 specified, 3 out of reach, 5 pending, 3 not
+    targets, 7 cited rows. 868 results in `scripts/Axioms.lean`.
 
 - **Changes with item 1 after the review of #55–#58** (P2's L∞-morphism claim). No row moves.
   - [`HPLCoalgebra.md`](HPLCoalgebra.md): a paper proof, not formalized, for P2's K̂ as
@@ -894,6 +903,8 @@ statement next to the paper sentence.
 | P1 Def reg-inter (the inter-node regulator) | 2 Dec: "extract by the long exact sequence the invariant $E$ (the lowest homotopy group of the fiber of the comparison, whose identity is the class in $\pi_0\hofib(\Gamma\eta_X)\cong\mathrm{Hom}(E,E)$, …) for the cell $\eta$ seeding level $\omega_{n+1}$ at its test object $X$ … and deloop until (halting) holds — is the inter-node regulator reg^inter : Γ(♭Ê_{ω_n}) ↦ ΠÊ_{ω_{n+1}}. It is an assignment between levels rather than a morphism in a single topos: it carries the discrete output of one tower level to the topological input of the next." | `Extraction` (fields `E`, `k`, `π₀≃Hom`, `cls`, `cls↦id`), `regInter`, `regInter-halts`, `halting-U1` — `TowerRegulator.agda` | [125](../agda/cards/125-halting-and-reg-inter.md) | (b) Extraction, regInter; (c) regInter-halts and halting-U1 (card 97 instantiated). `Extraction` carries E with π₀ ≅ Hom(E, E) and the class ↦ id_E, as the 2 December text says (closes card 125's old `E≃π₀`). **Flagged (possible paper change), awaiting the author:** formally a morphism over the product context into pointed types; a candidate rewording is on card 125. |
 | P1 Principle "Boundary Realization" (prin:boundary-realization) | The selection rule of the tower: relational instabilities resolve through boundary conditions, on the base or on the data, that restore compactness. | — (recorded, not formalized) | — | framework axiom (Stage 26 review, decision 4) |
 | P3 Def inhabited (Inhabited Identity Type) | "An identity type Id_A(a,b) is inhabited if there exists a proof term p : Id_A(a,b) …; inhabitation is never at issue for a loop type" | `Inhabited`, `isPropInhabited`, `loop-inhabited`, `loop²-inhabited`, `class-not-inhabitation` — `Inhabited.agda` | [149](../agda/cards/149-inhabited.md) | (b) definition |
+| P3 Def identity-type (Semantic Identity Type in DCCT) | "the \emph{identity type} $\mathrm{Id}_A(a, b)$ has the semantic interpretation of the homotopy pullback $\{a\}\times^{h}_{A}\{b\}$, the fiber over $(a,b)$ of a path object $A^{I}\to A\times A$ …; a manifold is $0$-truncated, so its identity types are propositions" | `PathObj`, `endpoints`, `diag≃PathObj`, `HPullback`, `IdSem`, `IdSem≃Path`, `fiber-endpoints≃Path`, `set-Id-isProp` — `IdentityType.agda` | [194](../agda/cards/194-identity-type.md) | Internal reading; the clause for discrete A = Disc S (the topological path space of \|S\|) concerns the model and is not formalized. | (b) definition |
+| P3 Def spec (The charge of a level) | "$\Gau(P)=\Gamma(\mathrm{Ad}\,P)$ its smooth gauge group … The \emph{charge} of the level is $\mathrm{Spec}(\hat{\mathbb{E}}_\omega) := \pi_0\bigl(\Gau(P)\bigr)$ … When $G$ is abelian, or when $P$ is trivial, … $\mathrm{Spec}(\hat{\mathbb{E}}_\omega)=[X,G]$" | `Spec`, `Spec-trivial`, `Spec-is-H¹`, `Spec-U1-S¹`, `Spec-U1-group` — `ChargeOfLevel.agda` | [195](../agda/cards/195-charge-of-level.md) | Ad P a type family, Γ its sections, π₀ the set truncation; smoothness and P itself are not formalized. The U(1) value on S¹ is card 82's (P1 Lem large-gauge-charge). | (b) definition |
 | P2 Def complex-B (The IR Complex B) | "the tangent complex of the flat sector … ℋ¹⊗𝔤 together with its antifield double … ∂_free is the restriction of Q_free … and it vanishes there" | `complexB`, `dB`, `QBV_inclBV`, `dB_eq_zero`, `complexB_is_target` — `SDR/ComplexB.lean` | [154](../cards/154-complex-B.md) | (b) definition |
 
 The 22 rows of class (b) or (c) found by the audit of cards 0–117 stay in their tables (Class column) and are listed in the changes note above. Cards 121 and 122 are also specifications (audit sections there). They accompany Lean rows (P1

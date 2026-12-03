@@ -191,7 +191,7 @@ By letter (a row with Lean and Agda names counts under both): (a) 80, (b) 11, (c
 | <a id="r130"></a>r130 | P3 Rem compactification-halting | counted | [150](../agda/cards/150-diamond-classes.md) | (c) | — | — | — | --cohesion; names by group c:6; characteristic 0, crisp Id-induction, crisp S¹-induction, crisp truncation-induction, real cohesion R♭ (←), real cohesion R♭ (→) |
 | <a id="r131"></a>r131 | P1 Rem flat-vs-charge | counted | [151](../agda/cards/151-flat-output-classes.md) | (d) | — | — | — | --cohesion; names by group b:2 d:1; Myers' form classifiers, characteristic 0, crisp Id-induction, crisp S¹-induction, crisp truncation-induction, crisp ♭-induction, real cohesion R♭ (←), real cohesion R♭ (→) |
 | <a id="r132"></a>r132 | P2 Main Theorem (iii) (thm:main (iii)), at U(1) | counted | [172](../agda/cards/172-rational-regulator.md), [174](../agda/cards/174-null-criterion.md) | (d) | — | — | — | --cohesion; names by group b:5 d:7; Myers' form classifiers, characteristic 0, crisp Id-induction, crisp S¹-induction, crisp truncation-induction, crisp ♭-induction, real cohesion R♭ (←), real cohesion R♭ (→) |
-| <a id="r165"></a>r165 | P3 Thm 4.9, proof at U(1) | counted | [30](../cards/30-constructive-winding.md) | (a) | ✓ | ✓ | ✓ | — |
+| <a id="r167"></a>r167 | P3 Thm 4.9, proof at U(1) | counted | [30](../cards/30-constructive-winding.md) | (a) | ✓ | ✓ | ✓ | — |
 
 ## Other rows (not counted)
 
@@ -230,25 +230,27 @@ By letter (a row with Lean and Agda names counts under both): (a) 80, (b) 11, (c
 | <a id="r143"></a>r143 | P1 Def reg-inter (the inter-node regulator) | specified | [125](../agda/cards/125-halting-and-reg-inter.md) | (c) | — | — | — | --cohesion; names by group c:9; characteristic 0, crisp Id-induction, crisp S¹-induction, crisp truncation-induction, real cohesion R♭ (←), real cohesion R♭ (→) |
 | <a id="r144"></a>r144 | P1 Principle "Boundary Realization" (prin:boundary-realization) | specified |  | — | — | — | — | — |
 | <a id="r145"></a>r145 | P3 Def inhabited (Inhabited Identity Type) | specified | [149](../agda/cards/149-inhabited.md) | (b) | — | — | — | plain cubical; names by group b:5 |
-| <a id="r146"></a>r146 | P2 Def complex-B (The IR Complex B) | specified | [154](../cards/154-complex-B.md) | (a) | ✓ | ✓ | ✓ | — |
-| <a id="r147"></a>r147 | P1 Lem "Failure modes of the compactness condition" (lem:compactness-failure), parts (i) and (ii) | out of reach |  | — | — | — | — | — |
-| <a id="r148"></a>r148 | P1 §2.1, Lemma "The site dCart" (lem:dcart) and the Assumption after it | out of reach |  | — | — | — | — | — |
-| <a id="r149"></a>r149 | P2 quantum BV pushforward | out of reach |  | — | — | — | — | — |
-| <a id="r150"></a>r150 | P1 Rem left-corner-real | pending |  | — | — | — | — | — |
-| <a id="r151"></a>r151 | P2 Rem antifield-scope | pending |  | — | — | — | — | — |
-| <a id="r152"></a>r152 | P2 Rem concat-is-product | pending |  | — | — | — | — | — |
-| <a id="r153"></a>r153 | P2 Rem reg-role-in-HPL | pending |  | — | — | — | — | — |
-| <a id="r154"></a>r154 | P3 Rem postnikov-staging | pending |  | — | — | — | — | — |
-| <a id="r155"></a>r155 | P1 §3.2.1 (Extraction) | not a target |  | — | — | — | — | — |
-| <a id="r156"></a>r156 | P3 §6, the directed HoTT comparison, apart from Rem 6.3 (card 142) | not a target |  | — | — | — | — | — |
-| <a id="r157"></a>r157 | P2 Main Theorem (iii) on all of ♭U(1) | not a target |  | — | — | — | — | — |
-| <a id="r158"></a>r158 | P2 Thm "Lurie" (thm:Lurie-equiv) | cited hypothesis (not counted) |  | — | — | — | — | — |
-| <a id="r159"></a>r159 | P2 Thm "Cubical Dold–Kan" (thm:cubical-DK) | cited hypothesis (not counted) |  | (a) | ✓ | ✓ | ✓ | — |
-| <a id="r160"></a>r160 | P1 §3.1.2 (The Gauge-Fixing Lift) | cited hypothesis (not counted) |  | (d) | — | — | — | --cohesion; names by group b:2 d:6; Myers Conj 3.3.8, Myers' form classifiers, characteristic 0, crisp Id-induction, crisp S¹-induction, crisp truncation-induction, crisp ♭-induction, de Rham setting (Myers §3.3), de Rham's theorem, gauge-fixing link (Myers §3.3), real cohesion R♭ (←), real cohesion R♭ (→) |
-| <a id="r161"></a>r161 | P1 eq. (u1-shape) for BU(1)_conn (card 111); P1 §3.3.2 at U(1) (card 112) | cited hypothesis (not counted) |  | (c) | — | — | — | --cohesion; names by group c:3; characteristic 0 |
-| <a id="r162"></a>r162 | P1 §2.3.1 ("precisely when π₁(G)=0") for G a closed manifold; P3 at SU(2) | cited hypothesis (not counted) |  | (d) | — | — | — | --cohesion; names by group b:3 d:4; crisp Id-induction, crisp truncation-induction, crisp ♭-induction, real cohesion R♭ (←), real cohesion R♭ (→), shape of closed manifolds |
-| <a id="r163"></a>r163 | P1 §2.3.1 and P3 Rem postnikov-staging, Thm 4.6 and Cor 4.8 at SU(2) | cited hypothesis (not counted) |  | (d) | — | — | — | --cohesion; names by group b:2 d:4; crisp Id-induction, crisp truncation-induction, crisp ♭-induction, real cohesion R♭ (←), real cohesion R♭ (→), shape of closed manifolds |
-| <a id="r164"></a>r164 | P1 Rem classifying-objects-status and §2.4.4 at SO(3) | cited hypothesis (not counted) |  | (d) | — | — | — | --cohesion; names by group b:6 d:4; crisp Id-induction, crisp truncation-induction, crisp ♭-induction, real cohesion R♭ (←), real cohesion R♭ (→), shape of closed manifolds |
+| <a id="r146"></a>r146 | P3 Def identity-type (Semantic Identity Type in DCCT) | specified | [194](../agda/cards/194-identity-type.md) | (b) | — | — | — | plain cubical; names by group b:8 |
+| <a id="r147"></a>r147 | P3 Def spec (The charge of a level) | specified | [195](../agda/cards/195-charge-of-level.md) | (b) | — | — | — | plain cubical; names by group b:5 |
+| <a id="r148"></a>r148 | P2 Def complex-B (The IR Complex B) | specified | [154](../cards/154-complex-B.md) | (a) | ✓ | ✓ | ✓ | — |
+| <a id="r149"></a>r149 | P1 Lem "Failure modes of the compactness condition" (lem:compactness-failure), parts (i) and (ii) | out of reach |  | — | — | — | — | — |
+| <a id="r150"></a>r150 | P1 §2.1, Lemma "The site dCart" (lem:dcart) and the Assumption after it | out of reach |  | — | — | — | — | — |
+| <a id="r151"></a>r151 | P2 quantum BV pushforward | out of reach |  | — | — | — | — | — |
+| <a id="r152"></a>r152 | P1 Rem left-corner-real | pending |  | — | — | — | — | — |
+| <a id="r153"></a>r153 | P2 Rem antifield-scope | pending |  | — | — | — | — | — |
+| <a id="r154"></a>r154 | P2 Rem concat-is-product | pending |  | — | — | — | — | — |
+| <a id="r155"></a>r155 | P2 Rem reg-role-in-HPL | pending |  | — | — | — | — | — |
+| <a id="r156"></a>r156 | P3 Rem postnikov-staging | pending |  | — | — | — | — | — |
+| <a id="r157"></a>r157 | P1 §3.2.1 (Extraction) | not a target |  | — | — | — | — | — |
+| <a id="r158"></a>r158 | P3 §6, the directed HoTT comparison, apart from Rem 6.3 (card 142) | not a target |  | — | — | — | — | — |
+| <a id="r159"></a>r159 | P2 Main Theorem (iii) on all of ♭U(1) | not a target |  | — | — | — | — | — |
+| <a id="r160"></a>r160 | P2 Thm "Lurie" (thm:Lurie-equiv) | cited hypothesis (not counted) |  | — | — | — | — | — |
+| <a id="r161"></a>r161 | P2 Thm "Cubical Dold–Kan" (thm:cubical-DK) | cited hypothesis (not counted) |  | (a) | ✓ | ✓ | ✓ | — |
+| <a id="r162"></a>r162 | P1 §3.1.2 (The Gauge-Fixing Lift) | cited hypothesis (not counted) |  | (d) | — | — | — | --cohesion; names by group b:2 d:6; Myers Conj 3.3.8, Myers' form classifiers, characteristic 0, crisp Id-induction, crisp S¹-induction, crisp truncation-induction, crisp ♭-induction, de Rham setting (Myers §3.3), de Rham's theorem, gauge-fixing link (Myers §3.3), real cohesion R♭ (←), real cohesion R♭ (→) |
+| <a id="r163"></a>r163 | P1 eq. (u1-shape) for BU(1)_conn (card 111); P1 §3.3.2 at U(1) (card 112) | cited hypothesis (not counted) |  | (c) | — | — | — | --cohesion; names by group c:3; characteristic 0 |
+| <a id="r164"></a>r164 | P1 §2.3.1 ("precisely when π₁(G)=0") for G a closed manifold; P3 at SU(2) | cited hypothesis (not counted) |  | (d) | — | — | — | --cohesion; names by group b:3 d:4; crisp Id-induction, crisp truncation-induction, crisp ♭-induction, real cohesion R♭ (←), real cohesion R♭ (→), shape of closed manifolds |
+| <a id="r165"></a>r165 | P1 §2.3.1 and P3 Rem postnikov-staging, Thm 4.6 and Cor 4.8 at SU(2) | cited hypothesis (not counted) |  | (d) | — | — | — | --cohesion; names by group b:2 d:4; crisp Id-induction, crisp truncation-induction, crisp ♭-induction, real cohesion R♭ (←), real cohesion R♭ (→), shape of closed manifolds |
+| <a id="r166"></a>r166 | P1 Rem classifying-objects-status and §2.4.4 at SO(3) | cited hypothesis (not counted) |  | (d) | — | — | — | --cohesion; names by group b:6 d:4; crisp Id-induction, crisp truncation-induction, crisp ♭-induction, real cohesion R♭ (←), real cohesion R♭ (→), shape of closed manifolds |
 
 ## Agda results of counted rows, with the axiom types in their statements
 
@@ -1363,9 +1365,9 @@ Names the PaperMap lists that Agda does not export (local `where` definitions or
 | r099 | `not_compatible_equal` | `SRFormal.Atiyah.Patching.not_compatible_equal` | propext, Classical.choice, Quot.sound |
 | r099 | `compatible_shift` | `SRFormal.Atiyah.Patching.compatible_shift` | propext, Classical.choice, Quot.sound |
 | r099 | `vertical_iff` | `SRFormal.Atiyah.Patching.vertical_iff` | propext, Classical.choice, Quot.sound |
-| r165 | `windingTurns` | `SRFormal.U1.windingTurns` | propext, Classical.choice, Quot.sound |
-| r165 | `winding_eq_windingTurns` | `SRFormal.U1.winding_eq_windingTurns` | propext, Classical.choice, Quot.sound |
-| r165 | `windingTurns_thetaM` | `SRFormal.U1.windingTurns_thetaM` | propext, Classical.choice, Quot.sound |
+| r167 | `windingTurns` | `SRFormal.U1.windingTurns` | propext, Classical.choice, Quot.sound |
+| r167 | `winding_eq_windingTurns` | `SRFormal.U1.winding_eq_windingTurns` | propext, Classical.choice, Quot.sound |
+| r167 | `windingTurns_thetaM` | `SRFormal.U1.windingTurns_thetaM` | propext, Classical.choice, Quot.sound |
 
 ## Agda files
 
@@ -1380,6 +1382,7 @@ Library flags (`agda/srformal.agda-lib`, applied to every file under `agda/SRFor
 | `agda/SRFormal/ChargeConcat.agda` | `--cubical --safe --guardedness` | yes | none | 0 | no | yes |
 | `agda/SRFormal/ChargeGroup.agda` | `--cubical --safe --guardedness` | yes | none | 0 | no | yes |
 | `agda/SRFormal/ChargeGroupAll.agda` | `--cubical --safe --guardedness` | yes | none | 0 | no | yes |
+| `agda/SRFormal/ChargeOfLevel.agda` | `--cubical --safe --guardedness` | yes | none | 0 | no | yes |
 | `agda/SRFormal/ChargeWitness.agda` | `--cubical --safe --guardedness` | yes | none | 0 | no | yes |
 | `agda/SRFormal/ChargeWitnessGeneral.agda` | `--cubical --safe --guardedness` | yes | none | 0 | no | yes |
 | `agda/SRFormal/ChargeWitnessHSpace.agda` | `--cubical --safe --guardedness` | yes | none | 0 | no | yes |
@@ -1457,6 +1460,7 @@ Library flags (`agda/srformal.agda-lib`, applied to every file under `agda/SRFor
 | `agda/SRFormal/ExtractEGeneral.agda` | `--cubical --safe --guardedness` | yes | none | 0 | no | yes |
 | `agda/SRFormal/FGExtension.agda` | `--cubical --safe --guardedness` | yes | none | 0 | no | yes |
 | `agda/SRFormal/Feasibility.agda` | `--cubical --safe --guardedness` | yes | none | 0 | no | yes |
+| `agda/SRFormal/IdentityType.agda` | `--cubical --safe --guardedness` | yes | none | 0 | no | yes |
 | `agda/SRFormal/Inhabited.agda` | `--cubical --safe --guardedness` | yes | none | 0 | no | yes |
 | `agda/SRFormal/LargeGauge.agda` | `--cubical --safe --guardedness` | yes | none | 0 | no | yes |
 | `agda/SRFormal/NullCriterion.agda` | `--cubical --safe --guardedness` | yes | none | 0 | no | yes |

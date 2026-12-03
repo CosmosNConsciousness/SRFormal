@@ -153,6 +153,8 @@ cards 00–79. Cards 80–89, 91–93, 95–100 and 103 are Agda cards (90, 94, 
 | `SRFormal/Cohesion/DeRhamU1.agda` | P1 §3.1.2 at U(1): π₀(X → Π♭_dR Ê_ω) = 0 at the circle (S¹, R/ℤ), no de Rham hypothesis; Ω(Π♭_dR Ê_ω) ≃ K(♭ℝ,1); the corner is not contractible | 143 |
 | `SRFormal/Cohesion/TowerVerification.agda` | P3 Cor 4.8 structurally; Constructive Sufficiency (no `--cohesion`) | 126 |
 | `SRFormal/Inhabited.agda` | P3 Def inhabited: ∥a ≡ b∥₁; loop types inhabited; inhabitation does not fix the class (no `--cohesion`) | 149 |
+| `SRFormal/IdentityType.agda` | P3 Def identity-type: the path object A^I → A × A, {a} ×^h_A {b} ≃ (a ≡ b), its fiber over (a, b) ≃ (a ≡ b); identity types of a set are propositions (no `--cohesion`) | 194 |
+| `SRFormal/ChargeOfLevel.agda` | P3 Def spec: Spec = π₀ of the sections of Ad P; [X, G] for trivial Ad P; H¹ at G = K(ℤ,1); ≅ ℤ at U(1) on S¹ (card 82) (no `--cohesion`) | 195 |
 | `SRFormal/Cohesion/DiamondClasses.agda` | P3 Rem compactification-halting: Map(R×R, K(ℤ,2)) ≃ K(ℤ,2) | 150 |
 | `SRFormal/EM1Classes.agda` | ∥S¹ → K(A,1)∥₂ ≅ A (no `--cohesion`) | 151 |
 | `SRFormal/Cohesion/FlatOutputU1.agda` | P1 Rem flat-vs-charge at U(1): the flat output's classes ≅ ♭U(1) | 151 |
@@ -180,7 +182,7 @@ cards 00–79. Cards 80–89, 91–93, 95–100 and 103 are Agda cards (90, 94, 
 | `SRFormal/EMMapsGeneral.agda` | (K(A,2) →∙ K(B,2)) ≅ Hom(A,B) with id ↦ id; H²(X;A) ≅ Hom(π₂X, A) for 1-connected X, fundamental class ↦ id (no `--cohesion`) | 177 |
 | `SRFormal/Cohesion/EGeneral.agda` | ΠBG 1-connected, π₂ΠBG ≅ π₁ΠG, H²(ΠBG; π₂ΠBG) ≅ Hom with the obstruction ↦ id, for every crisp G with connected shape | 177 |
 | `SURVEY.md` | Which statements of P1 and P3 the library makes provable (the accepted survey) | — |
-| `cards/` | Agda cards 80–89, 91–93, 95–100, 103–131, 134, 135, 142, 143, 149–151, 155–168, 172, 174–177, and the template (cards 90, 94, 101, 102 are Lean, in `cards/`) | — |
+| `cards/` | Agda cards 80–89, 91–93, 95–100, 103–131, 134, 135, 142, 143, 149–151, 155–168, 172, 174–177, 194, 195, and the template (cards 90, 94, 101, 102 are Lean, in `cards/`) | — |
 | `install.sh`, `build.sh` | Install Agda 2.8.0; check everything | — |
 
 A note on elaboration. The delooping isomorphisms (`πK`, `ΩK`, `πEM`, `ΩEM`), χ₂ and the
