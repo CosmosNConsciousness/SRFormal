@@ -63,8 +63,8 @@ explicit groups: SU(2) silent, SO(3) not.
 
 1. **Cited-dependent.** `SO3-not-silent` and `SO3-E` use `ClosedManifoldShape` with the instance
    SO(3) ≅ ℝP³. Not counted.
-2. **π₁(SO(3)) ≅ ℤ/2 is not computed.** Only π₁ ≠ 0 is proved. So `SO3-E` is stated with
-   π₂ΠBSO(3), and E ≅ ℤ/2 is not derived.
+2. **π₁(SO(3)) ≅ ℤ/2 is computed in card 189** (Step 2 of 3 December): `π₁ʃSO3≅ℤ/2` and
+   `SO3-E≅ℤ/2`. This card's `SO3-E` is stated with π₂ΠBSO(3).
 3. P1 names SO(1,3), not SO(3); SO(3) is used here as the compact real group with π₁ = ℤ/2.
 
 **Sign-off:** ☒ approved — 2026-12-02

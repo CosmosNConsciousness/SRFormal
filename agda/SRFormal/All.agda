@@ -37,3 +37,5 @@ import SRFormal.NullCriterion
 import SRFormal.FGExtension
 import SRFormal.RP3
 import SRFormal.EMMapsGeneral
+import SRFormal.RP3Pi1
+import SRFormal.ExtractEGeneral

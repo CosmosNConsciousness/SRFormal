@@ -97,4 +97,7 @@ with id ↦ 1, at U(1).
    exponential covering", for the U(1) of the layer.
 3. **Axioms used:** those of card 108.
 
+**Beyond U(1)** (Step 2 of 3 December): card 188 proves the general form, for every comparison
+with ʃBG̃ 2-connected and ʃBG 1-connected; `U1-E≅π₂` and `U1-π₀hofib≅Hom` are its U(1) instance.
+
 **Sign-off:** ☒ approved — 2026-11-26

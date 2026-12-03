@@ -194,3 +194,38 @@ fibℤ = compEquiv fib≃ (compEquiv (isoToEquiv (conj {A = K₂} {B = ʃBU∙} 
 
 fibℤ-σ : equivFun fibℤ (σ , res-σ) ≡ pos 1
 fibℤ-σ = e₁↦1
+
+------------------------------------------------------------------------
+-- Step 2 of 3 December (card 188): the general extraction of `ExtractEGeneral` at U(1)
+
+module _ where
+  open import Cubical.Algebra.AbGroup using (AbGroupHom)
+  open import Cubical.Algebra.Group.Morphisms using (GroupIso)
+  open import Cubical.Homotopy.Connected using (isConnected ; isConnectedRetractFromIso)
+  open import Cubical.Homotopy.EilenbergMacLane.Properties using (isConnectedEM)
+  open import Cubical.Homotopy.Group.Base using (πGr)
+  open import Cubical.HITs.Truncation as Tr using (∣_∣ₕ)
+  open import Cubical.HITs.Nullification.Properties using (equivPreservesIsNull)
+  open import SRFormal.EMCorollaries using (πAb)
+  import SRFormal.ExtractEGeneral as G
+
+  private
+    ʃBR-conn4 : isConnected 4 (ʃ BR)
+    ʃBR-conn4 = ∣ fst ʃBR-isContr ∣ₕ
+      , Tr.elim (λ _ → isOfHLevelPath 4 (Tr.isOfHLevelTrunc 4) _ _) (λ y → cong ∣_∣ₕ (snd ʃBR-isContr y))
+
+    ʃBU-conn3 : isConnected 3 (ʃ BU)
+    ʃBU-conn3 = isConnectedRetractFromIso 3 (equivToIso (invEquiv (fst ʃBU≃∙K₂))) (isConnectedEM {G' = ℤAbGroup} 2)
+
+    K₂-null : isNull S (EM ℤAbGroup 2)
+    K₂-null = equivPreservesIsNull (invEquiv (fst ʃBU≃∙K₂)) (isNull-Null S)
+
+  -- the new E at U(1): π₁ of the fibre of ʃBR → ʃBU(1) is π₂ʃBU(1) (≅ ℤ, card 108)
+  U1-E≅π₂ : GroupIso (πGr 1 (G.ʃBG∙ S BR BU Bπ embase ʃBR-conn4 ʃBU-conn3))
+                     (πGr 0 (G.fibʃq S BR BU Bπ embase ʃBR-conn4 ʃBU-conn3))
+  U1-E≅π₂ = G.E≅π₂ S BR BU Bπ embase ʃBR-conn4 ʃBU-conn3
+
+  -- π₀ hofib of the cell at the test object K(ℤ,2) ≅ Hom(π₂ʃBU(1), ℤ)
+  U1-π₀hofib≅Hom : Iso (G.π₀hofib S BR BU Bπ embase ʃBR-conn4 ʃBU-conn3 ℤAbGroup K₂-null)
+                       (AbGroupHom (πAb (G.ʃBG∙ S BR BU Bπ embase ʃBR-conn4 ʃBU-conn3) 0) ℤAbGroup)
+  U1-π₀hofib≅Hom = G.π₀hofib≅Hom S BR BU Bπ embase ʃBR-conn4 ʃBU-conn3 ℤAbGroup K₂-null

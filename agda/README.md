@@ -171,6 +171,8 @@ cards 00–79. Cards 80–89, 91–93, 95–100 and 103 are Agda cards (90, 94, 
 | `SRFormal/SO3.agda` | SO(3) = SU(2)/±1 as a group; the double cover is a homomorphism | 176 |
 | `SRFormal/RP3.agda` | RP 3 is connected with π₁ ≠ 0 at every point (no `--cohesion`) | 176 |
 | `SRFormal/Cohesion/SO3Level.agda` | BSO(3); SO(3) not silent; E's second isomorphism at SO(3) (cited instance SO(3) ≅ ℝP³) | 176 |
+| `SRFormal/ExtractEGeneral.agda` | Beyond U(1): fiber of Πq connected with π₁ ≅ π₂ΠBG; π₀hofib ≅ H²(ΠBG; A) ≅ Hom(π₂ΠBG, A) at a discrete K(A,2), class ↦ id (generic in Null S, no `--cohesion`) | 188 |
+| `SRFormal/RP3Pi1.agda` | π₁(ℝP³) ≅ ℤ/2 at every base point (monodromy of S³ → ℝP³; no `--cohesion`) | 189 |
 | `SRFormal/EMMapsGeneral.agda` | (K(A,2) →∙ K(B,2)) ≅ Hom(A,B) with id ↦ id; H²(X;A) ≅ Hom(π₂X, A) for 1-connected X, fundamental class ↦ id (no `--cohesion`) | 177 |
 | `SRFormal/Cohesion/EGeneral.agda` | ΠBG 1-connected, π₂ΠBG ≅ π₁ΠG, H²(ΠBG; π₂ΠBG) ≅ Hom with the obstruction ↦ id, for every crisp G with connected shape | 177 |
 | `SURVEY.md` | Which statements of P1 and P3 the library makes provable (the accepted survey) | — |
