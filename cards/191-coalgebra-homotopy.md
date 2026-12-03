@@ -75,6 +75,10 @@ tensor-trick argument from K̂.
 ΔK̂ = ½(K̂ ⊗ 1 + 1 ⊗ K̂ + îp̂ε ⊗ K̂ + K̂ ⊗ îp̂)Δ (with Koszul signs) does hold at (1,1):
 ½(Kv ⊗ v + v ⊗ Kv) = π₂(u ⊗ v). Whether it holds on all of Ŝ(A[1]), and whether it suffices
 for i_δ, p_δ to be coalgebra maps, is not formalized: it needs the unshuffle coproduct on Sym.
+*Settled in card 193 (item 3 after Step 7 of 3 December):* the coproduct on Sym is built, and the
+symmetrized condition fails on Sym³ in this example (1/3 against 1/2 at the (1,2)-component).
+The question whether i_δ, p_δ are nonetheless coalgebra maps is answered there by computation
+only (yes, in the examples tried).
 
 ## Fidelity audit
 

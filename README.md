@@ -65,7 +65,7 @@ cards, not a formal bridge.
   identification of the two cohomologies (cubical cochains of an HDA versus maps from its
   realization into K(A, n)) is not formalized.
 - **BV / L∞ (Lean) and the hexagon (Agda).** The BV complex, the SDRs, the perturbation lemma
-  and the L∞ brackets (cards 32–53, 178–191) are Lean only; Agda has no linear-algebra layer.
+  and the L∞ brackets (cards 32–53, 178–191, 193) are Lean only; Agda has no linear-algebra layer.
   What both systems state is the class level the BV output lands in: Lean's `Hexagon` of abelian
   groups with exactness as hypotheses (cards 54–62) and Agda's modal fracture hexagon with its
   class groups (cards 110, 113, 115, 116). Card 168 ports the choice-free part of the Lean
@@ -445,6 +445,11 @@ Stages 1–19, the phase (d) survey and the survey of phases E and F with its fi
     relation of Grandis–Mauri (5), (16) for the concrete faces, degeneracies and connections; P2's
     precubical identity as (5) dualized; presheaves on `BoxP` as `Precubical`s; one printed case
     of (16) is a misprint in the source, refuted and corrected).
+45. **Item 3 after Step 7 of 3 December (Step 6's open question):** card 193 (the coproduct on
+    Sym: deconcatenation maps Sym^{p+q} into Sym^p ⊗ Sym^q; P2's K̂ fails the symmetrized
+    coalgebra-homotopy condition on Sym³, 1/3 against 1/2). By exact computation, not formalized,
+    i_δ and p_δ are nonetheless coalgebra maps in the examples tried
+    (`scripts/experiments/hpl_coalgebra.py`).
 
 The files of each stage:
 
@@ -528,6 +533,7 @@ The files of each stage:
 | `SRFormal/HPL/SymHat.lean` | The SDR on Sym^m and on Ŝ(A[1]) = Π_m Sym^m; the filtered HPL on it (Step 6 of 3 December) |
 | `SRFormal/HDA/CubicalIdentities.lean` | Grandis–Mauri's cocubical relations (5), (16) for the concrete maps; P2's precubical identity; presheaves on `BoxP` as `Precubical` (Step 7 of 3 December) |
 | `SRFormal/HPL/CoalgHomotopy.lean` | Coderivations and coalgebra homotopies on the tensor coalgebra; K∂K; P2's K̂ on Sym² (Step 6 of 3 December) |
+| `SRFormal/HPL/SymCoproduct.lean` | Block permutations and deconcatenation; the coproduct on Sym; P2's K̂ fails the symmetrized coalgebra-homotopy condition on Sym³ (item 3 after Step 7 of 3 December) |
 
 ### Stage 6: Spectral Realization on classes (P1 §3.3, P3 Lem roundtrip)
 
