@@ -689,6 +689,14 @@ external (∞,1)-layer, after the author has coordinated with InfinityCosmos. On
   - Left: the ℓ_k as coderivations of Sym, D² = 0 ⇔ L∞; the symmetrized coalgebra-homotopy
     condition.
 
+- **Step 7 of 3 December. Done** (cubical identities against a printed source).
+  - Card 192 (`CubicalIdentities.lean`): every relation of Grandis–Mauri (5), (16) for the
+    concrete maps; P2's precubical identity; every presheaf on `BoxP` is a `Precubical`.
+  - Finding about the source: Grandis–Mauri (16), case j = i − 1, α ≠ β, is misprinted
+    (δ^α_i ε_i should be δ^α_{i−1} ε_{i−1}).
+  - Left: `Precubical` → presheaf (needs the canonical factorization, their Lemma 4.1); their
+    Thm 5.2 (c).
+
 **Remaining after Steps 0–9 (for Step 10 and later).**
 - External (∞,1)-layer (decision 3): ∞-operads, chains on loop spaces (the homotopy-level F(I)),
   Lurie's theorem, factorization homology. (Def FA and the local-to-global axiom in degree 0 are
@@ -709,7 +717,7 @@ external (∞,1)-layer, after the author has coordinated with InfinityCosmos. On
   - Prop stability-mechanism beyond U(1).
 - Lie algebroids (from Step 5): Lie differentiation through 𝔻; global BRST/ghost/Russian.
 - Higher Deligne objects: Rem left-corner-real.
-- Cubical (from Step 7): `Precubical` as a presheaf; normalization; the identities' presentation
+- Cubical (from Step 7): `Precubical` as a presheaf (the converse of `toPrecubical`, card 192); normalization; the identities' presentation
   (Grandis–Mauri Thm 5.2 (c); the concrete site is checked against their Thm 5.2 (a)).
 - Spectrification (fiber = cofiber), optional.
 - Decisions for the author:

@@ -64,4 +64,9 @@ CubicalDoldKan : Prop := Nonempty (CubicalAbConn ≌ ChainComplex AddCommGrpCat 
 3. **Normalization** (the complex of P2 Def cubical-chains as the normalized complex of the
    completion) is not stated.
 
+4. **The identities, proved (Step 7 of 3 December, card 192).** Every relation of Grandis–Mauri
+   (5) and (16) is proved for `coface`, `codegen`, `coconn`. One printed case of (16)
+   (γ^β_j δ^α_i = δ^α_i ε_i for j = i − 1, α ≠ β) is a misprint: the maps give δ^α_{i−1} ε_{i−1}.
+   This does not affect `BoxC`, which is their Thm 5.2 (a).
+
 **Sign-off:** ☒ approved — 2026-12-02 (comparison with Grandis–Mauri added 2026-12-02)

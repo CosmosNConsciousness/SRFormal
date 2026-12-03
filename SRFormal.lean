@@ -76,6 +76,7 @@ import SRFormal.Atiyah.Invariant
 import SRFormal.Bord.CobordismHypothesis
 import SRFormal.HDA.Remarks
 import SRFormal.HDA.Connections
+import SRFormal.HDA.CubicalIdentities
 import SRFormal.BV.GhostNumber
 import SRFormal.Classes.Adjunction
 import SRFormal.SDR.ComplexB

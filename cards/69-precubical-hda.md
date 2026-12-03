@@ -42,6 +42,10 @@ def point : Precubical
    passes, concurrency) is not formalized.
 3. **The cubical completion.** X^Γ (degeneracies and connections adjoined freely) is not
    constructed. Mathlib has no cubical sets with connections (`docs/Roadmap.md`). All results in
-   cards 69–79 are about the precubical set itself, which is what P2 computes with.
+   cards 69–79 are about the precubical set itself, which is what P2 computes with. (Since Step 7
+   the completion is stated as a left adjoint, card 171.)
+4. **Checked against a printed source (Step 7 of 3 December, card 192).** The identity is
+   Grandis–Mauri (TAC 11 (2003)) relation (5), first line, dualized (`precubical_identity`), and
+   every presheaf on the precubical site gives a `Precubical` (`PrecubicalSet.toPrecubical`).
 
 **Sign-off:** ☒ approved — 2026-11-21
