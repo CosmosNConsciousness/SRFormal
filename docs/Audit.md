@@ -381,6 +381,12 @@ based ghosts, P2's convention for the forward propagator.
 |---|---|---|
 | 172 | P2 Main Theorem (iii) at U(1) stated; zero on homotopy groups; since the decisions of 3 December the null-homotopy is proved on every finitely generated subgroup by explicit division in ℚ (no choice; `QInjective` removed) | (a), restricted form; (c) for the homotopy-group part |
 
+## Step 7 of 3 December: card 192
+
+| Card | Content | Class |
+|---|---|---|
+| 192 | every relation of Grandis–Mauri (5) and (16) for the concrete faces, degeneracies and connections; P2's precubical identity as (5) dualized; every presheaf on `BoxP` is a `Precubical`; Grandis–Mauri (16), case j = i − 1, α ≠ β, refuted as printed and proved corrected | (a); added to the Def HDA row (stays (b)); finding about the printed source, not about P2 |
+
 ## Step 6 of 3 December: cards 190, 191
 
 | Card | Content | Class |
