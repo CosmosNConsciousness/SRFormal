@@ -1,6 +1,7 @@
-# Card 187 — P1 Lemma "The site dCart": a cited hypothesis (Layer 2)
+# Card 187 — P1 Lemma "The site dCart": out of reach
 
-**Status:** cited hypothesis (Layer 2, decision 2). Not proved; not counted. Nothing postulated.
+**Status:** out of reach (since the wording check after Step 7 of 3 December; before that a cited
+hypothesis). Not proved; not counted. Nothing postulated.
 
 **Paper reference:** P1 §2.1 (sec:tower), Lemma "The site $dCart$" (lem:dcart), new in the text of
 2 December. Step 1 of 3 December.
@@ -40,13 +41,25 @@ what makes Sh_∞(dCart) a model of those axioms (Schreiber Prop 4.4.8, Prop 3.4
 statement about the model, and a development that uses the axioms uses it only through that
 model. No Agda or Lean statement depends on it as a term.
 
+## Reclassification (wording check after Step 7 of 3 December)
+
+The lemma is the author's, not a cited theorem. Its content is the verification that dCart
+satisfies the hypotheses of Schreiber Prop 4.4.8 (an ∞-site whose objects have a point and
+contractible underlying space, closed under finite products, with Čech nerves of covers degreewise
+coproducts of representables and contractible realization, is ∞-cohesive). Prop 4.4.8 is the
+criterion; the lemma checks it for derived Cartesian spaces, by Schreiber §4.5 for 0-truncated D,
+and the Assumption after it is the author's premise for the other D. So it is not exactly a cited
+result, and it moves from the cited rows to "out of reach": stating it needs derived manifolds
+(Spivak 2010), Čech nerves of good covers and the nerve theorem. (Schreiber's text was not
+attached; the description of Prop 4.4.8 is from P1's own wording, "these are the conditions of".)
+
 ## Fidelity audit
 
 | Formal statement | Class | Paper sentence |
 |---|---|---|
-| — (cited) | cited hypothesis | Lemma dcart, and the Assumption after it |
+| — | out of reach | Lemma dcart, and the Assumption after it |
 
-**Not counted.** Cited rows are not formalization targets.
+**Not counted.** Out of reach: no formal statement.
 
 ## Differences from the paper
 

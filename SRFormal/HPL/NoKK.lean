@@ -162,6 +162,25 @@ theorem pδ_iδ_ne_one : pδ * iδ ≠ 1 := by
   have := congrFun (congrFun h 0) 0
   norm_num at this
 
+/-- **The side conditions (SDR3) fail too**: `K_δ i_δ ≠ 0`, `p_δ K_δ ≠ 0`, `K_δ² ≠ 0`. -/
+theorem Kδ_iδ_ne_zero : Kδ * iδ ≠ 0 := by
+  rw [Kδ_eq, iδ_eq]
+  intro h
+  have := congrFun (congrFun h 2) 0
+  norm_num [Matrix.mul_apply, Fin.sum_univ_succ] at this
+
+theorem pδ_Kδ_ne_zero : pδ * Kδ ≠ 0 := by
+  rw [pδ_eq, Kδ_eq]
+  intro h
+  have := congrFun (congrFun h 0) 4
+  norm_num [Matrix.mul_apply, Fin.sum_univ_succ] at this
+
+theorem Kδ_sq_ne_zero : Kδ * Kδ ≠ 0 := by
+  rw [Kδ_eq]
+  intro h
+  have := congrFun (congrFun h 2) 4
+  norm_num [Matrix.mul_apply, Fin.sum_univ_succ] at this
+
 end NoKK
 
 end SRFormal

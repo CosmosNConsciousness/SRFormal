@@ -38,6 +38,7 @@ import SRFormal.HPL.Dictionary
 import SRFormal.HPL.Tensor
 import SRFormal.HPL.SymLift
 import SRFormal.HPL.NoKK
+import SRFormal.HPL.HEData
 import SRFormal.HPL.TensorPow
 import SRFormal.HPL.Koszul
 import SRFormal.HPL.SymHat

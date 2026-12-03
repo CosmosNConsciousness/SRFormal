@@ -848,3 +848,9 @@ open SRFormal BordDir
 #print axioms SRFormal.HDA.Conn.gm16_printed_false
 #print axioms SRFormal.HDA.Conn.precubical_identity
 #print axioms SRFormal.HDA.Conn.PrecubicalSet.toPrecubical
+#print axioms SRFormal.HEData.ofSDR
+#print axioms SRFormal.HEData.Perturbation.key
+#print axioms SRFormal.HEData.Perturbation.perturbed
+#print axioms SRFormal.NoKK.Kδ_iδ_ne_zero
+#print axioms SRFormal.NoKK.pδ_Kδ_ne_zero
+#print axioms SRFormal.NoKK.Kδ_sq_ne_zero
