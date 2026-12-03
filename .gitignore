@@ -2,3 +2,4 @@
 /agda/.deps
 /agda/_build
 /agda/cohesion-test/_build
+__pycache__/

@@ -13,6 +13,8 @@ if [ -n "$bad" ]; then echo "NON-STANDARD AXIOMS:"; echo "$bad"; exit 1; fi
 echo "$(echo "$out" | wc -l) results, axioms within {propext, Classical.choice, Quot.sound}"
 echo "== Agda (--cubical --safe)"
 bash agda/build.sh
+echo "== Axiom ledger (generated from the build; must match the committed files)"
+python3 scripts/ledger.py --check
 echo "== Blueprint (names resolve, site up to date)"
 python3 scripts/blueprint.py --check
 echo "all checks passed"

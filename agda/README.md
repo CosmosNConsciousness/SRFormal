@@ -32,6 +32,10 @@ Every file starts with `{-# OPTIONS --cubical --safe --guardedness #-}`, and
 silences a warning that indexed pattern matches on `Fin` do not compute along transports. The
 option is a warning setting, not an unsafe option.
 
+The generated ledger ([`docs/Ledger.md`](../docs/Ledger.md), "Agda files") lists every file's
+OPTIONS, pragmas, postulates and `--rewriting`, and whether `build.sh` reaches it; it also lists
+the axiom parameters in the full type of every counted Agda result, as Agda reports it.
+
 ## Building
 
 ```bash
