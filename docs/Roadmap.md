@@ -708,6 +708,17 @@ external (∞,1)-layer, after the author has coordinated with InfinityCosmos. On
     the text of 2 December; `blueprint.py --check` fails if a statement or a P3 row is unassigned.
   - Open: Defs 2.1 and 2.3 have no PaperMap row (not classified).
 
+- **Item 3 after Step 7 of 3 December. Done** (Step 6's open question).
+  - Card 193 (`SymCoproduct`): block permutations and deconcatenation; the coproduct on Sym
+    (deconcatenation of symmetric tensors lands in Sym^p ⊗ Sym^q); P2's K̂ fails the symmetrized
+    coalgebra-homotopy condition on Sym³ (ℚ example, 1/3 against 1/2).
+  - Computed, not formalized (`scripts/experiments/hpl_coalgebra.py`): i_δ and p_δ are
+    coalgebra maps and ∂_B^δ a coderivation in the examples tried, through arity 4.
+  - Answer to the question: P2's L∞-morphism claim needs more than the Cattaneo–Mnev citation,
+    namely an argument that the HPL with this K̂ yields coalgebra maps, or a source that proves it.
+  - Left: a proof of that (a candidate mechanism: K̂ = ∫₀¹ H_t dt, H_t the coderivation of K
+    along Ŝ((1−t) + t·ip)).
+
 **Remaining after Steps 0–9 (for Step 10 and later).**
 - External (∞,1)-layer (decision 3): ∞-operads, chains on loop spaces (the homotopy-level F(I)),
   Lurie's theorem, factorization homology. (Def FA and the local-to-global axiom in degree 0 are
@@ -716,9 +727,10 @@ external (∞,1)-layer, after the author has coordinated with InfinityCosmos. On
 - Lean algebra (from Step 6; Step 10a (b) did the pass-filtration terms k ≥ 3, the symmetrization
   step and the BV Laplacian with Berezin integration, cards 178–180; the full BCH series and
   all-orders ℓ_k on the HDA are not P2 statements):
-  - the arity-k coderivations of the ℓ_k on Sym, the unshuffle coproduct, and D² = 0 ⇔ the L∞
-    relations (Step 6 of 3 December did the S_m action, Ŝ(A[1]) and the tensor coalgebra,
-    cards 190, 191); whether P2's K̂ is a coalgebra homotopy in the symmetrized sense;
+  - the arity-k coderivations of the ℓ_k on Sym, and D² = 0 ⇔ the L∞ relations (Step 6 of
+    3 December did the S_m action, Ŝ(A[1]) and the tensor coalgebra, cards 190, 191; item 3
+    after Step 7 the coproduct on Sym and the symmetrized condition, which fails, card 193);
+    a proof that the HPL with P2's K̂ yields coalgebra maps (true in the computed examples);
   - the BV pushforward along a gauge-fixing Lagrangian (cited, Cattaneo 2026);
   - SDR instances in Mathlib form.
 - General G (from Step 4; Step 10a (a) did SU(2), SO(3), P3 Thm 4.6 / Cor 4.8 at SU(2), and
