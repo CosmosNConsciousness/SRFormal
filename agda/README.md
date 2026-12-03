@@ -163,7 +163,8 @@ cards 00–79. Cards 80–89, 91–93, 95–100 and 103 are Agda cards (90, 94, 
 | `SRFormal/Cohesion/Stage6Port.agda` | Stage 6's class-level theorems over the Agda hexagon record (no `--cohesion`) | 168 |
 | `SRFormal/Cohesion/RationalRegulator.agda` | P2 Main Theorem (iii) at U(1), stated; zero on homotopy groups | 172 |
 | `SRFormal/NullCriterion.agda` | a null-homotopy criterion for maps out of K(A,1): the fibre group, its centrality, extension along the kernel (no `--cohesion`) | 174 |
-| `SRFormal/Cohesion/RationalRegulatorProof.agda` | P2 Main Theorem (iii) at U(1), proved from `QInjective` (Baer; the one use of choice) | 172 |
+| `SRFormal/FGExtension.agda` | extension along a finite direct sum of cyclic groups by explicit division (the finitely generated case of Baer's theorem, no choice); division in ℚ; ℤ² (no `--cohesion`) | 172 |
+| `SRFormal/Cohesion/RationalRegulatorProof.agda` | P2 Main Theorem (iii) at U(1) on finitely generated groups: the rationalized regulator restricted along any ψ : A' → ♭U(1) is null; the torus example | 172 |
 | `SRFormal/Quaternions.agda` | the Hamilton product on R⁴ and the group SU(2) on the unit 3-sphere, for every commutative ring (`--cohesion` only because Cited's spheres are imported) | 175 |
 | `SRFormal/Cohesion/SU2Level.agda` | BSU(2); SU(2) silent; τ_{≤4}ΠBSU(2) ≃∙ K(ℤ,4); P3 Thm 4.6's Φ at SU(2) (cited shape hypothesis) | 175 |
 | `SRFormal/SO3.agda` | SO(3) = SU(2)/±1 as a group; the double cover is a homomorphism | 176 |
