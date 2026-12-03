@@ -43,4 +43,13 @@ reg-π₂-zero : fst (πHom 1 reg∙) x ≡ 1g           -- π₂(reg^intra) = 0
    topology, as a group.
 3. **Axioms used:** those of card 118.
 
+**Hypotheses (item 3 after the review of #55–#58).** Only `ΓÊ≃B♭U` (and what is derived from
+it) uses the form resolution, through ♭Λ¹ = ∗. The rest of the lemma no longer depends on it:
+- the 1-truncation, `isGroupoid-ΓÊ` (from the h-level of BU(1)_conn);
+- `π-vanish`, `reg∙`, `reg-π₂-zero`, `Φʃ`.
+
+These are stated in `Cohesion/RegIntraU1.agda`. The hypothesis is essential for `ΓÊ≃B♭U` itself.
+For example, form data with d₀ = 0 and Λ¹ ≠ 0 give BU(1)_conn ≃ BU(1) × Λ¹. Then
+♭BU(1)_conn ≃ ♭BU(1) × ♭Λ¹, which is not connected (argued, not formalized). The row stays (d).
+
 **Sign-off:** ☒ approved — 2026-11-26

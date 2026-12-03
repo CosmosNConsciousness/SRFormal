@@ -728,6 +728,10 @@ external (∞,1)-layer, after the author has coordinated with InfinityCosmos. On
 - **Item 4 after the review of #55–#58. Done** (P3 Defs 2.1, 2.3): Agda cards 194
   (`IdentityType.agda`) and 195 (`ChargeOfLevel.agda`), both (b) definitions, specified. Every
   numbered P3 statement now has a PaperMap row or a remark-audit status.
+- **Item 3 after the review of #55–#58. Done** (the nine (d) rows): four move to (c) (P2 Main
+  Thm (iii) at U(1), P3 Cor phi-vs-reg, the intrinsic cell, Rem classifying-objects-status); five
+  stay (d) with the hypothesis essential (`Audit.md`). Groups: (a) 80, (b) 11, (c) 17, (d) 5.
+  Open: no section without exactness at ♭U(1); the U(1) clause and J(X) without ♭Λ¹ = ∗.
 
 **Remaining after Steps 0–9 (for Step 10 and later).**
 - External (∞,1)-layer (decision 3): ∞-operads, chains on loop spaces (the homotopy-level F(I)),
