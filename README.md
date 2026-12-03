@@ -455,6 +455,10 @@ Stages 1–19, the phase (d) survey and the survey of phases E and F with its fi
     (N counts the factors in ker p), so i_δ and p_δ are coalgebra maps and ∂_B^δ a coderivation
     in every arity; the source that covers P2's construction exactly is Berglund (AGT 2014)
     Thm 1.5 with his symmetrized tensor-trick homotopy, which is P2's K̂.
+47. **Item 4 after the review of #55–#58 (P3 Defs 2.1, 2.3):** Agda cards 194 (the identity type
+    as {a} ×^h_A {b} and as the fiber of the path object A^I → A × A) and 195 (the charge of a
+    level, π₀ of the sections of Ad P; [X, G] for trivial Ad P; ℤ at U(1) on S¹). Both specified,
+    not counted.
 
 The files of each stage:
 

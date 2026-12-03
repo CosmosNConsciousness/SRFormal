@@ -47,7 +47,7 @@ rows: P3 Thm 4.6 (thm:charge-witness-general), EM part ;; P3 Lem 3.1 (lem:deloop
 plain: For k = 0, any group E: the first delooping BE has π₁ ≅ E and Φ(n) is the n-fold concatenation of the generating loop; for k ≥ 1 the group must be abelian.
 
 ## def:identity-type
-status: no PaperMap row
+rows: P3 Def identity-type (Semantic Identity Type in DCCT)
 plain: The identity type Id_A(a, b) means the space of paths from a to b; for the discrete shape corner it is the ordinary path space.
 
 ## def:inhabited
@@ -55,8 +55,7 @@ rows: P3 Def inhabited (Inhabited Identity Type)
 plain: An identity type is inhabited when it has a term; loop types always are, so what matters below is which class a term carries.
 
 ## def:spec
-status: no PaperMap row; its value at U(1) on C_N is P1 Lem large-gauge-charge
-cards: 24, 82
+rows: P3 Def spec (The charge of a level)
 plain: The charge of a level is the group of large gauge transformations modulo small ones, π₀ of the gauge group.
 
 ## rem:spec-correction
