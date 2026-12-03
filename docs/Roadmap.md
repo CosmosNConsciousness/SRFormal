@@ -75,7 +75,8 @@ Not formalized from Stage 5, and left for later or out of reach:
 - **The symmetrization to Sym^m and the completed cofree coalgebra Ŝ(A[1])**, with L∞-structures
   as square-zero coderivations, and the HPL applied on Ŝ(A[1]) (P2 §6.6). This needs the
   symmetric coalgebra, Koszul-signed symmetrizers π_m, ι_m in characteristic 0, and coderivations.
-  None of these is in Mathlib.
+  None of these is in Mathlib. (Step 6 of 3 December: the symmetrizers, Sym^m, Π_m and the HPL on
+  Ŝ(A[1]) are done, card 190; coderivations on the tensor coalgebra, card 191.)
 - **The perturbation δ = Σ_{k≥2} κ^{k−1} ℓ_k(x, …, x)/k!** built from multilinear brackets on V⟦κ⟧
   (multiple Cauchy products). Only the κℓ₂ term is constructed (card 48). Stage 7 constructs ℓ₂ on
   cubical cochains through degree 2 (cards 72, 78); ℓ_k for k ≥ 3 remains out of reach.
@@ -256,7 +257,7 @@ cards 102, 103) and one P3 item (the wreath product: card 101).
 | P2 | Thm "Lurie" (E₁-algebras = locally constant factorization algebras on ℝ) | ∞-operads, factorization algebras |
 | P2 | Thm "Cubical Dold–Kan" | cubical sets with connections and their Dold–Kan correspondence (Brown–Higgins) |
 | P2 | Main Theorem (iii) (the regulator after rationalization) | rational homotopy theory, the rational model 𝓜(Π Ê), the shape modality |
-| P2 | the HPL on the cofree coalgebra Ŝ(A[1]) (§6.6) | completed symmetric coalgebras and coderivations |
+| P2 | the HPL on the cofree coalgebra Ŝ(A[1]) (§6.6) | completed symmetric coalgebras and coderivations (done in a restricted form, Step 6 of 3 December, cards 190, 191; the ℓ_k as coderivations of Sym remain) |
 | P2 | the brackets ℓ_k for k ≥ 3 and the L∞-structure extending ℓ₁ (§6.6) | L∞-algebras and the homotopy transfer theorem |
 | P2 | the quantum BV pushforward | the quantum BV formalism (BV Laplacian, effective action, Feynman expansion) |
 | P2 | the equivalence of the master equation with Q_BV² = 0 | super vector spaces with graded odd-symplectic structure |
@@ -678,6 +679,16 @@ external (∞,1)-layer, after the author has coordinated with InfinityCosmos. On
     cited shape, π₁(ʃSO(3)) ≅ ℤ/2 and E ≅ ℤ/2 at SO(3).
   - Left: the π₀hofib form at SO(3) (K(ℤ/2,2) discrete); k ≥ 2 comparisons.
 
+- **Step 6 of 3 December. Done** (Koszul-signed S_m action, Ŝ(A[1]), coderivations).
+  - Card 190 (`TensorPow`, `Koszul`, `SymHat`): the S_m action with Koszul signs on A^{⊗m} as a
+    group homomorphism; ∂_m, i^{⊗m}, p^{⊗m} equivariant; the SDR on A^{⊗m}, Sym^m and Π_m Sym^m;
+    the filtered HPL on Ŝ(A[1]) for an abstract δ.
+  - Card 191 (`CoalgHomotopy`): ∂_m a coderivation and K_m a coalgebra homotopy of the tensor
+    coalgebra; K∂K = K − K²∂ and the coalgebra-homotopy defect of K∂K; P2's K̂ on Sym² is not a
+    one-sided coalgebra homotopy (ℚ example).
+  - Left: the ℓ_k as coderivations of Sym, D² = 0 ⇔ L∞; the symmetrized coalgebra-homotopy
+    condition.
+
 **Remaining after Steps 0–9 (for Step 10 and later).**
 - External (∞,1)-layer (decision 3): ∞-operads, chains on loop spaces (the homotopy-level F(I)),
   Lurie's theorem, factorization homology. (Def FA and the local-to-global axiom in degree 0 are
@@ -686,7 +697,9 @@ external (∞,1)-layer, after the author has coordinated with InfinityCosmos. On
 - Lean algebra (from Step 6; Step 10a (b) did the pass-filtration terms k ≥ 3, the symmetrization
   step and the BV Laplacian with Berezin integration, cards 178–180; the full BCH series and
   all-orders ℓ_k on the HDA are not P2 statements):
-  - the Koszul-signed S_m action on tensor powers, Ŝ(A[1]) = Π_m Sym^m and coderivations;
+  - the arity-k coderivations of the ℓ_k on Sym, the unshuffle coproduct, and D² = 0 ⇔ the L∞
+    relations (Step 6 of 3 December did the S_m action, Ŝ(A[1]) and the tensor coalgebra,
+    cards 190, 191); whether P2's K̂ is a coalgebra homotopy in the symmetrized sense;
   - the BV pushforward along a gauge-fixing Lagrangian (cited, Cattaneo 2026);
   - SDR instances in Mathlib form.
 - General G (from Step 4; Step 10a (a) did SU(2), SO(3), P3 Thm 4.6 / Cor 4.8 at SU(2), and

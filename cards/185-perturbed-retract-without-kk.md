@@ -71,7 +71,9 @@ K̂² = 0: i_δ and p_δ are chain maps, (∂_B^δ)² = 0, and (SDR2) for K_δ.
 A possible correction: "The perturbed $i_\delta$, $p_\delta$ and $\partial_B^\delta$ are chain
 maps and $(\partial_B^\delta)^2=0$ without $\hat K^{2}=0$; the identity $p_\delta i_\delta=\id$
 uses it." The paper's previous sentence, the replacement K̂ ↦ K̂∂K̂ (card 53, `SDR.ofNoKK`),
-supplies K̂² = 0, so the construction of §6.6 is not affected.
+supplies K̂² = 0, so the construction of §6.6 is not affected. On Ŝ(A[1]) the replacement is
+built into `SDR.symSDR` (card 190); card 191 shows K∂K = K − K²∂ and settles when the
+replacement preserves a coalgebra homotopy.
 
 ## Differences from the paper
 

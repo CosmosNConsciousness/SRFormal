@@ -23,10 +23,10 @@ parameters (README, Foundations).
 | Paper | Statements formalized (rows below) | proved as stated | with an extra hypothesis or in a restricted form | out of reach | specified, not counted |
 |---|---|---|---|---|---|
 | P1 — Spectral Realization | 43 (25 Lean, 18 Agda) | 12 | 31 | 1 | 17 |
-| P2 — Causal Factorization Algebras | 47 (45 Lean, 2 Agda) | 25 | 22 | 2 | 10 |
+| P2 — Causal Factorization Algebras | 48 (46 Lean, 2 Agda) | 25 | 23 | 1 | 10 |
 | P3 — Causal Topological Quantum Field Theory | 22 (9 Lean, 13 Agda) | 6 | 16 | 0 | 7 |
 
-Since Step 0 there are also **pending** rows (5 after the decisions of 3 December: definitions not yet stated and author's claims in remarks; section "Pending") and 3 rows that are **not targets** (interpretive, metatheoretic, or needing choice). The total is 112 statements formalized across P1–P3 (after the decisions of 3 December): 79 in Lean, where 789 results are checked in
+Since Step 0 there are also **pending** rows (5 after the decisions of 3 December: definitions not yet stated and author's claims in remarks; section "Pending") and 3 rows that are **not targets** (interpretive, metatheoretic, or needing choice). The total is 113 statements formalized across P1–P3 (after Step 6 of 3 December): 80 in Lean, where 819 results are checked in
 `scripts/Axioms.lean`, and 33 in Cubical Agda, checked with `--cubical --safe --guardedness` by
 `agda/build.sh` (Agda cards 80–89, 91–93, 95–100, 103–131, 134, 135, 142, 143, 149–151, 155–168, 172, 174–177, 186, 188, 189; cards 104–126, 128–130, 134, 135, 143, 150, 151, 161–164, 166, 167, 172, 175–177, 188, 189 add `--cohesion` except the generic
 cards 121, 123 and 126 and the generic files of cards 188 (`ExtractEGeneral.agda`) and 189 (`RP3Pi1.agda`); cards 109 and 187 are cited hypotheses). Three further rows are from P4 Thm 8.1 and are not counted above. Thirty-four statements are **specified, not formalized**: their cards define the paper's object but prove nothing beyond definitions and generic facts. The column **Class** of every table gives each row's class: (a) content, (b) specification, (c) restatement. Only (a) rows are counted. See "Specified, not formalized" below, and [`docs/Audit.md`](Audit.md) for the per-card audit.
@@ -65,7 +65,6 @@ cards 121, 123 and 126 and the generic files of cards 188 (`ExtractEGeneral.agda
       card 135);
   - **P2** (Thm "Lurie" and Thm "Cubical Dold–Kan" are cited theorems since Stage 26, not targets):
     - Main Theorem (iii) (the regulator after rationalization);
-    - the HPL on the cofree coalgebra Ŝ(A[1]) (§6.6);
     - the quantum BV pushforward.
   - **P3:**
     - none (the directed HoTT comparison of §6 is metatheoretic, not a target, since Step 0; "the
@@ -251,6 +250,24 @@ cards 121, 123 and 126 and the generic files of cards 188 (`ExtractEGeneral.agda
   - P2's ghost–field vertices ℓ_k are formalized at all orders from the Bernoulli series (card 136).
     The interaction-vertices row stays counted once. The out-of-reach entry is now the
     L∞-relations alone (Grassmann ghosts).
+
+- **Changes with Step 6 of 3 December** (Koszul-signed S_m action, Ŝ(A[1]), coderivations).
+  - New counted row "P2 §6.6, the HPL on Ŝ(A[1])" (cards 190, 191), restricted. It leaves the
+    out-of-reach table, by this map's definition (a restricted formal form now exists): the
+    Koszul-signed S_m action on A^{⊗m} is a group homomorphism commuting with ∂_m, i^{⊗m} and
+    p^{⊗m}; the SDR on A^{⊗m} (telescoping), on Sym^m = range π_m (K̂∂̂K̂), and on Π_m Sym^m;
+    the filtered HPL on it, for any linear δ raising the κ-filtration with (∂̂ + δ)² = 0.
+  - Coderivations: on the tensor coalgebra (deconcatenation) ∂_m is a coderivation and K_m a
+    coalgebra homotopy. The K̂ ↦ K̂∂K̂ question (card 191): K∂K = K − K²∂ in general, so the
+    replacement is the identity when K² = 0, and K∂K is again a coalgebra homotopy exactly when
+    (K²ε ⊗ ∂ + ip∂ ⊗ K²)Δ = 0. P2's symmetrized K̂ on Sym² is not a one-sided coalgebra homotopy
+    (a 2-dimensional ℚ example with K² = 0), so P2's "L∞-morphisms" rests on the citation of
+    Cattaneo–Mnev. An observation, not a false sentence; the symmetrized condition is open.
+  - Not formalized: the arity-k coderivations of the ℓ_k, the unshuffle coproduct on Sym,
+    D² = 0 ⇔ the L∞ relations.
+  - Counts: 113 counted (80 Lean, 33 Agda), 34 specified, 2 out of reach, 5 pending, 3 not
+    targets, 8 cited rows. P2: 48 counted (25 as stated, 23 restricted), 1 out of reach.
+    819 results in `scripts/Axioms.lean`.
 
 - **Changes with Step 2 of 3 December** (E beyond U(1); π₁(SO(3)) ≅ ℤ/2).
   - The counted row P1 §2.3.1 / §2.4.4 (intrinsic cell) gains, beyond U(1) (card 188): for a
@@ -651,7 +668,8 @@ is N ≥ 1, so every row below covers the paper's N ≥ 2 (more general; no cont
 | P2 Prop "Convergence of the intra-node chain" = P1 Prop 2.5 | (i) finiteness, (ii) Cauchy, (iii) convergence to the unique fixed point, (iv) non-attainment, (v) gauge-fixed, and "It solves the interacting Maurer--Cartan equation $Q_{\mathrm{free}}\mathcal{O}_\infty+\delta(\mathcal{O}_\infty)=0$ exactly when $a$ satisfies the transferred equation $p\,\delta(\mathcal{O}_\infty)=0$" (2 Dec), both directions; linear case i^{(n)} → i_δ. | `coeff_stable`, `cauchy`, `Olim`, `tendsto`, `Olim_fixed`, `fixed_unique`, `nonattainment`, `constant_of_zero`, `Olim_gauge_fixed`, `O_gauge_fixed`, `iLin_tendsto_iδ` — `HPL/PassChain.lean`; `Bianchi`, `p_of_fixed`, `mc_residual`, `transferred_of_mc`, `mc_of_transferred`, `Olim_mc_iff`, `Olim_mc_iff_of_closed`, `bianchi_of_linear`, `raises_neg` — `HPL/MaurerCartan.lean` | [50](../cards/50-convergence.md), [184](../cards/184-maurer-cartan-limit.md) | (i) as coefficient stabilization; convergence is κ-adic. (v) Maurer–Cartan: (⇒) uses only p i = 1, p K = 0, p a chain map; (⇐) uses the curvature identity dA(δx) = D_x(dA x + δx) with D_x raising the filtration (from the L∞ relations; non-vacuous for linear δ); the transferred equation is dB a + pδ(O_∞) = 0, the paper's form when dB a = 0 (card 184). | (a) |
 | P2 §6.7 (pass n finishes edge n) | With δ local and K strictly forward, O_n and O_m agree on τ ≤ n; stationary from pass N. | `AgreeLe`, `AgreeLt`, `LocalIn`, `StrictlyForward`, `Tc_forward`, `Oc_agree`, `Oc_stationary`, `DEC.fwdK_not_strictlyForward`, `DEC.fwdKc`, `DEC.fwdK_eq_fwdKc`, `DEC.fwdKc_strictlyForward`, `DEC.fwdK_forward_of_mean` — `HPL/Causality.lean` | [51](../cards/51-causality.md) | Needs K(0) = 0; the forward K is strictly forward only with Ā fixed. | (a) |
 | P2 Cors "Synthesis Lift = ι_int", "Analysis Projection = π_int"; Thm "SR is the Geometric HPL" | i_δ = ι_int, p_δ = π_int, (p_int 𝓕)(a) = 𝓕(i_δ a); the passes iterate T_a and converge to ι_int. | `iotaInt`, `piInt`, `Kint`, `pushforward`, `interactingSDR`, `SR_is_HPL` — `HPL/Dictionary.lean` | [52](../cards/52-dictionary.md) | Corollaries as definitions; geometric reading not formalized. | (a) |
-| P2 §6.6 (sec:sdr-lift) | The SDR lifts to A^{⊗m} by the telescoping identity; K ↦ K∂K secures K² = 0. 2 Dec: "The perturbed $i_\delta$, $p_\delta$ and $\partial_B^\delta$ do not use $\hat K^{2}=0$, which only $K_\delta$ requires." | `SDR.ofNoKK`, `SDR.Sign`, `SDR.tensor`, `SDR.tensorSign`, `SignedSDR`, `SignedSDR.pow`, `SignedSDR.pow_succ_K_tmul` — `HPL/Tensor.lean`; `SDR.ConjData`, `SDR.conj`, `avg`, `avg_idem`, `SDR.Equivariant`, `SDR.avgSDR` — `HPL/SymLift.lean`; `pδ_iδ_of_noKK`, `pδ_iδ`, `pδ_iδ_ne_one`, `iδ_chain`, `pδ_chain`, `dBδ_sq`, `homotopyδ`, `K_sq_ne_zero` — `HPL/NoKK.lean` | [53](../cards/53-tensor-lift.md), [179](../cards/179-sym-lift.md), [185](../cards/185-perturbed-retract-without-kk.md) | Unsymmetrized, with Koszul signs. The symmetrization step (conjugating by π_m, ι_m; averaging over a finite group with \|G\| invertible) is proved in general (card 179, Step 10a (b)); the S_m action on the signed tensor powers, Sym^m itself and coderivations are not formalized. **Paper finding (card 185):** the K̂² sentence is false for p_δ i_δ = id: without K̂² = 0, p_δ i_δ = 1 + p𝒜K̂²𝒜i, and a 6-dimensional counterexample over ℚ has p_δ i_δ = ½; the chain-map properties, (∂_B^δ)² = 0 and (SDR2) hold. The construction is unaffected, since K̂ ↦ K̂∂K̂ supplies K̂² = 0. | (a) |
+| P2 §6.6 (sec:sdr-lift) | The SDR lifts to A^{⊗m} by the telescoping identity; K ↦ K∂K secures K² = 0. 2 Dec: "The perturbed $i_\delta$, $p_\delta$ and $\partial_B^\delta$ do not use $\hat K^{2}=0$, which only $K_\delta$ requires." | `SDR.ofNoKK`, `SDR.Sign`, `SDR.tensor`, `SDR.tensorSign`, `SignedSDR`, `SignedSDR.pow`, `SignedSDR.pow_succ_K_tmul` — `HPL/Tensor.lean`; `SDR.ConjData`, `SDR.conj`, `avg`, `avg_idem`, `SDR.Equivariant`, `SDR.avgSDR` — `HPL/SymLift.lean`; `pδ_iδ_of_noKK`, `pδ_iδ`, `pδ_iδ_ne_one`, `iδ_chain`, `pδ_chain`, `dBδ_sq`, `homotopyδ`, `K_sq_ne_zero` — `HPL/NoKK.lean` | [53](../cards/53-tensor-lift.md), [179](../cards/179-sym-lift.md), [185](../cards/185-perturbed-retract-without-kk.md) | Unsymmetrized, with Koszul signs. The symmetrization step (conjugating by π_m, ι_m; averaging over a finite group with \|G\| invertible) is proved in general (card 179, Step 10a (b)); the Koszul-signed S_m action, Sym^m, the product over m and the HPL on Ŝ(A[1]) are proved in the next row (card 190), coderivations on the tensor coalgebra and the K̂ ↦ K̂∂K̂ question in card 191. **Paper finding (card 185):** the K̂² sentence is false for p_δ i_δ = id: without K̂² = 0, p_δ i_δ = 1 + p𝒜K̂²𝒜i, and a 6-dimensional counterexample over ℚ has p_δ i_δ = ½; the chain-map properties, (∂_B^δ)² = 0 and (SDR2) hold. The construction is unaffected, since K̂ ↦ K̂∂K̂ supplies K̂² = 0. | (a) |
+| P2 §6.6 (sec:sdr-lift), the HPL on Ŝ(A[1]) | "… $\hat S(i)$, $\hat S(p)$, $\hat K$ … form a strong deformation retract of $\hat S(A[1])$ onto $\hat S(B[1])$, after replacing $\hat K$ by $\hat K\,\partial\,\hat K$ if necessary to secure $\hat K^{2}=0$"; "Since $\partial$, $\id$ and $(ip)^{\otimes m}$ commute with the symmetric group action, conjugating by $\pi_m$ and $\iota_m$ preserves this identity"; the HPL "is applied to the lifted retract". | `kSum`, `pw`, `SDR.powDA`, `SDR.powK`, `SDR.kSum_sq`, `SDR.powSDR` — `HPL/TensorPow.lean`; `Koszul.kz`, `Koszul.kz_mul`, `Koszul.rho`, `Koszul.rho_homog`, `Koszul.kSum_rho`, `Koszul.pw_rho` — `HPL/Koszul.lean`; `SDR.pi`, `SDR.powEquivariant`, `SDR.symSDR`, `SDR.hatSDR`, `SDR.hat_KK`, `SDR.hatPerturbed` — `HPL/SymHat.lean`; `TensorPow.kSum_deconcat`, `SDR.powDA_coder`, `SDR.powK_coalg`, `KdK_eq`, `KdK_defect`, `SymCounterexample.sym2_not_coalgebra_homotopy` — `HPL/CoalgHomotopy.lean` | [190](../cards/190-sym-hat-sdr.md), [191](../cards/191-coalgebra-homotopy.md) | Restricted: the Koszul-signed S_m action on A^{⊗m} (a group homomorphism), Sym^m as the invariants, the SDR on Π_m Sym^m with K̂∂K̂, and the filtered HPL on it, over any field of characteristic 0; δ is any linear map raising the κ-filtration with (∂̂ + δ)² = 0. Not formalized: the arity-k coderivations of the ℓ_k, the unshuffle coproduct on Sym, and D² = 0 ⇔ the L∞ relations. Coderivations and coalgebra homotopies are proved on the tensor coalgebra; K∂K = K − K²∂, and P2's K̂ on Sym² is not a one-sided coalgebra homotopy (card 191, an observation, not a false sentence). | (a) |
 
 ## P1 §3.3 and P3 Lem roundtrip — Spectral Realization on classes (Stage 6)
 
@@ -804,7 +822,6 @@ These are the summary's "out of reach" column.
 | Paper and location | Statement | Missing theory | Class |
 |---|---|---|---|
 | P1 Lem "Failure modes of the compactness condition" (lem:compactness-failure), parts (i) and (ii) | (i) non-compact base, continuous spectrum, failure of finite-dimensionality; (ii) non-compact semisimple part, no invariant fiber metric | (i) spectral theory of Laplacians on non-compact manifolds (compact resolvent, continuous spectrum); (ii) invariant forms on non-compact semisimple Lie algebras and gauge-covariant operators on ad P (part (iii) is counted, card 135) | — |
-| P2 §6.6, HPL on the cofree coalgebra | the HPL on Ŝ(A[1]) | the S_m action with Koszul signs on the tensor powers, the completed product Ŝ = Π_m Sym^m, and coderivations (the symmetrization step itself is proved in general, card 179) | — |
 | P2 quantum BV pushforward | δ + ħΔ_BV and its homological perturbation | the pushforward along a Lagrangian with a gauge-fixing fermion, and the homological perturbation for δ + ħΔ (cited, Cattaneo 2026); the BV Laplacian, Δ² = 0, the BV relation and Berezin integration with odd Stokes are proved on the odd model (card 180, supporting) | — |
 
 ### Pending: definitions not yet stated, and author's claims in remarks (Step 0 audit)

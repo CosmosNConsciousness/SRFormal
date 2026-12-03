@@ -1,8 +1,8 @@
 # Card 179 — The symmetrization step of the lift to Ŝ(A[1])
 
 **Status:** proved, in general. Built with Lean 4 and Mathlib. No `sorry`. Axioms: `propext`,
-`Classical.choice`, `Quot.sound`. Step 10a (b). It extends card 53. The row stays restricted:
-the S_m action on signed tensor powers is not constructed.
+`Classical.choice`, `Quot.sound`. Step 10a (b). It extends card 53. The S_m action on signed tensor
+powers is constructed on top of it in card 190 (Step 6 of 3 December).
 
 **Paper reference:** P2 §6.6 (sec:sdr-lift): "Since $\partial$, $\id$ and $(ip)^{\otimes m}$
 commute with the symmetric group action, conjugating by $\pi_m$ and $\iota_m$ preserves this
@@ -44,9 +44,10 @@ to commute with the action, as at P2's (ip)^{⊗r} ⊗ K ⊗ id^{⊗s}.
 
 ## Differences from the paper
 
-1. **General group, not S_m on Sym^m(A[1]).** The S_m action with Koszul signs on card 53's signed
-   tensor powers is not constructed, and neither is the product Ŝ = Π_m. So P2's Ŝ(A[1]) is reached
-   only through this general step.
-2. **Coderivations and the HPL on Ŝ(A[1])** (the out-of-reach row) are not formalized.
+1. **General group, not S_m on Sym^m(A[1]).** This card is the general step. Since Step 6 of
+   3 December the S_m action with Koszul signs, Sym^m and the product Ŝ = Π_m are constructed on
+   top of it (card 190).
+2. **Coderivations and the HPL on Ŝ(A[1])**: the HPL on Ŝ(A[1]) is card 190; coderivations on the
+   tensor coalgebra and the K̂ ↦ K̂∂K̂ question are card 191.
 
 **Sign-off:** ☒ approved — 2026-12-02

@@ -381,6 +381,13 @@ based ghosts, P2's convention for the forward propagator.
 |---|---|---|
 | 172 | P2 Main Theorem (iii) at U(1) stated; zero on homotopy groups; since the decisions of 3 December the null-homotopy is proved on every finitely generated subgroup by explicit division in ℚ (no choice; `QInjective` removed) | (a), restricted form; (c) for the homotopy-group part |
 
+## Step 6 of 3 December: cards 190, 191
+
+| Card | Content | Class |
+|---|---|---|
+| 190 | the Koszul-signed S_m action on A^{⊗m} (group homomorphism, `kz_mul`); ∂_m, i^{⊗m}, p^{⊗m} equivariant; the SDR on A^{⊗m} (telescoping), Sym^m (K̂∂̂K̂) and Π_m Sym^m; the filtered HPL on Ŝ(A[1]) for an abstract δ | (a), restricted; new counted row (leaves the out-of-reach table) |
+| 191 | ∂_m a coderivation and K_m a coalgebra homotopy of the tensor coalgebra; K∂K = K − K²∂; the coalgebra-homotopy defect of K∂K; P2's K̂ on Sym² is not a one-sided coalgebra homotopy (ℚ example, K² = 0) | (a) for the coderivation of ∂; (b) for the coalgebra-homotopy question (P2 makes no explicit claim); observation, not a false sentence |
+
 ## Step 2 of 3 December: cards 188, 189
 
 | Card | Content | Class |
