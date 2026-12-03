@@ -381,6 +381,13 @@ based ghosts, P2's convention for the forward propagator.
 |---|---|---|
 | 172 | P2 Main Theorem (iii) at U(1) stated; zero on homotopy groups; since the review of Steps 1–9 the null-homotopy is proved from `QInjective` (Baer; the one use of choice) | (a), extra hypothesis; (c) for the homotopy-group part |
 
+## Step 10a (c): cards 181, 182
+
+| Card | Content | Class |
+|---|---|---|
+| 181 | P2 Def FA on the causal interval site in k-modules: the Čech simplicial module, its alternating face map complex, the local-to-global axiom as `QuasiIso`; an extra degeneracy for covers containing V, so every finite causal cover | (b) for the definition (specified row); (a) for the finite-cover theorem |
+| 182 | Every locally constant prefactorization algebra satisfies the local-to-global axiom for every causal cover (Weiss condition, local cones; no nerve theorem); the discrete model is a factorization algebra | (a); P2 Rem concat-is-product counted (restricted: degree 0, the discrete model); extends the counted Prop CFA-ltg row (card 64) |
+
 ## Step 10a (b): cards 178–180
 
 | Card | Content | Class |
