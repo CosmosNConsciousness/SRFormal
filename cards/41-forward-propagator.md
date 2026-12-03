@@ -35,11 +35,35 @@ theorem fwdK_causal (A A' j) (h : ∀ i < j, A i = A' i) (hm : meanE A = meanE A
     fwdK N A j = fwdK N A' j
 theorem fwdK_windingConn_add_d (n φ j) :
     fwdK N (toLp (U1.windingConn N n) + (cycle N).d φ) j = φ j - φ 0
+-- Step 1 of 3 December: the transpose, explicitly
+noncomputable def bwdVal (c) (i) : ℝ := ∑ j ∈ univ.filter (i < ·), c j
+theorem fwdK_transpose (A c) :
+    ∑ j, fwdK N A j * c j = ∑ i, A i * (bwdVal c i - U1.mean (bwdVal c))
+theorem fwdKt_backward (c c' i) (h : ∀ j, i < j → c j = c' j)
+    (hm : U1.mean (bwdVal c) = U1.mean (bwdVal c')) :
+    bwdVal c i - U1.mean (bwdVal c) = bwdVal c' i - U1.mean (bwdVal c')
 ```
+
+## Paper text of 2 December (Step 1 of 3 December)
+
+> "Then $dK=\id-ip$ on fields, $Kd=\id$ on based ghosts, and $Ki=0$, with $i$ and $p$ as above, so
+> $(i,p,K)$ is again a strong deformation retract onto $B$. Extended to the antifields by its
+> transpose, as $K^{BV}$ is in \eqref{eq:extended-sdr-data}, it gives a strong deformation retract
+> of the doubled complex with based ghosts onto $B^{BV}_{\mathcal G}$. There the antifield
+> component of $Q_{BV}$ is the transpose of $d$ on the based ghosts, which is $d^*A^\ddagger$ with
+> its $v_0$ entry removed. It respects the pass order: $(KA)_j$ depends only on the edges before
+> $j$ and on the mean $\bar A$, which is the closure $v_N\equiv v_0$ entering as an identification
+> of data (Remark~\ref{rem:recap-DEC})."
+
+The antifield sentence is now the paper's own: it is `fwd_adjd_apply`, so difference 1 below is
+resolved. The causality sentence is `fwdK_causal`. Its transpose, which acts on the antifields,
+is explicit (`fwdK_transpose`): (Kᵀc)_i = Σ_{j>i} c_j minus its mean. It depends on the entries
+*after* i and on a mean (`fwdKt_backward`). This is consistent with the paper, whose causality
+sentence is about (KA)_j on fields.
 
 ## Differences from the paper
 
-1. **Q_BV with based ghosts needs a reading (a clarification, not a falsity).** With based ghosts,
+1. **Q_BV with based ghosts (resolved in the text of 2 December).** With based ghosts,
    c‡ lives in the dual of the based ghosts. The antifield component of Q_BV is therefore the
    transpose of d restricted to based ghosts. That is d*A‡ *with its v₀ entry removed*
    (`fwd_adjd_apply`), not d*A‡ itself. Eq. (Qbv) was written for Ω⁰_red, where the transpose is d*

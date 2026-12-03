@@ -88,7 +88,7 @@ A remark with several kinds of sentence gets several classes; the A-part is list
 | 14 | Bialgebraic Duality across Tower and Hexagon Scales (rem:automata-duality) | I | — |
 | 15 | The scope of the return path (rem:no-ctc) | A | **Covered**: Cor no-inverse (cards 2, 3, 7) |
 | 16 | Isotopies, group completion (rem:kp-group-completion) | C | — (Kenig–Pavlov Cor 4.2.11) |
-| 17 | dHoTT vs. Dynamically Constructed Inverses (prop:distinction) | M | — |
+| 17 | dHoTT vs. Dynamically Constructed Inverses (prop:distinction) | M | — (card 127's rewording adopted in the text of 2 December: "Path induction gives every $2$-cell an inverse") |
 | 18 | Spectral Realization and Rezk Completeness (rem:directed-univalence) | M, C | — (Riehl 2017) |
 | 19 | Completeness of the causal syntax (rem:relative-rezk-nerve) | A | **Covered**: card 142 |
 | 20 | Constructive Existence, WLPO, and the BHK Interpretation (rem:bhk-interpretation) | M | — |

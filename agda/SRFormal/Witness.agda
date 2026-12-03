@@ -79,6 +79,12 @@ module Witness {ℓ : Level} (G : Group ℓ) (A : Pointed ℓ) (k : ℕ)
     cong (ST.rec setΩ (idfun _))
       (loopOf-class (G.inv g) ∙ Φ-inv g ∙ cong H.inv (sym (loopOf-class g)))
 
+  -- the loops compose as the group: the loop of g · h is the concatenation
+  loopOf-hom : (g h : fst G) → loopOf (g G.· h) ≡ loopOf g ∙ loopOf h
+  loopOf-hom g h = cong (ST.rec setΩ (idfun _))
+    (loopOf-class (g G.· h) ∙ IsGroupHom.pres· (snd Φ) g h
+      ∙ cong₂ H._·_ (sym (loopOf-class g)) (sym (loopOf-class h)))
+
   -- the composite of the loop of g with the loop of g⁻¹ is refl
   loopOf-cancel : (g : fst G) → loopOf g ∙ loopOf (G.inv g) ≡ refl
   loopOf-cancel g = cong (loopOf g ∙_) (loopOf-inv g) ∙ rCancel (loopOf g)

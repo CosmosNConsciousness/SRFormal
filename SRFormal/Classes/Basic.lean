@@ -312,6 +312,38 @@ noncomputable def gfQuotientEquiv (hadd : ∀ x y, σ.h (x + y) = σ.h x + σ.h 
   exact (QuotientAddGroup.quotientAddEquivOfEq hker.symm).trans
     (QuotientAddGroup.quotientKerEquivOfSurjective Aker hsurj)
 
+/-- The relation `O − O' ∈ J` on the gauge-fixed classes (no additivity of `h`). -/
+def gfSetoid : Setoid (GF σ) where
+  r O O' := (O : Be) - O' ∈ H.J
+  iseqv :=
+    { refl := fun O => by simp [H.J.zero_mem]
+      symm := fun {O O'} h => by rw [← neg_sub]; exact H.J.neg_mem h
+      trans := fun {O O' O''} h₁ h₂ => by
+        have := H.J.add_mem h₁ h₂; rwa [sub_add_sub_cancel] at this }
+
+/-- **(2)** For every section `h`, `gauge-fixed / J ≅ Bc` by `A`, as a bijection of sets. -/
+noncomputable def gfQuotientEquivSet : Quotient (gfSetoid σ) ≃ Bc :=
+  Equiv.ofBijective
+    (Quotient.lift (fun O : GF σ => H.A O) fun O O' (h : (O : Be) - O' ∈ H.J) => by
+      have := ((mem_J_iff _).mp h).2
+      rwa [map_sub, sub_eq_zero] at this)
+    ⟨by
+      obtain ⟨S⟩ := synthesis_exists σ
+      intro x y
+      induction x using Quotient.inductionOn
+      induction y using Quotient.inductionOn
+      intro hxy
+      exact Quotient.sound (((GF_fibres σ S).2 _ (Subtype.prop _) _ (Subtype.prop _)).mp hxy),
+    by
+      obtain ⟨S⟩ := synthesis_exists σ
+      intro p
+      obtain ⟨O, hO, hOp⟩ := (GF_fibres σ S).1 p
+      exact ⟨Quotient.mk _ ⟨O, hO⟩, hOp⟩⟩
+
+theorem gfQuotientEquivSet_mk (O : GF σ) :
+    gfQuotientEquivSet σ (Quotient.mk _ O) = H.A O :=
+  rfl
+
 /-- **(3)** `S_h` and `A` are mutually inverse bijections between `Bc` and the gauge-fixed
 classes iff `J = 0`. -/
 theorem mutually_inverse_iff (S : SynthesisMap σ) :
