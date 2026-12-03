@@ -40,7 +40,9 @@ theorem pow_succ_K_tmul (X m x y) :
    fallback applies. The SDR on A^{⊗m} onto B^{⊗m} is built by iterating the tensor product of two
    SDRs, whose proof is the telescoping identity. The passage to Sym^m (the maps π_m, ι_m over a
    field of characteristic 0), the completed cofree coalgebra Ŝ(A[1]), and L∞-structures as
-   coderivations are not formalized. They are recorded in docs/Roadmap.md.
+   coderivations are not formalized here. Since Step 6 of 3 December they are: card 190 (the
+   m-fold power directly, the Koszul-signed S_m action, Sym^m, Π_m, the HPL on Ŝ(A[1])) and card
+   191 (coderivations and coalgebra homotopies on the tensor coalgebra; K̂ ↦ K̂∂K̂).
 2. **Koszul signs are written out.** On a tensor product the differential is ∂ ⊗ 1 + ε ⊗ ∂', with
    ε = (−1)^deg, and the homotopy is K ⊗ 1 + ipε ⊗ K'. So the paper's (ip)^{⊗r} carries the sign ε.
    Unfolding `pow_succ_K_tmul` gives Σ_{r+1+s=m} (ipε)^{⊗r} ⊗ K ⊗ id^{⊗s}. Without the signs,

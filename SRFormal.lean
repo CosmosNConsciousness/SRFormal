@@ -38,6 +38,10 @@ import SRFormal.HPL.Dictionary
 import SRFormal.HPL.Tensor
 import SRFormal.HPL.SymLift
 import SRFormal.HPL.NoKK
+import SRFormal.HPL.TensorPow
+import SRFormal.HPL.Koszul
+import SRFormal.HPL.SymHat
+import SRFormal.HPL.CoalgHomotopy
 import SRFormal.Classes.Basic
 import SRFormal.Classes.U1
 import SRFormal.Classes.Explicit
