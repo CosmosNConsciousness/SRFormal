@@ -1,0 +1,170 @@
+# SRFormal: release note (draft, not published)
+
+**Status: draft for the author's review. Not published, not tagged, not sent anywhere.**
+State of `main` on 3 December 2026, after the merge of the constructivity port (item 2 after the
+review of #55–#58). The papers are the texts of 2 December 2026, with the decisions of
+3 December. No paper file was edited.
+
+SRFormal checks the three Spectral Realization papers in two proof assistants:
+
+- P1, *Spectral Realization: A Constructive Traversal of the Differential Cohomology Hexagon*;
+- P2, *Causal Factorization Algebras*;
+- P3, *Causal Topological Quantum Field Theory*.
+
+The algebra and combinatorics are in Lean 4 with Mathlib. The homotopy-theoretic and cohesive
+parts are in Cubical Agda (`--safe`). Every formal result has a signed statement card that quotes
+the paper and lists the differences. `docs/PaperMap.md` is the map from paper statements to
+cards.
+
+## 1. Counts
+
+| | P1 | P2 | P3 | Total |
+|---|---|---|---|---|
+| **Counted** (proved, as stated or in a stated restricted form) | 43 | 48 | 22 | **113** |
+| of which proved as stated | 12 | 25 | 6 | 43 |
+| of which with an extra hypothesis or restricted (e.g. at U(1)) | 31 | 23 | 16 | 70 |
+| **Specified** (the object is defined; nothing beyond definitions proved) | 17 | 10 | 9 | 36 |
+| **Out of reach** | 2 | 1 | 0 | 3 |
+| **Pending** (definitions not yet stated; author's claims in remarks) | 1 | 3 | 1 | 5 |
+| **Not a target** (interpretive, metatheoretic, or needing choice) | 1 | 1 | 1 | 3 |
+| **Cited** (a cited result, recorded as a hypothesis, not counted) | 5 | 2 | 0 | 7 |
+
+Of the 113 counted rows, 80 are proved in Lean and 33 in Cubical Agda (by where the row was first
+proved). Two Lean rows now also have Agda proofs (§2). `scripts/Axioms.lean` prints the axioms of
+868 Lean results. There are 116 cards in `cards/` (Lean) and 82 in `agda/cards/` (Agda).
+Three further rows, from P4 Thm 8.1, are not counted.
+
+The three out-of-reach rows:
+- P1 Lem lem:compactness-failure (i), (ii);
+- P1 Lem lem:dcart and the Assumption after it;
+- P2's quantum BV pushforward.
+
+The five pending rows are remarks:
+- P1 Rem left-corner-real;
+- P2 Rems antifield-scope, concat-is-product and reg-role-in-HPL;
+- P3 Rem postnikov-staging.
+
+## 2. The axiom ledger
+
+Every counted row is grouped by what its formal results rest on. The grouping is extracted from
+the build by `scripts/ledger.py`, not written by hand.
+
+| Group | What a result in it may depend on | Counted rows |
+|---|---|---|
+| (a) | Lean, with at most propext, Quot.sound and Classical.choice | 80 |
+| (b) | Agda, with at most the cohesion layer: the ♭ modality, the crisp induction principles, and ʃ as nullification at a line R with real cohesion | 13 |
+| (c) | (b) plus an axiom about the line R: characteristic 0 or Kock–Lawvere, R a ℚ-algebra, ♭𝔻 ≃ 1 | 17 |
+| (d) | (b) or (c) plus a cited hypothesis: the shape of closed manifolds, de Rham / Myers Conj 3.3.8, Myers' form classifiers | 5 |
+
+The groups sum to 115 because two rows have both Lean and Agda results and count under (a) and
+(b): P1 Thm 3.3 (i) and P3 Thm 4.9.
+
+- **Lean.** Every result uses only Lean's three standard axioms. Classical.choice appears in 79 of
+  the 80 Lean rows, because Mathlib is classical by design.
+- **(d), five rows.** Each depends on a cited hypothesis that is essential: the statement fails
+  without it, or the only known proof needs it.
+  - the section of P1 §2.4.4 (exactness at ♭U(1));
+  - the gauge-fixing lift's U(1) clause;
+  - J(X);
+  - Lem coefficient-truncated;
+  - Rem flat-vs-charge (♭Λ¹ = ∗).
+
+  Four rows moved from (d) to (c) when they were found not to need their cited hypothesis.
+  Among them, P2 Main Thm (iii) at U(1) never used Myers' form classifiers.
+- **Constructivity.** Six rows claim constructivity in the paper's own words:
+  - P1 Thm 3.3 (i);
+  - P3 Thm 3.5, Thm 4.1 and Thm 4.9;
+  - P3 Cor caps-as-types;
+  - P3 Cor Constructive Sufficiency.
+
+  All six are certified in Cubical Agda with no choice principle; the ledger column is
+  *constructive (Agda)*. Until this release, two of them were certified only in Lean, where
+  choice is always present: the winding number w(θ) and P1 Thm 3.3 (i) for finitely generated
+  π₀Becoming. Both are now proved in Agda, in cards 196 and 197.
+
+The full table is in `docs/Ledger.md` and in `site/ledger.html` (blueprint).
+
+## 3. The P3 page
+
+`site/p3.html` (in the blueprint, generated from `docs/P3Statements.md`) is written for readers
+outside the project. It lists all 41 numbered statements of P3 in the paper's order. Each has
+one plain-language line, its PaperMap rows with ledger group and cards, and the paper's own
+text. A lead section first presents the main results:
+- End(x) ≅ ℕ;
+- the point is not dualizable;
+- the Rezk completeness of the causal syntax;
+- Bidirectional Stability and Charge-as-Witness at U(1);
+- the SU(2) level;
+- the k = 0 case.
+
+Statements by status:
+
+| Status | Statements |
+|---|---|
+| counted | 18 |
+| specified | 5 |
+| remark, its claim covered by a card | 8 |
+| not a target | 7 |
+| cited, not a target | 2 |
+| cited-dependent (not counted) | 1 |
+
+Every numbered statement now has a row or a remark status. The last two, Def 2.1 (identity type)
+and Def 2.3 (the charge of a level), were given rows as specified definitions (cards 194, 195).
+
+## 4. Findings sent back to the papers
+
+These are proposals for the author. The papers were not edited.
+
+1. **P2 §6.6, the K̂² sentence (card 185).** "The perturbed $i_\delta$, $p_\delta$ and
+   $\partial_B^\delta$ do not use $\hat K^{2}=0$, which only $K_\delta$ requires" is false for
+   p_δ i_δ = 1. Lean gives a counterexample with p_δ i_δ = ½. Without K̂² = 0, the perturbed maps
+   are still chain maps, ∂_B^δ still squares to zero and K_δ is still a homotopy. The identity
+   p_δ i_δ = 1, and the side conditions, use K̂² = 0. Proposed: "Without K̂²=0 the perturbed i_δ
+   and p_δ are still chain maps, ∂_B^δ still squares to zero and K_δ is still a homotopy; the
+   identity p_δ i_δ=1 uses K̂²=0, which the replacement supplies." This does not affect §6.6's
+   construction: under P2's Def SDR, K̂² = 0 already holds.
+2. **P1 §2.4.4, E versus π₀hofib.** The text writes E = π₀hofib(Γη_{X_G}) ≅ H²(ΠBG; π₁G) ≅
+   Hom(π₁G, π₁G). The invariant is E = π₁G. The homotopy fiber's π₀ is Hom(π₁G, π₁G), which is
+   identified with π₁G when π₁G is cyclic, by evaluation at a chosen generator, and not in
+   general (π₁G = ℤ/2 × ℤ/2 gives 16 elements against 4).
+   Proposed: drop "E =" and add "The invariant is E = π₁G, with which this group coincides when
+   π₁(G) is cyclic." `docs/Audit.md` lists other places that put [η] in E: P1 sec:slice_stab
+   (where S_N, which is not cyclic, is among "the groups of this series"), P3 Lem delooping-id,
+   and the P3 §3 intro. A related point: the formalization's generator comes from the
+   orientation of the line, not from the causal orientation, and no formal statement relates the
+   two.
+3. **P2, the L∞-morphism justification.** P2 says the perturbed i_δ, p_δ, K_δ "are the
+   L∞-morphisms of [Cattaneo2026]". That needs a justification, and K_δ is not a morphism. A
+   paper proof, not formalized, is in `docs/HPLCoalgebra.md`. P2's K̂, with weights
+   r!s!/m! = ∫₀¹ tʳ(1−t)ˢ dt, equals D_K/N (N counts the factors in ker p). So i_δ and p_δ are
+   coalgebra maps and ∂_B^δ a coderivation in every arity. The published theorem that covers the
+   construction exactly is Berglund, *Homological perturbation theory for algebras over operads*,
+   AGT 14 (2014), Thm 1.5, with his symmetrized tensor-trick homotopy (Def 5.1, Prop 5.2,
+   Thm 5.4), checked against arXiv:0909.3485v2. Proposed: "… and the perturbed $i_\delta$,
+   $p_\delta$ it returns are $L_\infty$-morphisms, $\partial_B^\delta$ is the transferred
+   $L_\infty$-structure, and $K_\delta$ is the perturbed homotopy: $\hat K$ is Berglund's
+   symmetrized tensor-trick homotopy, a pseudo-derivation [Berglund2014, Def. 5.1, Prop. 5.2,
+   Thm. 5.4], so [Berglund2014, Thm. 1.5] applies (coefficientwise in $\varkappa$)." Optionally,
+   drop "after replacing K̂ by K̂∂K̂ if necessary", since K̂∂K̂ = K̂ already. Not checked against
+   the text: Loday–Vallette Ch. 10, Huebschmann–Kadeishvili, and Cattaneo2026.
+4. **The Grandis–Mauri misprint (card 192): a finding about a source, not about P2.** P2 Def HDA
+   says the maps are "subject only to the cubical identities". Card 192 checked every identity
+   against the printed relations (5) and (16) of Grandis–Mauri, *Cubical sets and their site*,
+   TAC 11 (2003), which the author attached. P2 does not cite this paper. Its cubical completion
+   cites Brown–Higgins (1981) and Brown–Higgins–Sivera §13.1. One case of (16), on p. 192, is
+   misprinted: for γ^β_j δ^α_i with j = i − 1 and α ≠ β the printed value δ^α_i ε_i is wrong, and
+   the correct value is δ^α_{i−1} ε_{i−1}. Lean refutes the printed form at n = 2 and proves the
+   corrected one. Nothing in P2 changes: P2's precubical identity is (5), dualized, which is
+   correct. The note is for whoever uses (16) as printed, perhaps the journal's errata. The dual
+   form in Brown–Higgins–Sivera was compared from memory only.
+
+## 5. What is not done
+
+- The general (Baer) case of P1 Thm 3.3 (i) and P2 Main Thm (iii) on all of ♭U(1) need a choice
+  principle. By the decisions of 3 December they are not targets.
+- The L∞-morphism argument (§4, item 3) is on paper only. A Lean proof needs the arity-k
+  coderivations of the ℓ_k on Sym, an open Roadmap item.
+- The external (∞,1)-layer (∞-operads, factorization homology, Lurie's theorem), P1 §4.8's
+  continuum limit and the compactness lemma are left for Step 10 and later (`docs/Roadmap.md`).
+- The five (d) rows stay (d). Open questions: no section without exactness at ♭U(1); the U(1)
+  clause and J(X) without ♭Λ¹ = ∗.
