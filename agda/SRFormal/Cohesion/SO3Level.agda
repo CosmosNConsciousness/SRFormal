@@ -89,3 +89,32 @@ module _ (𝒞 : ClosedManifoldShape Rring ʃ) where
     SO3-E : Iso (coHom 2 (πAb (ʃBG∙ BSO3 embase BSO3-conn) 0) (ʃ BSO3))
                 (AbGroupHom (πAb (ʃBG∙ BSO3 embase BSO3-conn) 0) (πAb (ʃBG∙ BSO3 embase BSO3-conn) 0))
     SO3-E = E-H²≅Hom BSO3 embase BSO3-conn ʃSO3-conn
+
+  -- **π₁(ʃSO(3)) ≅ ℤ/2** (Step 2 of 3 December; card 189): ʃSO(3) ≃ ℝP³ (cited) and π₁ℝP³ ≅ ℤ/2
+  module _ where
+    open import Cubical.Foundations.Pointed using (Pointed)
+    open import Cubical.Algebra.Group using (Group)
+    open import Cubical.Algebra.Group.Morphisms using (GroupIso)
+    open import Cubical.Algebra.Group.MorphismProperties using (compGroupIso ; GroupEquiv→GroupIso)
+    open import Cubical.Algebra.Group.Instances.Bool using (BoolGroup)
+    open import Cubical.Homotopy.Group.Base using (πGr ; πIso)
+    open import Cubical.HITs.Nullification using (∣_∣)
+    open import Cubical.HITs.RPn using (RP)
+    open import Cubical.Data.NatMinusOne using (ℕ→ℕ₋₁)
+    open import SRFormal.RP3Pi1 using (π₁RP3≅ℤ/2-at)
+    open import SRFormal.Cohesion.EGeneral J♭crisp ♭crisp ∥∥crisp Rring r♭→ r♭←
+      using (ʃBG∙ ; π₂≅π₁)
+
+    private
+      e : ʃ (Path BSO3 embase embase) ≃ homotopyType (RPSph3 Rring) so3
+      e = ʃG≃H 𝒞 BSO3 embase BSO3-conn (RPSph3 Rring) so3 ΩBSO3≃RP
+
+      atType : (T : Type) → T ≡ RP (ℕ→ℕ₋₁ 3) → (t : T) → GroupIso (πGr 0 (T , t)) BoolGroup
+      atType T p = subst (λ T' → (t : T') → GroupIso (πGr 0 (T' , t)) BoolGroup) (sym p) π₁RP3≅ℤ/2-at
+
+    π₁ʃSO3≅ℤ/2 : GroupIso (πGr 0 (ʃ (Path BSO3 embase embase) , ∣ refl ∣)) BoolGroup
+    π₁ʃSO3≅ℤ/2 = compGroupIso (GroupEquiv→GroupIso (πIso (e , refl) 0)) (atType _ so3-type _)
+
+    -- **E at SO(3)**: the lowest homotopy group of the fibre, π₂ΠBSO(3) ≅ π₁ʃSO(3), is ℤ/2
+    SO3-E≅ℤ/2 : GroupIso (πGr 1 (ʃBG∙ BSO3 embase BSO3-conn)) BoolGroup
+    SO3-E≅ℤ/2 = compGroupIso (π₂≅π₁ BSO3 embase BSO3-conn) π₁ʃSO3≅ℤ/2

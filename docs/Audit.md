@@ -381,6 +381,13 @@ based ghosts, P2's convention for the forward propagator.
 |---|---|---|
 | 172 | P2 Main Theorem (iii) at U(1) stated; zero on homotopy groups; since the decisions of 3 December the null-homotopy is proved on every finitely generated subgroup by explicit division in ℚ (no choice; `QInjective` removed) | (a), restricted form; (c) for the homotopy-group part |
 
+## Step 2 of 3 December: cards 188, 189
+
+| Card | Content | Class |
+|---|---|---|
+| 188 | beyond U(1): for q with ʃBG̃ 2-connected, ʃBG 1-connected, fib Πq connected with π₁ ≅ π₂ΠBG (new E, k = 1); π₀hofib at a discrete K(A,2) ≅ pointed maps ʃBG →∙ K(A,2) ≅ H²(ΠBG; A) ≅ Hom(π₂ΠBG, A), class ↦ id; U(1) instance without hypothesis | (a); updates the counted intrinsic-cell row (still restricted: k = 1, discrete test object by hypothesis) |
+| 189 | π₁(ℝP³) ≅ ℤ/2 at every base point (no hypothesis); π₁(ʃSO(3)) ≅ ℤ/2 and E ≅ ℤ/2 with the cited shape | (a), cited-dependent at SO(3); in the SO(3) cited row |
+
 ## Step 1 of 3 December: cards 184–187; cards 41, 57, 125, 127 updated
 
 | Card | Content | Class |

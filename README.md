@@ -358,6 +358,10 @@ Stages 1–19, the phase (d) survey and the survey of phases E and F with its fi
     P2's K̂² sentence for p_δ i_δ = id), 186 (P3 Φ(n) = f₁ⁿ; Thm 4.6 at k = 0; k ≥ 1 forces the
     group abelian) and 187 (P1 Lem dcart, cited). Cards 41, 57, 125 extended; card 127's finding
     resolved.
+42. **Step 2 of 3 December (E beyond U(1); π₁(SO(3)) ≅ ℤ/2):** cards 188 (for a comparison
+    with ʃBG̃ 2-connected and ʃBG 1-connected, E = π₁(fiber of Πq) ≅ π₂ΠBG, and at a discrete
+    K(A,2), π₀hofib ≅ H²(ΠBG; A) ≅ Hom(π₂ΠBG, A) with the class ↦ id; U(1) instance) and 189
+    (π₁(ℝP³) ≅ ℤ/2; with the cited shape, π₁(ʃSO(3)) ≅ ℤ/2 and E ≅ ℤ/2 at SO(3)).
 
 The files of each stage:
 

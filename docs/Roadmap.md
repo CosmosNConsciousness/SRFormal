@@ -669,6 +669,15 @@ external (∞,1)-layer, after the author has coordinated with InfinityCosmos. On
     Lem 3.1 use π₀hofib where the new text's E is meant (they agree for cyclic E); P1 Thm 3.3(i)
     still reads "free". P3 Rem 6.1's finding (card 127) is resolved.
 
+- **Step 2 of 3 December. Done** (E beyond U(1); π₁(SO(3)) ≅ ℤ/2).
+  - Card 188 (`ExtractEGeneral.agda`, generic in Null S): for q : BG̃ → BG with ʃBG̃
+    2-connected and ʃBG 1-connected, the fiber of Πq is connected with π₁ ≅ π₂ΠBG (the new E,
+    k = 1); at a discrete K(A,2), π₀hofib ≅ H²(ΠBG; A) ≅ Hom(π₂ΠBG, A), class ↦ id. U(1)
+    instance with no hypothesis.
+  - Card 189: π₁(ℝP³) ≅ ℤ/2 (plain HoTT, monodromy of the double cover S³ → ℝP³); with the
+    cited shape, π₁(ʃSO(3)) ≅ ℤ/2 and E ≅ ℤ/2 at SO(3).
+  - Left: the π₀hofib form at SO(3) (K(ℤ/2,2) discrete); k ≥ 2 comparisons.
+
 **Remaining after Steps 0–9 (for Step 10 and later).**
 - External (∞,1)-layer (decision 3): ∞-operads, chains on loop spaces (the homotopy-level F(I)),
   Lurie's theorem, factorization homology. (Def FA and the local-to-global axiom in degree 0 are
@@ -682,10 +691,8 @@ external (∞,1)-layer, after the author has coordinated with InfinityCosmos. On
   - SDR instances in Mathlib form.
 - General G (from Step 4; Step 10a (a) did SU(2), SO(3), P3 Thm 4.6 / Cor 4.8 at SU(2), and
   H²(ΠBG; π₁G) ≅ Hom(π₁G, π₁G) for every G, cards 175–177):
-  - E = π₀ hofib(Γη) ≅ H²(ΠBG; π₁G) beyond U(1), with the new E (lowest homotopy group of the
-    fiber; π₀hofib ≅ Hom(E, E)), next (Step 2 of 3 December) (pullback-stability of ʃ-connected maps, RSS
-    Thm 1.32, or ʃBG̃ contractible);
-  - π₁(SO(3)) ≅ ℤ/2;
+  - the π₀hofib form at SO(3) (discreteness of K(ℤ/2,2)); the general comparison for k ≥ 2 and
+    relative cohomology H^{k+1}(ΠD, ΠD'; E) (Step 2 of 3 December did k = 1, card 188);
   - Prop stability-mechanism beyond U(1).
 - Lie algebroids (from Step 5): Lie differentiation through 𝔻; global BRST/ghost/Russian.
 - Higher Deligne objects: Rem left-corner-real.

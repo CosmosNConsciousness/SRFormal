@@ -60,10 +60,12 @@ there (the last step is not formalized).
 1. **Only the second isomorphism beyond U(1).** The first, E = π₀ hofib(Γη) ≅ H²(ΠBG; π₁G), is
    proved at U(1) only (card 124). For general G it needs the fibre of Γη identified with the
    mapping space into K(π₁G, 2): pullback-stability of ʃ-connected maps (RSS Thm 1.32), or the
-   contractibility of ʃBG̃. Not done.
+   contractibility of ʃBG̃. Step 2 of 3 December (card 188) proves it for ʃBG̃ 2-connected and a
+   discrete test object K(A,2), without either route: maps from ʃBG̃ into the 2-type K(A,2) are
+   constant.
 2. **Coefficients written as π₂ΠBG.** The coefficient group is π₂ΠBG, identified with π₁ΠG as
    groups by `π₂≅π₁`; the coefficients are not transported along that isomorphism.
-3. **"For cyclic π₁(G) this group is π₁(G)"** is not formalized beyond U(1) (card 124, ℤ).
+3. **"For cyclic π₁(G) this group is π₁(G)"** is not formalized beyond U(1) (card 124, ℤ), except that E ≅ ℤ/2 at SO(3) (card 189).
 4. G is a crisp ∞-group given by BG; π₁G is read as π₁(ʃG) (card 166).
 
 **Sign-off:** ☒ approved — 2026-12-02
