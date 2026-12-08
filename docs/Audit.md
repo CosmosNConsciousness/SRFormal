@@ -479,7 +479,7 @@ BU(1)_conn, π-vanish, reg-π₂-zero, Φʃ, no-factorization; no form resolutio
 
 | Statement | Status | Where |
 |---|---|---|
-| P2 §6.6: i_δ, p_δ are L∞-morphisms (coalgebra maps) and ∂_B^δ is a coderivation, for P2's K̂ | proved on paper, all arities; not formalized; lemmas checked numerically through arity 4 | [`HPLCoalgebra.md`](HPLCoalgebra.md) §3–§5 |
+| P2 §6.6: i_δ, p_δ are L∞-morphisms (coalgebra maps) and ∂_B^δ is a coderivation, for P2's K̂ | proved on paper, all arities; in Lean since card 198 (Lemma 1 and corollaries on Sym^m for every arity; Props A–C for an abstract coalgebra with a number operator, hypotheses proved componentwise for P2's data; the assembly and δ from the ℓ_k not formalized) | [`HPLCoalgebra.md`](HPLCoalgebra.md) §3–§5 |
 | the same, from a published source | Berglund, AGT 14 (2014), Thm 1.5 with Def. 5.1/Prop. 5.2/Thm 5.4 (checked against arXiv v2) | `HPLCoalgebra.md` §7 |
 | P2's "replacing K̂ by K̂∂K̂ if necessary" | never necessary under Def SDR: K̂² = 0 and K̂∂K̂ = K̂ | `HPLCoalgebra.md` §3 |
 | P2's "K_δ … are the L∞-morphisms" | K_δ is the perturbed homotopy, not a morphism (card 193) | — |

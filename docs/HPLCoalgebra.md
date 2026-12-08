@@ -331,14 +331,66 @@ Optional:
   $\hat K^2=0$" stays as card 185 found it. p_δ i_δ = 1 uses K̂² = 0, and so does the coalgebra
   property of p_δ (Lemma 2). That is harmless here, since K̂² = 0 holds.
 
+## 8.1 Combined replacement for P2 §6.6.1 (8 December)
+
+One replacement covering the K̂ ↦ K̂∂K̂ clause, the K̂² sentence and the L∞ clause. P2's K̂
+already has K̂² = 0 and K̂∂K̂ = K̂ (Lean: `SDR.khat_sq`, `SDR.khat_d_khat`, `SDR.hatK_eq_khat`,
+card 198), so the replacement goes and the K̂² sentence says what K̂² = 0 is used for.
+
+(1) In the displayed statement, replace "…, form a strong deformation retract of
+$\hat S(A[1])$ onto $\hat S(B[1])$, after replacing $\hat K$ by $\hat K\,\partial\,\hat K$ if
+necessary to secure $\hat K^{2}=0$ \cite{LambeStasheff1987}." by
+
+> "…, form a strong deformation retract of $\hat S(A[1])$ onto $\hat S(B[1])$
+> \cite{LambeStasheff1987,Berglund2014}."
+
+(2) Replace "The replacement $\hat K\mapsto\hat K\partial\hat K$ preserves these identities and
+yields $\hat K^{2}=0$. The perturbed $i_\delta$, $p_\delta$ and $\partial_B^\delta$ do not use
+$\hat K^{2}=0$, which only $K_\delta$ requires." by
+
+> "No replacement of $\hat K$ is needed. Let $N$ and $D_K$ be the coderivations of
+> $\hat S(A[1])$ extending $\id-ip$ and $K$; on $\mathrm{Sym}^{m}$, $N$ counts the factors in
+> $\ker p$. Then $\hat K=D_K N^{-1}$ on the image of $\id-\hat S(ip)$ and $\hat K=0$ on the
+> image of $\hat S(ip)$. Since $K^{2}=0$, $D_K^{2}=0$, and $D_K$ commutes with $N$, while
+> $\partial D_K+D_K\partial=N$ by \eqref{eq:SDR2}; hence $\hat K^{2}=0$ and
+> $\hat K\partial\hat K=\hat K$. That the perturbed $i_\delta$, $p_\delta$ are chain maps and
+> $(\partial_B^\delta)^{2}=0$ does not use $\hat K^{2}=0$; the identities $p_\delta i_\delta=\id$,
+> $\hat K i_\delta=0$ and $p_\delta\hat K=0$, and with them the side conditions of $K_\delta$,
+> do."
+
+(3) Replace "and the perturbed data $i_\delta,p_\delta,K_\delta$ it returns are the
+$L_\infty$-morphisms of \cite{Cattaneo2026}." by
+
+> "and of the perturbed data it returns, $i_\delta$ and $p_\delta$ are $L_\infty$-morphisms,
+> $\partial_B^\delta$ is the transferred $L_\infty$-structure, and $K_\delta$ is the perturbed
+> homotopy: $\hat K$ is the symmetrized tensor-trick homotopy, a pseudo-derivation
+> \cite[Def.~5.1, Prop.~5.2, Thm.~5.4]{Berglund2014}, so \cite[Thm.~1.5]{Berglund2014}
+> applies, coefficientwise in $\varkappa$."
+
+Bibitem:
+
+```latex
+\bibitem{Berglund2014}
+A.~Berglund, \emph{Homological perturbation theory for algebras over operads},
+Algebr. Geom. Topol. \textbf{14} (2014), no.~5, 2511--2548,
+doi:10.2140/agt.2014.14.2511; arXiv:0909.3485.
+```
+
+The volume, year and arXiv number were checked against arXiv v2; the issue number, pages and
+DOI are from memory (no network access to the journal page) and should be checked before
+submission. `\cite{Cattaneo2026}` stays in P2 for everything else it supports (Def SDR, the HPL
+Lemma 3.2, the propagator, the BV pushforward, Rem CM-notation); only this sentence loses it.
+
 ## 9. What is not done
 
-- **Lean.** Props A–C are not formalized. A Lean proof needs:
-  - coalgebra maps on Sym via (2.1);
-  - the eigen-decomposition by N;
-  - the arity-k coderivations of the ℓ_k (an open Roadmap item since Step 6).
-
-  Card 193's `symCoprod` and card 190's `hatPerturbed` are the starting points.
+- **Lean (card 198).** Formalized: Lemma 1 and Corollaries (a)–(e) on Sym^m for P2's K̂ as
+  written, every arity (`HPL/NumberOp.lean`); Props A–C for an abstract coalgebra with a number
+  operator (`SDR.CoalgNumber`), every arity, by the operator argument (the defects X, Y are
+  fixed by a locally nilpotent map up to sign), and every field of `CoalgNumber` componentwise
+  for P2's data on A^{⊗p} ⊗ A^{⊗q} (`HPL/CoalgTransfer.lean`). Not formalized:
+  - assembling the components into one coalgebra on ⊕/Π_m Sym^m (one `CoalgNumber` instance);
+  - the arity-k coderivations of the ℓ_k (an open Roadmap item since Step 6), so P2's δ being an
+    odd coderivation with the local-nilpotence conditions is assumed, not derived.
 - **Berglund's later sections.** §§9–11 (the coalgebra form, the proof of Theorem 1.5) were not
   read beyond what is quoted above.
 - **Not seen:** Loday–Vallette, Huebschmann–Kadeishvili and Cattaneo2026. PDFs would settle the

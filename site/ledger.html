@@ -56,7 +56,7 @@ tr.oor td.cat { background:var(--oor) } code.bad { color:var(--bad) }
 <tr><td>(c)</td><td>17</td></tr>
 <tr><td>(d)</td><td>5</td></tr>
 </table></div>
-<p>By letter (a row with Lean and Agda names counts under both): (a) 80, (b) 13, (c) 17, (d) 5. Counted rows with Lean names: 80 (683 Lean results); propext 80, Quot.sound 79, Classical.choice 79, no axiom 0. Counted rows with Agda names: 35 (436 Agda results), 11 of them without <code>--cohesion</code>; their Agda results by group: (b) 310, (c) 108, (d) 18.</p>
+<p>By letter (a row with Lean and Agda names counts under both): (a) 80, (b) 13, (c) 17, (d) 5. Counted rows with Lean names: 80 (710 Lean results); propext 80, Quot.sound 79, Classical.choice 79, no axiom 0. Counted rows with Agda names: 35 (436 Agda results), 11 of them without <code>--cohesion</code>; their Agda results by group: (b) 310, (c) 108, (d) 18.</p>
 <h2>Counted rows whose Agda names fall in different groups</h2>
 <div class="wrap"><table><tr><th>Row</th><th>Location</th><th>Group</th><th>Names by group</th><th>Names above the row&#x27;s lowest group</th></tr>
 <tr><td>r100</td><td>P1 §4.1 (encode–decode)</td><td>(c)</td><td>b:4 c:19</td><td><code>𝒢</code> (c), <code>total≃ʃR</code> (c), <code>isContrTotal</code> (c), <code>liftP</code> (c), <code>liftP-is-transport</code> (c), <code>encode</code> (c), <code>Ωʃ≃ℤ</code> (c), <code>decode</code> (c), <code>encode-decode</code> (c), <code>decode-encode</code> (c), <code>lift-decode</code> (c), <code>encode-hom</code> (c), <code>decode-hom</code> (c), <code>gen</code> (c), <code>lift-gen</code> (c), <code>decode-zero</code> (c), <code>decode-pos</code> (c), <code>decode-neg</code> (c), <code>decode-negsuc-zero</code> (c)</td></tr>
@@ -137,7 +137,7 @@ tr.oor td.cat { background:var(--oor) } code.bad { color:var(--bad) }
 <tr id="r059"><td>r059</td><td>P2 §6.7 (pass n finishes edge n)</td><td>counted</td><td><a href="../cards/51-causality.md">51</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
 <tr id="r060"><td>r060</td><td>P2 Cors &quot;Synthesis Lift = ι_int&quot;, &quot;Analysis Projection = π_int&quot;; Thm &quot;SR is the Geometric HPL&quot;</td><td>counted</td><td><a href="../cards/52-dictionary.md">52</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
 <tr id="r061"><td>r061</td><td>P2 §6.6 (sec:sdr-lift)</td><td>counted</td><td><a href="../cards/53-tensor-lift.md">53</a>, <a href="../cards/179-sym-lift.md">179</a>, <a href="../cards/185-perturbed-retract-without-kk.md">185</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
-<tr id="r062"><td>r062</td><td>P2 §6.6 (sec:sdr-lift), the HPL on Ŝ(A[1])</td><td>counted</td><td><a href="../cards/190-sym-hat-sdr.md">190</a>, <a href="../cards/191-coalgebra-homotopy.md">191</a>, <a href="../cards/193-sym-coproduct.md">193</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
+<tr id="r062"><td>r062</td><td>P2 §6.6 (sec:sdr-lift), the HPL on Ŝ(A[1])</td><td>counted</td><td><a href="../cards/190-sym-hat-sdr.md">190</a>, <a href="../cards/191-coalgebra-homotopy.md">191</a>, <a href="../cards/193-sym-coproduct.md">193</a>, <a href="../cards/198-number-operator-coalgebra.md">198</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
 <tr id="r064"><td>r064</td><td>P1 Thm &quot;Analysis retracts Synthesis&quot;</td><td>counted</td><td><a href="../cards/55-unit.md">55</a>, <a href="../cards/183-explicit-synthesis.md">183</a>, <a href="../agda/cards/197-hexagon-synthesis.md">197</a></td><td>(a+b)</td><td>✓</td><td>✓</td><td>✓</td><td>plain cubical; names by group b:11</td><td>yes</td></tr>
 <tr id="r065"><td>r065</td><td>P1 Thm &quot;The residual&quot;</td><td>counted</td><td><a href="../cards/56-residual.md">56</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
 <tr id="r066"><td>r066</td><td>P1 Thm &quot;Split idempotent and the gauge-fixed sector&quot;</td><td>counted</td><td><a href="../cards/57-coreflection.md">57</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
@@ -1121,6 +1121,33 @@ tr.oor td.cat { background:var(--oor) } code.bad { color:var(--bad) }
 <tr><td>r062</td><td><code>SDR.symCoalgHomotopy_of_K_eq_zero</code></td><td><code>SRFormal.SDR.symCoalgHomotopy_of_K_eq_zero</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
 <tr><td>r062</td><td><code>SymCounterexample.hatK_z3</code></td><td><code>SRFormal.SymCounterexample.hatK_z3</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
 <tr><td>r062</td><td><code>SymCounterexample.not_symCoalgHomotopy</code></td><td><code>SRFormal.SymCounterexample.not_symCoalgHomotopy</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
+<tr><td>r062</td><td><code>SDR.numOp</code></td><td><code>SRFormal.SDR.numOp</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
+<tr><td>r062</td><td><code>SDR.hOp</code></td><td><code>SRFormal.SDR.hOp</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
+<tr><td>r062</td><td><code>SDR.DK</code></td><td><code>SRFormal.SDR.DK</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
+<tr><td>r062</td><td><code>SDR.khat</code></td><td><code>SRFormal.SDR.khat</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
+<tr><td>r062</td><td><code>SDR.kSum_id_u</code></td><td><code>SRFormal.SDR.kSum_id_u</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
+<tr><td>r062</td><td><code>SDR.khat_numOp</code></td><td><code>SRFormal.SDR.khat_numOp</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
+<tr><td>r062</td><td><code>SDR.numOp_khat</code></td><td><code>SRFormal.SDR.numOp_khat</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
+<tr><td>r062</td><td><code>SDR.khat_eq</code></td><td><code>SRFormal.SDR.khat_eq</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
+<tr><td>r062</td><td><code>SDR.khat_eigen</code></td><td><code>SRFormal.SDR.khat_eigen</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
+<tr><td>r062</td><td><code>SDR.khat_sq</code></td><td><code>SRFormal.SDR.khat_sq</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
+<tr><td>r062</td><td><code>SDR.khat_d_khat</code></td><td><code>SRFormal.SDR.khat_d_khat</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
+<tr><td>r062</td><td><code>SDR.khat_homotopy</code></td><td><code>SRFormal.SDR.khat_homotopy</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
+<tr><td>r062</td><td><code>SDR.khat_pw_i</code></td><td><code>SRFormal.SDR.khat_pw_i</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
+<tr><td>r062</td><td><code>SDR.pw_p_khat</code></td><td><code>SRFormal.SDR.pw_p_khat</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
+<tr><td>r062</td><td><code>SDR.hatK_eq_khat</code></td><td><code>SRFormal.SDR.hatK_eq_khat</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
+<tr><td>r062</td><td><code>SDR.symSDR_K_eq_khat</code></td><td><code>SRFormal.SDR.symSDR_K_eq_khat</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
+<tr><td>r062</td><td><code>SDR.CoalgNumber</code></td><td><code>SRFormal.SDR.CoalgNumber</code></td><td>propext, Quot.sound</td></tr>
+<tr><td>r062</td><td><code>SDR.CoalgNumber.iδ_coalg</code></td><td><code>SRFormal.SDR.CoalgNumber.iδ_coalg</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
+<tr><td>r062</td><td><code>SDR.CoalgNumber.pδ_coalg</code></td><td><code>SRFormal.SDR.CoalgNumber.pδ_coalg</code></td><td>propext, Quot.sound</td></tr>
+<tr><td>r062</td><td><code>SDR.CoalgNumber.dBδ_coder</code></td><td><code>SRFormal.SDR.CoalgNumber.dBδ_coder</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
+<tr><td>r062</td><td><code>SDR.numOp_pw_i</code></td><td><code>SRFormal.SDR.numOp_pw_i</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
+<tr><td>r062</td><td><code>SDR.pw_p_numOp</code></td><td><code>SRFormal.SDR.pw_p_numOp</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
+<tr><td>r062</td><td><code>SDR.pw_deconcat</code></td><td><code>SRFormal.SDR.pw_deconcat</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
+<tr><td>r062</td><td><code>SDR.numOp_deconcat</code></td><td><code>SRFormal.SDR.numOp_deconcat</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
+<tr><td>r062</td><td><code>SDR.DK_deconcat</code></td><td><code>SRFormal.SDR.DK_deconcat</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
+<tr><td>r062</td><td><code>SDR.pw_ε_DK</code></td><td><code>SRFormal.SDR.pw_ε_DK</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
+<tr><td>r062</td><td><code>SDR.H2op_evenExt</code></td><td><code>SRFormal.SDR.H2op_evenExt</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
 <tr><td>r064</td><td><code>div_J</code></td><td><code>SRFormal.Classes.Hexagon.div_J</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
 <tr><td>r064</td><td><code>split_of_generators</code></td><td><code>SRFormal.Classes.Hexagon.split_of_generators</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
 <tr><td>r064</td><td><code>additive_synthesis_exists_fin</code></td><td><code>SRFormal.Classes.Hexagon.additive_synthesis_exists_fin</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
