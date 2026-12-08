@@ -1,6 +1,7 @@
 # Roadmap
 
-This is the plan for formalizing P1–P3 (the versions of 21 November 2026 in [`papers/`](../papers)).
+This is the plan for formalizing P1–P3 (the versions of 2 December 2026 in [`papers/`](../papers),
+read with the decisions of 3 December; the plan began on the versions of 21 November).
 Each stage is one pull request with one statement card per theorem.
 
 **Status: Stages 1–7 are complete** (cards 00–79, release v1.0). **Stage 8** (the homotopy layer

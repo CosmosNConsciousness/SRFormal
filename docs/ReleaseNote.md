@@ -1,9 +1,11 @@
 # SRFormal: release note (draft, not published)
 
 **Status: draft for the author's review. Not published, not tagged, not sent anywhere.**
-State of `main` on 3 December 2026, after the merge of the constructivity port (item 2 after the
-review of #55–#58). The papers are the texts of 2 December 2026, with the decisions of
-3 December. No paper file was edited.
+State of `main` on 8 December 2026, after the round that followed the review of #59–#63
+(pull requests #64–#66, §6). The papers are the texts of 2 December 2026, with the decisions of
+3 December. No paper file was edited. The repository is prepared for an outside, read-only audit:
+the README opens with what is proved, the ledger summary and the foundations caveats, in that
+order.
 
 SRFormal checks the three Spectral Realization papers in two proof assistants:
 
@@ -31,7 +33,7 @@ cards.
 
 Of the 113 counted rows, 80 are proved in Lean and 33 in Cubical Agda (by where the row was first
 proved). Two Lean rows now also have Agda proofs (§2). `scripts/Axioms.lean` prints the axioms of
-868 Lean results. There are 116 cards in `cards/` (Lean) and 82 in `agda/cards/` (Agda).
+890 Lean results. There are 117 cards in `cards/` (Lean) and 83 in `agda/cards/` (Agda).
 Three further rows, from P4 Thm 8.1, are not counted.
 
 The three out-of-reach rows:
@@ -68,6 +70,10 @@ The groups sum to 115 because two rows have both Lean and Agda results and count
   - J(X);
   - Lem coefficient-truncated;
   - Rem flat-vs-charge (♭Λ¹ = ∗).
+
+  For the four ♭Λ¹ = ∗ rows, "essential" is now a theorem (Agda card 199): given d₀ ∘ ε = 0, the
+  conclusion of the step that uses the hypothesis implies ♭Λ¹ = ∗, and the form data
+  Λᵏ = ℝ, d₀ = d = 0 refute that conclusion.
 
   Four rows moved from (d) to (c) when they were found not to need their cited hypothesis.
   Among them, P2 Main Thm (iii) at U(1) never used Myers' form classifiers.
@@ -122,7 +128,8 @@ These are proposals for the author. The papers were not edited.
    p_δ i_δ = 1, and the side conditions, use K̂² = 0. Proposed: "Without K̂²=0 the perturbed i_δ
    and p_δ are still chain maps, ∂_B^δ still squares to zero and K_δ is still a homotopy; the
    identity p_δ i_δ=1 uses K̂²=0, which the replacement supplies." This does not affect §6.6's
-   construction: under P2's Def SDR, K̂² = 0 already holds.
+   construction: under P2's Def SDR, K̂² = 0 already holds. **Superseded by the combined
+   replacement of finding 3** (`docs/HPLCoalgebra.md` §8.1), which also drops the K̂ ↦ K̂∂K̂ clause.
 2. **P1 §2.4.4, E versus π₀hofib.** The text writes E = π₀hofib(Γη_{X_G}) ≅ H²(ΠBG; π₁G) ≅
    Hom(π₁G, π₁G). The invariant is E = π₁G. The homotopy fiber's π₀ is Hom(π₁G, π₁G), which is
    identified with π₁G when π₁G is cyclic, by evaluation at a chosen generator, and not in
@@ -133,20 +140,28 @@ These are proposals for the author. The papers were not edited.
    and the P3 §3 intro. A related point: the formalization's generator comes from the
    orientation of the line, not from the causal orientation, and no formal statement relates the
    two.
-3. **P2, the L∞-morphism justification.** P2 says the perturbed i_δ, p_δ, K_δ "are the
-   L∞-morphisms of [Cattaneo2026]". That needs a justification, and K_δ is not a morphism. A
-   paper proof, not formalized, is in `docs/HPLCoalgebra.md`. P2's K̂, with weights
-   r!s!/m! = ∫₀¹ tʳ(1−t)ˢ dt, equals D_K/N (N counts the factors in ker p). So i_δ and p_δ are
-   coalgebra maps and ∂_B^δ a coderivation in every arity. The published theorem that covers the
-   construction exactly is Berglund, *Homological perturbation theory for algebras over operads*,
-   AGT 14 (2014), Thm 1.5, with his symmetrized tensor-trick homotopy (Def 5.1, Prop 5.2,
-   Thm 5.4), checked against arXiv:0909.3485v2. Proposed: "… and the perturbed $i_\delta$,
-   $p_\delta$ it returns are $L_\infty$-morphisms, $\partial_B^\delta$ is the transferred
-   $L_\infty$-structure, and $K_\delta$ is the perturbed homotopy: $\hat K$ is Berglund's
-   symmetrized tensor-trick homotopy, a pseudo-derivation [Berglund2014, Def. 5.1, Prop. 5.2,
-   Thm. 5.4], so [Berglund2014, Thm. 1.5] applies (coefficientwise in $\varkappa$)." Optionally,
-   drop "after replacing K̂ by K̂∂K̂ if necessary", since K̂∂K̂ = K̂ already. Not checked against
-   the text: Loday–Vallette Ch. 10, Huebschmann–Kadeishvili, and Cattaneo2026.
+3. **P2, the L∞-morphism justification, and the K̂ ↦ K̂∂K̂ clause.** P2 says the perturbed
+   i_δ, p_δ, K_δ "are the L∞-morphisms of [Cattaneo2026]". That needs a justification, and K_δ
+   is not a morphism. P2's K̂, with weights r!s!/m! = ∫₀¹ tʳ(1−t)ˢ dt, equals D_K/N (N counts
+   the factors in ker p). Hence K̂² = 0 and K̂∂K̂ = K̂, so "after replacing K̂ by K̂∂K̂ if
+   necessary" is never needed; and i_δ, p_δ are coalgebra maps and ∂_B^δ a coderivation in every
+   arity. **Since #64 this is proved in Lean** (card 198): Lemma 1 and its corollaries on Sym^m
+   for P2's K̂ as written, every arity; Props A–C for an abstract coalgebra with a number
+   operator, every arity, with its hypotheses proved componentwise for P2's data. Not
+   formalized: the assembly into one coalgebra on Π_m Sym^m, and δ from the ℓ_k. The published
+   theorem that covers the construction exactly is Berglund, *Homological perturbation theory
+   for algebras over operads*, AGT 14 (2014), Thm 1.5, with his symmetrized tensor-trick
+   homotopy (Def 5.1, Prop 5.2, Thm 5.4), checked against arXiv:0909.3485v2. The proposed
+   wording is one combined replacement for P2 §6.6.1, in `docs/HPLCoalgebra.md` §8.1: drop the
+   replacement clause and cite [LambeStasheff1987, Berglund2014]; replace the K̂² sentence by the
+   D_K/N argument and the correct list of what K̂² = 0 is used for (p_δ i_δ = 1, K̂ i_δ = 0,
+   p_δ K̂ = 0, the side conditions of K_δ); and replace the L∞ clause by "$i_\delta$ and
+   $p_\delta$ are $L_\infty$-morphisms, $\partial_B^\delta$ is the transferred
+   $L_\infty$-structure, and $K_\delta$ is the perturbed homotopy … [Berglund2014, Thm. 1.5]
+   applies, coefficientwise in $\varkappa$". The bibitem's issue number, pages and DOI are from
+   memory and should be checked; `\cite{Cattaneo2026}` stays for everything else it supports.
+   Not checked against the text: Loday–Vallette Ch. 10, Huebschmann–Kadeishvili, and
+   Cattaneo2026.
 4. **The Grandis–Mauri misprint (card 192): a finding about a source, not about P2.** P2 Def HDA
    says the maps are "subject only to the cubical identities". Card 192 checked every identity
    against the printed relations (5) and (16) of Grandis–Mauri, *Cubical sets and their site*,
@@ -162,9 +177,35 @@ These are proposals for the author. The papers were not edited.
 
 - The general (Baer) case of P1 Thm 3.3 (i) and P2 Main Thm (iii) on all of ♭U(1) need a choice
   principle. By the decisions of 3 December they are not targets.
-- The L∞-morphism argument (§4, item 3) is on paper only. A Lean proof needs the arity-k
-  coderivations of the ℓ_k on Sym, an open Roadmap item.
+- The L∞-morphism argument (§4, item 3) is in Lean for an abstract coalgebra with a number
+  operator; assembling P2's componentwise data into one coalgebra on Π_m Sym^m, and the arity-k
+  coderivations of the ℓ_k on Sym (an open Roadmap item), are not formalized.
 - The external (∞,1)-layer (∞-operads, factorization homology, Lurie's theorem), P1 §4.8's
   continuum limit and the compactness lemma are left for Step 10 and later (`docs/Roadmap.md`).
 - The five (d) rows stay (d). Open questions: no section without exactness at ♭U(1); the U(1)
-  clause and J(X) without ♭Λ¹ = ∗.
+  clause and J(X) by a route that avoids card 118's step (B), which needs ♭Λ¹ = ∗ (card 199).
+
+## 6. Pull requests in this release note
+
+| PR | Content |
+|---|---|
+| #59 | P2's L∞-morphism claim: paper proof (`HPLCoalgebra.md`) and Berglund's Thm 1.5 |
+| #60 | P3 Defs 2.1, 2.3: Agda cards 194, 195 (specified) |
+| #61 | The (d) rows: P2 Main Thm (iii) without form classifiers; four rows to (c) |
+| #62 | Constructivity on the Agda side: w(θ) and P1 Thm 3.3 (i) without choice (cards 196, 197); ledger column |
+| #63 | This release note, first draft |
+| #64 | P2's K̂ = D_K/N, K̂² = 0, K̂∂K̂ = K̂, and Props A–C in Lean (card 198); combined replacement for P2 §6.6.1 |
+| #65 | ♭Λ¹ = ∗ is necessary for the four `Infinitesimal` rows; the counterexample Λᵏ = ℝ, d₀ = d = 0 (Agda card 199) |
+| #66 | Audit preparation: README order, this note, stale headers |
+
+Groups after #66: (a) 80, (b) 13, (c) 17, (d) 5, unchanged since #62.
+
+## 7. Documents that describe an earlier state
+
+Kept as historical records, not updated: `docs/CohesivePlan.md` (Stage 12 plan, 25 November),
+`docs/SurveyEF.md`, `docs/SurveyStage20.md`, `docs/SurveyStage22.md`, `docs/SurveyStage24.md`,
+`docs/SurveyStage26.md` (surveys, each frozen at its stage), `docs/release-notes-v1.0.md`,
+`v1.1.md` and `v1.2.md` (tied to their tags), and `docs/RemarkAudit.md` (Step 0 audit; current
+statuses are in the PaperMap). `agda/README.md` opens with its Stage 8 description; its file
+table is current. Signed cards keep their original text, with later notes added above the
+sign-off line.
