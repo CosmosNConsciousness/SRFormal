@@ -39,6 +39,7 @@ import SRFormal.Cohesion.AeqU1
 import SRFormal.Cohesion.HexagonLink
 import SRFormal.Cohesion.CoefficientTruncated
 import SRFormal.Cohesion.RegIntraU1
+import SRFormal.Cohesion.FlatLambdaNecessary
 import SRFormal.Cohesion.JGroup
 import SRFormal.Cohesion.Stability
 import SRFormal.Cohesion.VectorFactor

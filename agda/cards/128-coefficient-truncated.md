@@ -50,6 +50,9 @@ it) uses the form resolution, through ♭Λ¹ = ∗. The rest of the lemma no lo
 
 These are stated in `Cohesion/RegIntraU1.agda`. The hypothesis is essential for `ΓÊ≃B♭U` itself.
 For example, form data with d₀ = 0 and Λ¹ ≠ 0 give BU(1)_conn ≃ BU(1) × Λ¹. Then
-♭BU(1)_conn ≃ ♭BU(1) × ♭Λ¹, which is not connected (argued, not formalized). The row stays (d).
+♭BU(1)_conn ≃ ♭BU(1) × ♭Λ¹, which is not connected. Since item 3 after the review of #59–#63
+this is formalized ([card 199](199-flat-lambda-necessary.md)): for any crisp form data with
+d₀ ∘ ε = 0, ♭BU(1)_conn ≃ K(H, 1) implies ♭Λ¹ = ∗ (`flatΛ¹-of-ΓÊ`), and for Λᵏ = ℝ,
+d₀ = d = 0 no such equivalence exists (`no-ΓÊ-D₀`). The row stays (d).
 
 **Sign-off:** ☒ approved — 2026-11-26
