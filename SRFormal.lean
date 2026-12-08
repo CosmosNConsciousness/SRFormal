@@ -44,6 +44,8 @@ import SRFormal.HPL.Koszul
 import SRFormal.HPL.SymHat
 import SRFormal.HPL.CoalgHomotopy
 import SRFormal.HPL.SymCoproduct
+import SRFormal.HPL.NumberOp
+import SRFormal.HPL.CoalgTransfer
 import SRFormal.Classes.Basic
 import SRFormal.Classes.U1
 import SRFormal.Classes.Explicit

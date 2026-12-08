@@ -450,8 +450,8 @@ Stages 1–19, the phase (d) survey and the survey of phases E and F with its fi
     coalgebra-homotopy condition on Sym³, 1/3 against 1/2). By exact computation, not formalized,
     i_δ and p_δ are nonetheless coalgebra maps in the examples tried
     (`scripts/experiments/hpl_coalgebra.py`).
-46. **Item 1 after the review of #55–#58 (P2's L∞-morphism claim):** a paper proof, not
-    formalized, in [`docs/HPLCoalgebra.md`](docs/HPLCoalgebra.md): under P2's Def SDR, K̂ = D_K/N
+46. **Item 1 after the review of #55–#58 (P2's L∞-morphism claim):** a paper proof (formalized
+    in item 50 below) in [`docs/HPLCoalgebra.md`](docs/HPLCoalgebra.md): under P2's Def SDR, K̂ = D_K/N
     (N counts the factors in ker p), so i_δ and p_δ are coalgebra maps and ∂_B^δ a coderivation
     in every arity; the source that covers P2's construction exactly is Berglund (AGT 2014)
     Thm 1.5 with his symmetrized tensor-trick homotopy, which is P2's K̂.
@@ -470,6 +470,12 @@ Stages 1–19, the phase (d) survey and the survey of phases E and F with its fi
     example ℤ/2). The two claims that were certified only in Lean are now certified in Agda. The
     ledger has a column *constructive (Agda)* for the six rows whose statement claims
     constructivity.
+50. **Item 2 after the review of #59–#63 (P2's K̂ and the L∞-morphism claim in Lean):** card 198
+    (`HPL/NumberOp.lean`, `HPL/CoalgTransfer.lean`). P2's K̂ as written is D_K/N on Sym^m, with
+    K̂² = 0 and K̂∂K̂ = K̂, in every arity (so the replacement K̂ ↦ K̂∂K̂ is never needed); i_δ and
+    p_δ are coalgebra maps and ∂_B^δ a coderivation, every arity, for an abstract coalgebra with
+    a number operator whose hypotheses are proved componentwise for P2's data. Not formalized:
+    the assembly into one coalgebra on Π_m Sym^m, and δ from the ℓ_k.
 
 The files of each stage:
 
@@ -554,6 +560,8 @@ The files of each stage:
 | `SRFormal/HDA/CubicalIdentities.lean` | Grandis–Mauri's cocubical relations (5), (16) for the concrete maps; P2's precubical identity; presheaves on `BoxP` as `Precubical` (Step 7 of 3 December) |
 | `SRFormal/HPL/CoalgHomotopy.lean` | Coderivations and coalgebra homotopies on the tensor coalgebra; K∂K; P2's K̂ on Sym² (Step 6 of 3 December) |
 | `SRFormal/HPL/SymCoproduct.lean` | Block permutations and deconcatenation; the coproduct on Sym; P2's K̂ fails the symmetrized coalgebra-homotopy condition on Sym³ (item 3 after Step 7 of 3 December) |
+| `SRFormal/HPL/NumberOp.lean` | The number operator N on A^{⊗m}; P2's K̂ = D_K/N on Sym^m, K̂² = 0, K̂∂K̂ = K̂, every arity (card 198) |
+| `SRFormal/HPL/CoalgTransfer.lean` | Props A–C: i_δ, p_δ coalgebra maps and ∂_B^δ a coderivation for a coalgebra with a number operator; its hypotheses componentwise for P2's data (card 198) |
 
 ### Stage 6: Spectral Realization on classes (P1 §3.3, P3 Lem roundtrip)
 

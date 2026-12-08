@@ -723,8 +723,12 @@ external (∞,1)-layer, after the author has coordinated with InfinityCosmos. On
 - **Item 1 after the review of #55–#58. Done on paper, not formalized** (P2's L∞-morphism
   claim): [`HPLCoalgebra.md`](HPLCoalgebra.md). K̂ = D_K/N; i_δ, p_δ coalgebra maps and ∂_B^δ a
   coderivation in all arities; Berglund (AGT 2014) Thm 1.5 covers P2's construction exactly; the
-  replacement K̂ ↦ K̂∂K̂ is never necessary. Left: the Lean proof (coalgebra maps on Sym, the
-  number operator, the arity-k coderivations of the ℓ_k).
+  replacement K̂ ↦ K̂∂K̂ is never necessary. Lean proof in the item below.
+- **Item 2 after the review of #59–#63. Done, restricted** (card 198, `HPL/NumberOp.lean`,
+  `HPL/CoalgTransfer.lean`): K̂ = D_K/N, K̂² = 0, K̂∂K̂ = K̂ on Sym^m for P2's K̂, every arity;
+  Props A–C (i_δ, p_δ coalgebra maps, ∂_B^δ a coderivation) for an abstract coalgebra with a
+  number operator, every arity, its hypotheses proved componentwise for P2's data. Left: the
+  assembly into one coalgebra on Π_m Sym^m and δ from the ℓ_k.
 - **Item 4 after the review of #55–#58. Done** (P3 Defs 2.1, 2.3): Agda cards 194
   (`IdentityType.agda`) and 195 (`ChargeOfLevel.agda`), both (b) definitions, specified. Every
   numbered P3 statement now has a PaperMap row or a remark-audit status.
@@ -754,8 +758,8 @@ external (∞,1)-layer, after the author has coordinated with InfinityCosmos. On
   - the arity-k coderivations of the ℓ_k on Sym, and D² = 0 ⇔ the L∞ relations (Step 6 of
     3 December did the S_m action, Ŝ(A[1]) and the tensor coalgebra, cards 190, 191; item 3
     after Step 7 the coproduct on Sym and the symmetrized condition, which fails, card 193);
-    a Lean proof that the HPL with P2's K̂ yields coalgebra maps (proved on paper,
-    `HPLCoalgebra.md`);
+    the assembly of card 198's componentwise coalgebra data into one coalgebra on Π_m Sym^m
+    (Props A–C are proved in Lean for that abstract structure, card 198);
   - the BV pushforward along a gauge-fixing Lagrangian (cited, Cattaneo 2026);
   - SDR instances in Mathlib form.
 - General G (from Step 4; Step 10a (a) did SU(2), SO(3), P3 Thm 4.6 / Cor 4.8 at SU(2), and
