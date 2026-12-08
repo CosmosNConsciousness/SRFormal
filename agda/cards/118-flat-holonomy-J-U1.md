@@ -136,4 +136,10 @@ definition or by a generic library fact).
    R♭ in both directions; the form classifiers with FormResolution (♭Λ¹ = ∗; exactness at U(1)).
    Not Kock–Lawvere, ♭𝔻 ≃ 1, ℚ-algebra or de Rham.
 
+**♭Λ¹ = ∗ is necessary for step (B) (item 3 after the review of #59–#63).**
+[Card 199](199-flat-lambda-necessary.md): for any crisp form data with d₀ ∘ ε = 0, an
+equivalence ♭BR_conn ≃ K(H, 1) implies ♭Λ¹ = ∗ (`flatΛ¹-of-B`); for Λᵏ = ℝ, d₀ = d = 0 there is
+none (`no-B-D₀`). So step (B) cannot be proved without `Infinitesimal`. Whether J(X) ≅
+H¹(X; ♭ℝ)/H¹(X; ℤ) can be reached by another route is not determined.
+
 **Sign-off:** ☒ approved — 2026-11-26

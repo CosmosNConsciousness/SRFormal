@@ -40,4 +40,10 @@ with the discrete topology.
    is discrete (card 143's argument).
 2. **"a continuum"** is interpretive: in the synthetic setting ♭U(1) is the underlying discrete group.
 
+**The cited ♭Λ¹ = ∗ (item 3 after the review of #59–#63).** `flat-output-classes` goes
+through `ΓÊ≃B♭U`. By [card 199](199-flat-lambda-necessary.md) (`flatΛ¹-of-constant-classes`), if
+every constant loop S¹ → ♭BU(1)_conn lies in the class of the constant loop at the base point, as
+it must when the classes are the holonomy, then ♭Λ¹ = ∗. A bare bijection with ♭U(1) would not
+force this; the paper's "the holonomy" does.
+
 **Sign-off:** ☒ approved — 2026-12-01

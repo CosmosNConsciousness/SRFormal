@@ -111,4 +111,10 @@ corner-not-contr : ¬ isContr ΠdR
    the instance depends on them, as do the other counted U(1) rows (cards 116–120). The Stage 24
    survey said "no form classifiers". That holds for the general lemma, not for the instance.
 
+**The cited ♭Λ¹ = ∗ (item 3 after the review of #59–#63).** The instance runs through
+card 118's step (B), which by [card 199](199-flat-lambda-necessary.md) (`flatΛ¹-of-B`) cannot be
+proved without `Infinitesimal`: its conclusion implies ♭Λ¹ = ∗ given d₀ ∘ ε = 0. Whether the
+U(1) clause can be reached without step (B) is not determined. The general lemma
+(`circle-classes`) does not use the form classifiers.
+
 **Sign-off:** ☒ approved — 2026-11-26 (Step 1 update approved 2026-12-01)

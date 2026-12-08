@@ -476,6 +476,10 @@ Stages 1–19, the phase (d) survey and the survey of phases E and F with its fi
     p_δ are coalgebra maps and ∂_B^δ a coderivation, every arity, for an abstract coalgebra with
     a number operator whose hypotheses are proved componentwise for P2's data. Not formalized:
     the assembly into one coalgebra on Π_m Sym^m, and δ from the ℓ_k.
+51. **Item 3 after the review of #59–#63 (the ♭Λ¹ = ∗ counterexample):** Agda card 199. For the
+    four (d) rows that use `Infinitesimal`, the conclusion of the step that uses it implies
+    ♭Λ¹ = ∗ (given d₀ ∘ ε = 0), and the form data Λᵏ = ℝ, d₀ = d = 0 refute it. The rows stay (d);
+    "essential" is now a theorem rather than an argument.
 
 The files of each stage:
 
