@@ -13,10 +13,10 @@ P1, P2 and P3 locations refer to the versions of 2 December 2026, P4 locations t
 
 All Lean names are in the namespace `SRFormal`. Every listed Lean result builds with no `sorry`
 and depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`
-(`lake env lean scripts/Axioms.lean`). Every Agda result (Stages 8–19, cards 80–89, 91–93, 95–100, 103–131, 134, 135) is checked with
+(`lake env lean scripts/Axioms.lean`). Every Agda result (the cards in [`agda/cards/`](../agda/cards)) is checked with
 `--cubical --safe --guardedness`, which forbids postulates and unsafe pragmas (`agda/build.sh`).
-Cards 104–120, 122, 124, 125, 128–130, 134, 135 and 143 also use `--cohesion` and take the axioms of the synthetic cohesive layer as module
-parameters (README, Foundations).
+The files under `agda/SRFormal/Cohesion/` also use `--cohesion` and take the axioms of the
+synthetic cohesive layer as module parameters (README, Foundations).
 
 ## Summary
 
