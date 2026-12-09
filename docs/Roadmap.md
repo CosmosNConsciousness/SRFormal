@@ -799,7 +799,7 @@ external (∞,1)-layer, after the author has coordinated with InfinityCosmos. On
     picture), not a paper error;
   - the lattice master action finding (card 141): resolved in the 2 December text.
 - Deferred in the audit of 82a1779: [η]_O (defined from g) linked to the tower cell (cards 124,
-  159; done at U(1) in the round of 9 December, card 201); card 198's `CoalgNumber` on Sym with the unshuffle coproduct; card 197's `Hexagon` record
+  159; done at U(1) in the round of 9 December, card 201); card 198's `CoalgNumber` on Sym with the unshuffle coproduct (attempted in the round of 9 December and stalled: card 198, Differences 5); card 197's `Hexagon` record
   connected to the shared hexagon of cards 116 and 168.
 
 ## Deferred work: order (Stage 20 brief)

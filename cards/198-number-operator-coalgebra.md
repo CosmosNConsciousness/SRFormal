@@ -145,6 +145,28 @@ assembles the components into one coalgebra is not built (Differences 1).
    agrees with card 185: P2's "do not use K̂² = 0" is false for p_δ i_δ = 1 and for the
    coalgebra property of p_δ; it is harmless because P2's K̂ already has K̂² = 0 (`khat_sq`).
 
-History: 2026-12-08, item 2 after the review of #59–#63.
+5. **The instance on P2's Π_m Sym^m was attempted and stalled** (round of 9 December, item 3).
+   Three obstacles, none a gap in the abstract proof (Props A–C hold for any `CoalgNumber`):
+   - **The unshuffle coproduct does not land in the algebraic tensor product on Π_m.** For one
+     even generator x, Δ(x^m) = Σ_{p+q=m} C(m, p) x^p ⊗ x^q. The element s = Σ_m x^m of
+     Π_m Sym^m has Δ(s) with (p, q)-coefficient C(p+q, p). That is the Pascal matrix, whose
+     leading minors are all 1, so it has infinite rank and Δ(s) is not in
+     (Π Sym) ⊗ (Π Sym). `CoalgNumber` uses the algebraic ⊗, so it has no instance on Π_m.
+     A completed ⊗̂ = Π_{p,q} would be needed, which `CoalgNumber` does not provide.
+   - **δ is not locally nilpotent on Π_m at ϰ = 1.** δ lowers arity, so on an element with
+     components in unboundedly many arities, (K̂δ)ⁿ s can be non-zero for every n (∃n, Tⁿs = 0
+     is not available). Also, the HPL series puts
+     infinitely many inputs into each output arity. This is why P2 carries ϰ^{k−1} on ℓ_k:
+     everything is a finite sum coefficientwise in ϰ (`docs/HPLCoalgebra.md` §6). P2 does not
+     state this convention for the coalgebra claim.
+   - **On ⊕_m Sym^m (or coefficientwise in ϰ) the instance is feasible but large.** It needs
+     the arity assembly (Fin (p+q) casts between Sym^{p+q} and Sym^p ⊗ Sym^q), the
+     coderivation extension of each ℓ_k with Koszul signs (open since Step 6), and the
+     unshuffle coproduct. The hypotheses are verified for deconcatenation, which is the
+     unshuffle divided by C(p+q, p) (Differences 2), so they must be re-verified for the
+     unshuffle or transported along the m!-rescaling x^m ↦ x^m/m!, which turns the unshuffle
+     into deconcatenation on Sym. This is more than one round's work. No Lean code was added.
+
+History: 2026-12-08, item 2 after the review of #59–#63; 2026-12-09, Differences 5 (round of 9 December, item 3).
 
 **Sign-off:** ☒ approved — 2026-12-02 (under the standing sign-off of 3 December for statements of the 2 December text; card written 2026-12-08)

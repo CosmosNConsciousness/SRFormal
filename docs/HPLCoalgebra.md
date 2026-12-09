@@ -248,6 +248,17 @@ they hold coefficientwise in ϰ.
 This is the same convention as card 190 (`hatPerturbed`, the product over m, coefficientwise
 in κ).
 
+The coalgebra half needs more than the chain-map half (round of 9 December, item 3; card 198,
+Differences 5):
+- **The coproduct.** On Π_m Sym^m the unshuffle coproduct leaves the algebraic tensor product.
+  For one even generator x, s = Σ_m x^m has Δ(s) with (p, q)-coefficient C(p+q, p) (the Pascal
+  matrix, of infinite rank). So Π_m Sym^m is a coalgebra only for the completed tensor product
+  Π_{p,q} Sym^p ⊗ Sym^q, or coefficientwise in ϰ.
+- **Local nilpotence.** At ϰ = 1, (K̂δ)ⁿ s can be non-zero for every n when s has components in
+  unboundedly many arities, so the operator argument of Props A–C (which uses ∃n, Tⁿx = 0) applies on ⊕_m,
+  or on Π_m coefficientwise in ϰ, not on Π_m at ϰ = 1.
+P2 states neither convention for the coalgebra claim.
+
 ## 7. The published source
 
 All statements in this section are checked against the arXiv text of the cited paper unless
@@ -391,6 +402,11 @@ Lemma 3.2, the propagator, the BV pushforward, Rem CM-notation); only this sente
   - assembling the components into one coalgebra on ⊕/Π_m Sym^m (one `CoalgNumber` instance);
   - the arity-k coderivations of the ℓ_k (an open Roadmap item since Step 6), so P2's δ being an
     odd coderivation with the local-nilpotence conditions is assumed, not derived.
+  - Both were attempted in the round of 9 December and stalled (§6 and card 198, Differences 5):
+    there is no instance on Π_m at ϰ = 1, and the instance on ⊕_m (or coefficientwise in ϰ)
+    needs the arity assembly, the Koszul-signed coderivation extension of each ℓ_k, and a
+    re-verification of the hypotheses for the unshuffle coproduct (or a transport along
+    x^m ↦ x^m/m!). That is more than one round's work.
 - **Berglund's later sections.** §§9–11 (the coalgebra form, the proof of Theorem 1.5) were not
   read beyond what is quoted above.
 - **Not seen:** Loday–Vallette, Huebschmann–Kadeishvili and Cattaneo2026. PDFs would settle the
