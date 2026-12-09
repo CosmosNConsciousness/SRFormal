@@ -59,6 +59,7 @@ import SRFormal.HDA.Precubical
 import SRFormal.HDA.Brackets
 import SRFormal.HDA.GaugeVertex
 import SRFormal.HDA.BernoulliVertex
+import SRFormal.HDA.AbelianVertices
 import SRFormal.HDA.BCH
 import SRFormal.HDA.Product
 import SRFormal.HDA.BCHBanach

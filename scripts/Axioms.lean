@@ -897,3 +897,9 @@ open SRFormal BordDir
 #print axioms SRFormal.NoKK.Kδ_iδ_ne_zero
 #print axioms SRFormal.NoKK.pδ_Kδ_ne_zero
 #print axioms SRFormal.NoKK.Kδ_sq_ne_zero
+#print axioms SRFormal.HDA.vertexB
+#print axioms SRFormal.HDA.genB_eq_sum
+#print axioms SRFormal.HDA.adOp_comm
+#print axioms SRFormal.HDA.vertexB_comm
+#print axioms SRFormal.HDA.vertexB_zero
+#print axioms SRFormal.HDA.genB_comm

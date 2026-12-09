@@ -30,7 +30,8 @@ theorem abelian_sector [NeZero (2 : K)] {R} [CommRing R] [Algebra K R] {N : Subm
 ## Differences from the paper
 
 1. **ℓ₂ = 0, so δ = ½ℓ₂(A,A) = 0** (card 78). For k ≥ 3 there are no brackets to vanish (card 78,
-   item 1). This is the paper's own argument: every bracket built from iterated Lie brackets of 𝔤
+   item 1). Card 205 (round of 9 December) proves that the vertices of every order of the gauge
+   generator (card 136) vanish for commutative R, so ℓ_k = 0 for every k ≥ 2 in that component. This is the paper's own argument: every bracket built from iterated Lie brackets of 𝔤
    vanishes.
 2. **The curvature statement** is in the truncated setting of card 75 with R commutative (the
    abelian case of the commutator algebra): log U_x = ℓ₁(A)(x) exactly. For a general abelian 𝔤,
