@@ -53,4 +53,6 @@ theorem pow_succ_K_tmul (X m x y) :
    K⊗² = 0, so the replacement is not needed there. It is proved in general (`SDR.ofNoKK`), as the
    paper's "if necessary" allows.
 
+**Counting (item 2 of the audit of 82a1779, 2026-12-09).** Row r061 (the unsymmetrized SDR lift) is a **second row** (class (a′)) of P2 §6.6, which is counted once, in row r062 (the HPL on Ŝ(A[1])).
+
 **Sign-off:** ☒ approved — 2026-11-21

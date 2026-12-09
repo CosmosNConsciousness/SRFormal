@@ -53,19 +53,18 @@ tr.oor td.cat { background:var(--oor) } code.bad { color:var(--bad) }
 </table></div>
 <h2>Counted rows by group</h2>
 <div class="wrap"><table><tr><th>Group</th><th>Counted rows</th></tr>
-<tr><td>(a)</td><td>78</td></tr>
+<tr><td>(a)</td><td>70</td></tr>
 <tr><td>(a+b1)</td><td>2</td></tr>
-<tr><td>(b1)</td><td>8</td></tr>
+<tr><td>(b1)</td><td>6</td></tr>
 <tr><td>(b2)</td><td>2</td></tr>
-<tr><td>(c)</td><td>13</td></tr>
+<tr><td>(c)</td><td>12</td></tr>
 <tr><td>(d)</td><td>10</td></tr>
 </table></div>
-<p>By letter (a row with Lean and Agda names counts under both): (a) 80, (b1) 10, (b2) 2, (c) 13, (d) 10. Counted rows with Lean names: 80 (720 Lean results); propext 80, Quot.sound 79, Classical.choice 79, no axiom 0. Counted rows with Agda names: 35 (455 Agda results), 10 of them without <code>--cohesion</code>; their Agda results by group: (b1) 240, (b2) 70, (c) 74, (d) 64.</p>
+<p>By letter (a row with Lean and Agda names counts under both): (a) 72, (b1) 8, (b2) 2, (c) 12, (d) 10. Counted rows with Lean names: 72 (650 Lean results); propext 72, Quot.sound 72, Classical.choice 72, no axiom 0. Counted rows with Agda names: 32 (404 Agda results), 8 of them without <code>--cohesion</code>; their Agda results by group: (b1) 195, (b2) 70, (c) 68, (d) 64.</p>
 <h2>Counted rows whose Agda names fall in different groups</h2>
 <div class="wrap"><table><tr><th>Row</th><th>Location</th><th>Group</th><th>Names by group</th><th>Names above the row&#x27;s lowest group</th></tr>
 <tr><td>r100</td><td>P1 §4.1 (encode–decode)</td><td>(c)</td><td>b1:4 c:19</td><td><code>𝒢</code> (c), <code>total≃ʃR</code> (c), <code>isContrTotal</code> (c), <code>liftP</code> (c), <code>liftP-is-transport</code> (c), <code>encode</code> (c), <code>Ωʃ≃ℤ</code> (c), <code>decode</code> (c), <code>encode-decode</code> (c), <code>decode-encode</code> (c), <code>lift-decode</code> (c), <code>encode-hom</code> (c), <code>decode-hom</code> (c), <code>gen</code> (c), <code>lift-gen</code> (c), <code>decode-zero</code> (c), <code>decode-pos</code> (c), <code>decode-neg</code> (c), <code>decode-negsuc-zero</code> (c)</td></tr>
 <tr><td>r101</td><td>P1 Lem two-Z</td><td>(c)</td><td>b1:14 c:3</td><td><code>π₂ʃBU1≅ℤ</code> (c), <code>two-Z-ʃ</code> (c), <code>two-Z-ʃ-charge</code> (c)</td></tr>
-<tr><td>r102</td><td>P1 Lem large-gauge-charge (homotopy form, X = S¹); eq. u1-shape (U(1) ≃ K(ℤ,1))</td><td>(c)</td><td>b1:12 c:6</td><td><code>K₁≃∙ʃU1</code> (c), <code>postʃ</code> (c), <code>π₀Map-S¹-ʃU1≅ℤ</code> (c), <code>θʃ</code> (c), <code>charge-θʃ</code> (c), <code>θʃ-surj</code> (c)</td></tr>
 <tr><td>r103</td><td>P1 eq. (halting), §2.4.4</td><td>(c)</td><td>b1:11 c:1</td><td><code>halting-U1</code> (c)</td></tr>
 <tr><td>r104</td><td>P1 §3.3 (after Thm coreflection), the X = S² case</td><td>(c)</td><td>b1:10 c:1</td><td><code>isContr-J-S²-line</code> (c)</td></tr>
 <tr><td>r105</td><td>P2 Cor 6.14 / P1 §4.6 (π₁(C_N) in Hom(π₁(C_N), U(1)))</td><td>(c)</td><td>b1:14 c:1</td><td><code>π₀Map-Cyc-ʃU1≅ℤ</code> (c)</td></tr>
@@ -102,9 +101,7 @@ tr.oor td.cat { background:var(--oor) } code.bad { color:var(--bad) }
 <tr id="r008"><td>r008</td><td>P3 Prop 5.3(iii), second sentence</td><td>counted</td><td><a href="../cards/148-cobordism-hypothesis.md">148</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
 <tr id="r010"><td>r010</td><td>P3 Cor 5.5(iv)</td><td>counted</td><td><a href="../cards/08-dagger.md">8</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
 <tr id="r011"><td>r011</td><td>P3 Prop 5.4; Cor 5.6, first sentence</td><td>counted</td><td><a href="../cards/04-freeness.md">4</a>, <a href="../cards/101-wreath-product.md">101</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
-<tr id="r013"><td>r013</td><td>P1 §2.1 (definition of 𝒟)</td><td>counted</td><td><a href="../cards/06-syntax-category.md">6</a></td><td>(a)</td><td>✓</td><td>·</td><td>·</td><td>—</td><td>—</td></tr>
 <tr id="r014"><td>r014</td><td>P1 §2.1 (Λ)</td><td>counted</td><td><a href="../cards/09-lambda.md">9</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
-<tr id="r023"><td>r023</td><td>P1 §4.1</td><td>counted</td><td><a href="../cards/31-circle-fundamental-group.md">31</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
 <tr id="r024"><td>r024</td><td>P1 §4.3, eq. (incidence-CN), (LCN), (LCN-explicit)</td><td>counted</td><td><a href="../cards/16-pass-graph.md">16</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
 <tr id="r025"><td>r025</td><td>P1 §4.3, eq. (LCN-eigenvalues); §4.7; §4.8 eq. (kinetic-spectrum)</td><td>counted</td><td><a href="../cards/19-spectrum.md">19</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
 <tr id="r026"><td>r026</td><td>P1 §4.8, eq. (continuum-limit-spectrum)</td><td>counted</td><td><a href="../cards/20-continuum-limit.md">20</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
@@ -128,7 +125,6 @@ tr.oor td.cat { background:var(--oor) } code.bad { color:var(--bad) }
 <tr id="r046"><td>r046</td><td>P2 Def &quot;complex A&quot; (gauge fixing), Rem &quot;Consistency&quot;</td><td>counted</td><td><a href="../cards/39-gauge-fixing-laplacian.md">39</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
 <tr id="r047"><td>r047</td><td>P2 Defs incl-i, proj-p, homotopy-K, eq. (extended-sdr-data), Thm &quot;Antifield-Doubled DEC-Level SDR&quot;</td><td>counted</td><td><a href="../cards/40-hodge-sdr.md">40</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
 <tr id="r048"><td>r048</td><td>P2 §6.5 (forward homotopy)</td><td>counted</td><td><a href="../cards/41-forward-propagator.md">41</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
-<tr id="r049"><td>r049</td><td>P2 Prop &quot;Q_BV is Hamiltonian&quot;</td><td>counted</td><td><a href="../cards/42-hamiltonian.md">42</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
 <tr id="r050"><td>r050</td><td>P2 Prop &quot;Q_BV is Hamiltonian&quot;, with odd ghosts: the four formulas and &quot;equivalent to Proposition~\ref{prop:nilpotent}&quot;</td><td>counted</td><td><a href="../cards/137-super-functions.md">137</a>, <a href="../cards/138-antibracket.md">138</a>, <a href="../cards/139-master-equation.md">139</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
 <tr id="r051"><td>r051</td><td>P2 Rem &quot;Linearity of the inclusion&quot;</td><td>counted</td><td><a href="../cards/43-linearity.md">43</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
 <tr id="r052"><td>r052</td><td>P2 Thm &quot;HPL&quot;</td><td>counted</td><td><a href="../cards/44-hpl.md">44</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
@@ -139,8 +135,6 @@ tr.oor td.cat { background:var(--oor) } code.bad { color:var(--bad) }
 <tr id="r057"><td>r057</td><td>P2 Cor &quot;Causal time is the valuation&quot;; P3 Cor 5.6</td><td>counted</td><td><a href="../cards/49-valuation-automaton.md">49</a>, <a href="../cards/132-valuation-order.md">132</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
 <tr id="r058"><td>r058</td><td>P2 Prop &quot;Convergence of the intra-node chain&quot; = P1 Prop 2.5</td><td>counted</td><td><a href="../cards/50-convergence.md">50</a>, <a href="../cards/184-maurer-cartan-limit.md">184</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
 <tr id="r059"><td>r059</td><td>P2 §6.7 (pass n finishes edge n)</td><td>counted</td><td><a href="../cards/51-causality.md">51</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
-<tr id="r060"><td>r060</td><td>P2 Cors &quot;Synthesis Lift = ι_int&quot;, &quot;Analysis Projection = π_int&quot;; Thm &quot;SR is the Geometric HPL&quot;</td><td>counted</td><td><a href="../cards/52-dictionary.md">52</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
-<tr id="r061"><td>r061</td><td>P2 §6.6 (sec:sdr-lift)</td><td>counted</td><td><a href="../cards/53-tensor-lift.md">53</a>, <a href="../cards/179-sym-lift.md">179</a>, <a href="../cards/185-perturbed-retract-without-kk.md">185</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
 <tr id="r062"><td>r062</td><td>P2 §6.6 (sec:sdr-lift), the HPL on Ŝ(A[1])</td><td>counted</td><td><a href="../cards/190-sym-hat-sdr.md">190</a>, <a href="../cards/191-coalgebra-homotopy.md">191</a>, <a href="../cards/193-sym-coproduct.md">193</a>, <a href="../cards/198-number-operator-coalgebra.md">198</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
 <tr id="r064"><td>r064</td><td>P1 Thm &quot;Analysis retracts Synthesis&quot;</td><td>counted</td><td><a href="../cards/55-unit.md">55</a>, <a href="../cards/183-explicit-synthesis.md">183</a>, <a href="../agda/cards/197-hexagon-synthesis.md">197</a></td><td>(a+b1)</td><td>✓</td><td>✓</td><td>✓</td><td>plain cubical; names by group b1:11</td><td>yes, explicit term; mere existence (∥ … ∥₁) for <code>Additive.additive-synthesis</code>, <code>Additive.additive-synthesisMap</code>, <code>LiftL.additive-lift</code>, <code>explicitSynthesis-exists</code>, <code>torsion-additive-synthesis</code>, <code>fincyc-splits</code></td></tr>
 <tr id="r065"><td>r065</td><td>P1 Thm &quot;The residual&quot;</td><td>counted</td><td><a href="../cards/56-residual.md">56</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
@@ -148,10 +142,8 @@ tr.oor td.cat { background:var(--oor) } code.bad { color:var(--bad) }
 <tr id="r067"><td>r067</td><td>P1 §3.3.1 &quot;The total space and split idempotent&quot;</td><td>counted</td><td><a href="../cards/58-total-space.md">58</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
 <tr id="r068"><td>r068</td><td>P1 Def &quot;additivity defect&quot;, Lem &quot;Landing&quot;, Thm &quot;Additivity in the stable sector&quot;</td><td>counted</td><td><a href="../cards/59-additivity-defect.md">59</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
 <tr id="r069"><td>r069</td><td>P1 Rem &quot;The choice of section&quot; (torsor)</td><td>counted</td><td><a href="../cards/60-section-torsor.md">60</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
-<tr id="r070"><td>r070</td><td>P1 Rem &quot;The choice of section&quot; (U(1) at C_N)</td><td>counted</td><td><a href="../cards/61-u1-instance.md">61</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
 <tr id="r071"><td>r071</td><td>P1 §3.3 (after Thm coreflection), J(X) = Hⁿ(X; ℝ)/Hⁿ(X; ℤ) at X = C_N</td><td>counted</td><td><a href="../cards/102-flat-holonomy-CN.md">102</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
 <tr id="r072"><td>r072</td><td>P1 §3.3 (after Thm coreflection), π₀Becoming_ω(C_N) = H²(S¹; ℤ) = 0</td><td>counted</td><td><a href="../cards/102-flat-holonomy-CN.md">102</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
-<tr id="r073"><td>r073</td><td>P3 Lem &quot;Synthesis–Analysis Roundtrip&quot;; P1 Rem &quot;Why A is the shape unit&quot;</td><td>counted</td><td><a href="../cards/62-roundtrip.md">62</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
 <tr id="r074"><td>r074</td><td>P1 Rem no-strict-adjunction</td><td>counted</td><td><a href="../cards/153-no-strict-adjunction.md">153</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
 <tr id="r075"><td>r075</td><td>P2 Def &quot;Directed Causal Domain&quot;; Lem &quot;No spacelike separation&quot;</td><td>counted</td><td><a href="../cards/63-causal-domain.md">63</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
 <tr id="r076"><td>r076</td><td>P2 Def &quot;Directed Causal Domain&quot; (causal covers); Prop &quot;Local-to-Global Axiom&quot;</td><td>counted</td><td><a href="../cards/64-causal-covers.md">64</a>, <a href="../cards/181-factorization-algebra.md">181</a>, <a href="../cards/182-concat-is-product.md">182</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
@@ -167,7 +159,6 @@ tr.oor td.cat { background:var(--oor) } code.bad { color:var(--bad) }
 <tr id="r090"><td>r090</td><td>P2 Prop &quot;Obstruction ⇔ Curvature&quot;</td><td>counted</td><td><a href="../cards/77-curvature.md">77</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
 <tr id="r091"><td>r091</td><td>P2 Cor &quot;The interaction vertices&quot;</td><td>counted</td><td><a href="../cards/78-interaction-vertices.md">78</a>, <a href="../cards/133-cubic-vertex.md">133</a>, <a href="../cards/136-bernoulli-vertex.md">136</a>, <a href="../cards/140-lattice-closure.md">140</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
 <tr id="r092"><td>r092</td><td>P2 §sec:sdr-lift, the cyclic L∞-structure of the lattice master action (P2&#x27;s &quot;D² = 0&quot;), and its arity-3 relation on the inputs of Thm &quot;The brackets&quot; (iii)</td><td>counted</td><td><a href="../cards/140-lattice-closure.md">140</a>, <a href="../cards/141-lattice-linfty.md">141</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
-<tr id="r093"><td>r093</td><td>P2 §sec:sdr-lift, the Bernoulli generator (new sentence of 2 Dec)</td><td>counted</td><td><a href="../cards/133-cubic-vertex.md">133</a>, <a href="../cards/136-bernoulli-vertex.md">136</a>, <a href="../cards/140-lattice-closure.md">140</a>, <a href="../cards/141-lattice-linfty.md">141</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
 <tr id="r094"><td>r094</td><td>P2 Cor &quot;The abelian sector&quot;</td><td>counted</td><td><a href="../cards/79-abelian-sector.md">79</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
 <tr id="r095"><td>r095</td><td>P2 Rem (Physical Interpretation of the Cubes); P2 Rem carrier-grading</td><td>counted</td><td><a href="../cards/152-hda-remarks.md">152</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
 <tr id="r096"><td>r096</td><td>P1 Cor &quot;Emergence of the BRST Operator&quot; (cor:BRST)</td><td>counted</td><td><a href="../cards/144-brst-operator.md">144</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
@@ -176,7 +167,6 @@ tr.oor td.cat { background:var(--oor) } code.bad { color:var(--bad) }
 <tr id="r099"><td>r099</td><td>P1 Thm 5.1 (thm:lie-diff-BV)</td><td>counted</td><td><a href="../cards/169-atiyah-invariant.md">169</a>, <a href="../cards/147-patching-condition.md">147</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
 <tr id="r100"><td>r100</td><td>P1 §4.1 (encode–decode)</td><td>counted</td><td><a href="../agda/cards/80-circle-encode-decode.md">80</a></td><td>(c)</td><td>—</td><td>—</td><td>—</td><td>--cohesion; names by group b1:4 c:19; characteristic 0, crisp Id-induction, crisp S¹-induction, crisp truncation-induction, real cohesion R♭ (←), real cohesion R♭ (→)</td><td>—</td></tr>
 <tr id="r101"><td>r101</td><td>P1 Lem two-Z</td><td>counted</td><td><a href="../agda/cards/81-two-Z.md">81</a></td><td>(c)</td><td>—</td><td>—</td><td>—</td><td>--cohesion; names by group b1:14 c:3; characteristic 0, crisp Id-induction, crisp S¹-induction, crisp truncation-induction, real cohesion R♭ (←), real cohesion R♭ (→)</td><td>—</td></tr>
-<tr id="r102"><td>r102</td><td>P1 Lem large-gauge-charge (homotopy form, X = S¹); eq. u1-shape (U(1) ≃ K(ℤ,1))</td><td>counted</td><td><a href="../agda/cards/82-large-gauge-homotopy.md">82</a>, <a href="../agda/cards/99-u1-em.md">99</a>, <a href="../agda/cards/91-cycle-graph-pi1.md">91</a></td><td>(c)</td><td>—</td><td>—</td><td>—</td><td>--cohesion; names by group b1:12 c:6; characteristic 0, crisp Id-induction, crisp S¹-induction, crisp truncation-induction, real cohesion R♭ (←), real cohesion R♭ (→)</td><td>—</td></tr>
 <tr id="r103"><td>r103</td><td>P1 eq. (halting), §2.4.4</td><td>counted</td><td><a href="../agda/cards/95-em1-recognition.md">95</a>, <a href="../agda/cards/96-em-recognition.md">96</a>, <a href="../agda/cards/97-halting-form.md">97</a>, <a href="../agda/cards/125-halting-and-reg-inter.md">125</a>, <a href="../agda/cards/186-charge-concatenation.md">186</a></td><td>(c)</td><td>—</td><td>—</td><td>—</td><td>--cohesion; names by group b1:11 c:1; characteristic 0, crisp Id-induction, crisp S¹-induction, crisp truncation-induction, real cohesion R♭ (←), real cohesion R♭ (→)</td><td>—</td></tr>
 <tr id="r104"><td>r104</td><td>P1 §3.3 (after Thm coreflection), the X = S² case</td><td>counted</td><td><a href="../agda/cards/103-sphere-J.md">103</a></td><td>(c)</td><td>—</td><td>—</td><td>—</td><td>--cohesion; names by group b1:10 c:1; characteristic 0, crisp Id-induction, crisp S¹-induction, crisp truncation-induction, real cohesion R♭ (←), real cohesion R♭ (→)</td><td>—</td></tr>
 <tr id="r105"><td>r105</td><td>P2 Cor 6.14 / P1 §4.6 (π₁(C_N) in Hom(π₁(C_N), U(1)))</td><td>counted</td><td><a href="../agda/cards/91-cycle-graph-pi1.md">91</a></td><td>(c)</td><td>—</td><td>—</td><td>—</td><td>--cohesion; names by group b1:14 c:1; characteristic 0, crisp Id-induction, crisp S¹-induction, crisp truncation-induction, real cohesion R♭ (←), real cohesion R♭ (→)</td><td>—</td></tr>
@@ -185,12 +175,10 @@ tr.oor td.cat { background:var(--oor) } code.bad { color:var(--bad) }
 <tr id="r108"><td>r108</td><td>P3 Thm 3.5 (thm:bidirectional) at U(1)</td><td>counted</td><td><a href="../agda/cards/85-bidirectional-stability.md">85</a></td><td>(c)</td><td>—</td><td>—</td><td>—</td><td>--cohesion; names by group b1:15 c:7; characteristic 0, crisp Id-induction, crisp S¹-induction, crisp truncation-induction, real cohesion R♭ (←), real cohesion R♭ (→)</td><td>yes, explicit term; but stated under the crisp ring R and the axioms of group (c) as module parameters; no model of them is built, so the terms are explicit relative to those parameters</td></tr>
 <tr id="r109"><td>r109</td><td>P3 Thm 4.1 (thm:charge-witness) at U(1)</td><td>counted</td><td><a href="../agda/cards/86-charge-as-witness.md">86</a>, <a href="../agda/cards/186-charge-concatenation.md">186</a></td><td>(c)</td><td>—</td><td>—</td><td>—</td><td>--cohesion; names by group b1:15 c:3; characteristic 0, crisp Id-induction, crisp S¹-induction, crisp truncation-induction, real cohesion R♭ (←), real cohesion R♭ (→)</td><td>yes, explicit term; but stated under the crisp ring R and the axioms of group (c) as module parameters; no model of them is built, so the terms are explicit relative to those parameters</td></tr>
 <tr id="r110"><td>r110</td><td>P3 Cor &quot;The computed return path&quot; (thm:caps-as-types) at U(1)</td><td>counted</td><td><a href="../agda/cards/127-computed-return-path.md">127</a>, <a href="../agda/cards/85-bidirectional-stability.md">85</a>, <a href="../agda/cards/86-charge-as-witness.md">86</a></td><td>(b1)</td><td>—</td><td>—</td><td>—</td><td>plain cubical; names by group b1:6</td><td>yes, explicit term</td></tr>
-<tr id="r111"><td>r111</td><td>P3 Cor &quot;Resolution of the Witness Claim&quot; (cor:spectrum-as-witness-resolution) at U(1)</td><td>counted</td><td><a href="../agda/cards/131-witness-resolution.md">131</a></td><td>(b1)</td><td>—</td><td>—</td><td>—</td><td>plain cubical; names by group b1:1</td><td>—</td></tr>
 <tr id="r112"><td>r112</td><td>P3 Cor 4.8 (Structural Verification of the Tower), at U(1); every level specified (card 126)</td><td>counted</td><td><a href="../agda/cards/131-witness-resolution.md">131</a>, <a href="../agda/cards/125-halting-and-reg-inter.md">125</a>, <a href="../agda/cards/108-shape-BU1.md">108</a></td><td>(c)</td><td>—</td><td>—</td><td>—</td><td>--cohesion; names by group b1:1 c:2; characteristic 0, crisp Id-induction, crisp S¹-induction, crisp truncation-induction, real cohesion R♭ (←), real cohesion R♭ (→)</td><td>—</td></tr>
 <tr id="r113"><td>r113</td><td>P3 Cor &quot;Constructive Sufficiency&quot;, at U(1); every level specified (card 126)</td><td>counted</td><td><a href="../agda/cards/127-computed-return-path.md">127</a>, <a href="../agda/cards/85-bidirectional-stability.md">85</a></td><td>(b1)</td><td>—</td><td>—</td><td>—</td><td>plain cubical; names by group b1:4</td><td>yes, explicit term</td></tr>
 <tr id="r114"><td>r114</td><td>P3 Rem 6.3 (rem:relative-rezk-nerve), 1-categorical form</td><td>counted</td><td><a href="../agda/cards/142-causal-completeness.md">142</a></td><td>(b1)</td><td>—</td><td>—</td><td>—</td><td>plain cubical; names by group b1:8</td><td>—</td></tr>
 <tr id="r115"><td>r115</td><td>P3 Thm 4.6 (thm:charge-witness-general), EM part</td><td>counted</td><td><a href="../agda/cards/87-charge-as-witness-general.md">87</a>, <a href="../agda/cards/186-charge-concatenation.md">186</a></td><td>(b1)</td><td>—</td><td>—</td><td>—</td><td>plain cubical; names by group b1:15</td><td>—</td></tr>
-<tr id="r116"><td>r116</td><td>P3 Thm 4.6, G a connected H-space</td><td>counted</td><td><a href="../agda/cards/88-charge-as-witness-hspace.md">88</a>, <a href="../agda/cards/92-charge-group.md">92</a>, <a href="../agda/cards/93-charge-without-hypothesis.md">93</a>, <a href="../agda/cards/98-postnikov-map.md">98</a>, <a href="../agda/cards/100-charge-group-all-k.md">100</a></td><td>(b1)</td><td>—</td><td>—</td><td>—</td><td>plain cubical; names by group b1:32</td><td>—</td></tr>
 <tr id="r117"><td>r117</td><td>P1 eq. (u1-shape)</td><td>counted</td><td><a href="../agda/cards/163-u1-shape-stable.md">163</a>, <a href="../agda/cards/106-shape-circle.md">106</a>, <a href="../agda/cards/108-shape-BU1.md">108</a>, <a href="../agda/cards/111-BU1-conn.md">111</a></td><td>(d)</td><td>—</td><td>—</td><td>—</td><td>--cohesion; names by group b1:5 b2:2 c:6 d:7; Myers&#x27; form classifiers (the data Λᵏ, d), characteristic 0, crisp Id-induction, crisp S¹-induction, crisp truncation-induction, crisp ♭-induction, real cohesion R♭ (←), real cohesion R♭ (→)</td><td>—</td></tr>
 <tr id="r118"><td>r118</td><td>P1 §2.3 (the hexagon is homotopy exact); eq. (fibq)</td><td>counted</td><td><a href="../agda/cards/110-modal-fracture-hexagon.md">110</a>, <a href="../agda/cards/115-delooped-hexagon.md">115</a>, <a href="../agda/cards/163-u1-shape-stable.md">163</a></td><td>(d)</td><td>—</td><td>—</td><td>—</td><td>--cohesion; names by group b1:3 b2:31 d:2; Myers&#x27; form classifiers (the data Λᵏ, d), characteristic 0, crisp Id-induction, crisp S¹-induction, crisp truncation-induction, crisp ♭-induction, real cohesion R♭ (←), real cohesion R♭ (→)</td><td>—</td></tr>
 <tr id="r119"><td>r119</td><td>P1 §3.3.2 (no section h as a morphism); §3.1.2 (&quot;admits no splitting as a morphism of objects&quot;)</td><td>counted</td><td><a href="../agda/cards/112-no-section.md">112</a></td><td>(d)</td><td>—</td><td>—</td><td>—</td><td>--cohesion; names by group b2:5 d:3; Myers&#x27; form classifiers, Myers&#x27; form classifiers (the data Λᵏ, d), characteristic 0, crisp Id-induction, crisp S¹-induction, crisp truncation-induction, crisp ♭-induction, real cohesion R♭ (←), real cohesion R♭ (→)</td><td>—</td></tr>
@@ -216,6 +204,7 @@ tr.oor td.cat { background:var(--oor) } code.bad { color:var(--bad) }
 <tr id="r006"><td>r006</td><td>P3 Prop 5.3(iii)</td><td>specified (class (c))</td><td><a href="../cards/03-no-duals.md">3</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
 <tr id="r009"><td>r009</td><td>P3 Cor 5.5(ii)</td><td>specified (class (c))</td><td><a href="../cards/07-no-closed-curves.md">7</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
 <tr id="r012"><td>r012</td><td>P3 Cor 5.6, eq. (automaton)</td><td>specified (class (c))</td><td><a href="../cards/05-Z-f-pow.md">5</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
+<tr id="r013"><td>r013</td><td>P1 §2.1 (definition of 𝒟)</td><td>specified (class (b) definition)</td><td><a href="../cards/06-syntax-category.md">6</a></td><td>(a)</td><td>✓</td><td>·</td><td>·</td><td>—</td><td>—</td></tr>
 <tr id="r015"><td>r015</td><td>P1 §2.1 (the input)</td><td>specified (class (b))</td><td><a href="../cards/10-step-input.md">10</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
 <tr id="r016"><td>r016</td><td>P1 §2.1 (each step lands in the classifier active at that step)</td><td>specified (class (b))</td><td><a href="../cards/12-classifier.md">12</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
 <tr id="r017"><td>r017</td><td>P1 §2.1 (runs and indices)</td><td>specified (class (c))</td><td><a href="../cards/11-runs-indices.md">11</a></td><td>(a)</td><td>✓</td><td>✓</td><td>·</td><td>—</td><td>—</td></tr>
@@ -224,13 +213,23 @@ tr.oor td.cat { background:var(--oor) } code.bad { color:var(--bad) }
 <tr id="r020"><td>r020</td><td>P1 §2.4.3 (tower map)</td><td>specified (class (b))</td><td><a href="../cards/13-tower-maps.md">13</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
 <tr id="r021"><td>r021</td><td>P1 §2.2 (the tower of slices)</td><td>specified (class (b))</td><td><a href="../cards/14-tower-of-slices.md">14</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
 <tr id="r022"><td>r022</td><td>P1 §2.4.3 (iterated slice)</td><td>specified (class (b))</td><td><a href="../cards/14-tower-of-slices.md">14</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
+<tr id="r023"><td>r023</td><td>P1 §4.1</td><td>specified (class (c) Mathlib restatement)</td><td><a href="../cards/31-circle-fundamental-group.md">31</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
 <tr id="r039"><td>r039</td><td>P2 Def &quot;Strong Deformation Retract&quot;, eqs. (SDR1)–(SDR3)</td><td>specified (class (b))</td><td><a href="../cards/32-sdr-definition.md">32</a>, <a href="../cards/170-sdr-homological.md">170</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
 <tr id="r043"><td>r043</td><td>P2 Prop &quot;Vanishing of the Curvature Sector on a Graph&quot;</td><td>specified (class (c))</td><td><a href="../cards/36-curvature-vanishes.md">36</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
+<tr id="r049"><td>r049</td><td>P2 Prop &quot;Q_BV is Hamiltonian&quot;</td><td>counted once (second row)</td><td><a href="../cards/42-hamiltonian.md">42</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
+<tr id="r060"><td>r060</td><td>P2 Cors &quot;Synthesis Lift = ι_int&quot;, &quot;Analysis Projection = π_int&quot;; Thm &quot;SR is the Geometric HPL&quot;</td><td>specified (class (b) definitions (the corollaries hold by definition))</td><td><a href="../cards/52-dictionary.md">52</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
+<tr id="r061"><td>r061</td><td>P2 §6.6 (sec:sdr-lift)</td><td>counted once (second row)</td><td><a href="../cards/53-tensor-lift.md">53</a>, <a href="../cards/179-sym-lift.md">179</a>, <a href="../cards/185-perturbed-retract-without-kk.md">185</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
 <tr id="r063"><td>r063</td><td>P1 Def &quot;The Realization maps&quot;</td><td>specified (class (b))</td><td><a href="../cards/54-realization-maps.md">54</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
+<tr id="r070"><td>r070</td><td>P1 Rem &quot;The choice of section&quot; (U(1) at C_N)</td><td>specified (class (b) model (the groups are put in by hand))</td><td><a href="../cards/61-u1-instance.md">61</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
+<tr id="r073"><td>r073</td><td>P3 Lem &quot;Synthesis–Analysis Roundtrip&quot;; P1 Rem &quot;Why A is the shape unit&quot;</td><td>specified (class (c) two-step rewrite of the hypothesis A_eq)</td><td><a href="../cards/62-roundtrip.md">62</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
 <tr id="r077"><td>r077</td><td>P2 Defs &quot;Local Observables&quot;, &quot;Structure maps for inclusions&quot;, &quot;Binary structure maps&quot;; Prop &quot;Unitality and Associativity&quot;</td><td>specified (class (c))</td><td><a href="../cards/65-discrete-cfa.md">65</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
 <tr id="r078"><td>r078</td><td>P2 Prop &quot;Local Constancy&quot;</td><td>specified (class (c))</td><td><a href="../cards/66-cfa-local-constancy.md">66</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
 <tr id="r080"><td>r080</td><td>P2 Prop &quot;The causal slice is an E₁-algebra&quot;</td><td>specified (class (c))</td><td><a href="../cards/68-e1-discrete.md">68</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
 <tr id="r081"><td>r081</td><td>P2 Def &quot;Higher-Dimensional Automaton&quot;, eq. (precubical-id)</td><td>specified (class (b))</td><td><a href="../cards/69-precubical-hda.md">69</a>, <a href="../cards/171-cubical-connections.md">171</a>, <a href="../cards/192-cubical-identities.md">192</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
+<tr id="r093"><td>r093</td><td>P2 §sec:sdr-lift, the Bernoulli generator (new sentence of 2 Dec)</td><td>specified (class (c) restatement of r091 (no new Lean))</td><td><a href="../cards/133-cubic-vertex.md">133</a>, <a href="../cards/136-bernoulli-vertex.md">136</a>, <a href="../cards/140-lattice-closure.md">140</a>, <a href="../cards/141-lattice-linfty.md">141</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
+<tr id="r102"><td>r102</td><td>P1 Lem large-gauge-charge (homotopy form, X = S¹); eq. u1-shape (U(1) ≃ K(ℤ,1))</td><td>counted once (second row)</td><td><a href="../agda/cards/82-large-gauge-homotopy.md">82</a>, <a href="../agda/cards/99-u1-em.md">99</a>, <a href="../agda/cards/91-cycle-graph-pi1.md">91</a></td><td>(c)</td><td>—</td><td>—</td><td>—</td><td>--cohesion; names by group b1:12 c:6; characteristic 0, crisp Id-induction, crisp S¹-induction, crisp truncation-induction, real cohesion R♭ (←), real cohesion R♭ (→)</td><td>—</td></tr>
+<tr id="r111"><td>r111</td><td>P3 Cor &quot;Resolution of the Witness Claim&quot; (cor:spectrum-as-witness-resolution) at U(1)</td><td>specified (class (c) restatement of cards 85 and 127)</td><td><a href="../agda/cards/131-witness-resolution.md">131</a></td><td>(b1)</td><td>—</td><td>—</td><td>—</td><td>plain cubical; names by group b1:1</td><td>—</td></tr>
+<tr id="r116"><td>r116</td><td>P3 Thm 4.6, G a connected H-space</td><td>counted once (second row)</td><td><a href="../agda/cards/88-charge-as-witness-hspace.md">88</a>, <a href="../agda/cards/92-charge-group.md">92</a>, <a href="../agda/cards/93-charge-without-hypothesis.md">93</a>, <a href="../agda/cards/98-postnikov-map.md">98</a>, <a href="../agda/cards/100-charge-group-all-k.md">100</a></td><td>(b1)</td><td>—</td><td>—</td><td>—</td><td>plain cubical; names by group b1:32</td><td>—</td></tr>
 <tr id="r133"><td>r133</td><td>P1 §2.3.1, base-change cells</td><td>specified</td><td><a href="../agda/cards/123-promotion-and-cells.md">123</a>, <a href="../agda/cards/155-mechanisms-of-obstruction.md">155</a></td><td>(b1)</td><td>—</td><td>—</td><td>—</td><td>plain cubical; names by group b1:8</td><td>—</td></tr>
 <tr id="r134"><td>r134</td><td>P1 Def mech-obs-gen (Mechanisms of Obstruction Generation)</td><td>specified</td><td><a href="../agda/cards/155-mechanisms-of-obstruction.md">155</a></td><td>(b1)</td><td>—</td><td>—</td><td>—</td><td>plain cubical; names by group b1:13</td><td>—</td></tr>
 <tr id="r135"><td>r135</td><td>P3 Def forward-arrow (Causal Forward Arrow)</td><td>specified</td><td><a href="../agda/cards/159-forward-arrow.md">159</a></td><td>(b1)</td><td>—</td><td>—</td><td>—</td><td>plain cubical; names by group b1:8</td><td>—</td></tr>
@@ -319,24 +318,6 @@ tr.oor td.cat { background:var(--oor) } code.bad { color:var(--bad) }
 <tr><td>r101</td><td><code>π₂ʃBU1≅ℤ</code></td><td><code>SRFormal.Cohesion.Rebase</code></td><td>(c)</td><td>characteristic 0, crisp Id-induction, crisp S¹-induction, crisp truncation-induction, real cohesion R♭ (←), real cohesion R♭ (→)</td></tr>
 <tr><td>r101</td><td><code>two-Z-ʃ</code></td><td><code>SRFormal.Cohesion.Rebase</code></td><td>(c)</td><td>characteristic 0, crisp Id-induction, crisp S¹-induction, crisp truncation-induction, real cohesion R♭ (←), real cohesion R♭ (→)</td></tr>
 <tr><td>r101</td><td><code>two-Z-ʃ-charge</code></td><td><code>SRFormal.Cohesion.Rebase</code></td><td>(c)</td><td>characteristic 0, crisp Id-induction, crisp S¹-induction, crisp truncation-induction, real cohesion R♭ (←), real cohesion R♭ (→)</td></tr>
-<tr><td>r102</td><td><code>K₁≃S¹</code></td><td><code>SRFormal.LargeGauge</code></td><td>(b1)</td><td>none</td></tr>
-<tr><td>r102</td><td><code>H¹-is-π₀Map</code></td><td><code>SRFormal.LargeGauge</code></td><td>(b1)</td><td>none</td></tr>
-<tr><td>r102</td><td><code>π₀Map-S¹≅H¹</code></td><td><code>SRFormal.LargeGauge</code></td><td>(b1)</td><td>none</td></tr>
-<tr><td>r102</td><td><code>charge</code></td><td><code>SRFormal.LargeGauge</code></td><td>(b1)</td><td>none</td></tr>
-<tr><td>r102</td><td><code>windAlong</code></td><td><code>SRFormal.LargeGauge</code></td><td>(b1)</td><td>none</td></tr>
-<tr><td>r102</td><td><code>θ</code></td><td><code>SRFormal.LargeGauge</code></td><td>(b1)</td><td>none</td></tr>
-<tr><td>r102</td><td><code>charge-winding</code></td><td><code>SRFormal.LargeGauge</code></td><td>(b1)</td><td>none</td></tr>
-<tr><td>r102</td><td><code>charge-θ</code></td><td><code>SRFormal.LargeGauge</code></td><td>(b1)</td><td>none</td></tr>
-<tr><td>r102</td><td><code>π₀Map-S¹≅ℤ</code></td><td><code>SRFormal.LargeGauge</code></td><td>(b1)</td><td>none</td></tr>
-<tr><td>r102</td><td><code>θ-surj</code></td><td><code>SRFormal.LargeGauge</code></td><td>(b1)</td><td>none</td></tr>
-<tr><td>r102</td><td><code>S¹≃∙K₁</code></td><td><code>SRFormal.EMCorollaries</code></td><td>(b1)</td><td>none</td></tr>
-<tr><td>r102</td><td><code>K₂-models</code></td><td><code>SRFormal.EMCorollaries</code></td><td>(b1)</td><td>none</td></tr>
-<tr><td>r102</td><td><code>K₁≃∙ʃU1</code></td><td><code>SRFormal.Cohesion.Rebase</code></td><td>(c)</td><td>characteristic 0, crisp Id-induction, crisp S¹-induction, crisp truncation-induction, real cohesion R♭ (←), real cohesion R♭ (→)</td></tr>
-<tr><td>r102</td><td><code>postʃ</code></td><td><code>SRFormal.Cohesion.Rebase</code></td><td>(c)</td><td>characteristic 0, crisp Id-induction, crisp S¹-induction, crisp truncation-induction, real cohesion R♭ (←), real cohesion R♭ (→)</td></tr>
-<tr><td>r102</td><td><code>π₀Map-S¹-ʃU1≅ℤ</code></td><td><code>SRFormal.Cohesion.Rebase</code></td><td>(c)</td><td>characteristic 0, crisp Id-induction, crisp S¹-induction, crisp truncation-induction, real cohesion R♭ (←), real cohesion R♭ (→)</td></tr>
-<tr><td>r102</td><td><code>θʃ</code></td><td><code>SRFormal.Cohesion.Rebase</code></td><td>(c)</td><td>characteristic 0, crisp Id-induction, crisp S¹-induction, crisp truncation-induction, real cohesion R♭ (←), real cohesion R♭ (→)</td></tr>
-<tr><td>r102</td><td><code>charge-θʃ</code></td><td><code>SRFormal.Cohesion.Rebase</code></td><td>(c)</td><td>characteristic 0, crisp Id-induction, crisp S¹-induction, crisp truncation-induction, real cohesion R♭ (←), real cohesion R♭ (→)</td></tr>
-<tr><td>r102</td><td><code>θʃ-surj</code></td><td><code>SRFormal.Cohesion.Rebase</code></td><td>(c)</td><td>characteristic 0, crisp Id-induction, crisp S¹-induction, crisp truncation-induction, real cohesion R♭ (←), real cohesion R♭ (→)</td></tr>
 <tr><td>r103</td><td><code>halting</code></td><td><code>SRFormal.EMCorollaries</code></td><td>(b1)</td><td>none</td></tr>
 <tr><td>r103</td><td><code>τ₂S²≃∙K₂</code></td><td><code>SRFormal.EMCorollaries</code></td><td>(b1)</td><td>none</td></tr>
 <tr><td>r103</td><td><code>postnikov₁</code></td><td><code>SRFormal.EMCorollaries</code></td><td>(b1)</td><td>none</td></tr>
@@ -446,7 +427,6 @@ tr.oor td.cat { background:var(--oor) } code.bad { color:var(--bad) }
 <tr><td>r110</td><td><code>return-cancels</code></td><td><code>SRFormal.ReturnPath</code></td><td>(b1)</td><td>none</td></tr>
 <tr><td>r110</td><td><code>Φ-neg</code></td><td><code>SRFormal.ChargeWitness</code></td><td>(b1)</td><td>none</td></tr>
 <tr><td>r110</td><td><code>Φ-cancel</code></td><td><code>SRFormal.ChargeWitness</code></td><td>(b1)</td><td>none</td></tr>
-<tr><td>r111</td><td><code>witness</code></td><td><code>SRFormal.ReturnPath</code></td><td>(b1)</td><td>none</td></tr>
 <tr><td>r112</td><td><code>witness</code></td><td><code>SRFormal.ReturnPath</code></td><td>(b1)</td><td>none</td></tr>
 <tr><td>r112</td><td><code>halting-U1</code></td><td><code>SRFormal.Cohesion.TowerRegulator</code></td><td>(c)</td><td>characteristic 0, crisp Id-induction, crisp S¹-induction, crisp truncation-induction, real cohesion R♭ (←), real cohesion R♭ (→)</td></tr>
 <tr><td>r112</td><td><code>ʃBU≃∙K₂</code></td><td><code>SRFormal.Cohesion.ShapeBU1</code></td><td>(c)</td><td>characteristic 0, crisp Id-induction, crisp S¹-induction, crisp truncation-induction, real cohesion R♭ (←), real cohesion R♭ (→)</td></tr>
@@ -477,38 +457,6 @@ tr.oor td.cat { background:var(--oor) } code.bad { color:var(--bad) }
 <tr><td>r115</td><td><code>Φ₀-identity</code></td><td><code>SRFormal.ChargeConcat</code></td><td>(b1)</td><td>none</td></tr>
 <tr><td>r115</td><td><code>Φ₀-loop</code></td><td><code>SRFormal.ChargeConcat</code></td><td>(b1)</td><td>none</td></tr>
 <tr><td>r115</td><td><code>Φ₀-cancel</code></td><td><code>SRFormal.ChargeConcat</code></td><td>(b1)</td><td>none</td></tr>
-<tr><td>r116</td><td><code>leftInv</code></td><td><code>SRFormal.ChargeWitnessHSpace</code></td><td>(b1)</td><td>none</td></tr>
-<tr><td>r116</td><td><code>rebase</code></td><td><code>SRFormal.ChargeWitnessHSpace</code></td><td>(b1)</td><td>none</td></tr>
-<tr><td>r116</td><td><code>free≅based</code></td><td><code>SRFormal.ChargeWitnessHSpace</code></td><td>(b1)</td><td>none</td></tr>
-<tr><td>r116</td><td><code>charge≅π</code></td><td><code>SRFormal.ChargeWitnessHSpace</code></td><td>(b1)</td><td>none</td></tr>
-<tr><td>r116</td><td><code>Φ-G</code></td><td><code>SRFormal.ChargeWitnessHSpace</code></td><td>(b1)</td><td>none</td></tr>
-<tr><td>r116</td><td><code>Φ-G-hom</code></td><td><code>SRFormal.ChargeWitnessHSpace</code></td><td>(b1)</td><td>none</td></tr>
-<tr><td>r116</td><td><code>Φ-U1</code></td><td><code>SRFormal.ChargeWitnessHSpace</code></td><td>(b1)</td><td>none</td></tr>
-<tr><td>r116</td><td><code>EH-H</code></td><td><code>SRFormal.ChargeGroup</code></td><td>(b1)</td><td>none</td></tr>
-<tr><td>r116</td><td><code>EH-H&#x27;</code></td><td><code>SRFormal.ChargeGroup</code></td><td>(b1)</td><td>none</td></tr>
-<tr><td>r116</td><td><code>loop-comm</code></td><td><code>SRFormal.ChargeGroup</code></td><td>(b1)</td><td>none</td></tr>
-<tr><td>r116</td><td><code>_⋆_</code></td><td><code>SRFormal.ChargeGroup</code></td><td>(b1)</td><td>none</td></tr>
-<tr><td>r116</td><td><code>χ</code></td><td><code>SRFormal.ChargeGroup</code></td><td>(b1)</td><td>none</td></tr>
-<tr><td>r116</td><td><code>χ-based</code></td><td><code>SRFormal.ChargeGroup</code></td><td>(b1)</td><td>none</td></tr>
-<tr><td>r116</td><td><code>χ-hom</code></td><td><code>SRFormal.ChargeGroup</code></td><td>(b1)</td><td>none</td></tr>
-<tr><td>r116</td><td><code>Φ-G-hom₁</code></td><td><code>SRFormal.ChargeGroup</code></td><td>(b1)</td><td>none</td></tr>
-<tr><td>r116</td><td><code>π-ab</code></td><td><code>SRFormal.ChargeGroup</code></td><td>(b1)</td><td>none</td></tr>
-<tr><td>r116</td><td><code>π-ab-iso</code></td><td><code>SRFormal.ChargeGroup</code></td><td>(b1)</td><td>none</td></tr>
-<tr><td>r116</td><td><code>Φ-G-π</code></td><td><code>SRFormal.ChargeGroup</code></td><td>(b1)</td><td>none</td></tr>
-<tr><td>r116</td><td><code>postnikov</code></td><td><code>SRFormal.EMCorollaries</code></td><td>(b1)</td><td>none</td></tr>
-<tr><td>r116</td><td><code>postnikov-map</code></td><td><code>SRFormal.EMCorollaries</code></td><td>(b1)</td><td>none</td></tr>
-<tr><td>r116</td><td><code>postnikov-map₁</code></td><td><code>SRFormal.EMCorollaries</code></td><td>(b1)</td><td>none</td></tr>
-<tr><td>r116</td><td><code>πAb</code></td><td><code>SRFormal.EMCorollaries</code></td><td>(b1)</td><td>none</td></tr>
-<tr><td>r116</td><td><code>Ωμ</code></td><td><code>SRFormal.ChargeGroupAll</code></td><td>(b1)</td><td>none</td></tr>
-<tr><td>r116</td><td><code>Ωμ∙</code></td><td><code>SRFormal.ChargeGroupAll</code></td><td>(b1)</td><td>none</td></tr>
-<tr><td>r116</td><td><code>nat</code></td><td><code>SRFormal.ChargeGroupAll</code></td><td>(b1)</td><td>none</td></tr>
-<tr><td>r116</td><td><code>pointwise</code></td><td><code>SRFormal.ChargeGroupAll</code></td><td>(b1)</td><td>none</td></tr>
-<tr><td>r116</td><td><code>χ-hom</code></td><td><code>SRFormal.ChargeGroupAll</code></td><td>(b1)</td><td>none</td></tr>
-<tr><td>r116</td><td><code>chargeGr</code></td><td><code>SRFormal.ChargeGroupAll</code></td><td>(b1)</td><td>none</td></tr>
-<tr><td>r116</td><td><code>chargeGr≅π</code></td><td><code>SRFormal.ChargeGroupAll</code></td><td>(b1)</td><td>none</td></tr>
-<tr><td>r116</td><td><code>Φ-G-hom-all</code></td><td><code>SRFormal.ChargeGroupAll</code></td><td>(b1)</td><td>none</td></tr>
-<tr><td>r116</td><td><code>Φ-G-grp</code></td><td><code>SRFormal.ChargeGroupAll</code></td><td>(b1)</td><td>none</td></tr>
-<tr><td>r116</td><td><code>Φ-U1-grp</code></td><td><code>SRFormal.ChargeGroupAll</code></td><td>(b1)</td><td>none</td></tr>
 <tr><td>r117</td><td><code>isSetCoeq</code></td><td><code>SRFormal.Cohesion.CoeqSet</code></td><td>(b1)</td><td>none</td></tr>
 <tr><td>r117</td><td><code>ʃR/ℤ≃S¹</code></td><td><code>SRFormal.Cohesion.ShapeCircle</code></td><td>(b2)</td><td>crisp Id-induction, crisp S¹-induction, real cohesion R♭ (→)</td></tr>
 <tr><td>r117</td><td><code>ʃBU≃∙K₂</code></td><td><code>SRFormal.Cohesion.ShapeBU1</code></td><td>(c)</td><td>characteristic 0, crisp Id-induction, crisp S¹-induction, crisp truncation-induction, real cohesion R♭ (←), real cohesion R♭ (→)</td></tr>
@@ -779,9 +727,6 @@ tr.oor td.cat { background:var(--oor) } code.bad { color:var(--bad) }
 <tr><td>r011</td><td><code>FreeSym.gen</code></td><td><code>SRFormal.FreeSym.gen</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
 <tr><td>r011</td><td><code>FreeSym.end_decomp</code></td><td><code>SRFormal.FreeSym.end_decomp</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
 <tr><td>r011</td><td><code>FreeSym.end_decomp_unique</code></td><td><code>SRFormal.FreeSym.end_decomp_unique</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r013</td><td><code>Syntax</code></td><td><code>SRFormal.Syntax</code></td><td>none</td></tr>
-<tr><td>r013</td><td><code>Syntax.tensorObj_as</code></td><td><code>SRFormal.Syntax.tensorObj_as</code></td><td>propext</td></tr>
-<tr><td>r013</td><td><code>Syntax.tensorUnit_as</code></td><td><code>SRFormal.Syntax.tensorUnit_as</code></td><td>propext</td></tr>
 <tr><td>r014</td><td><code>Lambda</code></td><td><code>SRFormal.Lambda</code></td><td>propext</td></tr>
 <tr><td>r014</td><td><code>Lambda_obj</code></td><td><code>SRFormal.Lambda_obj</code></td><td>propext</td></tr>
 <tr><td>r014</td><td><code>Lambda.monoidal</code></td><td><code>SRFormal.Lambda.monoidal</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
@@ -791,12 +736,6 @@ tr.oor td.cat { background:var(--oor) } code.bad { color:var(--bad) }
 <tr><td>r014</td><td><code>lambda_unique</code></td><td><code>SRFormal.lambda_unique</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
 <tr><td>r014</td><td><code>FreeSym.T</code></td><td><code>SRFormal.FreeSym.T</code></td><td>none</td></tr>
 <tr><td>r014</td><td><code>FreeSym.μ</code></td><td><code>SRFormal.FreeSym.μ</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r023</td><td><code>encode</code></td><td><code>SRFormal.U1.encode</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r023</td><td><code>decode</code></td><td><code>SRFormal.U1.decode</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r023</td><td><code>encode_eq_lift</code></td><td><code>SRFormal.U1.encode_eq_lift</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r023</td><td><code>encode_decode</code></td><td><code>SRFormal.U1.encode_decode</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r023</td><td><code>decode_encode</code></td><td><code>SRFormal.U1.decode_encode</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r023</td><td><code>fundamentalGroupEquiv</code></td><td><code>SRFormal.U1.fundamentalGroupEquiv</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
 <tr><td>r024</td><td><code>incidence</code></td><td><code>SRFormal.U1.incidence</code></td><td>propext, Quot.sound</td></tr>
 <tr><td>r024</td><td><code>incidence_mulVec</code></td><td><code>SRFormal.U1.incidence_mulVec</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
 <tr><td>r024</td><td><code>lap0</code></td><td><code>SRFormal.U1.lap0</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
@@ -947,15 +886,6 @@ tr.oor td.cat { background:var(--oor) } code.bad { color:var(--bad) }
 <tr><td>r048</td><td><code>bwdVal</code></td><td><code>SRFormal.DEC.bwdVal</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
 <tr><td>r048</td><td><code>fwdK_transpose</code></td><td><code>SRFormal.DEC.fwdK_transpose</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
 <tr><td>r048</td><td><code>fwdKt_backward</code></td><td><code>SRFormal.DEC.fwdKt_backward</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r049</td><td><code>SBV</code></td><td><code>SRFormal.DEC.TwoTermRetract.SBV</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r049</td><td><code>gradC</code></td><td><code>SRFormal.DEC.TwoTermRetract.gradC</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r049</td><td><code>gradA</code></td><td><code>SRFormal.DEC.TwoTermRetract.gradA</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r049</td><td><code>gradA&#x27;</code></td><td><code>SRFormal.DEC.TwoTermRetract.gradA&#x27;</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r049</td><td><code>gradC&#x27;</code></td><td><code>SRFormal.DEC.TwoTermRetract.gradC&#x27;</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r049</td><td><code>hamiltonian</code></td><td><code>SRFormal.DEC.TwoTermRetract.hamiltonian</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r049</td><td><code>antibracket</code></td><td><code>SRFormal.DEC.TwoTermRetract.antibracket</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r049</td><td><code>hamiltonian_SBV</code></td><td><code>SRFormal.DEC.TwoTermRetract.hamiltonian_SBV</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r049</td><td><code>master_equation</code></td><td><code>SRFormal.DEC.TwoTermRetract.master_equation</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
 <tr><td>r050</td><td><code>hamiltonian_odd</code></td><td><code>SRFormal.BV.hamiltonian_odd</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
 <tr><td>r050</td><td><code>selfBr</code></td><td><code>SRFormal.BV.selfBr</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
 <tr><td>r050</td><td><code>selfBr_eq_zero_iff</code></td><td><code>SRFormal.BV.selfBr_eq_zero_iff</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
@@ -1078,38 +1008,6 @@ tr.oor td.cat { background:var(--oor) } code.bad { color:var(--bad) }
 <tr><td>r059</td><td><code>DEC.fwdK_eq_fwdKc</code></td><td><code>SRFormal.DEC.fwdK_eq_fwdKc</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
 <tr><td>r059</td><td><code>DEC.fwdKc_strictlyForward</code></td><td><code>SRFormal.DEC.fwdKc_strictlyForward</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
 <tr><td>r059</td><td><code>DEC.fwdK_forward_of_mean</code></td><td><code>SRFormal.DEC.fwdK_forward_of_mean</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r060</td><td><code>iotaInt</code></td><td><code>SRFormal.SDR.Perturbation.iotaInt</code></td><td>propext, Quot.sound</td></tr>
-<tr><td>r060</td><td><code>piInt</code></td><td><code>SRFormal.SDR.Perturbation.piInt</code></td><td>propext, Quot.sound</td></tr>
-<tr><td>r060</td><td><code>Kint</code></td><td><code>SRFormal.SDR.Perturbation.Kint</code></td><td>propext, Quot.sound</td></tr>
-<tr><td>r060</td><td><code>pushforward</code></td><td><code>SRFormal.SDR.Perturbation.pushforward</code></td><td>propext, Quot.sound</td></tr>
-<tr><td>r060</td><td><code>interactingSDR</code></td><td><code>SRFormal.SDR.Perturbation.interactingSDR</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r060</td><td><code>SR_is_HPL</code></td><td><code>SRFormal.SR_is_HPL</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r061</td><td><code>SDR.ofNoKK</code></td><td><code>SRFormal.SDR.ofNoKK</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r061</td><td><code>SDR.Sign</code></td><td><code>SRFormal.SDR.Sign</code></td><td>propext, Quot.sound</td></tr>
-<tr><td>r061</td><td><code>SDR.tensor</code></td><td><code>SRFormal.SDR.tensor</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r061</td><td><code>SDR.tensorSign</code></td><td><code>SRFormal.SDR.tensorSign</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r061</td><td><code>SignedSDR</code></td><td><code>SRFormal.SignedSDR</code></td><td>propext, Quot.sound</td></tr>
-<tr><td>r061</td><td><code>SignedSDR.pow</code></td><td><code>SRFormal.SignedSDR.pow</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r061</td><td><code>SignedSDR.pow_succ_K_tmul</code></td><td><code>SRFormal.SignedSDR.pow_succ_K_tmul</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r061</td><td><code>SDR.ConjData</code></td><td><code>SRFormal.SDR.ConjData</code></td><td>propext, Quot.sound</td></tr>
-<tr><td>r061</td><td><code>SDR.conj</code></td><td><code>SRFormal.SDR.conj</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r061</td><td><code>avg</code></td><td><code>SRFormal.avg</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r061</td><td><code>avg_idem</code></td><td><code>SRFormal.avg_idem</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r061</td><td><code>SDR.Equivariant</code></td><td><code>SRFormal.SDR.Equivariant</code></td><td>propext, Quot.sound</td></tr>
-<tr><td>r061</td><td><code>SDR.avgSDR</code></td><td><code>SRFormal.SDR.avgSDR</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r061</td><td><code>pδ_iδ_of_noKK</code></td><td><code>SRFormal.NoKK.pδ_iδ_of_noKK</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r061</td><td><code>pδ_iδ</code></td><td><code>SRFormal.NoKK.pδ_iδ</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r061</td><td><code>pδ_iδ_ne_one</code></td><td><code>SRFormal.NoKK.pδ_iδ_ne_one</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r061</td><td><code>iδ_chain</code></td><td><code>SRFormal.NoKK.iδ_chain</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r061</td><td><code>pδ_chain</code></td><td><code>SRFormal.NoKK.pδ_chain</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r061</td><td><code>dBδ_sq</code></td><td><code>SRFormal.NoKK.dBδ_sq</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r061</td><td><code>homotopyδ</code></td><td><code>SRFormal.NoKK.homotopyδ</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r061</td><td><code>K_sq_ne_zero</code></td><td><code>SRFormal.NoKK.K_sq_ne_zero</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r061</td><td><code>Kδ_iδ_ne_zero</code></td><td><code>SRFormal.NoKK.Kδ_iδ_ne_zero</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r061</td><td><code>pδ_Kδ_ne_zero</code></td><td><code>SRFormal.NoKK.pδ_Kδ_ne_zero</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r061</td><td><code>Kδ_sq_ne_zero</code></td><td><code>SRFormal.NoKK.Kδ_sq_ne_zero</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r061</td><td><code>HEData</code></td><td><code>SRFormal.HEData</code></td><td>propext, Quot.sound</td></tr>
-<tr><td>r061</td><td><code>HEData.Perturbation.perturbed</code></td><td><code>SRFormal.HEData.Perturbation.perturbed</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
 <tr><td>r062</td><td><code>kSum</code></td><td><code>SRFormal.TensorPow.kSum</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
 <tr><td>r062</td><td><code>pw</code></td><td><code>SRFormal.TensorPow.pw</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
 <tr><td>r062</td><td><code>SDR.powDA</code></td><td><code>SRFormal.SDR.powDA</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
@@ -1218,15 +1116,6 @@ tr.oor td.cat { background:var(--oor) } code.bad { color:var(--bad) }
 <tr><td>r069</td><td><code>section_torsor</code></td><td><code>SRFormal.Classes.Hexagon.section_torsor</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
 <tr><td>r069</td><td><code>section_torsor_free</code></td><td><code>SRFormal.Classes.Hexagon.section_torsor_free</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
 <tr><td>r069</td><td><code>additive_section_torsor</code></td><td><code>SRFormal.Classes.Hexagon.additive_section_torsor</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r070</td><td><code>u1Hexagon</code></td><td><code>SRFormal.Classes.u1Hexagon</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r070</td><td><code>u1Section</code></td><td><code>SRFormal.Classes.u1Section</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r070</td><td><code>u1_Bc_trivial</code></td><td><code>SRFormal.Classes.u1_Bc_trivial</code></td><td>none</td></tr>
-<tr><td>r070</td><td><code>u1_residual_zero</code></td><td><code>SRFormal.Classes.u1_residual_zero</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r070</td><td><code>u1_GF_univ</code></td><td><code>SRFormal.Classes.u1_GF_univ</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r070</td><td><code>u1_J_top</code></td><td><code>SRFormal.Classes.u1_J_top</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r070</td><td><code>u1_ker_j</code></td><td><code>SRFormal.Classes.u1_ker_j</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r070</td><td><code>u1_J_equiv</code></td><td><code>SRFormal.Classes.u1_J_equiv</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r070</td><td><code>u1_S_zero</code></td><td><code>SRFormal.Classes.u1_S_zero</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
 <tr><td>r071</td><td><code>sumR</code></td><td><code>SRFormal.U1.sumR</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
 <tr><td>r071</td><td><code>range_d_eq_ker_sum</code></td><td><code>SRFormal.U1.range_d_eq_ker_sum</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
 <tr><td>r071</td><td><code>H1</code></td><td><code>SRFormal.U1.H1</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
@@ -1245,9 +1134,6 @@ tr.oor td.cat { background:var(--oor) } code.bad { color:var(--bad) }
 <tr><td>r072</td><td><code>H2</code></td><td><code>SRFormal.U1.H2</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
 <tr><td>r072</td><td><code>H2_subsingleton</code></td><td><code>SRFormal.U1.H2_subsingleton</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
 <tr><td>r072</td><td><code>H2_eq_zero</code></td><td><code>SRFormal.U1.H2_eq_zero</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r073</td><td><code>RegulatorData</code></td><td><code>SRFormal.Classes.Hexagon.RegulatorData</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r073</td><td><code>S_flat_iff</code></td><td><code>SRFormal.Classes.Hexagon.S_flat_iff</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r073</td><td><code>roundtrip</code></td><td><code>SRFormal.Classes.Hexagon.roundtrip</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
 <tr><td>r074</td><td><code>Counit</code></td><td><code>SRFormal.Classes.Hexagon.Counit</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
 <tr><td>r074</td><td><code>counit_is_identity</code></td><td><code>SRFormal.Classes.Hexagon.counit_is_identity</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
 <tr><td>r074</td><td><code>SA_id_iff</code></td><td><code>SRFormal.Classes.Hexagon.SA_id_iff</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
@@ -1378,14 +1264,6 @@ tr.oor td.cat { background:var(--oor) } code.bad { color:var(--bad) }
 <tr><td>r092</td><td><code>lattice_QS_sq_coeff</code></td><td><code>SRFormal.BV.lattice_QS_sq_coeff</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
 <tr><td>r092</td><td><code>Precubical.homotopy_jacobi</code></td><td><code>SRFormal.HDA.Precubical.homotopy_jacobi</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
 <tr><td>r092</td><td><code>Precubical.homotopy_jacobi_iff</code></td><td><code>SRFormal.HDA.Precubical.homotopy_jacobi_iff</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r093</td><td><code>gauge_generator</code></td><td><code>SRFormal.HDA.gauge_generator</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r093</td><td><code>gauge_generator_unique</code></td><td><code>SRFormal.HDA.gauge_generator_unique</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r093</td><td><code>gauge_generator_bernoulli</code></td><td><code>SRFormal.HDA.gauge_generator_bernoulli</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r093</td><td><code>genB_eq_gen</code></td><td><code>SRFormal.HDA.genB_eq_gen</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r093</td><td><code>dexpB_eq_dexp</code></td><td><code>SRFormal.HDA.dexpB_eq_dexp</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r093</td><td><code>der_exp</code></td><td><code>SRFormal.HDA.der_exp</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r093</td><td><code>homotopy_jacobi</code></td><td><code>SRFormal.HDA.Precubical.homotopy_jacobi</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
-<tr><td>r093</td><td><code>homotopy_jacobi_iff</code></td><td><code>SRFormal.HDA.Precubical.homotopy_jacobi_iff</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
 <tr><td>r094</td><td><code>Precubical.abelian_sector</code></td><td><code>SRFormal.HDA.Precubical.abelian_sector</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
 <tr><td>r094</td><td><code>Precubical.l2_abelian</code></td><td><code>SRFormal.HDA.Precubical.l2_abelian</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
 <tr><td>r095</td><td><code>bdGen_two_ne_zero</code></td><td><code>SRFormal.HDA.bdGen_two_ne_zero</code></td><td>propext, Classical.choice, Quot.sound</td></tr>

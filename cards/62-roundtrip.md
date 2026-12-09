@@ -35,4 +35,6 @@ theorem roundtrip (R : RegulatorData H Γ) (S) (p) (hflat : θ (S.S p) = 0) :
 2. **Out of reach** (docs/Roadmap.md): the homotopy-level statement (points of the pullback, the
    witnessing path, the descent along Disc), and P3 Cor "Constructive Sufficiency".
 
+**Counting (item 2 of the audit of 82a1779, 2026-12-09).** Row r073 is **specified** (class (c)): `roundtrip` is a two-step rewrite of the hypothesis `A_eq` and A ∘ S = id (card 55). `A_eq` itself is proved at U(1) in Agda card 120 (row r120).
+
 **Sign-off:** ☒ approved — 2026-11-21

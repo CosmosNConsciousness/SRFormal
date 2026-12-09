@@ -37,4 +37,6 @@ witness : (n : ℤ)
    The two are a cross-system correspondence.
 3. **Axioms used:** none.
 
+**Counting (item 2 of the audit of 82a1779, 2026-12-09).** Row r111 is **specified** (class (c)): it restates cards 85 and 127, which are counted in their own rows.
+
 **Sign-off:** ☒ approved — 2026-11-26

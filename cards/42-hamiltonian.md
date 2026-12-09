@@ -68,4 +68,6 @@ Superseded for the master equation by **card 139**. With Grassmann-odd ghosts an
 (`master_iff_Qsq`). `master_equation` here stays (c), as a record of the even model;
 `hamiltonian_SBV` stays (a).
 
+**Counting (item 2 of the audit of 82a1779, 2026-12-09).** Row r049 is a **second row** (class (a′)) of P2 Prop "Q_BV is Hamiltonian", which is counted once, in the Grassmann-odd row r050 (cards 137–139).
+
 **Sign-off:** ☒ approved — 2026-11-21

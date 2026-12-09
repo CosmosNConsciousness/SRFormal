@@ -62,4 +62,6 @@ between discrete categories amounts to.
    recorded in `EndDisc.tensorObj_asHom`.
 4. **Not formalized here:** the functor Λ. That is part B of Stage 1b.
 
+**Counting (item 2 of the audit of 82a1779, 2026-12-09).** Row r013 (P1 §2.1, the definition of 𝒟) is **specified** (class (b), a definition). The theorem of this card, `syntaxEquiv`, is counted once, in row r003.
+
 **Sign-off:** ☒ approved — 2026-11-21

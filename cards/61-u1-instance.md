@@ -41,4 +41,6 @@ theorem u1_S_zero (S) : Additive.toMul (S.S 0) = 1                              
 3. **Not formalized:** the X = S² case (J(S²) = 0, where Synthesis and Analysis are inverse), and
    J(X) = Hⁿ(X; ℝ)/Hⁿ(X; ℤ) in general.
 
+**Counting (item 2 of the audit of 82a1779, 2026-12-09).** Row r070 is **specified** (class (b)): the instance puts the groups in by hand (`Bc = F = P = D = PUnit`), so its theorems are trivial on `PUnit` plus card 27; the C_N cohomology is counted in rows r071–r072 (card 102).
+
 **Sign-off:** ☒ approved — 2026-11-21
