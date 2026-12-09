@@ -69,3 +69,4 @@ import SRFormal.Cohesion.RebaseConn
 import SRFormal.Cohesion.HexagonU1Bridge
 import SRFormal.Cohesion.LiftU1
 import SRFormal.Cohesion.PassU1
+import SRFormal.Cohesion.CurvatureU1

@@ -37,7 +37,7 @@ cards.
 
 Of the 102 counted rows, 72 are proved in Lean and 30 in Cubical Agda (by where the row was first
 proved). Two Lean rows now also have Agda proofs (§2). `scripts/Axioms.lean` prints the axioms of
-915 Lean results. There are 119 cards in `cards/` (Lean) and 92 in `agda/cards/` (Agda).
+915 Lean results. There are 119 cards in `cards/` (Lean) and 93 in `agda/cards/` (Agda).
 Three further rows, from P4 Thm 8.1, are not counted.
 
 The two out-of-reach rows:
@@ -265,10 +265,11 @@ difference of presentation, recorded on card 125, not an error in P1.
 | #78 | Item 3: P2 §6.6.1's coefficientwise finiteness (cone-locality of the HPL on Π_n Π_m Sym^m); δ from the ℓ_k as an odd coderivation of deconcatenation; card 198's nilpotence hypotheses discharged on the ϰ-truncated object (card 208) |
 | #79 | Item 4: the end-to-end U(1) pass on C_N in the --cohesion layer, one statement `pass-U1` (test datum, discrete→cohesive bridge, flat Synthesis lift with the section built from P = 0, [η]_O = n, Φ(−n) cancelling on 2-cells, reg^intra(σ♭) = p seeding the next pass); the link from the Synthesis output to the gauge transformation is stated as missing (card 209) |
 | #80 | Round after the paper pass of 9 Dec, item 1: P2 Def 6.9 in cohesive form (R-valued lifts along BR → BU(1), the winding map, π₀ of the lifts of f₀ ≅ ℤ); `pass-U1` restated as one composite through the Synthesis state [f₀] (cards 210, 209) |
+| #81 | Item 2: P3 Rem flatness-holds — ♭g = ∗, every crisp curvature datum on C_N has class 0, every crisp state is flat with ε_O = 0; F(C_N) = 0 as a type is not provable here (π₀(g) is a retract) and needs a dimension axiom on the form classifiers (card 211) |
 
 Groups after #66: (a) 80, (b) 13, (c) 17, (d) 5. After #70, with FormData in (d), the split of
 (b), and the counting rule: (a) 72, (b1) 8, (b2) 2, (c) 12, (d) 10.
-After #75, #78, #79 and #80, the groups are unchanged; the new names sit in rows already in their group.
+After #75, #78, #79, #80 and #81, the groups are unchanged; the new names sit in rows already in their group.
 
 ## 7. Documents that describe an earlier state
 

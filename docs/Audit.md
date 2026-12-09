@@ -788,3 +788,24 @@ group isos).
   lift, as the winding w(θ) … [P2, Def 6.9]", is now formal at U(1) on C_N, with R for ℝ and with
   the lift taken of the state's representative f₀ (the winding labels lifts, not states). The
   harmonic θ⁽ⁿ⁾ of A⁽ⁿ⁾ needs 1/N in R, which P2's ℝ has.
+
+## Item 2 of the round after the paper pass of 9 December: the curvature corner over C_N (card 211)
+
+- **The statements** (`Cohesion/CurvatureU1.agda`): ♭g = ∗ for the hexagon of any crisp pointed
+  connected BG (`♭g-contr`); crisp maps S¹ → g and C_N → g are constant; at U(1) over C_N, every
+  crisp curvature datum has class 0 in F(C_N) (`curvature-zero`), every crisp state is flat
+  (`flat-crisp`), and its residual ε_O = θ O − h(ch(A O)) is 0 for every section (`residual-zero`);
+  F(C_N) contractible implies π₀(g) contractible (`F-retract`).
+- **What is missing for "F(C_N) = 0".** The type F(C_N) = π₀(C_N → g) has π₀(g) as a retract, and
+  π₀(g) is the closed 2-forms under Myers' long exact sequence, non-zero in the intended model.
+  The formal C_N is discrete, so its dimension plays no part; the paper's dimensional argument
+  needs a smooth 1-dimensional base and an axiom that 2-forms on it vanish (e.g. ♭(U(1) → Λ²)
+  contractible). `FormData` and `FormResolution` have no such axiom, and even with it only crisp
+  points would vanish.
+- **Hypotheses.** (b2), char 0 (c), `FormData` (d); no `FormResolution`. Names added to r129,
+  which stays (d).
+- **Paper sentences.** P3 Rem flatness-holds, "♭_dR Ê_ω evaluated there vanishes identically,
+  independent of n", and "it vanishes identically over the one-dimensional base" (ε_O): supported
+  for crisp (global) states only; as internal statements they are not provable here and fail in
+  the intended model.
+
