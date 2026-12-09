@@ -105,23 +105,29 @@ def cells(line):
     return [p.strip() for p in parts]
 
 
-def parse_names(cell):
-    """[(name, file)] from a cell like "`a`, `b` — `F.lean`; `c` — `G.agda`"."""
+def parse_names(cell, orphans=None, supporting=None):
+    """[(name, file)] from a cell like "`a`, `b` — `F.lean`; `c` — `G.agda`". A group of
+    backticked names with no "— `file`" is appended to `orphans` (blueprint.py --check fails).
+    A group whose file is followed by "(supporting" lists results the row cites without resting
+    on them (e.g. a necessity theorem); their names are appended to `supporting`, and the ledger
+    lists them without letting them raise the row's group."""
     out = []
     for group in cell.split(";"):
-        if "—" not in group:
-            continue
-        left, right = group.rsplit("—", 1)
-        files = re.findall(r"`([^`]+\.(?:lean|agda))`", right)
-        names = re.findall(r"`([^`]+)`", left)
+        files = re.findall(r"`([^`]+\.(?:lean|agda))`", group.rsplit("—", 1)[1]) if "—" in group else []
         if not files:
+            if orphans is not None and re.search(r"`[^`]+`", group):
+                orphans.append(group.strip())
             continue
+        left = group.rsplit("—", 1)[0]
+        names = re.findall(r"`([^`]+)`", left)
         for n in names:
             n = n.strip()
             if not n or n.startswith("#") or " " in n and not re.match(r"^module \S+$", n):
                 continue
             n = re.sub(r"^module ", "", n)
             out.append((n, tuple(files)))
+            if supporting is not None and "(supporting" in group.rsplit("—", 1)[1]:
+                supporting.append(n)
     return out
 
 
@@ -174,6 +180,7 @@ def parse_papermap():
         if category is None:
             category = "counted" if cls.startswith("(a)") else "specified (class %s)" % cls
         cards = re.findall(r"\[(\d+)\]\(([^)]+)\)", row.get("Card", ""))
+        orphans, supporting = [], []
         rows.append({
             "paper": c[0][:2], "location": c[0], "section": section, "raw": line,
             "statement": row.get("Statement (plain)", row.get("Sentence", row.get("Statement", ""))),
@@ -181,7 +188,9 @@ def parse_papermap():
             "category": category,
             "missing": row.get("Missing theory", ""),
             "cards": cards,
-            "names": parse_names(row.get(names_col, "")) if names_col else [],
+            "names": parse_names(row.get(names_col, ""), orphans, supporting) if names_col else [],
+            "supporting": supporting,
+            "orphans": orphans,
         })
     return rows
 
@@ -213,6 +222,8 @@ def build():
         r["id"] = "r%03d" % (k + 1)  # the row ids of scripts/ledger.py
         if not r["class"] and r["category"] != "out of reach":
             problems.append("no class: %s" % r["location"])
+        for g in r["orphans"]:
+            problems.append("names without '— `file`' in row %s: %s" % (r["location"], g[:120]))
         cards_html = []
         for num, link in r["cards"]:
             info = card_info(link)
@@ -350,9 +361,29 @@ def ledger_groups():
     if not os.path.exists(LEDGER_MD):
         return out
     for line in open(LEDGER_MD, encoding="utf-8"):
-        m = re.match(r'^\| <a id="(r\d+)"></a>r\d+ \| (.*?) \| [^|]* \| .*? \| (\([a-d+]+\)|—) \|', line)
+        m = re.match(r'^\| <a id="(r\d+)"></a>r\d+ \| (.*?) \| [^|]* \| .*? \| (\([a-d12+]+\)|—) \|', line)
         if m:
             out[m.group(2).replace("\\|", "|")] = (m.group(1), m.group(3))
+    return out
+
+
+def check_summary(counts):
+    """The PaperMap's Summary table must agree with the rows: counted (Lean, Agda), as stated,
+    restricted, out of reach, specified."""
+    out, seen = [], set()
+    for line in open(PAPERMAP, encoding="utf-8").read().split("\n"):
+        m = re.match(r"^\| (P[123]) — [^|]*\| (\d+) \((\d+) Lean, (\d+) Agda\) \| (\d+) \| (\d+) \| (\d+) \| (\d+) \|", line)
+        if not m:
+            continue
+        p = m.group(1)
+        seen.add(p)
+        want = [counts.get((p, k), 0) for k in ("counted", "Lean", "Agda", "as stated", "restricted",
+                                                "out of reach", "specified")]
+        got = [int(m.group(i)) for i in range(2, 9)]
+        if want != got:
+            out.append("PaperMap Summary row %s says %s; the rows give %s (counted, Lean, Agda, as "
+                       "stated, restricted, out of reach, specified)" % (p, got, want))
+    out += ["PaperMap Summary has no row for %s" % p for p in ("P1", "P2", "P3") if p not in seen]
     return out
 
 
@@ -451,9 +482,9 @@ def build_p3(rows):
          "restricted form (at U(1), say), which the row says. <b>Specified</b>: the object is defined "
          "but nothing beyond definitions is proved. <b>Cited-dependent</b>: proved from a hypothesis "
          "cited from the literature, not counted. <b>Not a target</b>: interpretive or metatheoretic. "
-         "The <b>ledger group</b> says what a result rests on: (a) Lean with its standard axioms; "
-         "(b) Cubical Agda with the cohesion modalities; (c) plus an axiom about the line R; (d) plus "
-         "a cited hypothesis. Each statement has one line in plain language, its rows, and the "
+         "The <b>ledger group</b> says what a result rests on, at most: (a) Lean with its standard "
+         "axioms; (b1) plain Cubical Agda; (b2) Cubical Agda with the cohesion modalities; (c) plus "
+         "an axiom about the line R; (d) plus a cited hypothesis. Each statement has one line in plain language, its rows, and the "
          "paper's own text (LaTeX source, lightly cleaned).</p>",
          "<p>Statements by status: %s.</p>" % html.escape(", ".join(
              "%s %d" % kv for kv in sorted(tally.items()))),

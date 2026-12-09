@@ -160,11 +160,12 @@ ledger group and one line in plain language, the directed-cobordism results firs
 | Group | What a result in it may depend on | Counted rows |
 |---|---|---|
 | (a) | Lean, with at most propext, Quot.sound and Classical.choice | 80 |
-| (b) | Agda, with at most the cohesion layer: ♭ (--cohesion), the crisp induction principles, and ʃ as nullification at a crisp ring R with real cohesion R♭ | 13 |
-| (c) | Agda, (b) plus an axiom about the line R: characteristic 0 or Kock–Lawvere (`LineAxioms`), R a ℚ-algebra, ♭𝔻 ≃ 1 | 17 |
-| (d) | Agda, (b) or (c) plus a cited hypothesis of `Cohesion/Cited.agda`: the shape of closed manifolds, de Rham / Myers Conj 3.3.8, Myers' form classifiers | 5 |
+| (b1) | Agda, plain cubical: a file without `--cohesion`, so no modality and no axiom (Cubical Agda with `--safe` alone) | 10 |
+| (b2) | Agda with `--cohesion`, with at most the cohesion layer: ♭, the crisp induction principles, and ʃ as nullification at a crisp ring R with real cohesion R♭ | 2 |
+| (c) | Agda, (b2) plus an axiom about the line R: characteristic 0 or Kock–Lawvere (`LineAxioms`), R a ℚ-algebra, ♭𝔻 ≃ 1 | 13 |
+| (d) | Agda, (b2) or (c) plus a cited hypothesis of `Cohesion/Cited.agda`: the shape of closed manifolds, de Rham / Myers Conj 3.3.8, Myers' form classifiers (the record `FormData` or any of its axioms) | 10 |
 
-A row with Lean and Agda names counts under both letters. Lean: 80 counted rows (propext 80, Quot.sound 79, Classical.choice 79, none 0). Agda: 35 counted rows, 11 of them without `--cohesion`; 19 have Agda names in more than one group and are counted under the highest. Constructivity: 6 rows claim it in the paper, and 6 of them are certified by Agda results with no choice principle (column *constructive (Agda)*). Full table: [`docs/Ledger.md`](docs/Ledger.md), and `site/ledger.html` in the blueprint.
+A row with Lean and Agda names counts under both letters. Lean: 80 counted rows (propext 80, Quot.sound 79, Classical.choice 79, none 0). Agda: 35 counted rows, 10 of them without `--cohesion`; 19 have Agda names in more than one group and are counted under the highest. Constructivity: 6 rows claim it in the paper, and 6 of them are certified by Agda results with no choice principle, 6 of these with an explicit term for every result (column *constructive (Agda)*, which also lists the inputs a row leaves open). Full table: [`docs/Ledger.md`](docs/Ledger.md), and `site/ledger.html` in the blueprint.
 <!-- LEDGER:END -->
 
 **Where constructivity is certified.** Cubical Agda without postulates is constructive, so
@@ -186,13 +187,15 @@ column *constructive (Agda)* marks every row whose paper statement claims constr
    reals, characteristic 0, ♭𝔻 ≃ 1, R a ℚ-algebra) are module parameters, never postulates, and
    hold in the ∞-Cahiers topos; but soundness of crisp type theory with univalent universes in
    ∞-toposes is conjectural (Shulman Rem 7.5, Myers Rem 1.5.4).
-3. **Cited hypotheses.** Five counted rows (group (d)) rest on a cited hypothesis in
-   `Cohesion/Cited.agda`: exactness at ♭U(1) (one row) and ♭Λ¹ = ∗ from Myers' form classifiers
-   (four rows). Each hypothesis is essential: the statement fails without it, or the only
-   proof found needs it. For ♭Λ¹ = ∗ the necessity is a theorem (Agda card 199; for the U(1)
-   clause and J(X), at the step that uses it). The shape of closed manifolds and de Rham's theorem are also cited; no counted row
-   rests on them (the SU(2) and SO(3) levels, cards 175 and 176, need the first and are not
-   counted).
+3. **Cited hypotheses.** Ten counted rows (group (d)) rest on `Cohesion/Cited.agda`. Five use
+   an axiom about Myers' form classifiers: exactness at ♭U(1) (one row) and ♭Λ¹ = ∗ (four rows).
+   Each of these is essential: the statement fails without it, or the only proof found needs it.
+   For ♭Λ¹ = ∗ the necessity is a theorem given d₀ ∘ ε = 0 (Agda card 199). The other five
+   (P1 eq. u1-shape, §2.3, §3.3; P3 Cor phi-vs-reg; P2 Main Theorem (iii)) use only the cited
+   data `FormData` (the objects Λᵏ and d), from which ♭BU(1)_conn and Ê are defined; they were
+   (b) or (c) before the audit of 82a1779 counted `FormData` as a cited hypothesis. The shape of
+   closed manifolds and de Rham's theorem are also cited; no counted row rests on them (the SU(2)
+   and SO(3) levels, cards 175 and 176, need the first and are not counted).
 4. **No formal bridge between Lean and Agda.** The two systems share no terms; the
    correspondence is mathematical, made in the cards (section "The Agda–Lean seam").
 5. **Restricted forms.** 70 of the 113 counted rows are proved with an extra hypothesis or in a

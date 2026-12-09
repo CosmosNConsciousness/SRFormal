@@ -111,8 +111,7 @@ module _ (𝒞 : ClosedManifoldShape Rring ʃ) where
       open import Cubical.Data.Unit using (tt)
       open import Cubical.Foundations.Path using (compPathrEquiv)
 
-    -- π₄ ʃBSU(2) ≅ π₃ S³ ≅ ℤ
-    π₄≅ℤ : GroupIso (πGr 3 X∙) ℤGroup
+    -- π₄ ʃBSU(2) ≅ π₃ S³ ≅ ℤ, in three steps
     i₁ : GroupIso (πGr 3 X∙) (πGr 2 (Ω X∙))
     i₁ = invGroupIso (GrIso-πΩ-π {A = X∙} 2)
 
@@ -122,7 +121,9 @@ module _ (𝒞 : ClosedManifoldShape Rring ʃ) where
     i₃ : GroupIso (πGr 2 (S₊∙ 3)) ℤGroup
     i₃ = πₙSⁿ≅ℤ 2
 
-    π₄≅ℤ = compGroupIso i₁ (compGroupIso i₂ i₃)
+  -- π₄ ʃBSU(2) ≅ π₃ S³ ≅ ℤ (exported, so that the ledger reads its type)
+  π₄≅ℤ : GroupIso (πGr 3 X∙) ℤGroup
+  π₄≅ℤ = compGroupIso i₁ (compGroupIso i₂ i₃)
 
   -- **P3 Thm 4.6 (EM part) and Cor 4.8 at the SU(2) level**: the delooping halts at K(ℤ, 4),
   -- τ_{≤4} ʃBSU(2) ≃∙ K(π₃ SU(2), 4) = K(ℤ, 4)
