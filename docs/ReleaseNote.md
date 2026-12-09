@@ -267,6 +267,7 @@ difference of presentation, recorded on card 125, not an error in P1.
 | #80 | Round after the paper pass of 9 Dec, item 1: P2 Def 6.9 in cohesive form (R-valued lifts along BR → BU(1), the winding map, π₀ of the lifts of f₀ ≅ ℤ); `pass-U1` restated as one composite through the Synthesis state [f₀] (cards 210, 209) |
 | #81 | Item 2: P3 Rem flatness-holds — ♭g = ∗, every crisp curvature datum on C_N has class 0, every crisp state is flat with ε_O = 0; F(C_N) = 0 as a type is not provable here (π₀(g) is a retract) and needs a dimension axiom on the form classifiers (card 211) |
 | #82 | Item 3: P3 Lem 3.1's cyclic clause for every cyclic E — evaluation at a generator Hom(E,E) ≅ E, id_E ↦ the generator, on the obstruction class at ℤ/2, ℤ/3, ℤ for every k ≥ 1, and at SO(3) (card 212); card 207's Φ against card 100's Φ_G: equal iff a twist u ∈ Aut(E) is the identity, u = ±1 at ℤ, not decided (card 213) |
+| #83 | Item 4: the two-level tower run — level 1 is `pass-U1`; at the promotion to SU(2) the fibre of s is ΩʃBSU(2) (E = ℤ, k = 3), the promotion datum at level 1's accumulated data is contractible, so no extraction with E = ℤ exists and the second pass is not seeded; stopped there (card 214) |
 
 Groups after #66: (a) 80, (b) 13, (c) 17, (d) 5. After #70, with FormData in (d), the split of
 (b), and the counting rule: (a) 72, (b1) 8, (b2) 2, (c) 12, (d) 10.

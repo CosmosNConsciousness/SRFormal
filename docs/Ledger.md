@@ -244,7 +244,7 @@ Cubical Agda with `--safe` and no postulates is constructive: a result can use a
 | <a id="r138"></a>r138 | P2 Def preFA (Prefactorization Algebra) | specified | [173](../cards/173-prefactorization.md) | (a) | ✓ | ✓ | ✓ | — | — |
 | <a id="r139"></a>r139 | P2 Def lcFA (Locally Constant Factorization Algebra) | specified | [173](../cards/173-prefactorization.md) | (a) | ✓ | ✓ | ✓ | — | — |
 | <a id="r140"></a>r140 | P2 Def FA (Factorization Algebra) | specified | [181](../cards/181-factorization-algebra.md) | (a) | ✓ | ✓ | ✓ | — | — |
-| <a id="r141"></a>r141 | P1 Def minimal-resolving (promotion datum) | specified | [123](../agda/cards/123-promotion-and-cells.md) | (b1) | — | — | — | plain cubical; names by group b1:5 | — |
+| <a id="r141"></a>r141 | P1 Def minimal-resolving (promotion datum) | specified | [123](../agda/cards/123-promotion-and-cells.md), [214](../agda/cards/214-two-level-run.md) | (b1) | — | — | — | plain cubical; names by group b1:10 | — |
 | <a id="r142"></a>r142 | P1 Prop "The relational obstruction is carried by the data" (prop:mu-eta) | specified | [157](../agda/cards/157-mu-eta-internal.md), [121](../agda/cards/121-slices-as-contexts.md), [123](../agda/cards/123-promotion-and-cells.md) | (b1) | — | — | — | plain cubical; names by group b1:8 | — |
 | <a id="r143"></a>r143 | P1 Def reg-inter (the inter-node regulator) | specified | [125](../agda/cards/125-halting-and-reg-inter.md) | (c) | — | — | — | --cohesion; names by group c:9; characteristic 0, crisp Id-induction, crisp S¹-induction, crisp truncation-induction, real cohesion R♭ (←), real cohesion R♭ (→) | — |
 | <a id="r144"></a>r144 | P1 Principle "Boundary Realization" (prin:boundary-realization) | specified |  | — | — | — | — | — | — |
@@ -268,7 +268,7 @@ Cubical Agda with `--safe` and no postulates is constructive: a result can use a
 | <a id="r162"></a>r162 | P1 §3.1.2 (The Gauge-Fixing Lift) | cited hypothesis (not counted) |  | (d) | — | — | — | --cohesion; names by group b2:2 d:6; Myers Conj 3.3.8, Myers' form classifiers, Myers' form classifiers (the data Λᵏ, d), characteristic 0, crisp Id-induction, crisp S¹-induction, crisp truncation-induction, crisp ♭-induction, de Rham setting (Myers §3.3), de Rham's theorem, gauge-fixing link (Myers §3.3), real cohesion R♭ (←), real cohesion R♭ (→) | — |
 | <a id="r163"></a>r163 | P1 eq. (u1-shape) for BU(1)_conn ([card 111](../agda/cards/111-BU1-conn.md)); P1 §3.3.2 at U(1) ([card 112](../agda/cards/112-no-section.md)) | cited hypothesis (not counted) |  | (d) | — | — | — | --cohesion; names by group c:1 d:22; Myers' form classifiers (the data Λᵏ, d), characteristic 0, crisp Id-induction, crisp S¹-induction, crisp truncation-induction, real cohesion R♭ (←), real cohesion R♭ (→) | — |
 | <a id="r164"></a>r164 | P1 §2.3.1 ("precisely when π₁(G)=0") for G a closed manifold; P3 at SU(2) | cited hypothesis (not counted) |  | (d) | — | — | — | --cohesion; names by group b2:3 d:4; crisp Id-induction, crisp truncation-induction, crisp ♭-induction, real cohesion R♭ (←), real cohesion R♭ (→), shape of closed manifolds | — |
-| <a id="r165"></a>r165 | P1 §2.3.1 and P3 Rem postnikov-staging, Thm 4.6 and Cor 4.8 at SU(2) | cited hypothesis (not counted) |  | (d) | — | — | — | --cohesion; names by group b2:2 d:15; crisp Id-induction, crisp truncation-induction, crisp ♭-induction, real cohesion R♭ (←), real cohesion R♭ (→), shape of closed manifolds | — |
+| <a id="r165"></a>r165 | P1 §2.3.1 and P3 Rem postnikov-staging, Thm 4.6 and Cor 4.8 at SU(2) | cited hypothesis (not counted) |  | (d) | — | — | — | --cohesion; names by group b2:2 d:22; Myers' form classifiers, Myers' form classifiers (the data Λᵏ, d), characteristic 0, crisp Id-induction, crisp S¹-induction, crisp truncation-induction, crisp ♭-induction, real cohesion R♭ (←), real cohesion R♭ (→), shape of closed manifolds | — |
 | <a id="r166"></a>r166 | P1 Rem classifying-objects-status and §2.4.4 at SO(3) | cited hypothesis (not counted) |  | (d) | — | — | — | --cohesion; names by group b1:4 b2:2 d:5; crisp Id-induction, crisp truncation-induction, crisp ♭-induction, real cohesion R♭ (←), real cohesion R♭ (→), shape of closed manifolds | — |
 
 ## Agda results of counted rows, with the axiom types in their statements
@@ -1548,6 +1548,7 @@ Library flags (`agda/srformal.agda-lib`, applied to every file under `agda/SRFor
 | `agda/SRFormal/Cohesion/LineNotDiscrete.agda` | `--cubical --safe --guardedness --cohesion` | yes | none | 0 | no | yes |
 | `agda/SRFormal/Cohesion/NullLemmas.agda` | `--cubical --safe --guardedness` | yes | none | 0 | no | yes |
 | `agda/SRFormal/Cohesion/PassU1.agda` | `--cubical --safe --guardedness --cohesion` | yes | none | 0 | no | yes |
+| `agda/SRFormal/Cohesion/PromotionPassive.agda` | `--cubical --safe --guardedness` | yes | none | 0 | no | yes |
 | `agda/SRFormal/Cohesion/RationalRegulator.agda` | `--cubical --safe --guardedness --cohesion` | yes | none | 0 | no | yes |
 | `agda/SRFormal/Cohesion/RationalRegulatorProof.agda` | `--cubical --safe --guardedness --cohesion` | yes | none | 0 | no | yes |
 | `agda/SRFormal/Cohesion/Rebase.agda` | `--cubical --safe --guardedness --cohesion` | yes | none | 0 | no | yes |
@@ -1570,6 +1571,7 @@ Library flags (`agda/srformal.agda-lib`, applied to every file under `agda/SRFor
 | `agda/SRFormal/Cohesion/TowerMechanisms.agda` | `--cubical --safe --guardedness` | yes | none | 0 | no | yes |
 | `agda/SRFormal/Cohesion/TowerRegulator.agda` | `--cubical --safe --guardedness --cohesion` | yes | none | 0 | no | yes |
 | `agda/SRFormal/Cohesion/TowerVerification.agda` | `--cubical --safe --guardedness` | yes | none | 0 | no | yes |
+| `agda/SRFormal/Cohesion/TwoLevel.agda` | `--cubical --safe --guardedness --cohesion` | yes | none | 0 | no | yes |
 | `agda/SRFormal/Cohesion/U1Fibre.agda` | `--cubical --safe --guardedness --cohesion` | yes | none | 0 | no | yes |
 | `agda/SRFormal/Cohesion/U1Group.agda` | `--cubical --safe --guardedness --cohesion` | yes | none | 0 | no | yes |
 | `agda/SRFormal/Cohesion/VectorFactor.agda` | `--cubical --safe --guardedness --cohesion` | yes | none | 0 | no | yes |
