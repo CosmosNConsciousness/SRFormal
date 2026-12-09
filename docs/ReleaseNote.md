@@ -2,11 +2,12 @@
 
 **Status: draft for the author's review. Not published, not tagged, not sent anywhere.**
 State of `main` on 9 December 2026, after the read-only audit of 82a1779 and the four pull
-requests that answer it (#67–#70, §6), the rounds of 9 December (#71–#83), and the last round
-before release (#84–#87). The papers are the
+requests that answer it (#67–#70, §6), the rounds of 9 December (#71–#83), the last round
+before release (#84–#87) and the pre-release cleanup round, documentation only, which answers
+the audit of 98034d8 (#88 onward; `docs/Audit.md`, last section). The papers are the
 texts of 9 December 2026 (the paper pass of 9 December, Digest §28), installed under `papers/` in the
 re-sync of 9 December. No paper file was edited. The repository is prepared for an outside, read-only audit
-(one was made of 82a1779; `docs/Audit.md`, last section): the README's first screen gives, for a reader new to the series, what is proved (three sentences),
+(one was made of 82a1779 and one of 98034d8; `docs/Audit.md`, the last two sections): the README's first screen gives, for a reader new to the series, what is proved (three points),
 the ledger table and the scope; the detailed list, the full ledger and the foundations caveats follow.
 
 SRFormal checks the three Spectral Realization papers in two proof assistants:
@@ -230,8 +231,11 @@ findings are kept below as sent.
    necessary" is never needed; and i_δ, p_δ are coalgebra maps and ∂_B^δ a coderivation in every
    arity. **Since #64 this is proved in Lean** (card 198): Lemma 1 and its corollaries on Sym^m
    for P2's K̂ as written, every arity; Props A–C for an abstract coalgebra with a number
-   operator, every arity, with its hypotheses proved componentwise for P2's data. Not
-   formalized: the assembly into one coalgebra on Π_m Sym^m, and δ from the ℓ_k. The published
+   operator, every arity, with its hypotheses proved componentwise for P2's data. Since #78
+   (card 208), δ is built from the ℓ_k coefficientwise in ϰ (`deltaK`; `deltaL`, the coderivation
+   of each ℓ_k for deconcatenation) and card 198's nilpotence and coderivation hypotheses are
+   discharged on the ϰ-truncated object. Not formalized: the assembly into one coalgebra on
+   Π_m Sym^m (a completed tensor product), and the ℓ_k on Sym with the unshuffle coproduct. The published
    theorem that covers the construction exactly is Berglund, *Homological perturbation theory
    for algebras over operads*, AGT 14 (2014), Thm 1.5, with his symmetrized tensor-trick
    homotopy (Def 5.1, Prop 5.2, Thm 5.4), checked against arXiv:0909.3485v2. The proposed
@@ -298,8 +302,11 @@ difference of presentation, recorded on card 125, not an error in P1.
 - The general (Baer) case of P1 Thm 3.3 (i) and P2 Main Thm (iii) on all of ♭U(1) need a choice
   principle. By the decisions of 3 December they are not targets.
 - The L∞-morphism argument (§4, item 3) is in Lean for an abstract coalgebra with a number
-  operator; assembling P2's componentwise data into one coalgebra on Π_m Sym^m, and the arity-k
-  coderivations of the ℓ_k on Sym (an open Roadmap item), are not formalized.
+  operator. P2's δ is built from the ℓ_k (card 208's `deltaL`: the arity-k coderivations on the
+  tensor coalgebra, an odd coderivation of deconcatenation coefficientwise in ϰ). Not
+  formalized: assembling P2's componentwise data into one coalgebra on Π_m Sym^m (it needs a
+  completed tensor product), the restriction of `deltaL` to Sym with the unshuffle coproduct,
+  and D² = 0 ⇔ the L∞ relations (card 208, Differences 2, 4, 5).
 - The external (∞,1)-layer (∞-operads, factorization homology, Lurie's theorem), P1 §4.8's
   continuum limit and the compactness lemma are left for Step 10 and later (`docs/Roadmap.md`).
 - **The headline theorem's hypotheses** (`docs/HeadlineHypotheses.md`, #86). `pass-U1` uses, of

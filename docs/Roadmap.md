@@ -1,5 +1,9 @@
 # Roadmap
 
+> **Current state (9 December 2026).** This file is the plan and its history. For what is proved
+> now, see [`docs/PaperMap.md`](PaperMap.md) (every row, with its class and cards) and
+> [`docs/ReleaseNote.md`](ReleaseNote.md) (summary, counts, ledger groups, what is not done).
+
 This is the plan for formalizing P1–P3 (the versions of 2 December 2026 in [`papers/`](../papers),
 read with the decisions of 3 December; the plan began on the versions of 21 November).
 Each stage is one pull request with one statement card per theorem.

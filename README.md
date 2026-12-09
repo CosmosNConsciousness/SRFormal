@@ -58,9 +58,11 @@ non-passive case to P5, which is not formalized here. Also outside the scope:
 
 ## How to read this repository
 
-Every formalized statement has a signed statement card: 120 Lean cards in [`cards/`](cards) and
+Every formalized statement has a statement card: 120 Lean cards in [`cards/`](cards) and
 96 Cubical Agda cards in [`agda/cards/`](agda/cards). Each card quotes the paper, gives the Lean
-or Agda statement, and lists every difference between them.
+or Agda statement, and lists every difference between them. Every card behind a counted row is
+signed. Four specification cards (Agda cards 121–123 and 126, statements specified, not
+counted) carry an open sign-off line.
 - [`docs/PaperMap.md`](docs/PaperMap.md) maps each paper statement to its formal names and cards.
 - [`docs/Ledger.md`](docs/Ledger.md) has the full axiom ledger.
 - [`docs/ReleaseNote.md`](docs/ReleaseNote.md) is the consolidated summary for review, with the
@@ -215,8 +217,9 @@ Foundations as module parameters.
 
 What each counted statement depends on, extracted from the build by `scripts/ledger.py` (Lean
 `#print axioms`; Agda's own type of each result, module parameters included) and checked by
-`scripts/check.sh`. Groups: (a) Lean with the standard axioms; (b) Agda with at most the cohesion
-layer; (c) (b) plus an axiom about the line; (d) plus a cited hypothesis. "Foundations" below says
+`scripts/check.sh`. Groups: (a) Lean with the standard axioms; (b1) plain cubical Agda, with no
+modality and no axiom; (b2) Agda with `--cohesion` and at most the cohesion layer; (c) (b2) plus
+an axiom about the line; (d) (b2) or (c) plus a cited hypothesis. "Foundations" below says
 what each axiom is; [`docs/Ledger.md`](docs/Ledger.md) has the boundary between the groups and
 the full table. A row formalized in both systems counts in both groups.
 
@@ -245,7 +248,7 @@ A row with Lean and Agda names counts under both letters. Lean: 72 counted rows 
 the Agda rows carry the series' constructive claims. P3's BHK claim (Rem bhk-interpretation:
 the witness σ is exhibited, "the proof of Theorem 3.5 is constructive") is certified at U(1)
 by the Agda rows of Thm 3.5, Thm 4.1 and Cor "Constructive Sufficiency" (cards 85, 86, 127),
-groups (b)–(c). The winding number w(θ) = (θ_N − θ_0)/2π that the BHK remark relies on (P3
+groups (c), (c) and (b1). The winding number w(θ) = (θ_N − θ_0)/2π that the BHK remark relies on (P3
 Thm 4.9 at U(1)) and P1 Thm 3.3(i) for finitely generated π₀Becoming_ω(X) were certified only in
 Lean, where Mathlib's classical axioms appear in `#print axioms` whatever the proof does (cards
 30, 183). Both are now proved in Agda with no choice principle (cards 196, 197). The ledger's
@@ -254,7 +257,7 @@ column *constructive (Agda)* marks every row whose paper statement claims constr
 ## Foundations
 
 **Caveats in brief.**
-1. **Lean is classical.** Mathlib uses `Classical.choice`; 79 of the 80 Lean rows show it. The
+1. **Lean is classical.** Mathlib uses `Classical.choice`; all 72 counted Lean rows show it. The
    constructive claims of the papers are certified on the Agda side (Axiom ledger above).
 2. **The cohesive layer is axiomatic.** Its axioms (Shulman's real cohesion, Myers' smooth
    reals, characteristic 0, ♭𝔻 ≃ 1, R a ℚ-algebra) are module parameters, never postulates, and
@@ -266,7 +269,7 @@ column *constructive (Agda)* marks every row whose paper statement claims constr
    For ♭Λ¹ = ∗ the necessity is a theorem given d₀ ∘ ε = 0 (Agda card 199). The other five
    (P1 eq. u1-shape, §2.3, §3.3; P3 Cor phi-vs-reg; P2 Main Theorem (iii)) use only the cited
    data `FormData` (the objects Λᵏ and d), from which ♭BU(1)_conn and Ê are defined; they were
-   (b) or (c) before the audit of 82a1779 counted `FormData` as a cited hypothesis. The shape of
+   in (b) (now (b2)) or (c) before the audit of 82a1779 counted `FormData` as a cited hypothesis. The shape of
    closed manifolds and de Rham's theorem are also cited; no counted row rests on them (the SU(2)
    and SO(3) levels, cards 175 and 176, need the first and are not counted).
 4. **No formal bridge between Lean and Agda.** The two systems share no terms; the
@@ -358,8 +361,8 @@ cards, not a formal bridge.
   identification of the two cohomologies (cubical cochains of an HDA versus maps from its
   realization into K(A, n)) is not formalized.
 - **BV / L∞ (Lean) and the hexagon (Agda).** The BV complex, the SDRs, the perturbation lemma
-  and the L∞ brackets (Lean cards 32–53, 132, 133, 136–141, 154, 170, 178–180, 184, 185, 190–195,
-  198) are Lean only; Agda has no linear-algebra layer.
+  and the L∞ brackets (Lean cards 32–53, 132, 133, 136–141, 154, 170, 178–180, 184, 185, 190, 191, 193,
+  198, 205, 208, 215) are Lean only; Agda has no linear-algebra layer.
   What both systems state is the class level the BV output lands in: Lean's `Hexagon` of abelian
   groups with exactness as hypotheses (cards 54–62) and Agda's modal fracture hexagon with its
   class groups (cards 110, 113, 115, 116). Card 168 ports the choice-free part of the Lean
@@ -421,15 +424,18 @@ so under "Differences from the paper". The PaperMap counts these per paper.
 **The higher category theory is formalized only internally.** Cubical Agda states the cohesive
 layer inside type theory: ♭ and ʃ (Stages 13–16), the hexagon as homotopy pullback squares
 (card 110), the class sequences derived from the fracture squares (cards 113–116), slices as
-type families (card 121), the tower's intrinsic cell (cards 124, 159) and spectra levelwise as
-Ω-spectra (cards 160–163). Not formalized:
+type families (card 121), the tower's intrinsic cell (cards 124, 159), with [η]_O at U(1) equal
+to the value on the state of its class (card 201), and spectra levelwise as Ω-spectra
+(cards 160–163). Not formalized:
 - ∞-toposes as external objects (𝓔_dSt, its slices as ∞-categories, 𝒱, global sections as a
   functor to ∞Grpd; card 125 records reg^inter as a morphism over the product context);
 - differential cohesion beyond the cited form classifiers;
 - spectrification and stable ∞-categories (fibre = cofibre);
 - Λ as a map of ∞-operads;
-- mates and Beck–Chevalley cells in an (∞,2)-category;
-- Postnikov towers beyond the first stage of a pointed type (card 98);
+- mates and Beck–Chevalley cells in an (∞,2)-category (card 201 identifies [η]_O with the
+  tower cell's class, not with a mate);
+- Postnikov towers beyond the first stage of a pointed type (card 98; P3 Lem 3.1 and Thm 4.6
+  use only that stage, for every k ≥ 1, cards 202, 203, 207);
 - E₁-algebras and factorization algebras in the ∞-sense (the discrete model is Step 9).
 
 The Lean works with the 1-categorical skeleton: ordinary monoidal categories and `Over`-slices.
@@ -626,8 +632,13 @@ Stages 1–19, the phase (d) survey and the survey of phases E and F with its fi
     (`HPL/NumberOp.lean`, `HPL/CoalgTransfer.lean`). P2's K̂ as written is D_K/N on Sym^m, with
     K̂² = 0 and K̂∂K̂ = K̂, in every arity (so the replacement K̂ ↦ K̂∂K̂ is never needed); i_δ and
     p_δ are coalgebra maps and ∂_B^δ a coderivation, every arity, for an abstract coalgebra with
-    a number operator whose hypotheses are proved componentwise for P2's data. Not formalized:
-    the assembly into one coalgebra on Π_m Sym^m, and δ from the ℓ_k.
+    a number operator whose hypotheses are proved componentwise for P2's data. Not formalized
+    at the time: the assembly into one coalgebra on Π_m Sym^m, and δ from the ℓ_k. Since card 208
+    (`HPL/Coefficientwise.lean`), δ is built from a family ℓ_k coefficientwise in ϰ (`deltaK`,
+    and `deltaL` as the coderivation of the ℓ_k for deconcatenation), with card 198's
+    nilpotence and coderivation hypotheses discharged on the ϰ-truncated object. The assembly
+    into one coalgebra on Π_m Sym^m (a completed tensor product) and Sym with the unshuffle
+    coproduct remain open (card 208, Differences 2 and 4).
 51. **Item 3 after the review of #59–#63 (♭Λ¹ = ∗ is necessary):** Agda card 199. For the
     four (d) rows that use `Infinitesimal`, given d₀ ∘ ε = 0, the conclusion of the step that uses
     it implies ♭Λ¹ = ∗. These are necessity theorems, not a refutation independent of
@@ -751,11 +762,13 @@ The files of each stage:
 | `SRFormal/SDR/ComplexB.lean` | P2 Def "The IR Complex B" (154) |
 | `SRFormal/SDR/Homological.lean` | P2 Def "Strong Deformation Retract" on Mathlib's homological complexes (170) |
 | `SRFormal/HPL/Valuation.lean` | Causal time is the valuation: the exact order of each increment (132) |
+| `SRFormal/HPL/Coefficientwise.lean` | P2 §6.6.1: the HPL coefficientwise in ϰ; δ from the ℓ_k (`deltaK`, `deltaL`); card 198's hypotheses discharged (208) |
 | `SRFormal/HPL/Dynamics.lean` | Dynamics at U(1): δ = 0, the HPL returns the free data, the chain is constant (215) |
 | `SRFormal/HDA/Product.lean` | The n-cubes of 𝒢₁ ⊗ ⋯ ⊗ 𝒢_r, for every r (90) |
 | `SRFormal/HDA/BCHBanach.lean` | Plaquette holonomy with an O(t³) remainder in a Banach algebra (94) |
 | `SRFormal/HDA/GaugeVertex.lean` | The interaction vertices on C_N through ℓ₃, from the lattice gauge generator (133) |
 | `SRFormal/HDA/BernoulliVertex.lean` | The lattice gauge generator at all orders: Bernoulli coefficients (136) |
+| `SRFormal/HDA/AbelianVertices.lean` | The abelian sector at all orders: ℓ_k = 0 for every k ≥ 2 (205) |
 | `SRFormal/HDA/DexpDerivation.lean` | The dexp derivative lemma for the lattice gauge algebra (140) |
 | `SRFormal/HDA/HomotopyJacobi.lean` | The homotopy Jacobi identity on P2's inputs (141) |
 | `SRFormal/HDA/Remarks.lean` | P2 §4 remarks on the HDA: ∂_□ of a square, and C²(HDA) (152) |

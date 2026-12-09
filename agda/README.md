@@ -28,7 +28,7 @@ Every file starts with `{-# OPTIONS --cubical --safe --guardedness #-}`, and
 
 `build.sh` also greps for `postulate` and for unsafe pragmas, as a second line of defence.
 
-`CycleGraph.agda` also passes `-WnoUnsupportedIndexedMatch`, as agda/cubical itself does. That
+`CycleGraph.agda` and `Cohesion/LiftU1.agda` also pass `-WnoUnsupportedIndexedMatch`, as agda/cubical itself does. That
 silences a warning that indexed pattern matches on `Fin` do not compute along transports. The
 option is a warning setting, not an unsafe option.
 
