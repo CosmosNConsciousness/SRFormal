@@ -764,3 +764,27 @@ group isos).
   charge n is then read off the lift" (the missing link above), and Rem flatness-holds' "♭_dR Ê
   evaluated there vanishes identically" (F(C_N) = 0 is not proved; θ O = 0 for the gauge-fixed O
   is).
+
+## Item 1 of the round after the paper pass of 9 December: the missing link of pass-U1 (cards 210, 209)
+
+- **The statements.** Card 210 (`Cohesion/LiftU1.agda`): P2 Def 6.9 with values in the line R
+  (`GaugeR`, `windingR` by unique choice); the type `LiftR f` of lifts of a state
+  f : X → BU(1)_conn along Bπ : BR → BU(1); the winding map `wind : LiftR f₀ → π₀(X → ʃU(1))`
+  through F₀ ≃ Bℤ ≃ S¹ ≃ ʃU(1); `liftθ m Θ`, the lift of f₀ over C_N given by Θ, with
+  `wind-liftθ : windℤ m (liftθ m Θ) ≡ windingR N Θ`; `π₀Lift≅ℤ`. Card 209: `PassU1 m Θ` restated,
+  with the Synthesis map `synth` (S p = [f₀]) built from Bc(C_N) and P(C_N) contractible, and the
+  integer n read off `liftθ m Θ`.
+- **One composite.** Part (3) gives Synth p = [f₀] for every p (by `refl`); part (1) lifts f₀ and
+  reads n; part (5) says the charge [η]_O read off the cell is `windℤ m ℓ`; part (7) returns from
+  Synth p. The parts are linked through the same state and the same lift, by name.
+- **Hypotheses.** Card 210: crisp J♭, ∥∥, S¹, R♭ (→), R♭ (←) (b2); char 0 (c); `FormData` (d);
+  `HarmonicR` alone adds ℚ-algebra (c). Card 209's parameters are unchanged. r129 stays (d).
+- **Technical.** Instantiating `PassU1 m Θ` at the harmonic θR⁽ⁿ⁾ (which depends on the ℚ-algebra
+  inverse) did not typecheck in reasonable time in any packaging tried; the instance is stated in
+  card 210 as `HarmonicR.wind-θR⁽ⁿ⁾` (the integer read off its lift is n) and `pass-U1` holds for
+  every Θ. `pass-U1` is assembled from fifteen named, typed parts; with metas left in
+  `isContr→isProp` the check did not finish.
+- **Paper sentences.** None contradicted. P3 Thm 4.9's proof, "The charge n is then read off the
+  lift, as the winding w(θ) … [P2, Def 6.9]", is now formal at U(1) on C_N, with R for ℝ and with
+  the lift taken of the state's representative f₀ (the winding labels lifts, not states). The
+  harmonic θ⁽ⁿ⁾ of A⁽ⁿ⁾ needs 1/N in R, which P2's ℝ has.
