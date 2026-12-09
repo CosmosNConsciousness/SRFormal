@@ -64,4 +64,6 @@ charge≅π : (j : ℕ) → Iso ∥ (S₊ (suc j) → typ G) ∥₂ (π (suc j) 
 5. **The U(1) check** (`Φ-U1`) applies the theorem to S¹ with its H-space structure. It recovers
    [S¹, S¹] ≅ π₂(K(ℤ,2)), the content of cards 82 and 86.
 
+**Counting (item 2 of the audit of 82a1779, 2026-12-09).** Row r116 is a **second row** (class (a′)) of P3 Thm 4.6, which is counted once, in row r115 (card 87).
+
 **Sign-off:** ☒ approved — 2026-11-22

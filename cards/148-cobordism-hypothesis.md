@@ -60,4 +60,6 @@ theorem BordDir.ch_does_not_determine' : ¬ ∀ C … Z, Dualizable (Z.obj x)
    `SurveyStage26.md` §3.
 2. **"Fully dualizable" for n = 1 is "dualizable"** (Lurie 2009, §2.3; cited).
 
+**Counting (item 2 of the audit of 82a1779, 2026-12-09).** Row r008 is counted **restricted**, not as stated: `BordDir` is a 1-category and `CHClassifies` is a 1-categorical form of the Cobordism Hypothesis's conclusion, not Lurie's (∞,n)-categorical statement.
+
 **Sign-off:** ☒ approved — 2026-11-26

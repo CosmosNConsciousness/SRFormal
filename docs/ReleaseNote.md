@@ -22,16 +22,17 @@ cards.
 
 | | P1 | P2 | P3 | Total |
 |---|---|---|---|---|
-| **Counted** (proved, as stated or in a stated restricted form) | 43 | 48 | 22 | **113** |
-| of which proved as stated | 12 | 25 | 6 | 43 |
-| of which with an extra hypothesis or restricted (e.g. at U(1)) | 31 | 23 | 16 | 70 |
-| **Specified** (the object is defined; nothing beyond definitions proved) | 17 | 10 | 9 | 36 |
+| **Counted** (proved, as stated or in a stated restricted form; one row per paper statement) | 39 | 44 | 19 | **102** |
+| of which proved as stated | 11 | 27 | 5 | 43 |
+| of which with an extra hypothesis or restricted (e.g. at U(1), or 1-categorical) | 28 | 17 | 14 | 59 |
+| **Second row** of a counted statement (class (a′), not counted again) | 1 | 2 | 1 | 4 |
+| **Specified** (a definition, or a restatement of Mathlib or of a counted row) | 20 | 12 | 11 | 43 |
 | **Out of reach** | 2 | 1 | 0 | 3 |
 | **Pending** (definitions not yet stated; author's claims in remarks) | 1 | 3 | 1 | 5 |
 | **Not a target** (interpretive, metatheoretic, or needing choice) | 1 | 1 | 1 | 3 |
 | **Cited** (a cited result, recorded as a hypothesis, not counted) | 5 | 2 | 0 | 7 |
 
-Of the 113 counted rows, 80 are proved in Lean and 33 in Cubical Agda (by where the row was first
+Of the 102 counted rows, 72 are proved in Lean and 30 in Cubical Agda (by where the row was first
 proved). Two Lean rows now also have Agda proofs (§2). `scripts/Axioms.lean` prints the axioms of
 890 Lean results. There are 117 cards in `cards/` (Lean) and 83 in `agda/cards/` (Agda).
 Three further rows, from P4 Thm 8.1, are not counted.

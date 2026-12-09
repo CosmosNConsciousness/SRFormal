@@ -52,6 +52,8 @@ charge-θ : (n : ℤ) → Iso.fun (fst charge) (Iso.fun π₀Map-S¹≅H¹ ∣ �
    that of some θ⁽ⁿ⁾. The cellular version at X = C_N (finite N) is Lean card 24. The homotopy
    form at X = |C_N| itself is Agda card 91 (`π₀Map-Cyc≅ℤ`).
 
+**Counting (item 2 of the audit of 82a1779, 2026-12-09).** Row r102 is a **second row** (class (a′)) of P1 Lem large-gauge-charge, which is counted once, in the Lean row r030 (card 24). Its other location, eq. u1-shape, is counted in row r117.
+
 **Sign-off:** ☒ approved — 2026-11-22
 
 ## Re-based on ʃU(1) (Stage 13)

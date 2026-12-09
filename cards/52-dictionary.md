@@ -49,4 +49,6 @@ with the series forms i_δ = Σ(−Kδ)^k i and p_δ = p Σ(−δK)^k from card 
 3. **Linear δ.** The theorem is stated for a linear perturbation, as for the lifted data of
    §6.6. The non-linear chain is cards 47–50.
 
+**Counting (item 2 of the audit of 82a1779, 2026-12-09).** Row r060 is **specified** (class (b)): `iotaInt`, `piInt`, `Kint` and `pushforward` are definitions, and `SR_is_HPL` packages results counted in rows r055 and r058.
+
 **Sign-off:** ☒ approved — 2026-11-21

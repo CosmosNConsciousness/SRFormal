@@ -93,4 +93,6 @@ How to read them:
 4. **𝒞 is any symmetric monoidal category in any universe.** Bord^dir_1 itself lives in the
    lowest universe.
 
+**Counting (item 2 of the audit of 82a1779, 2026-12-09).** Row r011 is counted **restricted**, not as stated: freeness is proved for symmetric monoidal 1-categories 𝒞, while P3 Cor 5.6 (2 Dec) takes the target (∞Grpd, ×).
+
 **Sign-off:** ☒ approved — 2026-11-21

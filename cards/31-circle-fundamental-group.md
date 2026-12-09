@@ -42,4 +42,6 @@ noncomputable def fundamentalGroupEquiv (x) : FundamentalGroup U1Circle x ≃* M
 3. **The space ΩS¹ is replaced by π₁.** The paper's ΩS¹ ≃ ℤ is an equivalence of spaces (ΩS¹
    is homotopy-discrete). The Lean states it on π₁ = π₀(ΩS¹).
 
+**Counting (item 2 of the audit of 82a1779, 2026-12-09).** Row r023 (P1 §4.1 in Lean) is **specified** (class (c)): a few lines on top of Mathlib's `AddCircle.windingNumberIso`. P1 §4.1 is counted once, in the Agda encode–decode row r100 (Agda card 80).
+
 **Sign-off:** ☒ approved — 2026-11-21
