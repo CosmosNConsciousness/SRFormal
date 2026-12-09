@@ -640,3 +640,13 @@ Requested: five items in order, with a full check before each merge.
   Step 6), and the hypotheses re-verified for the unshuffle coproduct (they are verified for
   deconcatenation, which differs by C(p+q, p)). Paper observation: P2 does not state the
   completed or ϰ-coefficientwise convention under which its coalgebra claim holds.
+- **Item 4: re-basing on ʃBU(1)_conn; the shared hexagon (card 204).** `Cohesion/RebaseConn.agda`
+  restates Defect (card 84), ReturnPath (cards 127, 131) and ChargeConcat (card 186) on
+  ʃBU(1)_conn, P3's Ê_ω at the U(1) level, along e : K(ℤ,2) ≃∙ ʃBU(1)_conn (card 111):
+  Id²conn ≃ ℤ, Φ(n) = f₁ⁿ with class n, the return 2-cell of class −charge and the witness. This
+  is cited-dependent through the form classifiers, so the names are listed in card 111's row
+  r163 and the counted rows keep their `coHomK` versions and groups. `HexagonBridge.agda` converts
+  card 197's `Hexagon` to and from the shared `Stage6Hexagon` (same groups and maps), and
+  `Cohesion/HexagonU1Bridge.agda` applies card 197's `gaugeFixed-exists` to card 116's U(1)
+  hexagon. The additive Synthesis maps at U(1) still need π₀Becoming finitely generated (card 197,
+  Differences 4).

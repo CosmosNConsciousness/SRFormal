@@ -73,4 +73,8 @@ inverse; the specific term $\Phi(-n)$ that cancels the obstruction is \emph{prod
 computation}, which uses only standard DCCT and the cohesive modalities." (P3 Rem 6.1.) Step 1 of
 3 December.
 
+**Re-based on ʃBU(1)_conn (round of 9 December).** Card 204 (`Cohesion/RebaseConn.agda`) states
+this card's results on ʃBU(1)_conn, P3's Ê_ω at the U(1) level, through the cited form
+classifiers (card 111). This card's `coHomK` version is the hypothesis-free one.
+
 **Sign-off:** ☒ approved — 2026-11-26

@@ -91,8 +91,12 @@ groups, including non-abelian ones such as S₃; `Φ₀-cancel` is the group law
 3. **Axioms used:** none (plain HoTT, agda/cubical).
 4. **f₁ (audit of 82a1779).** P3 Thm 4.1 takes f₁ to be "the degree-one pointed map S² → K(ℤ,2)";
    here f₁ := loopOf 1 on `coHomK 2`, the 2-loop that map corresponds to under the loop
-   isomorphism of card 83. It is not re-based on ʃBU(1) or ʃBU(1)_conn, and its generator comes
+   isomorphism of card 83. Card 204 re-bases it on ʃBU(1)_conn (`f₁c`, `Φ-loop≡f₁c^`); its generator comes
    from the orientation of the line, not from the causal orientation of π₁(C_N) (card 91); no
    formal statement relates the two (`docs/Audit.md`, wording check (c)).
+
+**Re-based on ʃBU(1)_conn (round of 9 December).** Card 204 (`Cohesion/RebaseConn.agda`) states
+this card's results on ʃBU(1)_conn, P3's Ê_ω at the U(1) level, through the cited form
+classifiers (card 111). This card's `coHomK` version is the hypothesis-free one.
 
 **Sign-off:** ☒ approved — 2026-12-02

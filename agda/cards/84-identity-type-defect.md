@@ -6,8 +6,8 @@ v0.9): no postulates, no unsafe pragmas, no holes.
 
 **Paper reference:** P3 Prop "Pre-Spectral Identity Type Defect" (prop:defect), with P3 Rem "The
 obstruction class" (rem:inhabited-vs-null). Stage 8 brief, item 5. In the text of 2 December this
-is P3 Prop 2.6 (one counter per section; PaperMap r107). K₂ here is `coHomK-ptd 2`; the card is
-not re-based on ʃBU(1)_conn (card 111), which is equivalent to it as a pointed type.
+is P3 Prop 2.6 (one counter per section; PaperMap r107). K₂ here is `coHomK-ptd 2`; card 204
+re-bases it on ʃBU(1)_conn (card 111), which is equivalent to it as a pointed type.
 
 **Agda files:** `agda/SRFormal/Defect.agda`; generic lemmas in `agda/SRFormal/Witness.agda`
 
@@ -67,5 +67,9 @@ and the group structure of `πGr` (`Cubical.Homotopy.Group.Base`).
    Ω²Π Ê_ω (audit of 82a1779; earlier text called Lean card 1 its formal content).
 4. **The shape corner is K(ℤ,2),** and the basepoint A is the basepoint of K(ℤ,2). The paper notes
    that the choice is immaterial because the corner is a simple space.
+
+**Re-based on ʃBU(1)_conn (round of 9 December).** Card 204 (`Cohesion/RebaseConn.agda`) states
+this card's results on ʃBU(1)_conn, P3's Ê_ω at the U(1) level, through the cited form
+classifiers (card 111). This card's `coHomK` version is the hypothesis-free one.
 
 **Sign-off:** ☒ approved — 2026-11-22

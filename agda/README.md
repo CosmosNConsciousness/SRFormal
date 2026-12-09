@@ -122,6 +122,8 @@ cards 00–79. Cards 80–89, 91–93, 95–100 and 103 are Agda cards (90, 94, 
 | `SRFormal/Cohesion/ShapeBU1.agda` | ʃBU(1) ≃∙ K(ℤ,2) | 108 |
 | `SRFormal/Cohesion/ShapeCover.agda` | π₁(ʃU(1)) ≅ ℤ through the cover R → U(1): descent of its fibres, total space ʃR ≃ 1, encode a group isomorphism | 80 (re-base) |
 | `SRFormal/Cohesion/Rebase.agda` | cards 81, 82, 85, 86, 91, 99, 103 restated with ʃU(1) and ʃBU(1) in place of S¹ and K(ℤ,2) | 81, 82, 85, 86, 91, 99, 103 (re-base) |
+| `SRFormal/Cohesion/RebaseConn.agda` | cards 84, 127, 131, 186 (Defect, ReturnPath, ChargeConcat) restated on ʃBU(1)_conn, through the form classifiers (card 111) | 204 |
+| `SRFormal/Cohesion/HexagonU1Bridge.agda` | card 197's Synthesis (`gaugeFixed-exists`) on card 116's U(1) hexagon | 204 |
 | `SRFormal/Cohesion/Cited.agda` | cited hypotheses (Phase E): de Rham's theorem for closed manifolds, and [My] Conj 3.3.8 implying it; [My] Assumption 1, the form classifiers | 109 |
 | `SRFormal/Cohesion/Forms.agda` | [My] Lemma 3.1.5: the form classifiers are ʃ-contractible | 109 |
 | `SRFormal/Cohesion/FlatFib.agda`, `GoodFib.agda`, `Hexagon.agda` | ♭ preserves fibres; ♭♭ ≃ ♭; good fibrations; [My] Thm 2.4.2, the modal fracture hexagon; ♭g = ∗; no crisp section of q | 110, 112 |
@@ -181,6 +183,7 @@ cards 00–79. Cards 80–89, 91–93, 95–100 and 103 are Agda cards (90, 94, 
 | `SRFormal/FGExtension.agda` | extension along a finite direct sum of cyclic groups by division, explicit (`Div`) or mere (`MDiv`) (the finitely generated case of Baer's theorem, no choice); the splitting `fincyc-splits`; division in ℚ; ℤ² (no `--cohesion`) | 172, 197 |
 | `SRFormal/WindingConstructive.agda` | P3 Thm 4.9 at U(1): the winding w(θ) of a lift in rational turns, extracted by unique choice from a mere witness; n on θ⁽ⁿ⁾ by `refl` (no `--cohesion`) | 196 |
 | `SRFormal/HexagonSynthesis.agda` | P1 Thm 3.3 (i), finitely generated case, without choice: the class-level hexagon of abelian groups, additive Synthesis maps for h additive, the explicit Synthesis map and the additive lift; a torsion example (π₀Becoming = ℤ/2) (no `--cohesion`) | 197 |
+| `SRFormal/HexagonBridge.agda` | card 197's `Hexagon` record and the shared `Stage6Hexagon` of cards 116/168 are interconvertible, with the same groups and maps | 204 |
 | `SRFormal/Z2Cyclic.agda` | ℤ/2 is cyclic (generator 1, order 2), by division with remainder by 2 (no `--cohesion`) | 197 |
 | `SRFormal/Cohesion/RationalRegulatorProof.agda` | P2 Main Theorem (iii) at U(1) on finitely generated groups: the rationalized regulator restricted along any ψ : A' → ♭U(1) is null; the torus example | 172 |
 | `SRFormal/Quaternions.agda` | the Hamilton product on R⁴ and the group SU(2) on the unit 3-sphere, for every commutative ring (`--cohesion` only because Cited's spheres are imported) | 175 |
