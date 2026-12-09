@@ -20,6 +20,14 @@ counts are in `docs/PaperMap.md` (Summary): 102 counted rows (72 Lean, 30 Agda; 
 63 restricted), 4 second rows, 43 specified, 3 out of reach. Ledger groups of the counted rows:
 (a) 72, (b1) 8, (b2) 2, (c) 12, (d) 10. Step 10 has not started.
 
+**Scope boundary (recorded in the last round before release).** The repository's scope is
+P1–P3. Its boundary is the two-level run of card 214 (#83): the U(1) pass, then the promotion to
+SU(2). On the data P1–P3 produce that promotion is passive (the promotion datum is contractible,
+no second pass is seeded), as P1 says ("A promotion may also be silent, when the classifier that
+enters has cells that are equivalences on the data reached [P5 §4]") and, per the author, as P5's
+Prop silent states. Non-passive data are referred by P1 to [P5] (§4.2, Prop 6.1). They are not a
+gap of this repository and are not planned here; P4–P5 were dropped at the Stage 26 review.
+
 The rules are the same as before. Work from the papers' exact statements. Where a statement is
 false or needs an extra hypothesis, prove the corrected version and record it in the card's
 "Differences" section. No `sorry`, no new axioms, and `#print axioms` shows only `propext`,
