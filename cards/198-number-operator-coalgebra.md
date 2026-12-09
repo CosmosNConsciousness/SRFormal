@@ -171,4 +171,10 @@ History: 2026-12-08, item 2 after the review of #59–#63; 2026-12-09, Differenc
 
 **Re-sync of 9 December.** P2 §6.6.1 now states what this card proves: "No replacement of $\hat K$ is needed", $\hat K=D_K N^{-1}$ on the image of $\id-\hat S(ip)$, $\hat K^{2}=0$ and $\hat K\partial\hat K=\hat K$, and the list of what $\hat K^2=0$ is used for. The L∞ clause cites Berglund's Thm 1.5 "coefficientwise in $\varkappa$" and adds a finiteness sentence for each coefficient; its formalization is the next item of the round (item 3).
 
+**Item 3 after the paper pass of 9 December (card 208).** The δ-hypotheses of Differences 1 are now derived where the library allows:
+- `deltaL` builds δ from a family ℓ_k on the tensor coalgebra, and `deltaL_coder` proves it an odd coderivation of the ϰ-graded deconcatenation coproduct, coefficientwise.
+- `iδ_coalg_ϰ`, `pδ_coalg_ϰ` and `dBδ_coder_ϰ` are Props A–C without the nilpotence hypotheses, for δ = ϰ • δ' with ϰ nilpotent in the base ring.
+
+Still open: the instance on Π_m Sym^m. It needs a completed tensor product, the assembly of this card's componentwise fields, `NumberOp` over a ℚ-algebra, and the Sym/unshuffle restriction (card 208, Differences 4).
+
 **Sign-off:** ☒ approved — 2026-12-02 (under the standing sign-off of 3 December for statements of the 2 December text; card written 2026-12-08)

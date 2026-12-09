@@ -46,6 +46,7 @@ import SRFormal.HPL.CoalgHomotopy
 import SRFormal.HPL.SymCoproduct
 import SRFormal.HPL.NumberOp
 import SRFormal.HPL.CoalgTransfer
+import SRFormal.HPL.Coefficientwise
 import SRFormal.Classes.Basic
 import SRFormal.Classes.U1
 import SRFormal.Classes.Explicit

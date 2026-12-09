@@ -700,3 +700,32 @@ delooped E-value of [η]_O (`Φ-general-ηO`) and the trivial bidirectionality c
 (`Φ-general-cancel`). SU(2) instance (k = 3, E = ℤ, under 𝒞): `SU2-χ-GroupIso`, `SU2-Φ-general`.
 Not proved: that χ equals card 100's `Φ-G-grp` composite for a connected H-space G (both are
 group isos).
+
+## Item 3 after the paper pass of 9 December: the HPL coefficientwise in ϰ (card 208)
+
+- **The sentence.** P2 §6.6.1 (9 December): "Each coefficient is a finite computation: the
+  component of δ extending ℓ_k lowers arity by k−1 and carries ϰ^{k−1}, while K̂, Ŝ(i) and Ŝ(p)
+  preserve arity, so at a fixed power of ϰ only finitely many terms of the perturbation series
+  contribute to each Sym^m."
+  - Proved as stated on card 190's retract on Π_m Sym^m (`hat_hpl_coneLocal`). The HPL outputs
+    are cone-local: at (ϰ^n, m) they read only the n + 1 components (n′, n + m − n′), n′ ≤ n,
+    through the series terms k ≤ n.
+  - The sentence is folded into the existing row r062, whose quote now includes it, so no row
+    id moves and the counts and groups are unchanged.
+- **δ from the ℓ_k.**
+  - `coder` is the arity-m component Σ_r ε^{⊗r} ⊗ f ⊗ 1^{⊗s} of the coderivation of
+    f : V^{⊗(j+1)} → V. It is an odd coderivation of deconcatenation (`coder_deconcat`).
+  - `deltaL` assembles the components on Π_n Π_m V^{⊗m}. `deltaL_coder` is the
+    odd-coderivation identity for the ϰ-graded coproduct, valued in Π_n Π_{p,q}.
+- **Card 198's hypotheses.** With δ = ϰ • δ′ (`deltaK_eq_kappa`) and ϰ nilpotent in the base
+  ring, both nilpotence hypotheses hold, and Props A–C hold with only the coderivation hypothesis
+  (`iδ_coalg_ϰ`, `pδ_coalg_ϰ`, `dBδ_coder_ϰ`).
+- **Missing for Π_m Sym^m** (card 208, Differences 4):
+  - a completed tensor product, since `CoalgNumber` uses Mathlib's algebraic ⊗ and Mathlib has
+    no ⊗̂ of product or ϰ-adic modules;
+  - the assembly of card 198's componentwise fields;
+  - `NumberOp` over a ℚ-algebra, since it assumes `[Field R]` and k[ϰ]/ϰ^{J+1} is not a field;
+  - the restriction of `coder` to Sym with the unshuffle coproduct.
+- **Paper sentences.** None contradicted. "coefficientwise in ϰ" for Berglund's Thm 1.5 remains
+  cited.
+

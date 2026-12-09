@@ -259,6 +259,16 @@ Differences 5):
   or on Π_m coefficientwise in ϰ, not on Π_m at ϰ = 1.
 P2 states neither convention for the coalgebra claim.
 
+**9 December text and card 208.** P2 now states the convention: the HPL is applied coefficientwise
+in ϰ, and each coefficient is a finite computation, because the ℓ_k-component of δ lowers arity
+by k − 1 and carries ϰ^{k−1} while K̂, Ŝ(i), Ŝ(p) preserve arity. Card 208
+(`HPL/Coefficientwise.lean`) proves this as cone-locality. At (ϰ^n, Sym^m), every HPL output
+depends only on the n + 1 components (n′, n + m − n′), n′ ≤ n, through the series terms k ≤ n.
+It also builds δ from the ℓ_k on the tensor coalgebra, as an odd coderivation of the ϰ-graded
+deconcatenation coproduct, and discharges the local-nilpotence hypotheses on the ϰ-truncated
+object. The coproduct point above stands: the coproduct of Π_n Π_m lands in Π_n Π_{p,q}, a
+completed tensor product that `CoalgNumber` (algebraic ⊗) does not cover.
+
 ## 7. The published source
 
 All statements in this section are checked against the arXiv text of the cited paper unless
@@ -400,8 +410,11 @@ Lemma 3.2, the propagator, the BV pushforward, Rem CM-notation); only this sente
   fixed by a locally nilpotent map up to sign), and every field of `CoalgNumber` componentwise
   for P2's data on A^{⊗p} ⊗ A^{⊗q} (`HPL/CoalgTransfer.lean`). Not formalized:
   - assembling the components into one coalgebra on ⊕/Π_m Sym^m (one `CoalgNumber` instance);
-  - the arity-k coderivations of the ℓ_k (an open Roadmap item since Step 6), so P2's δ being an
-    odd coderivation with the local-nilpotence conditions is assumed, not derived.
+  - ~~the arity-k coderivations of the ℓ_k~~ built in card 208 (`coder`, `deltaL`) on the tensor
+    coalgebra, with the odd-coderivation identity for deconcatenation (`deltaL_coder`), and the
+    local-nilpotence conditions derived on the ϰ-truncated object (`iδ_coalg_ϰ` etc.). Still not
+    done: the restriction to Sym with the unshuffle coproduct, and a completed tensor product
+    for Π_n Π_m (card 208, Differences 4).
   - Both were attempted in the round of 9 December and stalled (§6 and card 198, Differences 5):
     there is no instance on Π_m at ϰ = 1, and the instance on ⊕_m (or coefficientwise in ϰ)
     needs the arity assembly, the Koszul-signed coderivation extension of each ℓ_k, and a

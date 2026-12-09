@@ -37,7 +37,7 @@ cards.
 
 Of the 102 counted rows, 72 are proved in Lean and 30 in Cubical Agda (by where the row was first
 proved). Two Lean rows now also have Agda proofs (§2). `scripts/Axioms.lean` prints the axioms of
-896 Lean results. There are 118 cards in `cards/` (Lean) and 90 in `agda/cards/` (Agda).
+915 Lean results. There are 119 cards in `cards/` (Lean) and 90 in `agda/cards/` (Agda).
 Three further rows, from P4 Thm 8.1, are not counted.
 
 The two out-of-reach rows:
@@ -260,10 +260,13 @@ difference of presentation, recorded on card 125, not an error in P1.
 | #73 | Item 3, stalled: the Pascal-matrix obstruction to `CoalgNumber` on Π_m Sym^m (card 198 Differences 5, `HPLCoalgebra.md` §6, §9) |
 | #74 | Item 4: Defect, ReturnPath, ChargeConcat on ʃBU(1)_conn; card 197's `Hexagon` = the shared hexagon (card 204) |
 | #75 | Item 5: χ₂ against π₂K₂ directly (card 206); ℓ_k = 0 for k ≥ 3 at abelian 𝔤 (card 205) |
+| #76 | Round after the paper pass of 9 Dec, item 1: re-sync to the 9 December texts; card 187 a cited fact; Lem two-Z by the direct route (card 206) |
+| #77 | Item 2: χ and Φ are group isomorphisms for every k ≥ 1, E abelian (card 207) |
+| #78 | Item 3: P2 §6.6.1's coefficientwise finiteness (cone-locality of the HPL on Π_n Π_m Sym^m); δ from the ℓ_k as an odd coderivation of deconcatenation; card 198's nilpotence hypotheses discharged on the ϰ-truncated object (card 208) |
 
 Groups after #66: (a) 80, (b) 13, (c) 17, (d) 5. After #70, with FormData in (d), the split of
 (b), and the counting rule: (a) 72, (b1) 8, (b2) 2, (c) 12, (d) 10.
-After #75 the groups are unchanged; the new names sit in rows already in their group.
+After #75, and after #78, the groups are unchanged; the new names sit in rows already in their group.
 
 ## 7. Documents that describe an earlier state
 
