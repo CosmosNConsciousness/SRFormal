@@ -17,7 +17,7 @@ per stage, in the final list after Stage 10 and in the final table, and were not
 then Stages 12–26, Steps 0–9 of 3 December, the rounds after the reviews of #55–#58 and #59–#63,
 and the four pull requests answering the read-only audit of 82a1779 (#67–#70) are done. The
 counts are in `docs/PaperMap.md` (Summary): 102 counted rows (72 Lean, 30 Agda; 39 as stated,
-63 restricted), 4 second rows, 43 specified, 3 out of reach. Ledger groups of the counted rows:
+63 restricted), 4 second rows, 43 specified, 2 out of reach. Ledger groups of the counted rows:
 (a) 72, (b1) 8, (b2) 2, (c) 12, (d) 10. Step 10 has not started.
 
 **Scope boundary (recorded in the last round before release).** The repository's scope is

@@ -1,18 +1,56 @@
 # SRFormal
 
-A Lean 4 / Mathlib formalization, with a Cubical Agda layer for the homotopy theory, of the first
-three papers of the *Spectral Realization* series:
-P1 (*Spectral Realization*), P2 (*Causal Factorization Algebras*) and P3 (*Causal Topological
-Quantum Field Theory*). The sources are in [`papers/`](papers), in their versions of 9 December
-2026 (the paper pass of 9 December). Every formalized statement has a signed statement
-card: 120 Lean cards in [`cards/`](cards) and 96 Cubical Agda cards in
-[`agda/cards/`](agda/cards). Each card quotes the paper, gives the Lean or Agda statement, and
-lists every difference between them. [`docs/PaperMap.md`](docs/PaperMap.md) maps each paper
-statement to its formal names and cards. [`docs/ReleaseNote.md`](docs/ReleaseNote.md) is the
-consolidated summary for review, with the findings sent back to the papers.
+SRFormal machine-checks three papers of the *Spectral Realization* series (P1–P3). The papers
+model a physical process as a sequence of *passes* through the differential cohomology hexagon of
+a cohesive ∞-topos, organized by a causal factorization algebra and a directed bordism category.
+At the first level, U(1) on a cycle graph C_N, the repository proves one complete pass in Cubical
+Agda with Shulman's cohesive modalities, taking Myers' form classifiers as a cited hypothesis: a
+Synthesis lift, an integer charge read off a lifted gauge transformation as a class in the shape
+ʃBU(1)_conn ≃ K(ℤ,2), the cancellation of that charge on 2-cells, and the regulator returning
+the shape datum. In Lean 4 with Mathlib it proves the algebra around that pass: the homological
+perturbation lemma and the BV transfer order by order in a formal parameter ϰ, with no
+interaction at U(1), and that the directed bordism category Bord^dir_1 is the free symmetric
+monoidal category on one endomorphism, with End(x) ≅ ℕ and no duals.
 
-This page is ordered for an outside reader: what is proved, then what it rests on (the axiom
-ledger), then the caveats on the foundations.
+Each of 102 paper statements is counted, as stated or in an explicitly restricted form, together
+with what it rests on:
+
+| Group | What the results rest on | Counted statements |
+|---|---|---|
+| (a) | Lean 4 + Mathlib, with only `propext`, `Quot.sound`, `Classical.choice` | 72 |
+| (b1) | Cubical Agda, `--safe`, no modality and no axiom | 8 |
+| (b2) | Cubical Agda with `--cohesion`: the ♭ modality, crisp induction principles, and the shape ʃ as nullification at a line R with Shulman's axiom R♭ | 2 |
+| (c) | (b2) plus an axiom on R: characteristic 0, Kock–Lawvere, R a ℚ-algebra, or ♭𝔻 ≃ 1 | 12 |
+| (d) | (b2) or (c) plus a cited hypothesis: Myers' form classifiers, or de Rham / the shape of closed manifolds | 10 |
+
+Two statements are proved in both Lean and Agda and count in (a) and (b1), so the column sums to
+104. There are no `sorry`s, no postulates and no new axioms. The headline pass (`pass-U1`, card
+209) is in (d); [`docs/HeadlineHypotheses.md`](docs/HeadlineHypotheses.md) says what each of its
+hypotheses is used for.
+
+**Scope.** The scope is P1–P3, in their texts of 9 December 2026 ([`papers/`](papers)). It ends
+at the two-level run of card 214. After the U(1) pass, the promotion to SU(2) is passive on the
+data P1–P3 produce: the promotion datum is contractible and no second pass is seeded. P1 refers
+the non-passive case to a later paper (P5), which is not formalized here. Also outside the
+scope:
+- the external (∞,1)-categorical layer (∞-operads, factorization homology, Lurie's theorem);
+- the quantum BV pushforward;
+- the continuum limit of P1 §4.8 and its compactness lemma;
+- the limit ϰ = 1 of the perturbation series.
+
+## How to read this repository
+
+Every formalized statement has a signed statement card: 120 Lean cards in [`cards/`](cards) and
+96 Cubical Agda cards in [`agda/cards/`](agda/cards). Each card quotes the paper, gives the Lean
+or Agda statement, and lists every difference between them.
+- [`docs/PaperMap.md`](docs/PaperMap.md) maps each paper statement to its formal names and cards.
+- [`docs/Ledger.md`](docs/Ledger.md) has the full axiom ledger.
+- [`docs/ReleaseNote.md`](docs/ReleaseNote.md) is the consolidated summary for review, with the
+  findings sent back to the papers.
+- The blueprint site [`site/index.html`](site/index.html) links every row to its declarations.
+
+The rest of this page gives what is proved, paper by paper, then the axiom ledger, then the
+caveats on the foundations.
 
 ## What is proved
 
@@ -139,10 +177,15 @@ See the PaperMap tables [P3 §5](docs/PaperMap.md#p3--causal-topological-quantum
   hypotheses are proved componentwise for P2's data (card 198).
 - P3: every numbered statement has a row or a remark status; the blueprint's P3 page
   (`site/p3.html`) lists them in order.
+- One U(1) pass on C_N, end to end, as one Agda statement `pass-U1` (cards 209, 210); the
+  curvature corner over C_N (card 211); the two-level run to SU(2), passive on P1–P3's data,
+  which is the scope boundary (card 214).
+- Dynamics: at U(1) δ = 0, the HPL returns the free data and the chain is constant
+  (`u1_dynamics`, card 215); P2 §6.6.1's coefficientwise finiteness (card 208).
 
 **The axiom guarantee.** Every Lean result builds with **no `sorry`** and no new axioms. Each one
 depends only on the standard axioms **`propext`, `Classical.choice` and `Quot.sound`**.
-`scripts/Axioms.lean` checks this for all **915** results it lists (`lake env lean scripts/Axioms.lean`).
+`scripts/Axioms.lean` checks this for all **922** results it lists (`lake env lean scripts/Axioms.lean`).
 
 **All checks at once:** `scripts/check.sh` runs the Lean build and axiom check, the Agda build (`agda/build.sh`), and the blueprint check. **Blueprint site:** [`site/index.html`](site/index.html) is generated by `scripts/blueprint.py` from `docs/PaperMap.md` and the cards: one row per P1–P3 statement with its class, category (counted, specified, out of reach), cards (status, sign-off) and formal names linked to their declarations. `--check` fails if a name is not declared in the file the PaperMap gives, a card is missing, a row has no class, or the site is stale.
 Every Agda result (the cards in [`agda/cards/`](agda/cards), code in [`agda/`](agda)) is checked with

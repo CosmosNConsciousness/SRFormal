@@ -922,3 +922,10 @@ open SRFormal BordDir
 #print axioms SRFormal.SDR.CoalgNumber.iδ_coalg_ϰ
 #print axioms SRFormal.SDR.CoalgNumber.pδ_coalg_ϰ
 #print axioms SRFormal.SDR.CoalgNumber.dBδ_coder_ϰ
+#print axioms SRFormal.SDR.Perturbation.Aop_of_delta_zero
+#print axioms SRFormal.SDR.Perturbation.of_delta_zero
+#print axioms SRFormal.coder_zero
+#print axioms SRFormal.deltaK_zero
+#print axioms SRFormal.deltaL_of_vanishing
+#print axioms SRFormal.deltaAll_of_vanishing
+#print axioms SRFormal.u1_dynamics
