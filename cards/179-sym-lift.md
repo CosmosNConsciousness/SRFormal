@@ -51,4 +51,6 @@ to commute with the action, as at P2's (ip)^{⊗r} ⊗ K ⊗ id^{⊗s}.
 2. **Coderivations and the HPL on Ŝ(A[1])**: the HPL on Ŝ(A[1]) is card 190; coderivations on the
    tensor coalgebra and the K̂ ↦ K̂∂K̂ question are card 191.
 
+**Re-sync of 9 December.** The sentence "The replacement $\hat K\mapsto\hat K\partial\hat K$ preserves these identities and yields $\hat K^{2}=0$" is replaced by "No replacement of $\hat K$ is needed" and the D_K/N argument (card 198). The symmetrization step of this card is unaffected.
+
 **Sign-off:** ☒ approved — 2026-12-02

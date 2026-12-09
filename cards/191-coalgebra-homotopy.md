@@ -102,4 +102,6 @@ K² ≠ 0 meets a nonzero ∂ (as in card 185's 6-dimensional example).
 2. **One-sided convention.** "Coalgebra homotopy" means ΔK = (K ⊗ 1 + ipε ⊗ K)Δ, the form
    K_m satisfies; the symmetrized form is discussed above and is open.
 
+**Re-sync of 9 December.** The quoted sentences on the replacement and on "the $L_\infty$-morphisms of \cite{Cattaneo2026}" are replaced: no replacement is needed, and $i_\delta$, $p_\delta$ are L∞-morphisms by Berglund's Thm 1.5 with $\hat K$ the symmetrized tensor-trick homotopy, a pseudo-derivation. This card's result (P2's K̂ on Sym² is not a one-sided coalgebra homotopy) is consistent with that: Berglund's condition is the pseudo-derivation one.
+
 **Sign-off:** ☒ approved — 2026-12-02

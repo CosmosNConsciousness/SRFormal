@@ -110,6 +110,19 @@ two-Z-ʃ-charge : (c : coHom 1 (S₊ 1))
   → Iso.fun (fst π₂ʃBU1≅ℤ) (Iso.fun (fst two-Z-ʃ) c) ≡ Iso.fun (fst χ₁) c
 two-Z-ʃ-charge c = cong (Iso.fun (fst π₂K₂)) (Iso.leftInv (fst πK₂≅πʃ) _) ∙ two-Z-charge c
 
+-- P1 Lem two-Z by the paper's chain π₂K(ℤ,2) ≅ [S², K(ℤ,2)]_* ≅ H̃²(S²) (the direct route,
+-- card 206), with the shape corner ʃBU(1); charge n goes to −n in card 81's ℤ-coordinate
+open import SRFormal.TwoZDirect using (two-Z-direct ; two-Z-direct-charge)
+open import Cubical.Data.Int using (-_)
+
+two-Z-direct-ʃ : GroupIso (coHomGr 1 (S₊ 1)) (πGr 1 ʃBU1∙)
+two-Z-direct-ʃ = compGroupIso two-Z-direct πK₂≅πʃ
+
+two-Z-direct-ʃ-charge : (c : coHom 1 (S₊ 1))
+  → Iso.fun (fst π₂ʃBU1≅ℤ) (Iso.fun (fst two-Z-direct-ʃ) c) ≡ - (Iso.fun (fst χ₁) c)
+two-Z-direct-ʃ-charge c =
+  cong (Iso.fun (fst π₂K₂)) (Iso.leftInv (fst πK₂≅πʃ) _) ∙ two-Z-direct-charge c
+
 ------------------------------------------------------------------------
 -- Cards 82 and 91, re-based: gauge transformations X → ʃU(1)
 

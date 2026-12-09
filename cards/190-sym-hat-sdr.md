@@ -123,4 +123,6 @@ factors and the swap is −1 (`kz_flip`).
 5. **The product is over m ∈ ℕ, coefficientwise in κ.** Ŝ(A[1]) is `∀ m, Sym^m`; the
    κ-adic completion is the sequence space of card 45.
 
+**Re-sync of 9 December.** The quoted clause "after replacing $\hat K$ by $\hat K\,\partial\,\hat K$ if necessary to secure $\hat K^{2}=0$" is gone; the 9 December text cites \cite{LambeStasheff1987,Berglund2014} and proves $\hat K^2=0$ for $\hat K$ as written (card 198). This card's SDR on Π_m Sym^m with K̂∂K̂ remains correct (K̂∂K̂ = K̂).
+
 **Sign-off:** ☒ approved — 2026-12-02

@@ -115,4 +115,6 @@ comparison q with the stated connectivities. At U(1), card 124 is the instance o
 
 History: 2026-12-09, round of 9 December (item 2).
 
+**Re-sync of 9 December.** P3 Lem 3.1 now deloops E: "$\tau_{\le k+1}\Pi\hat{\mathbb{E}}_\omega\simeq\mathbf{B}^{k+1}E$ of the invariant $E$ of the obstruction", with "Its class in $\pi_0(\mathrm{hofib}(\Gamma\etacov_X))\cong\mathrm{Hom}(E,E)$ is $\mathrm{id}_E$". This is what this card proves (`delooping`, `π₀hofib≅Hom`, `obstruction↦id`); the finding is addressed. The cyclic clause (evaluation at a generator carries id_E to it) is proved at E = ℤ only (card 124, `id↦1`).
+
 **Sign-off:** ☒ approved — 2026-12-02 (under the standing sign-off of 3 December for statements of the 2 December text; card written 2026-12-09)

@@ -126,4 +126,6 @@ condition holds for K = 0, so it is a genuine restriction.
    i_δ, p_δ with them without that argument.
 3. **K_δ is a homotopy, not a morphism.** P2's sentence lists K_δ among "the L∞-morphisms".
 
+**Re-sync of 9 December.** The quoted clause "the perturbed data $i_\delta,p_\delta,K_\delta$ it returns are the $L_\infty$-morphisms of \cite{Cattaneo2026}" is replaced by "$i_\delta$ and $p_\delta$ are $L_\infty$-morphisms, $\partial_B^\delta$ is the transferred $L_\infty$-structure, and $K_\delta$ is the perturbed homotopy", by Berglund's Thm 1.5. K_δ is no longer called a morphism.
+
 **Sign-off:** ☒ approved — 2026-12-02

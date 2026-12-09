@@ -73,6 +73,10 @@ two-Z-charge : (c) → Iso.fun (fst π₂K₂) (Iso.fun (fst two-Z) c) ≡ Iso.f
    [S², K(ℤ,2)]_* ≅ H̃²(S²) (the defining property of K(ℤ,2)). Both are isomorphisms with ℤ.
    Card 206 (round of 9 December) proves the paper's direct iso (`H²S²≅π₂K₂-direct`) and that
    it is `H²S²≅π₂K₂` composed with −ₕ (`direct≡ℤroute∘-`): the two differ by a sign convention.
+   **Re-sync of 9 December:** card 206's `two-Z-direct` (Σ followed by the direct iso) is now
+   the formalization of the lemma in row r101; this card's `two-Z` is auxiliary, equal to it
+   after −ₕ (`two-Z-direct≡two-Z∘-`), so in this card's ℤ-coordinate the direct chain sends
+   charge n to −n (`two-Z-direct-charge`).
 4. **Out of reach:**
    - π₀(Gau(P)) ≅ H̃¹(S¹), since Gau(P) is the smooth gauge group of a principal U(1)-bundle. The
      homotopy form at X = S¹ is card 82.

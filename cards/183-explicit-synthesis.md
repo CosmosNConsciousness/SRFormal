@@ -116,4 +116,6 @@ Agda without choice in [card 197](../agda/cards/197-hexagon-synthesis.md):
 `additive-synthesis`, the explicit Synthesis map and the additive lift, with non-vacuity at
 π₀Becoming = ℤ/2.
 
+**Re-sync of 9 December.** P1 Thm 3.3 (i) now reads "which holds constructively when $\pi_0\Becoming_\omega(X)$ is finitely generated, as at every level of the series", and the proof adds the explicit choice ("an additive lift on the generators, corrected in curvature through the Hodge section of $\mathbf{d}$, gives $\mathbb{S}_h$ for every $h$") and the splitting "built on its generators, one at a time, by division in $J(X)$ … with no appeal to injectivity". These are this card's statements; the finding on "free" is addressed.
+
 **Sign-off:** ☒ approved — 2026-12-02
