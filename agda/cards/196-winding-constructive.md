@@ -75,4 +75,4 @@ property, so no particular one is chosen.
 
 History: 2026-12-03, item 2 after the review of #55–#58.
 
-**Sign-off:** ☒ approved — 2026-12-02
+**Sign-off:** ☒ approved — 2026-12-02 (under the standing sign-off of 3 December for statements of the 2 December text; card written 2026-12-03)

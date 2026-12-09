@@ -50,34 +50,41 @@ The five pending rows are remarks:
 ## 2. The axiom ledger
 
 Every counted row is grouped by what its formal results rest on. The grouping is extracted from
-the build by `scripts/ledger.py`, not written by hand.
+the build by `scripts/ledger.py`, not written by hand. Counts are of the 102 counted rows after
+the audit of 82a1779 (items 1 and 2).
 
 | Group | What a result in it may depend on | Counted rows |
 |---|---|---|
-| (a) | Lean, with at most propext, Quot.sound and Classical.choice | 80 |
-| (b) | Agda, with at most the cohesion layer: the ♭ modality, the crisp induction principles, and ʃ as nullification at a line R with real cohesion | 13 |
-| (c) | (b) plus an axiom about the line R: characteristic 0 or Kock–Lawvere, R a ℚ-algebra, ♭𝔻 ≃ 1 | 17 |
-| (d) | (b) or (c) plus a cited hypothesis: the shape of closed manifolds, de Rham / Myers Conj 3.3.8, Myers' form classifiers | 5 |
+| (a) | Lean, with at most propext, Quot.sound and Classical.choice | 72 |
+| (b1) | Agda, plain cubical: a file without `--cohesion`, so no modality and no axiom | 8 |
+| (b2) | Agda with `--cohesion`, with at most the cohesion layer: the ♭ modality, the crisp induction principles, and ʃ as nullification at a line R with real cohesion | 2 |
+| (c) | (b2) plus an axiom about the line R: characteristic 0 or Kock–Lawvere, R a ℚ-algebra, ♭𝔻 ≃ 1 | 12 |
+| (d) | (b2) or (c) plus a cited hypothesis: the shape of closed manifolds, de Rham / Myers Conj 3.3.8, Myers' form classifiers (the data `FormData` or any of its axioms) | 10 |
 
-The groups sum to 115 because two rows have both Lean and Agda results and count under (a) and
-(b): P1 Thm 3.3 (i) and P3 Thm 4.9.
+The groups sum to 104 because two rows have both Lean and Agda results and count under (a) and
+(b1): P1 Thm 3.3 (i) and P3 Thm 4.9.
 
-- **Lean.** Every result uses only Lean's three standard axioms. Classical.choice appears in 79 of
-  the 80 Lean rows, because Mathlib is classical by design.
-- **(d), five rows.** Each depends on a cited hypothesis that is essential: the statement fails
-  without it, or the only known proof needs it.
-  - the section of P1 §2.4.4 (exactness at ♭U(1));
+- **Lean.** Every result uses only Lean's three standard axioms. Classical.choice appears in all
+  72 Lean rows, because Mathlib is classical by design.
+- **(d), ten rows.** Five depend on an axiom about Myers' form classifiers that is essential: the
+  statement fails without it, or the only known proof needs it.
+  - the non-existence of a section h of q as a morphism (P1 §3.3.2, §3.1.2; exactness at ♭U(1));
   - the gauge-fixing lift's U(1) clause;
   - J(X);
   - Lem coefficient-truncated;
   - Rem flat-vs-charge (♭Λ¹ = ∗).
 
-  For the four ♭Λ¹ = ∗ rows, "essential" is now a theorem (Agda card 199): given d₀ ∘ ε = 0, the
-  conclusion of the step that uses the hypothesis implies ♭Λ¹ = ∗, and the form data
-  Λᵏ = ℝ, d₀ = d = 0 refute that conclusion.
+  For the four ♭Λ¹ = ∗ rows, Agda card 199 proves necessity theorems: for any form data with
+  d₀ ∘ ε = 0, the conclusion of the step that uses the hypothesis implies ♭Λ¹ = ∗. It is not a
+  refutation independent of `LongExact`: the form data Λᵏ = ℝ, d₀ = d = 0 that show the
+  conclusion is not automatic violate `LongExact`. For J(X) and the U(1) clause it concerns the
+  step that uses ♭Λ¹ = ∗ (another route is not ruled out), and for Rem flat-vs-charge the
+  holonomy reading of the classes, not the bijection with ♭U(1).
 
-  Four rows moved from (d) to (c) when they were found not to need their cited hypothesis.
-  Among them, P2 Main Thm (iii) at U(1) never used Myers' form classifiers.
+  The other five (P1 eq. u1-shape, §2.3, §3.3; P3 Cor phi-vs-reg; P2 Main Theorem (iii) at U(1))
+  use only the cited data `FormData` (Λᵏ and d), from which ♭BU(1)_conn and Ê are defined. The
+  ledger counts `FormData` as a cited hypothesis since the audit of 82a1779; before, these rows
+  were (b) or (c).
 - **Constructivity.** Six rows claim constructivity in the paper's own words:
   - P1 Thm 3.3 (i);
   - P3 Thm 3.5, Thm 4.1 and Thm 4.9;
@@ -85,7 +92,11 @@ The groups sum to 115 because two rows have both Lean and Agda results and count
   - P3 Cor Constructive Sufficiency.
 
   All six are certified in Cubical Agda with no choice principle; the ledger column is
-  *constructive (Agda)*. Until this release, two of them were certified only in Lean, where
+  *constructive (Agda)*, and it says per result whether the conclusion is an explicit term or
+  mere existence (a propositional truncation). P1 Thm 3.3 (i) has both: the explicit synthesis
+  map of card 197 is a term, while `additive-synthesis` and its relatives conclude ∥ … ∥₁. P3
+  Thm 4.9 (card 196) takes the lift τ : ℤ → ℚ as an input, and P3 Thm 3.5 and Thm 4.1 are terms
+  under the (c) module parameters, with no model built. Until this release, two of them were certified only in Lean, where
   choice is always present: the winding number w(θ) and P1 Thm 3.3 (i) for finitely generated
   π₀Becoming. Both are now proved in Agda, in cards 196 and 197.
 
@@ -196,7 +207,7 @@ These are proposals for the author. The papers were not edited.
 | #62 | Constructivity on the Agda side: w(θ) and P1 Thm 3.3 (i) without choice (cards 196, 197); ledger column |
 | #63 | This release note, first draft |
 | #64 | P2's K̂ = D_K/N, K̂² = 0, K̂∂K̂ = K̂, and Props A–C in Lean (card 198); combined replacement for P2 §6.6.1 |
-| #65 | ♭Λ¹ = ∗ is necessary for the four `Infinitesimal` rows; the counterexample Λᵏ = ℝ, d₀ = d = 0 (Agda card 199) |
+| #65 | Given d₀ ∘ ε = 0, the conclusions of the four `Infinitesimal` rows imply ♭Λ¹ = ∗ (Agda card 199; restated in the audit of 82a1779) |
 | #66 | Audit preparation: README order, this note, stale headers |
 
 Groups after #66: (a) 80, (b) 13, (c) 17, (d) 5, unchanged since #62.
