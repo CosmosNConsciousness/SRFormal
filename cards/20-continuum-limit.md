@@ -26,4 +26,6 @@ theorem tendsto_eigenvalue_rescaled (k : ℤ) :
    −d²/dθ² on S¹ in the strong resolvent sense, is not formalized.
 2. **k is any integer.** Negative k is allowed, matching the symmetric indexing of P1 §4.8.
 
+**Class (audit of 98034d8).** Restricted, "only part of the statement": the sentence that contains eq. (continuum-limit-spectrum) also says that the limit recovers the spectrum {k²} of the Hodge Laplacian −d²/dθ² on S¹ with multiplicity two, which is not formalized. The equation itself is proved as stated (PaperMap, "How the rows are counted").
+
 **Sign-off:** ☒ approved — 2026-11-21

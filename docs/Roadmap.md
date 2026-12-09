@@ -785,7 +785,9 @@ external (∞,1)-layer, after the author has coordinated with InfinityCosmos. On
 - External (∞,1)-layer (decision 3): ∞-operads, chains on loop spaces (the homotopy-level F(I)),
   Lurie's theorem, factorization homology. (Def FA and the local-to-global axiom in degree 0 are
   done, cards 181, 182, Step 10a (c).)
-- Spectral theory: P1 §4.8 continuum limit, Lem compactness (i), (ii).
+- Spectral theory: the operator form of P1's continuum limit (strong resolvent convergence,
+  §4.3; the eigenvalue limit of §4.8 is card 20), the Hodge spectrum of S¹, Lem compactness (i),
+  (ii).
 - Lean algebra (from Step 6; Step 10a (b) did the pass-filtration terms k ≥ 3, the symmetrization
   step and the BV Laplacian with Berezin integration, cards 178–180; the full BCH series and
   all-orders ℓ_k on the HDA are not P2 statements):

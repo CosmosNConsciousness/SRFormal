@@ -32,4 +32,6 @@ theorem l2_abelian [IsLieAbelian L] :
    card 72). Brackets ℓ_k for k ≥ 3 are not constructed, so "ℓ_k = 0 for k ≥ 3" is read as
    "there are none". See card 78.
 
+**Class (audit of 98034d8).** Restricted, a truncation: ℓ₂ = 0 is proved on the degree ≤ 2 cochains, the same truncation as card 72's row (r084). For the vertices constructed, ℓ_k = 0 for k ≥ 3 at abelian 𝔤 is card 205.
+
 **Sign-off:** ☒ approved — 2026-11-21

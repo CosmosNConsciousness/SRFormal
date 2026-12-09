@@ -54,4 +54,6 @@ theorem bch_banach (A) (x) :
    terms vanish.
 4. The remark that ℓ₁(A)(x) = O(ε²) under the scaling is not formalized.
 
+**Class (audit of 98034d8).** A second row (a′) of card 75's row (r087): the same clause of P2 Prop "Plaquette holonomy", eq. (bch), in a second model. Counted once, in r087.
+
 **Sign-off:** ☒ approved — 2026-11-22

@@ -81,18 +81,18 @@ remove, are in `docs/HeadlineHypotheses.md` (#86).
 
 | | P1 | P2 | P3 | Total |
 |---|---|---|---|---|
-| **Counted** (proved, as stated or in a stated restricted form; one row per paper statement) | 39 | 44 | 19 | **102** |
-| of which proved as stated | 8 | 26 | 5 | 39 |
-| of which with an extra hypothesis or restricted (e.g. at U(1), or 1-categorical) | 31 | 18 | 14 | 63 |
-| **Second row** of a counted statement (class (a′), not counted again) | 1 | 2 | 1 | 4 |
+| **Counted** (proved, as stated or in a stated restricted form; one row per paper statement) | 39 | 43 | 19 | **101** |
+| of which proved as stated | 7 | 25 | 5 | 37 |
+| of which with an extra hypothesis or restricted (e.g. at U(1), or 1-categorical) | 32 | 18 | 14 | 64 |
+| **Second row** of a counted statement (class (a′), not counted again) | 1 | 3 | 1 | 5 |
 | **Specified** (a definition, or a restatement of Mathlib or of a counted row) | 20 | 12 | 11 | 43 |
 | **Out of reach** | 1 | 1 | 0 | 2 |
 | **Pending** (definitions not yet stated; author's claims in remarks) | 1 | 3 | 1 | 5 |
 | **Not a target** (interpretive, metatheoretic, or needing choice) | 1 | 1 | 1 | 3 |
 | **Cited** (a cited result, recorded as a hypothesis, not counted) | 6 | 2 | 0 | 8 |
 
-Of the 102 counted rows, 72 are proved in Lean and 30 in Cubical Agda (by where the row was first
-proved). Two Lean rows now also have Agda proofs (§2). `scripts/Axioms.lean` prints the axioms of
+Of the 101 counted rows, 71 are proved in Lean and 30 in Cubical Agda (by where the row was first
+proved). Three Lean rows also have Agda proofs (§2). `scripts/Axioms.lean` prints the axioms of
 922 Lean results. There are 120 cards in `cards/` (Lean) and 96 in `agda/cards/` (Agda).
 Three further rows, from P4 Thm 8.1, are not counted.
 
@@ -111,23 +111,24 @@ The five pending rows are remarks:
 ## 2. The axiom ledger
 
 Every counted row is grouped by what its formal results rest on. The grouping is extracted from
-the build by `scripts/ledger.py`, not written by hand. Counts are of the 102 counted rows after
-the audit of 82a1779 (items 1 and 2).
+the build by `scripts/ledger.py`, not written by hand. Counts are of the 101 counted rows after
+the audit of 98034d8 (item 5).
 
 | Group | What a result in it may depend on | Counted rows |
 |---|---|---|
-| (a) | Lean, with at most propext, Quot.sound and Classical.choice | 72 |
+| (a) | Lean, with at most propext, Quot.sound and Classical.choice | 71 |
 | (b1) | Agda, plain cubical: a file without `--cohesion`, so no modality and no axiom | 8 |
 | (b2) | Agda with `--cohesion`, with at most the cohesion layer: the ♭ modality, the crisp induction principles, and ʃ as nullification at a line R with real cohesion | 2 |
 | (c) | (b2) plus an axiom about the line R: characteristic 0 or Kock–Lawvere, R a ℚ-algebra, ♭𝔻 ≃ 1 | 12 |
-| (d) | (b2) or (c) plus a cited hypothesis: the shape of closed manifolds, de Rham / Myers Conj 3.3.8, Myers' form classifiers (the data `FormData` or any of its axioms) | 10 |
+| (d) | (b2) or (c) plus a cited hypothesis: the shape of closed manifolds, de Rham / Myers Conj 3.3.8, Myers' form classifiers (the data `FormData` or any of its axioms) | 11 |
 
-The groups sum to 104 because two rows have both Lean and Agda results and count under (a) and
-(b1): P1 Thm 3.3 (i) and P3 Thm 4.9.
+The groups sum to 104 because three rows have both Lean and Agda results and count under both
+letters: P1 Thm 3.3 (i) and P3 Thm 4.9 under (a) and (b1), and P1 §3.3's π₀Becoming_ω(C_N) = 0
+(r072) under (a) and (d).
 
 - **Lean.** Every result uses only Lean's three standard axioms. Classical.choice appears in all
-  72 Lean rows, because Mathlib is classical by design.
-- **(d), ten rows.** Five depend on an axiom about Myers' form classifiers that is essential: the
+  71 Lean rows, because Mathlib is classical by design.
+- **(d), eleven rows.** Five depend on an axiom about Myers' form classifiers that is essential: the
   statement fails without it, or the only known proof needs it.
   - the non-existence of a section h of q as a morphism (P1 §3.3.2, §3.1.2; exactness at ♭U(1));
   - the gauge-fixing lift's U(1) clause;
@@ -142,10 +143,10 @@ The groups sum to 104 because two rows have both Lean and Agda results and count
   step that uses ♭Λ¹ = ∗ (another route is not ruled out), and for Rem flat-vs-charge the
   holonomy reading of the classes, not the bijection with ♭U(1).
 
-  The other five (P1 eq. u1-shape, §2.3, §3.3; P3 Cor phi-vs-reg; P2 Main Theorem (iii) at U(1))
-  use only the cited data `FormData` (Λᵏ and d), from which ♭BU(1)_conn and Ê are defined. The
-  ledger counts `FormData` as a cited hypothesis since the audit of 82a1779; before, these rows
-  were (b) or (c).
+  The other six (P1 eq. u1-shape, §2.3, §3.3; P3 Cor phi-vs-reg; P2 Main Theorem (iii) at U(1);
+  and P1 §3.3's π₀Becoming_ω(C_N) = 0, r072, since the audit of 98034d8) use only the cited data
+  `FormData` (Λᵏ and d), from which ♭BU(1)_conn and Ê are defined. The ledger counts `FormData`
+  as a cited hypothesis since the audit of 82a1779; before, the first five were (b) or (c).
 - **Constructivity.** Six rows claim constructivity in the paper's own words:
   - P1 Thm 3.3 (i);
   - P3 Thm 3.5, Thm 4.1 and Thm 4.9;
@@ -307,8 +308,10 @@ difference of presentation, recorded on card 125, not an error in P1.
   formalized: assembling P2's componentwise data into one coalgebra on Π_m Sym^m (it needs a
   completed tensor product), the restriction of `deltaL` to Sym with the unshuffle coproduct,
   and D² = 0 ⇔ the L∞ relations (card 208, Differences 2, 4, 5).
-- The external (∞,1)-layer (∞-operads, factorization homology, Lurie's theorem), P1 §4.8's
-  continuum limit and the compactness lemma are left for Step 10 and later (`docs/Roadmap.md`).
+- The external (∞,1)-layer (∞-operads, factorization homology, Lurie's theorem), the operator
+  form of P1's continuum limit (strong resolvent convergence, §4.3) and the identification of the
+  limit with the Hodge spectrum (§4.8; the eigenvalue limit itself is proved, card 20), and P1 Lem
+  compactness-failure (i), (ii) are left for Step 10 and later (`docs/Roadmap.md`).
 - **The headline theorem's hypotheses** (`docs/HeadlineHypotheses.md`, #86). `pass-U1` uses, of
   Myers' form classifiers, only Λ¹ and d₀, and four components of the resolution (ε injective,
   d₀ ∘ ε = 0, ker d₀ ⊆ im ε, ♭Λ¹ = ∗), all in its hexagon parts (3) and (7). Narrowing the
@@ -324,7 +327,7 @@ difference of presentation, recorded on card 125, not an error in P1.
   section).
 - **Beyond the scope**, and not planned here: non-passive promotion data ([P5]), the interacting
   chain on a base with 2-cells for a specific non-abelian lattice datum, and the limit ϰ = 1.
-- The ten (d) rows stay (d) (§2). Open questions: no section without exactness at ♭U(1); the U(1)
+- The eleven (d) rows stay (d) (§2). Open questions: no section without exactness at ♭U(1); the U(1)
   clause and J(X) by a route that avoids card 118's step (B), whose conclusion implies ♭Λ¹ = ∗
   given d₀ ∘ ε = 0 (card 199).
 - Deferred from the audit of 82a1779: the link from [η]_O (defined from g, cards 85, 127, 131) to
@@ -369,7 +372,9 @@ difference of presentation, recorded on card 125, not an error in P1.
 Groups after #66: (a) 80, (b) 13, (c) 17, (d) 5. After #70, with FormData in (d), the split of
 (b), and the counting rule: (a) 72, (b1) 8, (b2) 2, (c) 12, (d) 10.
 After #75 and #78–#87 the groups are unchanged: (a) 72, (b1) 8, (b2) 2, (c) 12, (d) 10. The new
-names sit in rows already in their group (card 215's in r094, (a)).
+names sit in rows already in their group (card 215's in r094, (a)). After item 5 of the cleanup
+round (audit of 98034d8): r088 becomes a second row of r087 and r072 gains the Agda proof
+`Bc-contr`, so (a) 71, (b1) 8, (b2) 2, (c) 12, (d) 11 (101 counted rows).
 
 ## 7. Documents that describe an earlier state
 
