@@ -978,3 +978,25 @@ paper statement is, and when a statement has several rows"). Against it:
   so the rule keeps them.
 - Earlier sections of this file (102 counted rows, 72 Lean rows) describe the state at their
   date and are not rewritten.
+
+**Item 6 (the P1 text).** The author's P1 with one added sentence (item 90) is copied into
+`papers/`: the end of Rem "Relation to the classical Atiyah sequence", "For higher principal
+bundles, the same differentiation of the automorphisms yields a higher Atiyah sequence, whose
+sections are the higher connections [Borsten2026]", and the bibitem Borsten2026
+(arXiv:2612.13370). No other line changed, so no location moves. The remark has no PaperMap row of
+its own (class C in `RemarkAudit.md`); the sentence is quoted in the P1 Thm 5.1 row (r099) that the
+remark follows, and recorded in `RemarkAudit.md`. It cites a result for higher principal bundles,
+which the formalization (a U(1) bundle on polynomial charts, cards 147, 169) does not reach: not
+formalized and not a target. No formal statement contradicts it.
+
+**Findings of the audit of 98034d8 not applied as proposed** (each verified above):
+- r072 was not moved to (c) next to r043. Its paper sentence is proved with content in Agda
+  (`Bc-contr`), so the row stays counted, now (a+d); only its Lean part is (c).
+- "P1 §4.8 out of scope" was not adopted for r026: the eigenvalue limit of §4.8 is proved (card
+  20). The scope wording was corrected instead, and r026 is restricted for the clause it misses.
+- Agda cards 121–123 and 126 were not signed: sign-off is the author's. The README sentence was
+  corrected to say they are unsigned.
+
+After this round: 101 counted rows (37 as stated, 64 restricted), 5 second rows, 43 specified,
+2 out of reach, 5 pending, 3 not targets, 8 cited; ledger groups by letter (a) 71, (b1) 8,
+(b2) 2, (c) 12, (d) 11.

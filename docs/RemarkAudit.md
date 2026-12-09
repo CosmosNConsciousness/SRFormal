@@ -42,7 +42,7 @@ A remark with several kinds of sentence gets several classes; the A-part is list
 | 19 | Two normalizations of N → ∞ (rem:two-limits) | A, I | A: a⁻²Δ₀^{C_N} → −d²/dθ². **Covered** (eigenvalues, restricted): continuum-limit row, card 20. I: the half-line limit and its use |
 | 20 | The charge and the bundle class (rem:charge-not-chern) | A | **Covered**: H²(S¹; ℤ) = 0 (card 102); H¹ classifies gauge transformations up to homotopy (cards 24, 82) |
 | 21 | The two routes to ℤ (rem:two-Z-role) | A | **Covered**: Lem two-Z (cards 81, 103) |
-| 22 | Relation to the classical Atiyah sequence | C | — (Atiyah 1957; card 147, Cited.agda) |
+| 22 | Relation to the classical Atiyah sequence | C | — (Atiyah 1957; card 147, Cited.agda). Since item 90 (P1 with one added sentence): the higher Atiyah sequence for higher principal bundles, citing Borsten et al. 2026; also C, not a target |
 
 ## P2 (19 remarks)
 

@@ -45,7 +45,9 @@ parameters (see Foundations). The headline pass (`pass-U1`, card
 209) is in (d); [`docs/HeadlineHypotheses.md`](docs/HeadlineHypotheses.md) says what each of its
 hypotheses is used for.
 
-**Scope.** The scope is P1–P3, in their texts of 9 December 2026 ([`papers/`](papers)). The other papers the texts cite (P0 and P4–P9) are
+**Scope.** The scope is P1–P3, in their texts of 9 December 2026 ([`papers/`](papers); P1 with one
+sentence added since, at the end of its Rem "Relation to the classical Atiyah sequence", citing
+Borsten et al. 2026 on higher Atiyah sequences, which is cited and not formalized). The other papers the texts cite (P0 and P4–P9) are
 outside the repository; three rows quoting P4 Thm 8.1 are kept as uncounted references. The scope
 ends at the two-level run of card 214. After the U(1) pass, the promotion to SU(2) is passive on
 the data P1–P3 produce: the promotion datum is contractible and no second pass is seeded. That
