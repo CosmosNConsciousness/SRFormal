@@ -5,7 +5,7 @@ three papers of the *Spectral Realization* series:
 P1 (*Spectral Realization*), P2 (*Causal Factorization Algebras*) and P3 (*Causal Topological
 Quantum Field Theory*). The sources are in [`papers/`](papers), in their versions of 9 December
 2026 (the paper pass of 9 December). Every formalized statement has a signed statement
-card: 119 Lean cards in [`cards/`](cards) and 96 Cubical Agda cards in
+card: 120 Lean cards in [`cards/`](cards) and 96 Cubical Agda cards in
 [`agda/cards/`](agda/cards). Each card quotes the paper, gives the Lean or Agda statement, and
 lists every difference between them. [`docs/PaperMap.md`](docs/PaperMap.md) maps each paper
 statement to its formal names and cards. [`docs/ReleaseNote.md`](docs/ReleaseNote.md) is the
@@ -298,6 +298,19 @@ cards, not a formal bridge.
   groups with exactness as hypotheses (cards 54–62) and Agda's modal fracture hexagon with its
   class groups (cards 110, 113, 115, 116). Card 168 ports the choice-free part of the Lean
   algebra to the Agda hexagon record, so it applies to card 116's U(1) instance.
+- **Dynamics at U(1) (Lean) and pass-U1 (Agda).** Lean's `u1_dynamics` (card 215, PaperMap row
+  r094, P2 Cor "The abelian sector") says that at U(1), where every ℓ_k with k ≥ 2 vanishes, δ = 0:
+  the coefficientwise HPL returns the free SDR unchanged (i_δ = i, p_δ = p, K_δ = K, ∂_B^δ = ∂_B),
+  and the pass chain and its limit are i(a). Agda's `pass-U1` (card 209, row r129, P3 Cor
+  phi-vs-reg) is the class-level pass at U(1) on C_N: the Synthesis lift [f₀], the charge read off
+  a lift of f₀, the cell, Φ(−n), and reg^intra returning the shape datum. Agda has no δ: its
+  Synthesis lift carries no correction term. The two are matched through the PaperMap by P2 Rem
+  DK-summary (at U(1) "the perturbation vanishes identically and the strong deformation retract …
+  is unperturbed") and P2 Cor synthesis-iint (the Synthesis lift is i_δ). The Lean statement is
+  why the Agda pass is the whole pass at U(1). This is a matching of statements, not a formal
+  bridge: Agda's [f₀] is a class of maps into the form-classifier hexagon, Lean's i(a) is a vector
+  in the BV complex on cochains of C_N, and identifying them needs the cochain–realization
+  identification of the second bullet.
 - **J(X).** Lean: J(C_N) ≅ ℝ/ℤ ≅ U(1) by the total holonomy (cards 61, 102). Agda: J(X) as the
   image of the left corner (card 114), and J(X) ≅ H¹(X; ♭R)/H¹(X; ℤ) at n = 1 for crisp X
   (cards 117, 118).
@@ -315,6 +328,7 @@ cards say which):
 | P3 Rem 6.3, 1-categorical form | 2 (f has no inverse; End(x) not a group) | 142 (the one-object category of ℕ is univalent) | Lean gives the input, Agda the univalence |
 | P1 Thm 3.3 (i), π₀Becoming finitely generated | 183 (explicit Synthesis map by division in J) | 197 (the same, choice-free; mere existence for the additive Synthesis maps) | Lean classical; Agda on its own `Hexagon` record, connected to card 168's by card 204 (`U1-gaugeFixed-exists` at U(1)) |
 | P3 Thm 4.9 at U(1) | 30 (the winding of a lifted gauge transformation) | 196 (the winding as τ N − τ 0 for a given lift τ) | Agda takes the lift as an input |
+| P2 Cor "The abelian sector" (δ = 0 at U(1)) with P3 Cor phi-vs-reg at U(1) | 215 (`u1_dynamics`: the HPL returns the free data, the chain is constant) | 209 (`pass-U1`: the class-level pass on C_N, with no correction term) | different paper statements, matched by P2 Rem DK-summary and Cor synthesis-iint; Lean has the dynamics, Agda the classes |
 
 ## What is not formalized
 
@@ -671,6 +685,7 @@ The files of each stage:
 | `SRFormal/SDR/ComplexB.lean` | P2 Def "The IR Complex B" (154) |
 | `SRFormal/SDR/Homological.lean` | P2 Def "Strong Deformation Retract" on Mathlib's homological complexes (170) |
 | `SRFormal/HPL/Valuation.lean` | Causal time is the valuation: the exact order of each increment (132) |
+| `SRFormal/HPL/Dynamics.lean` | Dynamics at U(1): δ = 0, the HPL returns the free data, the chain is constant (215) |
 | `SRFormal/HDA/Product.lean` | The n-cubes of 𝒢₁ ⊗ ⋯ ⊗ 𝒢_r, for every r (90) |
 | `SRFormal/HDA/BCHBanach.lean` | Plaquette holonomy with an O(t³) remainder in a Banach algebra (94) |
 | `SRFormal/HDA/GaugeVertex.lean` | The interaction vertices on C_N through ℓ₃, from the lattice gauge generator (133) |

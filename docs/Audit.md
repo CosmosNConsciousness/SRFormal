@@ -853,3 +853,28 @@ group isos).
   reg-inter). For U(1) → SU(2) on the data P1–P3 produce, the promotion is passive and seeds
   nothing; the non-passive case rests on [P5], which is not formalized. P1 says as much in §2.3.1
   ("it is the arrival of asymmetric test data that exposes the obstruction [P5 §4.2]").
+
+## Last round before release, item 1: dynamics (card 215)
+
+- **(a) The statement** (`HPL/Dynamics.lean`, `u1_dynamics`): for one family ℓ_k (k ≥ 2) of zero
+  brackets, card 208's coderivation δ and card 178's chain δ (any weights, 1/k! included) are
+  zero; the coefficientwise HPL returns the free SDR (i_δ = i, p_δ = p, K_δ = K, ∂_B^δ = ∂_B); the
+  chain and its limit are i(a). Generic lemma: `SDR.Perturbation.of_delta_zero`. At abelian 𝔤 the
+  hypothesis is supplied by cards 73, 79, 205 for the components constructed; the full
+  multilinear ℓ_k is not one constructed family (card 205).
+- **(b) Order by order** (linking card): finiteness of each coefficient (card 208), pass
+  filtration and ℓ₂-leading increments (card 178), exact order (card 132), coefficient
+  stabilization, coefficientwise limit, unique fixed point, gauge-fixing, MC (cards 50, 184), the
+  linear closed form converging to i_δ (card 50). Beyond them in P2: the completion (modelled by
+  ℕ → V; A ⊗ k[[ϰ]] ≅ ℕ → A not formalized) and ϰ = 1 (not formalized; unsupported as a statement
+  about the chain or the HPL).
+- **(c) Lean–Agda link**: rows r094 and r129, matched through P2 Rem DK-summary and Cor
+  synthesis-iint; not a formal bridge (README seam section).
+- **Hypotheses.** (a): no new hypotheses beyond Mathlib (`propext, Classical.choice, Quot.sound`).
+  Names folded into r094; no group changes.
+- **Paper sentences.** P2 §6.7, "Interaction needs $2$-cells. On $C_N$ there are none …: $\delta(x)=0$
+  for every field $x$, and the chain is constant". So the chain on fields over C_N is not
+  interacting at any 𝔤; the round's framing "at non-abelian 𝔤 on C_N, the interacting chain" is
+  narrower in P2 than the request: on C_N only the ghost-sector vertices are non-zero (card 133),
+  and the interacting chain needs the HDA's 2-cells or [P5]'s promoted base. P2 eq. (delta-def),
+  "setting $\varkappa=1$ recovers the unweighted form": unsupported (card 215 (b) 2).

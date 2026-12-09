@@ -60,7 +60,7 @@ tr.oor td.cat { background:var(--oor) } code.bad { color:var(--bad) }
 <tr><td>(c)</td><td>12</td></tr>
 <tr><td>(d)</td><td>10</td></tr>
 </table></div>
-<p>By letter (a row with Lean and Agda names counts under both): (a) 72, (b1) 8, (b2) 2, (c) 12, (d) 10. Counted rows with Lean names: 72 (692 Lean results); propext 72, Quot.sound 72, Classical.choice 72, no axiom 0. Counted rows with Agda names: 32 (505 Agda results), 8 of them without <code>--cohesion</code>; their Agda results by group: (b1) 258, (b2) 70, (c) 83, (d) 85.</p>
+<p>By letter (a row with Lean and Agda names counts under both): (a) 72, (b1) 8, (b2) 2, (c) 12, (d) 10. Counted rows with Lean names: 72 (699 Lean results); propext 72, Quot.sound 72, Classical.choice 72, no axiom 0. Counted rows with Agda names: 32 (505 Agda results), 8 of them without <code>--cohesion</code>; their Agda results by group: (b1) 258, (b2) 70, (c) 83, (d) 85.</p>
 <h2>Counted rows whose Agda names fall in different groups</h2>
 <div class="wrap"><table><tr><th>Row</th><th>Location</th><th>Group</th><th>Names by group</th><th>Names above the row&#x27;s lowest group</th></tr>
 <tr><td>r100</td><td>P1 §4.1 (encode–decode)</td><td>(c)</td><td>b1:4 c:19</td><td><code>𝒢</code> (c), <code>total≃ʃR</code> (c), <code>isContrTotal</code> (c), <code>liftP</code> (c), <code>liftP-is-transport</code> (c), <code>encode</code> (c), <code>Ωʃ≃ℤ</code> (c), <code>decode</code> (c), <code>encode-decode</code> (c), <code>decode-encode</code> (c), <code>lift-decode</code> (c), <code>encode-hom</code> (c), <code>decode-hom</code> (c), <code>gen</code> (c), <code>lift-gen</code> (c), <code>decode-zero</code> (c), <code>decode-pos</code> (c), <code>decode-neg</code> (c), <code>decode-negsuc-zero</code> (c)</td></tr>
@@ -159,7 +159,7 @@ tr.oor td.cat { background:var(--oor) } code.bad { color:var(--bad) }
 <tr id="r090"><td>r090</td><td>P2 Prop &quot;Obstruction ⇔ Curvature&quot;</td><td>counted</td><td><a href="../cards/77-curvature.md">77</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
 <tr id="r091"><td>r091</td><td>P2 Cor &quot;The interaction vertices&quot;</td><td>counted</td><td><a href="../cards/78-interaction-vertices.md">78</a>, <a href="../cards/133-cubic-vertex.md">133</a>, <a href="../cards/136-bernoulli-vertex.md">136</a>, <a href="../cards/140-lattice-closure.md">140</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
 <tr id="r092"><td>r092</td><td>P2 §sec:sdr-lift, the cyclic L∞-structure of the lattice master action (P2&#x27;s &quot;D² = 0&quot;), and its arity-3 relation on the inputs of Thm &quot;The brackets&quot; (iii)</td><td>counted</td><td><a href="../cards/140-lattice-closure.md">140</a>, <a href="../cards/141-lattice-linfty.md">141</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
-<tr id="r094"><td>r094</td><td>P2 Cor &quot;The abelian sector&quot;</td><td>counted</td><td><a href="../cards/79-abelian-sector.md">79</a>, <a href="../cards/205-abelian-vertices.md">205</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
+<tr id="r094"><td>r094</td><td>P2 Cor &quot;The abelian sector&quot;</td><td>counted</td><td><a href="../cards/79-abelian-sector.md">79</a>, <a href="../cards/205-abelian-vertices.md">205</a>, <a href="../cards/215-dynamics.md">215</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
 <tr id="r095"><td>r095</td><td>P2 Rem (Physical Interpretation of the Cubes); P2 Rem carrier-grading</td><td>counted</td><td><a href="../cards/152-hda-remarks.md">152</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
 <tr id="r096"><td>r096</td><td>P1 Cor &quot;Emergence of the BRST Operator&quot; (cor:BRST)</td><td>counted</td><td><a href="../cards/144-brst-operator.md">144</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
 <tr id="r097"><td>r097</td><td>P1 Cor &quot;Emergence of the Ghost Field&quot; (cor:ghost)</td><td>counted</td><td><a href="../cards/145-ghost-field.md">145</a></td><td>(a)</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
@@ -1409,6 +1409,13 @@ tr.oor td.cat { background:var(--oor) } code.bad { color:var(--bad) }
 <tr><td>r094</td><td><code>vertexB_comm</code></td><td><code>SRFormal.HDA.vertexB_comm</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
 <tr><td>r094</td><td><code>vertexB_zero</code></td><td><code>SRFormal.HDA.vertexB_zero</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
 <tr><td>r094</td><td><code>genB_comm</code></td><td><code>SRFormal.HDA.genB_comm</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
+<tr><td>r094</td><td><code>SDR.Perturbation.Aop_of_delta_zero</code></td><td><code>SRFormal.SDR.Perturbation.Aop_of_delta_zero</code></td><td>propext, Quot.sound</td></tr>
+<tr><td>r094</td><td><code>SDR.Perturbation.of_delta_zero</code></td><td><code>SRFormal.SDR.Perturbation.of_delta_zero</code></td><td>propext, Quot.sound</td></tr>
+<tr><td>r094</td><td><code>coder_zero</code></td><td><code>SRFormal.coder_zero</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
+<tr><td>r094</td><td><code>deltaK_zero</code></td><td><code>SRFormal.deltaK_zero</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
+<tr><td>r094</td><td><code>deltaL_of_vanishing</code></td><td><code>SRFormal.deltaL_of_vanishing</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
+<tr><td>r094</td><td><code>deltaAll_of_vanishing</code></td><td><code>SRFormal.deltaAll_of_vanishing</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
+<tr><td>r094</td><td><code>u1_dynamics</code></td><td><code>SRFormal.u1_dynamics</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
 <tr><td>r095</td><td><code>bdGen_two_ne_zero</code></td><td><code>SRFormal.HDA.bdGen_two_ne_zero</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
 <tr><td>r095</td><td><code>bdGen_two_ne_zero_of_distinct</code></td><td><code>SRFormal.HDA.bdGen_two_ne_zero_of_distinct</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
 <tr><td>r095</td><td><code>twoProc</code></td><td><code>SRFormal.HDA.twoProc</code></td><td>propext, Classical.choice, Quot.sound</td></tr>
