@@ -125,6 +125,10 @@ module _ (𝒞 : ClosedManifoldShape Rring ʃ) where
   π₄≅ℤ : GroupIso (πGr 3 X∙) ℤGroup
   π₄≅ℤ = compGroupIso i₁ (compGroupIso i₂ i₃)
 
+  -- ʃBSU(2) is 3-connected (exported for the degree-general instances, card 202)
+  X∙-conn : isConnected 5 (ʃ BSU2)
+  X∙-conn = conn
+
   -- **P3 Thm 4.6 (EM part) and Cor 4.8 at the SU(2) level**: the delooping halts at K(ℤ, 4),
   -- τ_{≤4} ʃBSU(2) ≃∙ K(π₃ SU(2), 4) = K(ℤ, 4)
   SU2-halting : EM∙ ℤAbGroup 4 ≃∙ hLevelTrunc∙ 6 X∙

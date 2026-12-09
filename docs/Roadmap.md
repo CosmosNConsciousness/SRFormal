@@ -196,7 +196,9 @@ Out of reach from Stage 8:
   the halting condition. Its per-level content is card 87.
 - **Reading [η] as the Beck–Chevalley cell.** That [η]_O is the 2-cell the causal transition
   produces, the tautological class of the tower, is a statement about ∞-toposes. Cards 84 and 85
-  take [η]_O := (ε ∘ Σg)*ι as a definition.
+  take [η]_O := (ε ∘ Σg)*ι as a definition. At U(1), card 201 (round of 9 December) proves that
+  this definition is the value on the state of the intrinsic cell's class (card 124's e₁), and
+  states η̄ · σ⁻¹ = refl on the cell's 2-loop.
 - **The Postnikov-stage map G → K(E, k)** for a (k−1)-connected G, and the group structure on
   [S^k, G] (the pointwise H-space product versus the π_k group law, Eckmann–Hilton). Card 88 takes
   π_k(G) ≅ E as a hypothesis and proves the charge bijection. Stage 9 does the group structure at
@@ -794,7 +796,7 @@ external (∞,1)-layer, after the author has coordinated with InfinityCosmos. On
     picture), not a paper error;
   - the lattice master action finding (card 141): resolved in the 2 December text.
 - Deferred in the audit of 82a1779: [η]_O (defined from g) linked to the tower cell (cards 124,
-  159); card 198's `CoalgNumber` on Sym with the unshuffle coproduct; card 197's `Hexagon` record
+  159; done at U(1) in the round of 9 December, card 201); card 198's `CoalgNumber` on Sym with the unshuffle coproduct; card 197's `Hexagon` record
   connected to the shared hexagon of cards 116 and 168.
 
 ## Deferred work: order (Stage 20 brief)
@@ -844,8 +846,8 @@ cohesion are a synthetic layer (Stages 12–16, `--cohesion`); U(1) is the synth
 Atiyah algebroid is proved on charts and P1 Thm 5.1 and the BRST corollaries are counted
 restricted (Stage 25, Step 5); P3 Rem 6.3 is counted in its 1-categorical form (card 142); P3
 Cor 4.8 is counted restricted at U(1) (r112) and specified at every level (card 126); the
-Beck–Chevalley cells are specified internally (cards 123, 124, 159), and the link from [η]_O to
-them is deferred.
+Beck–Chevalley cells are specified internally (cards 123, 124, 159), and [η]_O is linked to the
+U(1) cell (card 201).
 
 | Item | Paper | Missing |
 |---|---|---|

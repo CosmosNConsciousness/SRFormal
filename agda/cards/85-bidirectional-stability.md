@@ -84,14 +84,12 @@ and the generic lemmas `loopOf-has-class`, `sym-loop-class`, `loop-sym-cancel` o
    not formalized is the reading of [η] as the Beck–Chevalley 2-cell of the causal transition, the
    tautological class of the tower (`docs/Roadmap.md`).
 
-**[η]_O and the tower cell** (the audit round of 8 December (audit of 82a1779)). Here [η]_O is *defined* from the gauge
-transformation g, as (ε ∘ Σg)*ι in H²(S²) on `coHomK`; it is not obtained from the tower's
-intrinsic cell (card 124 at U(1); the forward arrow, card 159). The paper's [η]_O is that
-cell's class. Linking the two is feasible now but not done: card 124 gives E ≅ ℤ with the
-class of the shape unit ↦ 1 on ʃBU(1), card 85's re-base (`Rebase.agda`) puts σ in ʃBU(1)
-but leaves [η]_O and the right side of `σʃ⁻¹-class` in `coHomK`; the missing steps are to
-state [η]_O on ʃBU(1)_conn and to show it is the pull-back along Σg of the class that card 124
-sends to 1. Deferred.
+**[η]_O and the tower cell** (the audit round of 8 December (audit of 82a1779); resolved in the
+round of 9 December, card 201). [η]_O is defined from the gauge transformation g, as
+(ε ∘ Σg)*ι in H²(S²) on `coHomK`. Card 201 shows that this is the value on the state of the
+tower's intrinsic cell class: `obs-e₁ : obs e₁ g ≡ [η]O (gK g)`, with e₁ card 124's class of the
+shape unit. It also states Bidirectional Stability on the cell's 2-loop (`bidirectional-cell`)
+and restates `σʃ⁻¹-class` with its right side in π₀(S¹ → ʃU(1)).
 4. **Steps 2′ and 3 are the group law in π₂,** as in the paper: the 2-loop of class −n is the
    inverse path, and η̄ ∙ σ⁻¹ ≡ refl because η̄ and σ represent the same class. The 2-loops are
    chosen representatives (π₂ is a set and Ω²K(ℤ,2) ≃ ℤ).
@@ -112,7 +110,7 @@ gK : S₊∙ 1 →∙ coHomK-ptd 1                      -- g through ʃU(1) ≃ 
 charge-gK : Iso.fun (fst χ₁) (g*u gK) ≡ Iso.fun π₀Map-S¹-ʃU1≅ℤ ∣ fst g ∣₂
 η̄ʃ σʃ : typ ((Ω^ 2) ʃBU1∙)                     -- 2-loops in ʃBU(1) (opaque)
 σʃ-class : Stepsʃ.Ψf ∣ σʃ ∣₂ ≡ Iso.fun π₀Map-S¹-ʃU1≅ℤ ∣ fst g ∣₂      -- σ has class n
-σʃ⁻¹-class : Stepsʃ.Ψf ∣ sym σʃ ∣₂ ≡ - (Iso.fun (fst χ₂) ([σ] gK))   -- Step 2′
+σʃ⁻¹-class : Stepsʃ.Ψf ∣ sym σʃ ∣₂ ≡ - (Iso.fun π₀Map-S¹-ʃU1≅ℤ ∣ fst g ∣₂)   -- Step 2′
 bidirectionalʃ : η̄ʃ ∙ sym σʃ ≡ refl                                     -- Step 3
 ```
 

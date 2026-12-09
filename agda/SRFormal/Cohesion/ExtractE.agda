@@ -173,6 +173,10 @@ opaque
   fib≃-σ : fst (equivFun fib≃ (σ , res-σ)) ≡ (λ x → x)
   fib≃-σ = cong fst (retEq ΣNR ((λ x → x) , cong (λ h → h embase) res-σ))
 
+  -- the trivial element (the constant map) is the constant pointed map (round of 9 December)
+  fib≃-const : fst (equivFun fib≃ ((λ _ → y₀) , refl)) ≡ (λ _ → y₀)
+  fib≃-const = cong fst (retEq ΣNR ((λ _ → y₀) , refl))
+
 -- the fibre of the cell over the constant map is a set (Stage 19: exported)
 isSetFib : isSet (fiber (cell Bπ Kfam) (λ _ → y₀))
 isSetFib = isOfHLevelRespectEquiv 2 (invEquiv (compEquiv fib≃ (isoToEquiv (conj {A = K₂} {B = ʃBU∙} eK)))) isSetK₂→∙K₂
