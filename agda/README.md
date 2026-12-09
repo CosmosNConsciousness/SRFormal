@@ -103,6 +103,9 @@ cards 00–79. Cards 80–89, 91–93, 95–100 and 103 are Agda cards (90, 94, 
 | `SRFormal/ChargeWitnessGeneral.agda` | P3 Thm 4.6, EM part: any abelian E, every k | 87 |
 | `SRFormal/ChargeWitnessHSpace.agda` | P3 Thm 4.6, G a connected H-space: free = based, [S^k, G] ≅ π_k(G), Φ_G | 88 |
 | `SRFormal/DeloopingNonAbelian.agda` | P3 Lem 3.1 at k = 0: E ≅ π₁(B E) for any group E | 89 |
+| `SRFormal/EMMapsAll.agda` | pointed maps K(A,n) →∙ K(B,n) ≅ Hom(A,B) for every n ≥ 1; Hᵏ(X; A) ≅ Hom(E, A) given τ_{≤k}X ≃ K(E,k); the fundamental class ↦ id_E | 202 |
+| `SRFormal/ExtractEAll.agda` | P3 Lem 3.1 for every k ≥ 1: P1's E is abelian, τ_{≤k+1}ʃBG ≃∙ K(E,k+1), π₀ hofib ≅ Hom(E, A), the class is id_E | 202 |
+| `SRFormal/ChargeGeneral.agda` | P3 Thm 4.6 for every k ≥ 1: [η]_O through the Postnikov map is the charge; χ : π'_k G ≃ E | 203 |
 | `SRFormal/CycleGraph.agda` | The realization of C_N is the circle; π₁(C_N) ≅ ℤ; π₀(\|C_N\| → S¹) ≅ ℤ | 91 |
 | `SRFormal/ChargeGroup.agda` | Eckmann–Hilton for H-spaces; the charge group at k = 1; E := π_k(G) | 92, 93 |
 | `SRFormal/EMRecognition.agda` | Eilenberg–MacLane recognition: K(G,1) for any G, K(G,n) for abelian G and every n | 95, 96 |
@@ -141,6 +144,7 @@ cards 00–79. Cards 80–89, 91–93, 95–100 and 103 are Agda cards (90, 94, 
 | `SRFormal/Cohesion/TowerCells.agda` | base-change cells as restriction maps, Yoneda, promotion datum, `TowerSpec` (no `--cohesion`) | 123 |
 | `SRFormal/Cohesion/ExtractE.agda` | the intrinsic cell at U(1) is not invertible; the extracted E is ℤ, with id ↦ 1 | 124 |
 | `SRFormal/Cohesion/CellObstruction.agda` | [η]_O is the value of the cell's class on the state; Bidirectional Stability and r112's witness on the cell, in ʃBU(1) | 201 |
+| `SRFormal/Cohesion/SU2General.agda` | cards 202, 203 at SU(2): H⁴(ʃBSU(2); A) ≅ Hom(ℤ, A), fundamental class ↦ id, [η]_O = charge at k = 3 (under 𝒞) | 202, 203 |
 | `SRFormal/EMMaps.agda` | pointed self-maps of K(ℤ,2) are classified by ℤ; pointed maps out of K(G,1) into a 1-type are homomorphisms and H-maps (no `--cohesion`) | 124, 130 |
 | `SRFormal/Cohesion/HexagonLink.agda` | BU(1)_conn ≃ Ω³Y₄ crisp and pointed, carrying the hexagon's left half; card 118's J(X) is the image of card 116's j_* | 116, 118 |
 | `SRFormal/CausalCompleteness.agda` | P3 Rem 6.3: the one-object category of (ℕ,+,0) is univalent; B(ℤ/2) is not (no `--cohesion`) | 142 |

@@ -110,7 +110,8 @@ A table maps the parts of the Main Theorem to the cards that prove them. See the
 - *The identity-type theorems of §2–§4*, in Cubical Agda, with the shape corner modelled by
   K(ℤ,2), or K(E, k+1) in general:
   - Lem 3.1: E ≅ π_{k+1}(K(E, k+1)) for abelian E, by iterated delooping, and E ≅ π₁(B E) at
-    k = 0 for any group;
+    k = 0 for any group; for every k ≥ 1 with P1's E (the lowest homotopy group of the fibre),
+    τ_{≤k+1}ʃBG ≃ K(E, k+1), π₀ hofib ≅ Hom(E, E), and the class is id_E (card 202);
   - Prop 2.6: Id_{Id(A,A)}(refl, refl) is a group ≅ ℤ, refl has class 0, and −n cancels n;
   - Thm 3.5 at U(1): the class equation [σ] = Σ(charge) = [η]_O, and the return 2-path σ⁻¹ whose
     composite with the obstruction is refl;
@@ -119,7 +120,7 @@ A table maps the parts of the Main Theorem to the cards that prove them. See the
     classes agree for a connected H-space G, so the charge [S^k, G] is π_k(G); π_k(G) is abelian,
     so E := π_k(G) needs no hypothesis; the Postnikov map G → K(π_k G, k) is constructed; and
     for every k the charge is a group under pointwise multiplication, with Φ_G a group
-    isomorphism.
+    isomorphism; [η]_O read through the Postnikov map is the charge, for every k (card 203).
 
 See the PaperMap tables [P3 §5](docs/PaperMap.md#p3--causal-topological-quantum-field-theory-5),
 [the roundtrip](docs/PaperMap.md#p1-33-and-p3-lem-roundtrip--spectral-realization-on-classes-stage-6),

@@ -100,4 +100,9 @@ The fibre is connected: ΠBG̃ is connected, and the loops of ΠBG are connected
    π₀hofib ≅ H^{k+1}(ΠD, ΠD'; E). This card is the case k = 1 with ΠD' 2-connected, where the
    relative group is H²(ΠD; E). General k and the relative cohesive cohomology are not stated.
 
+**Note (round of 9 December).** Card 202 (`ExtractEAll.agda`) proves this card's statements for
+every k ≥ 1 (ʃBG̃ (k+2)-connected, ʃBG (k+1)-connected): Differences 4 now holds in every degree,
+and Difference 6's "general k" is stated in the absolute case. The relative cohesive cohomology
+is still not stated.
+
 **Sign-off:** ☒ approved — 2026-12-02
