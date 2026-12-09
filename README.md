@@ -159,6 +159,11 @@ layer; (c) (b) plus an axiom about the line; (d) plus a cited hypothesis. "Found
 what each axiom is; [`docs/Ledger.md`](docs/Ledger.md) has the boundary between the groups and
 the full table. A row formalized in both systems counts in both groups.
 
+The headline theorem `pass-U1` (card 209, row r129) is in group (d).
+[`docs/HeadlineHypotheses.md`](docs/HeadlineHypotheses.md) takes its hypotheses one by one:
+what each is used for, whether at U(1) on C_N it could be removed, weakened to (c) or
+constructed, and at what cost.
+
 For readers outside the project, the blueprint's P3 page (`site/p3.html`, generated from
 [`docs/P3Statements.md`](docs/P3Statements.md)) lists every statement of P3 with its status, its
 ledger group and one line in plain language, the directed-cobordism results first.

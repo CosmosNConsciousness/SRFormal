@@ -147,6 +147,13 @@ its lift is n.
 None of the cited `DeRham`, `Conj-3-3-8`, `GaugeFixingLink` or `ClosedManifoldShape` is used. The section of q is built, not assumed.
 The ledger row r129 is (d) because of the two form-classifier records.
 
+**Scoping report.** [`docs/HeadlineHypotheses.md`](../../docs/HeadlineHypotheses.md) (last round
+before release, item 2) goes through these hypotheses one by one. It covers which modules and
+parts use each, and for what. Of `FormData` only Λ¹ and d₀ are used. Of `FormResolution` only
+four components are used: ε injective, d₀ ∘ ε = 0, ker d₀ ⊆ im ε, and ♭Λ¹ = ∗, all in (3) and
+(7). For each hypothesis the report also says whether it could be removed, weakened to (c) or
+constructed at U(1) on C_N, and estimates the effort and risks.
+
 ## The missing link (closed by card 210)
 
 In the first version of this card the chain was a conjunction of links over the same n: nothing

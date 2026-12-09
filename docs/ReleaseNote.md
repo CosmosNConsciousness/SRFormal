@@ -270,6 +270,7 @@ difference of presentation, recorded on card 125, not an error in P1.
 | #83 | Item 4: the two-level tower run — level 1 is `pass-U1`; at the promotion to SU(2) the fibre of s is ΩʃBSU(2) (E = ℤ, k = 3), the promotion datum at level 1's accumulated data is contractible, so no extraction with E = ℤ exists and the second pass is not seeded; stopped there (card 214) |
 | #84 | Last round before release, item 0: the two-level run (card 214) recorded as the scope boundary of P1–P3 — passive on the data P1–P3 produce, non-passive data referred to [P5] (card 214, Roadmap) |
 | #85 | Last round before release, item 1: dynamics — at U(1) δ = 0, the HPL returns the free data and the chain is constant (`u1_dynamics`); the non-abelian chain order by order in ϰ (what is proved, and what P2 asserts beyond it: the completion, ϰ = 1); the Lean–Agda link to `pass-U1` as a PaperMap matching (card 215, README seam) |
+| #86 | Last round before release, item 2: scoping report on the hypotheses of `pass-U1`, no implementation (docs/HeadlineHypotheses.md, linked from card 209 and the README) |
 
 Groups after #66: (a) 80, (b) 13, (c) 17, (d) 5. After #70, with FormData in (d), the split of
 (b), and the counting rule: (a) 72, (b1) 8, (b2) 2, (c) 12, (d) 10.
