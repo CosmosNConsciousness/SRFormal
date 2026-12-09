@@ -67,3 +67,4 @@ import SRFormal.Cohesion.EGeneral
 import SRFormal.Cohesion.SU2General
 import SRFormal.Cohesion.RebaseConn
 import SRFormal.Cohesion.HexagonU1Bridge
+import SRFormal.Cohesion.PassU1

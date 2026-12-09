@@ -729,3 +729,38 @@ group isos).
 - **Paper sentences.** None contradicted. "coefficientwise in ϰ" for Berglund's Thm 1.5 remains
   cited.
 
+
+## Item 4 after the paper pass of 9 December: one U(1) pass on C_N, end to end (card 209)
+
+- **The statement.** `pass-U1 m n : PassU1 m n` (Agda, `--cohesion`, `Cohesion/PassU1.agda`).
+  It is one product type over C_N = `Cyc m` and winding n, chaining:
+  1. the test datum (card 196);
+  2. the discrete→cohesive bridge: the winding is the class of θʃ n ∘ (C_N ≃ S¹) in
+     π₀(C_N → ʃU(1)) and the charge of the based map on S¹ (`gN-class`, new);
+  3. the Synthesis lift on card 116's hexagon at X = C_N, with every gauge-fixed lift flat;
+  4. the cell's [η]_O (card 201);
+  5. [η]_O = n;
+  6. Φ(−n) cancelling it on 2-cells (P3 Thm 3.5);
+  7. reg^intra(σ♭) = p, together with p admitting a gauge-fixed lift again (`reg-A`, new, from
+     card 120's `A-eq-U1` and card 116's `β-A`, `β-θ`).
+- **Built, not assumed.** The section of q. Over C_N the corner P is contractible (card 143,
+  with ʃ C_N ≃ S¹ by univalence), so h = 0 is a section. Flatness of a gauge-fixed lift follows
+  from P = 0 and h(0) = 0, for any section.
+- **Hypotheses.** The module parameters: the six crisp/real-cohesion axioms (b2), the ring with
+  char 0, and Myers' `FormData` and `FormResolution` (d). The row r129 was already (d), so the
+  groups are unchanged. Nothing from (c) and no cited de Rham, `Conj-3-3-8`, `GaugeFixingLink`
+  or `ClosedManifoldShape` is used.
+- **The missing link.** The chain is a conjunction of links over the same n, not one composite.
+  Nothing formal says that the gauge transformation g whose charge is read is the lifted gauge
+  transformation of the Synthesis output O. In the hexagon, O is a class in
+  π₀(C_N → BU(1)_conn), and the winding sectors all give the same (holonomy-trivial) class. The
+  link needs the type of R-valued lifts of a gauge-fixed O along the cover BR → BU(1), and a map
+  from it to π₀(C_N → ʃU(1)) reading off the winding: the cohesive form of P2 Def 6.9 and Lean
+  cards 27, 28. Card 209 says this.
+- **Technical.** `PassU1` is a product, not a record. Agda's checks on a record declaration
+  whose fields mention the hexagon's groups did not finish in 8 minutes; the product checks in
+  about 10 seconds.
+- **Paper sentences.** None contradicted. Unsupported formally, as stated: Thm 4.9's proof, "The
+  charge n is then read off the lift" (the missing link above), and Rem flatness-holds' "♭_dR Ê
+  evaluated there vanishes identically" (F(C_N) = 0 is not proved; θ O = 0 for the gauge-fixed O
+  is).
