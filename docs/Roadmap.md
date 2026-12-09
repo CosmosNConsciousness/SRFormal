@@ -206,7 +206,8 @@ Out of reach from Stage 8:
   Postnikov map (card 98) and does the group structure for every k (card 100). The round of 9
   December makes Thm 4.6's identification explicit through the Postnikov map (card 203,
   `ηO-is-charge`, as a bijection), and proves Lem 3.1's delooping and the class id_E with P1's E
-  for every k ≥ 1 (card 202).
+  for every k ≥ 1 (card 202). After the paper pass of 9 December (item 2, card 207) χ is a group
+  homomorphism, so the charge identification πₖG ≅ E and Thm 4.6's Φ are group isos, every k ≥ 1.
 
 ## Stage 9: closing the remaining in-reach items. Complete (cards 89–94)
 

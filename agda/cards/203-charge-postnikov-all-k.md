@@ -76,4 +76,8 @@ pointed and unpointed classes agree (`coHom≅coHomRed`).
 
 History: 2026-12-09, round of 9 December (item 2).
 
+**Item 2 after the paper pass of 9 December:** Difference 2 is resolved by card 207: χ is a group
+homomorphism (`χ-hom`, `ChargeGeneralHom.agda`), so `χ≃` is a group iso πₖG ≅ E, and Thm 4.6's Φ is
+a group iso (`Φ-general`), every k ≥ 1.
+
 **Sign-off:** ☒ approved — 2026-12-02 (under the standing sign-off of 3 December for statements of the 2 December text; card written 2026-12-09)

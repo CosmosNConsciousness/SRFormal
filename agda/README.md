@@ -107,6 +107,7 @@ cards 00–79. Cards 80–89, 91–93, 95–100 and 103 are Agda cards (90, 94, 
 | `SRFormal/EMMapsAll.agda` | pointed maps K(A,n) →∙ K(B,n) ≅ Hom(A,B) for every n ≥ 1; Hᵏ(X; A) ≅ Hom(E, A) given τ_{≤k}X ≃ K(E,k); the fundamental class ↦ id_E | 202 |
 | `SRFormal/ExtractEAll.agda` | P3 Lem 3.1 for every k ≥ 1: P1's E is abelian, τ_{≤k+1}ʃBG ≃∙ K(E,k+1), π₀ hofib ≅ Hom(E, A), the class is id_E | 202 |
 | `SRFormal/ChargeGeneral.agda` | P3 Thm 4.6 for every k ≥ 1: [η]_O through the Postnikov map is the charge; χ : π'_k G ≃ E | 203 |
+| `SRFormal/ChargeGeneralHom.agda` | P3 Thm 4.6 for every k ≥ 1: χ is a group hom (K(E,k) a connected H-space, Eckmann–Hilton), so πₖG ≅ E and Φ : πₖG ≅ π_{k+1}K(E,k+1) are group isos | 207 |
 | `SRFormal/CycleGraph.agda` | The realization of C_N is the circle; π₁(C_N) ≅ ℤ; π₀(\|C_N\| → S¹) ≅ ℤ | 91 |
 | `SRFormal/ChargeGroup.agda` | Eckmann–Hilton for H-spaces; the charge group at k = 1; E := π_k(G) | 92, 93 |
 | `SRFormal/EMRecognition.agda` | Eilenberg–MacLane recognition: K(G,1) for any G, K(G,n) for abelian G and every n | 95, 96 |
