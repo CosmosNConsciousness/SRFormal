@@ -47,4 +47,8 @@ and restates `σʃ⁻¹-class` with its right side in π₀(S¹ → ʃU(1)).
 
 **Counting (item 2 of the audit of 82a1779, 2026-12-09).** Row r111 is **specified** (class (c)): it restates cards 85 and 127, which are counted in their own rows.
 
+**Re-based on ʃBU(1)_conn (round of 9 December).** Card 204 (`Cohesion/RebaseConn.agda`) states
+this card's results on ʃBU(1)_conn, P3's Ê_ω at the U(1) level, through the cited form
+classifiers (card 111). This card's `coHomK` version is the hypothesis-free one.
+
 **Sign-off:** ☒ approved — 2026-11-26

@@ -47,3 +47,4 @@ import SRFormal.ExtractEGeneral
 import SRFormal.EMMapsAll
 import SRFormal.ExtractEAll
 import SRFormal.ChargeGeneral
+import SRFormal.HexagonBridge

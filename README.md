@@ -313,7 +313,7 @@ cards say which):
 | P1 Thm "Analysis retracts Synthesis", Thm "The residual", Thm "Split idempotent" | 55, 56, 57 | 168 | Agda: choice-free part, Synthesis maps as data |
 | P1 §2.1–2.4 (input, runs, classifier, tower maps, slices) | 10, 11, 12, 13, 14 | 158 | Lean: level by level; Agda: stated internally |
 | P3 Rem 6.3, 1-categorical form | 2 (f has no inverse; End(x) not a group) | 142 (the one-object category of ℕ is univalent) | Lean gives the input, Agda the univalence |
-| P1 Thm 3.3 (i), π₀Becoming finitely generated | 183 (explicit Synthesis map by division in J) | 197 (the same, choice-free; mere existence for the additive Synthesis maps) | Lean classical; Agda on its own `Hexagon` record, not card 168's |
+| P1 Thm 3.3 (i), π₀Becoming finitely generated | 183 (explicit Synthesis map by division in J) | 197 (the same, choice-free; mere existence for the additive Synthesis maps) | Lean classical; Agda on its own `Hexagon` record, connected to card 168's by card 204 (`U1-gaugeFixed-exists` at U(1)) |
 | P3 Thm 4.9 at U(1) | 30 (the winding of a lifted gauge transformation) | 196 (the winding as τ N − τ 0 for a given lift τ) | Agda takes the lift as an input |
 
 ## What is not formalized

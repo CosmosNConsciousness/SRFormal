@@ -113,10 +113,12 @@ with remainder by 2.
 4. **Not the U(1) hexagon of card 116, and not card 168's record** (the audit round of 8 December (audit of 82a1779)). The
    hexagon here is a standalone record `Hexagon` of abelian groups, modelled on Lean's
    `Hexagon`. It is not card 168's `Stage6Hexagon`, which card 168 instantiates at U(1) as
-   `U1-hexagon X` from card 116, and no map between the two records is built: the synthesis maps
-   of this card are not proved to exist for card 116's hexagon. Connecting them needs card 116's
-   groups to satisfy `FinCyc Bc` and `Div L`, `Div D`; Bc = π₀Becoming(X) is not shown finitely
-   generated there. Recorded, not done.
+   `U1-hexagon X` from card 116. **Since the round of 9 December** the two records are connected
+   (card 204, `toHexagon`/`fromHexagon`, same groups and maps), and `U1-gaugeFixed-exists` is
+   this card's `gaugeFixed-exists` on card 116's hexagon, given a section h. The additive and
+   explicit Synthesis maps still need card 116's groups to satisfy `FinCyc Bc` and `Div L`,
+   `Div D`; Bc = π₀Becoming(X) is not shown finitely generated there, so they are not
+   instantiated at U(1).
 5. **Mere existence.** `additive-synthesis` concludes ∥ Σ[ S ∈ AbGroupHom Bc Be ] … ∥₁: it
    proves that an additive Synthesis map exists, it does not exhibit one. The explicit map
    (`Explicit.explicitSynthesis`) is a term once an additive lift S₀ of A, the diagonal and a
@@ -126,5 +128,10 @@ with remainder by 2.
    card 55) is not a target, by the decisions of 3 December.
 
 History: 2026-12-03, item 2 after the review of #55–#58.
+
+**The shared hexagon (round of 9 December).** Card 204 (`HexagonBridge.agda`) converts this card's
+`Hexagon` record to and from the `Stage6Hexagon` of cards 116/168 with the same groups and maps,
+and `Cohesion/HexagonU1Bridge.agda` applies this card's Synthesis to card 116's U(1) hexagon
+(`U1-Hexagon`, `U1-gaugeFixed-exists`).
 
 **Sign-off:** ☒ approved — 2026-12-02 (under the standing sign-off of 3 December for statements of the 2 December text; card written 2026-12-03)
