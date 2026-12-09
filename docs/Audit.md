@@ -686,3 +686,17 @@ the three uploaded texts replace the 2 December ones, as at the decisions of 3 D
   card 206's χ-iso, re-based on ʃBU(1) (`two-Z-direct-ʃ`). Card 81's route through ℤ is
   auxiliary: `two-Z-direct≡two-Z∘-`, and in card 81's ℤ-coordinate the direct chain sends charge
   n to −n (`two-Z-direct-charge`, `two-Z-direct-ʃ-charge`).
+
+## Item 2 after the paper pass of 9 December: χ is a group isomorphism (card 207)
+
+P3 Thm 4.6 says Φ "is an isomorphism of groups", with the proof "both are isomorphisms of groups, as
+is the identification of the charge with π_k(G)". Card 203 had χ : πₖG → E (the charge read
+through the Postnikov map) as a bijection only. `ChargeGeneralHom.agda` proves χ a group
+homomorphism for every k ≥ 1: χ factors as π'ₖ(pmap), then forgetting the base point
+π'ₖK(E,k) → Hᵏ(Sᵏ;E), then Hᵏ(Sᵏ;E) ≅ E; the middle map is card 100's Eckmann–Hilton iso χ⁻¹ for
+the connected H-space K(E,k) after π'ₖ ≅ πₖ (`forget≡`). So πₖG ≅ E (`χ-GroupIso`) and
+Φ = χ ⨾ πEM : πₖG ≅ π_{k+1}K(E,k+1) (`Φ-general`) are group isos, with Φ on a charge the
+delooped E-value of [η]_O (`Φ-general-ηO`) and the trivial bidirectionality composite
+(`Φ-general-cancel`). SU(2) instance (k = 3, E = ℤ, under 𝒞): `SU2-χ-GroupIso`, `SU2-Φ-general`.
+Not proved: that χ equals card 100's `Φ-G-grp` composite for a connected H-space G (both are
+group isos).

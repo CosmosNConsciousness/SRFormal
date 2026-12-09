@@ -37,6 +37,7 @@ open import SRFormal.Cohesion.Axioms
 open import SRFormal.Cohesion.Cited using (ClosedManifoldShape)
 open import SRFormal.EMMapsAll using (module Delooped)
 import SRFormal.ChargeGeneral as CG using (module Postnikov)
+import SRFormal.ChargeGeneralHom as PH using (module PostnikovHom)
 
 module SRFormal.Cohesion.SU2General
   (@♭ J♭crisp : J♭Crisp)
@@ -79,3 +80,10 @@ module _ (𝒞 : ClosedManifoldShape Rring ʃ) where
   -- SU2-pmap         : ʃSU(2) →∙ K(ℤ,3), the Postnikov map
   -- SU2-χ≃           : π' 3 ʃSU(2) ≃ ℤ, the charge read through it
   -- SU2-ηO-is-charge : (g : S₊∙ 3 →∙ ʃSU(2)) → Hⁿ[Sⁿ,G]≅G ([η]_O g) ≡ SU2-χ≃ ∣ g ∣₂
+
+  -- Thm 4.6's group isomorphisms at k = 3 (card 207)
+  open PH.PostnikovHom ℤAbGroup 2 G∙ G-conn (π₃≅ℤ 𝒞) public
+    using () renaming (χ-hom to SU2-χ-hom ; χ-GroupIso to SU2-χ-GroupIso ; Φ-general to SU2-Φ-general)
+  -- SU2-χ-hom       : SU2-χ (a · b) ≡ SU2-χ a + SU2-χ b
+  -- SU2-χ-GroupIso  : GroupIso (π'Gr 2 ʃSU(2)) ℤ
+  -- SU2-Φ-general   : GroupIso (π'Gr 2 ʃSU(2)) (πGr 3 (EM∙ ℤAbGroup 4))
