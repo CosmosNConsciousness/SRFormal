@@ -73,6 +73,8 @@ postʃ : (X : Type) → Iso ∥ (X → ʃ U) ∥₂ ∥ (X → S¹) ∥₂
 - **Still restricted:** X = S¹ (the shape of the test object), and Gau(P) = Map(X, U(1)) with its
   π₀ for general X are out of reach. ʃ(X → U(1)) ≃ (ʃX → ʃU(1)) is not proved.
 - **Axioms used:** crisp Id- and S¹-induction; the line R with characteristic 0; real cohesion
-  (discrete ⇒ R-null). Kock–Lawvere is not used.
+  (discrete ⇒ R-null). Kock–Lawvere is not used. These are the axioms the proof uses; Agda abstracts every module parameter of `Cohesion/Rebase.agda` into the types, so the
+  generated ledger row lists all six: characteristic 0, crisp Id-, S¹- and truncation-induction,
+  R♭ in both directions (audit of 82a1779).
 
 **Sign-off (re-base):** ☒ approved — 2026-11-25

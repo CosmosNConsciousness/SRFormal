@@ -92,7 +92,9 @@ two-Z-ʃ-charge : Iso.fun (fst π₂ʃBU1≅ℤ) (Iso.fun (fst two-Z-ʃ) c) ≡ 
 - The shape corner is now ʃBU(1), shown to be K(ℤ,2) from the axioms (card 108), not a model.
   Σ still sends n to n.
 - **Still restricted:** π₀(Gau(P)) ≅ H̃¹(S¹) needs the smooth gauge group; H²(S²) ≅ π₂ goes
-  through ℤ; and ʃBU(1) is BU(1), not Π Ê_ω (card 108's restrictions).
+  through ℤ (χ₂ and π₂K₂ are not compared directly); and the corner is the unstable space ʃBU(1) ≃∙ K(ℤ,2), not the spectrum Π Ê_ω. (Since card 111
+  ʃBU(1)_conn ≃∙ ʃBU(1), and since card 163 Π Ê_ω ≃ Σ²Hℤ as spectra; this card is not re-stated
+  on the spectrum.)
 - **Axioms used:** crisp Id-, truncation- and S¹-induction; the line R with characteristic 0; real cohesion in both directions (card 104). Kock–Lawvere is not used.
 
 **Sign-off (re-base):** ☒ approved — 2026-11-25

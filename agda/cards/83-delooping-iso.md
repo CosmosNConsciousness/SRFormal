@@ -52,8 +52,9 @@ Kn≃∙ΩKn+1 : (n : ℕ) → coHomK-ptd n ≃∙ Ω (coHomK-ptd (suc n))
 
 ## Differences from the paper
 
-1. **Stated for abelian E,** as the brief specifies. The k = 0 case for any group E is card 89. For k ≥ 1, B^{k+1}E exists only for abelian E,
-   and every E in the series is abelian. The library's EM spaces `EM E n` take an `AbGroup`.
+1. **Stated for abelian E,** as the brief specifies. The k = 0 case for any group E is card 89. For k ≥ 1, B^{k+1}E exists only for abelian E.
+   (Before 2 December this card also said every E in the series is abelian. In the 2 December text
+   E at k = 0 need not be abelian, e.g. S_N in P1 §2.4.4 and P3 Thm 4.6; that case is card 89.) The library's EM spaces `EM E n` take an `AbGroup`.
 2. **The halting condition is a condition on the corner, P1 eq. (halting) with the shape as a
    parameter.** The lemma's first claim, τ_{≤k+1} Π Ê_ω ≃ B^{k+1}E, is P1 eq. (halting), a
    statement about Ê_ω in an ∞-topos (P1 §2.4.4). Since Stage 10 it is no longer an assumed
@@ -68,7 +69,8 @@ Kn≃∙ΩKn+1 : (n : ℕ) → coHomK-ptd n ≃∙ Ω (coHomK-ptd (suc n))
 4. **Opaque.** `πK`, `ΩK`, `πEM` and `ΩEM` are `opaque`. No statement needs to compute them, and
    keeping them opaque stops Agda's conversion checker from evaluating them on concrete loops
    (card 85).
-5. **[η] is not formalized as the Beck–Chevalley class.** The iso places any element of E. That E
-   is π₀ hofib(Γη^cov_X) is out of reach (`docs/Roadmap.md`).
+5. **[η] is not formalized as the Beck–Chevalley class.** The iso places any element of E. Since Step 1
+   of 3 December this is a paper finding, not only a gap: π₀ hofib(Γη^cov_X) ≅ Hom(E, E), which is E
+   only for cyclic E (PaperMap, "Paper findings"; card 188 proves π₀hofib ≅ H² ≅ Hom beyond U(1)).
 
 **Sign-off:** ☒ approved — 2026-11-22

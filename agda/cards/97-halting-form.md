@@ -40,6 +40,8 @@ halting : EM∙ E (suc k) ≃∙ hLevelTrunc∙ (3 + k) X        -- K(E, k+1) �
    (E is the first non-trivial stage: "the first non-trivial Postnikov stage of the shape it
    detects").
 3. **𝐁^{k+1}E is K(E, k+1)** (`EM E (k+1)`), as in cards 83 and 87.
-4. **Stable form not stated.** Σ^{k+1}HE ≃ τ_{≤k+1} Π Ê_ω needs spectra, which are out of reach.
+4. **Stable form not stated here.** Σ^{k+1}HE ≃ τ_{≤k+1} Π Ê_ω needs spectra. Since Step 3
+   spectra are defined (`ΩSpectrum`, card 160) and Π Ê_ω ≃ Σ²Hℤ is proved at U(1) (card 163); the
+   stable form for general E and k is not stated.
 
 **Sign-off:** ☒ approved — 2026-11-22

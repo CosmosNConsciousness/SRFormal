@@ -95,8 +95,9 @@ sends to 1. Deferred.
 4. **Steps 2′ and 3 are the group law in π₂,** as in the paper: the 2-loop of class −n is the
    inverse path, and η̄ ∙ σ⁻¹ ≡ refl because η̄ and σ represent the same class. The 2-loops are
    chosen representatives (π₂ is a set and Ω²K(ℤ,2) ≃ ℤ).
-5. **Not formalized:** the general stage (Thm 4.6's Postnikov reading) and P3 Cor "Constructive
-   Sufficiency".
+5. **Not formalized here:** the general stage (Thm 4.6's Postnikov reading) and P3 Cor "Constructive
+   Sufficiency". Since then: the Postnikov map is card 98, Constructive Sufficiency is counted
+   restricted at U(1) (cards 126, 127) and specified at every level (card 126).
 
 **Sign-off:** ☒ approved — 2026-11-22
 
@@ -118,8 +119,12 @@ bidirectionalʃ : η̄ʃ ∙ sym σʃ ≡ refl                                  
 - The gauge transformation lands in ʃU(1), and the 2-loops live in ʃBU(1). Both are proved from
   the axioms to be K(ℤ,1) and K(ℤ,2) (cards 106, 108). The class of σ is the charge of g in
   π₀(S¹ → ʃU(1)) ≅ ℤ.
-- **Still restricted:** P3 takes Π Ê_ω ≃ B²ℤ as given. ʃBU(1) is BU(1), not Π Ê_ω (card 108's
-  restrictions). X = S¹. The reading of [η] as the Beck–Chevalley cell is out of reach.
+- **Still restricted:** P3 takes Π Ê_ω ≃ B²ℤ as given. Also the corner is the unstable space ʃBU(1) ≃∙ K(ℤ,2), not the spectrum Π Ê_ω. (Since card 111
+  ʃBU(1)_conn ≃∙ ʃBU(1), and since card 163 Π Ê_ω ≃ Σ²Hℤ as spectra; this card is not re-stated
+  on the spectrum.) X = S¹. g is a pointed map
+  (`S₊∙ 1 →∙ ʃU1∙`); P3 takes gauge transformations unbased, and into the connected H-space ʃU(1)
+  free and based classes agree (card 88). [η]_O is defined from g (see the note on [η]_O above);
+  its link to the tower's Beck–Chevalley cell (cards 124, 159) is not formalized.
 - **Axioms used:** crisp Id-, truncation- and S¹-induction; the line R with characteristic 0; real cohesion in both directions (card 104). Kock–Lawvere is not used.
 
 **Sign-off (re-base):** ☒ approved — 2026-11-25

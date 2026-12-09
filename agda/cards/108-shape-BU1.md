@@ -15,8 +15,9 @@ delooping of the integers". Stage 13 brief, target (a).
 
 ## Restrictions
 
-1. **Unstable, not spectra (remains).** It proves the underlying unstable statement
-   ʃBU(1) ≃∙ K(ℤ,2), not Π Ê ≃ Σ²Hℤ as spectra (CohesivePlan risk R3). This stays.
+1. **Unstable, not spectra.** It proves the underlying unstable statement
+   ʃBU(1) ≃∙ K(ℤ,2), not Π Ê ≃ Σ²Hℤ as spectra (CohesivePlan risk R3). For this card this stays;
+   the spectrum statement is card 163 (Step 3), built levelwise on this one.
 2. ~~BU(1), not BU(1)_conn.~~ **Removed in Stage 14 (c3):** card 111 proves that
    BU(1)_conn → BU(1) is a ʃ-equivalence and `ʃBU1conn≃∙K₂ : EM∙ ℤAbGroup 2 ≃∙ ʃBU1conn∙`. It uses
    the data of [My]'s form classifiers (card 109, a cited hypothesis) and BU(1)_conn := fib(Bd),

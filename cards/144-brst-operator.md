@@ -5,8 +5,8 @@
 
 **Paper reference:** P1 §5.4, Cor cor:BRST: "Under the canonical identification
 $\mathcal{A}\equiv L_{g_{ij}}$, the Lie algebroid differential $\hat{d}$ of $\mathcal{A}$ decomposes in
-the consistent splitting as: $\hat{d} \;=\; d + s$, where $d$ is the de~Rham differential on $X$ and $s$
-is the Chevalley--Eilenberg differential acting along the isotropy directions~\cite[eq.~(31)]{JWZ2026}.
+the consistent splitting as: $\hat{d} \;=\; d + s$, where $d$ is the de\~Rham differential on $X$ and $s$
+is the Chevalley--Eilenberg differential acting along the isotropy directions\~\cite[eq.\~(31)]{JWZ2026}.
 The operator $s$ is the BRST operator." P1 §5.2: "they act on the connection data $\{b_i\}$ of
 $\mathcal{O}$; the BRST transformations of \S\ref{sec:canonical-identification} are the infinitesimal
 form of that action." Stage 24 survey (8a); Stage 24 review, decision 2.

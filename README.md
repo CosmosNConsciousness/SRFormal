@@ -19,8 +19,8 @@ ledger), then the caveats on the foundations.
 | | P1 | P2 | P3 | Total |
 |---|---|---|---|---|
 | **Counted** (proved, as stated or in a stated restricted form; one row per paper statement) | 39 | 44 | 19 | **102** |
-| of which proved as stated | 11 | 27 | 5 | 43 |
-| of which with an extra hypothesis or restricted (e.g. at U(1), or 1-categorical) | 28 | 17 | 14 | 59 |
+| of which proved as stated | 8 | 26 | 5 | 39 |
+| of which with an extra hypothesis or restricted (e.g. at U(1), or 1-categorical) | 31 | 18 | 14 | 63 |
 | **Second row** of a counted statement (class (a′), not counted again) | 1 | 2 | 1 | 4 |
 | **Specified** (a definition, or a restatement of Mathlib or of a counted row) | 20 | 12 | 11 | 43 |
 | **Out of reach** | 2 | 1 | 0 | 3 |
@@ -47,7 +47,7 @@ in the PaperMap under "How the rows are counted". Before the audit of 82a1779 th
   winding and large gauge transformations, and π₁(U(1)) ≅ ℤ.
 - *Spectral Realization on classes* (§3.3), with exactness taken as hypotheses: Analysis retracts
   Synthesis, the residual, the split idempotent and the gauge-fixed sector, the additivity defect,
-  and the U(1) instance. Also Prop 2.5, the convergence of the intra-node chain, through its twin
+  and the U(1) instance. Also Prop 2.6, the convergence of the intra-node chain, through its twin
   in P2.
 - *The flat holonomy on its cohomology side*: at C_N, H¹(C_N; ℝ) ≅ ℝ, H¹(C_N; ℤ) ≅ ℤ,
   J(C_N) = H¹(ℝ)/H¹(ℤ) ≅ ℝ/ℤ ≅ U(1), H¹(C_N; ℝ) ≅ ℋ¹ and H²(C_N; ℤ) = 0; at S², in Cubical
@@ -111,7 +111,7 @@ A table maps the parts of the Main Theorem to the cards that prove them. See the
   K(ℤ,2), or K(E, k+1) in general:
   - Lem 3.1: E ≅ π_{k+1}(K(E, k+1)) for abelian E, by iterated delooping, and E ≅ π₁(B E) at
     k = 0 for any group;
-  - Prop 2.5: Id_{Id(A,A)}(refl, refl) is a group ≅ ℤ, refl has class 0, and −n cancels n;
+  - Prop 2.6: Id_{Id(A,A)}(refl, refl) is a group ≅ ℤ, refl has class 0, and −n cancels n;
   - Thm 3.5 at U(1): the class equation [σ] = Σ(charge) = [η]_O, and the return 2-path σ⁻¹ whose
     composite with the obstruction is refl;
   - Thm 4.1 at U(1): Φ : ℤ ≅ π₂(K(ℤ,2)), with each Φ(n) a 2-loop;
@@ -204,7 +204,7 @@ column *constructive (Agda)* marks every row whose paper statement claims constr
    and SO(3) levels, cards 175 and 176, need the first and are not counted).
 4. **No formal bridge between Lean and Agda.** The two systems share no terms; the
    correspondence is mathematical, made in the cards (section "The Agda–Lean seam").
-5. **Restricted forms.** 59 of the 102 counted rows are proved with an extra hypothesis or in a
+5. **Restricted forms.** 63 of the 102 counted rows are proved with an extra hypothesis or in a
    restricted form (often at U(1), or n = 1); the cards say exactly how.
 
 The Lean part uses Lean 4 and Mathlib with the standard axioms `propext`, `Classical.choice` and
@@ -252,13 +252,16 @@ reading, not yet a theorem about the semantics.
 
 **Cited hypotheses.** Results that hold in the model but that the synthetic theory does not
 prove are types in `Cohesion/Cited.agda`, never assumed globally. The first is de Rham's theorem
-for closed manifolds. P1 §3.1.2 and §3.2.1 rest on it. It is a hypothesis because its synthetic
-form is Myers' open Conjecture 3.3.8: "Let X be a crisp smooth manifold. Then H^{1,k}_∇(X; ℝ)
-vanishes for all k."
+for closed manifolds. Only the closed-manifold clause of P1 §3.1.2 rests on it (card 164); its
+U(1) clause has not used it since Stage 25 (card 143), and P1 §3.2.1 is interpretive since Step 0
+(not a target). It is a hypothesis because its synthetic form is Myers' open Conjecture 3.3.8:
+"Let X be a crisp smooth manifold. Then H^{1,k}_∇(X; ℝ) vanishes for all k."
 The second is Myers' Assumption 1, the form classifiers Λᵏ with the resolution
 0 → ♭U(1) → U(1) → Λ¹ → Λ² → ⋯ (card 109). It is a hypothesis because Myers defers its
-construction to future work (Rem 3.1.2); docs/CohesivePlan.md §7 assesses deriving it. Cards 111
-and 112 depend on it.
+construction to future work (Rem 3.1.2); docs/CohesivePlan.md §7 assesses deriving it. The data
+Λᵏ, d (`FormData`) define BU(1)_conn and Ê; the axioms on them (`FormResolution`) enter cards
+111, 112 and, through them, cards 116–120, 128, 130, 143, 151, 163 and 164. The ledger lists every
+row that uses either (group (d)).
 The Agda layer uses no choice, and Baer's theorem is not a parameter. P2 Main Theorem (iii) is
 proved on finitely generated groups by explicit division in ℚ (card 172, `FGExtension.agda`), and
 P1 Thm 3.3(i) for finitely generated π₀Becoming(X) by explicit division in J(X) (card 183). The
@@ -288,7 +291,8 @@ cards, not a formal bridge.
   identification of the two cohomologies (cubical cochains of an HDA versus maps from its
   realization into K(A, n)) is not formalized.
 - **BV / L∞ (Lean) and the hexagon (Agda).** The BV complex, the SDRs, the perturbation lemma
-  and the L∞ brackets (cards 32–53, 178–191, 193) are Lean only; Agda has no linear-algebra layer.
+  and the L∞ brackets (Lean cards 32–53, 132, 133, 136–141, 154, 170, 178–180, 184, 185, 190–195,
+  198) are Lean only; Agda has no linear-algebra layer.
   What both systems state is the class level the BV output lands in: Lean's `Hexagon` of abelian
   groups with exactness as hypotheses (cards 54–62) and Agda's modal fracture hexagon with its
   class groups (cards 110, 113, 115, 116). Card 168 ports the choice-free part of the Lean
@@ -308,6 +312,8 @@ cards say which):
 | P1 Thm "Analysis retracts Synthesis", Thm "The residual", Thm "Split idempotent" | 55, 56, 57 | 168 | Agda: choice-free part, Synthesis maps as data |
 | P1 §2.1–2.4 (input, runs, classifier, tower maps, slices) | 10, 11, 12, 13, 14 | 158 | Lean: level by level; Agda: stated internally |
 | P3 Rem 6.3, 1-categorical form | 2 (f has no inverse; End(x) not a group) | 142 (the one-object category of ℕ is univalent) | Lean gives the input, Agda the univalence |
+| P1 Thm 3.3 (i), π₀Becoming finitely generated | 183 (explicit Synthesis map by division in J) | 197 (the same, choice-free; mere existence for the additive Synthesis maps) | Lean classical; Agda on its own `Hexagon` record, not card 168's |
+| P3 Thm 4.9 at U(1) | 30 (the winding of a lifted gauge transformation) | 196 (the winding as τ N − τ 0 for a given lift τ) | Agda takes the lift as an input |
 
 ## What is not formalized
 
@@ -317,7 +323,8 @@ Some statements need theory that neither Mathlib nor the cubical library has, fo
 - U(1) as a Lie group, and smooth gauge groups;
 - Lurie's theorem on factorization algebras and E₁-algebras;
 - cubical Dold–Kan and the nerve theorem;
-- the Baker–Campbell–Hausdorff series;
+- the full Baker–Campbell–Hausdorff series (its truncations and the plaquette formula in a
+  Banach algebra are proved, cards 75, 94);
 - the ∞-topos readings of P3's identity-type theorems (the Beck–Chevalley 2-cell of the tower,
   the compactified causal diamond).
 
@@ -330,15 +337,19 @@ These are listed in [`docs/Roadmap.md`](docs/Roadmap.md) under "Out of reach", a
 Where a statement is proved only with an extra hypothesis or in a restricted form, its card says
 so under "Differences from the paper". The PaperMap counts these per paper.
 
-**The higher category theory is not formalized.** The following are not formalized:
-- ∞-toposes (𝓔_dSt, its slices, 𝒱);
-- the cohesive and differential-cohesive modalities;
-- stable ∞-categories, and the hexagon as a diagram of homotopy pullbacks;
+**The higher category theory is formalized only internally.** Cubical Agda states the cohesive
+layer inside type theory: ♭ and ʃ (Stages 13–16), the hexagon as homotopy pullback squares
+(card 110), the class sequences derived from the fracture squares (cards 113–116), slices as
+type families (card 121), the tower's intrinsic cell (cards 124, 159) and spectra levelwise as
+Ω-spectra (cards 160–163). Not formalized:
+- ∞-toposes as external objects (𝓔_dSt, its slices as ∞-categories, 𝒱, global sections as a
+  functor to ∞Grpd; card 125 records reg^inter as a morphism over the product context);
+- differential cohesion beyond the cited form classifiers;
+- spectrification and stable ∞-categories (fibre = cofibre);
 - Λ as a map of ∞-operads;
-- mates and Beck–Chevalley cells;
-- homotopy fibres and Postnikov towers in ∞-toposes (the first Postnikov stage of a pointed type
-  is done in Cubical Agda, card 98);
-- E₁-algebras and factorization algebras in the ∞-sense.
+- mates and Beck–Chevalley cells in an (∞,2)-category;
+- Postnikov towers beyond the first stage of a pointed type (card 98);
+- E₁-algebras and factorization algebras in the ∞-sense (the discrete model is Step 9).
 
 The Lean works with the 1-categorical skeleton: ordinary monoidal categories and `Over`-slices.
 It also works with classes (π₀), and takes the exact sequences of the fracture squares as
@@ -352,17 +363,17 @@ hypotheses. The ∞-level inputs rest on the published theory that the papers ci
 
 ## Stages
 
-Stages 1–19, the phase (d) survey and the survey of phases E and F with its fidelity audit ([`docs/Audit.md`](docs/Audit.md), [`docs/SurveyEF.md`](docs/SurveyEF.md)) are complete; P1–P3 is closed. Stages 20–22 are done; Stage 23 (P3 Rem 6.3 in Cubical Agda) is in review. Each stage is one pull request (Stage 13 has two: (a) and (b)).
+Stages 1–19, the phase (d) survey and the survey of phases E and F with its fidelity audit ([`docs/Audit.md`](docs/Audit.md), [`docs/SurveyEF.md`](docs/SurveyEF.md)) are complete; P1–P3 is closed. Stages 20–26, the steps of 3 December and the audit rounds after them are done (items below). Each stage is one pull request (Stage 13 has two: (a) and (b)).
 
 1. **Stage 1 (with 1b):** Bord^dir_1, freeness, syntax, closed curves, dagger, the generative functor (P3 §5, P1 §2). Cards 00–12.
 2. **Stage 2:** the tower and the lax evaluation (P1 §2.2–2.4, P4 Thm 8.1). Cards 13–15.
 3. **Stage 3:** U(1) on the pass graph C_N (P1 §4, P2 §6.2–6.3, P3 Thm 4.9 at U(1)). Cards 16–31.
 4. **Stage 4:** the free BV complex and its SDRs (P2 §6.1–6.6). Cards 32–43.
-5. **Stage 5:** the HPL and the pass chain (P2 §2.3, §6.6–6.8, P1 Prop 2.5). Cards 44–53.
+5. **Stage 5:** the HPL and the pass chain (P2 §2.3, §6.6–6.8, P1 Prop 2.6). Cards 44–53.
 6. **Stage 6:** Spectral Realization on classes (P1 §3.3, P3 Lem roundtrip). Cards 54–62.
 7. **Stage 7:** the causal factorization algebra and the HDA (P2 §3–§5). Cards 63–79.
 8. **Stage 8:** the homotopy layer in Cubical Agda (P1 §4.1, Lem two-Z, Lem large-gauge-charge;
-   P3 Lem 3.1, Prop 2.5, Thm 3.5, Thm 4.1, Thm 4.6). Cards 80–88, in `agda/`.
+   P3 Lem 3.1, Prop 2.6, Thm 3.5, Thm 4.1, Thm 4.6). Cards 80–88, in `agda/`.
 9. **Stage 9:** closing pass — Lem 3.1 at k = 0, the r-fold product of pass graphs, π₁(C_N) ≅ ℤ,
    the charge group at k = 1, E := π_k(G), and the BCH remainder in a Banach algebra. Cards 89–94.
 10. **Stage 10:** Eilenberg–MacLane recognition in Cubical Agda, with the halting form, the
@@ -427,8 +438,9 @@ Stages 1–19, the phase (d) survey and the survey of phases E and F with its fi
     - the master equation and the L∞ relations of the lattice master action, order by order in ϰ,
       and the homotopy Jacobi identity on P2's inputs.
 
-    Paper finding, awaiting the author: P2's reduced ghosts Ω⁰_red ⊗ 𝔤 are not closed under the
-    bracket for non-abelian 𝔤 (card 141).
+    Paper finding (card 141), resolved in the text of 2 December: P2 §6.6.1 now uses ghosts based
+    at v₀ (Ω⁰_{v₀} ⊗ 𝔤, c(v₀) = 0) and notes that for non-abelian 𝔤 the bracket does not preserve
+    Ω⁰_red.
 22. **Stage 22:** survey of P3 §6 in Rzk (no code). Rzk stays deferred.
 23. **Stage 23:** P3 Rem 6.3 in Cubical Agda (card 142). The causal syntax is complete: B(ℕ,+,0)
     is univalent, B(ℤ/2) is not. Paper finding on card 127 (P3 Rem 6.1).
@@ -601,7 +613,7 @@ The files of each stage:
 | `SRFormal/SDR/Graph.lean` | Finite directed graphs: d, d*, Δ, ℋ, Ω⁰_red, G₀, G₁, curvature, the Hodge retract, C_N |
 | `SRFormal/SDR/Forward.lean` | The forward propagator on C_N: SDRs, causality, the background field |
 
-### Stage 5: the HPL and the pass chain (P2 §2.3, §6.6–6.8, P1 Prop 2.5)
+### Stage 5: the HPL and the pass chain (P2 §2.3, §6.6–6.8, P1 Prop 2.6)
 
 | File | Content |
 |---|---|
@@ -621,7 +633,6 @@ The files of each stage:
 | `SRFormal/HPL/TensorPow.lean` | The m-fold tensor power: ∂_m, K_m, the SDR on A^{⊗m} by telescoping (Step 6 of 3 December) |
 | `SRFormal/HPL/Koszul.lean` | Koszul signs and the sign-twisted S_m action on A^{⊗m}; equivariance of ∂_m and f^{⊗m} (Step 6 of 3 December) |
 | `SRFormal/HPL/SymHat.lean` | The SDR on Sym^m and on Ŝ(A[1]) = Π_m Sym^m; the filtered HPL on it (Step 6 of 3 December) |
-| `SRFormal/HDA/CubicalIdentities.lean` | Grandis–Mauri's cocubical relations (5), (16) for the concrete maps; P2's precubical identity; presheaves on `BoxP` as `Precubical` (Step 7 of 3 December) |
 | `SRFormal/HPL/CoalgHomotopy.lean` | Coderivations and coalgebra homotopies on the tensor coalgebra; K∂K; P2's K̂ on Sym² (Step 6 of 3 December) |
 | `SRFormal/HPL/SymCoproduct.lean` | Block permutations and deconcatenation; the coproduct on Sym; P2's K̂ fails the symmetrized coalgebra-homotopy condition on Sym³ (item 3 after Step 7 of 3 December) |
 | `SRFormal/HPL/NumberOp.lean` | The number operator N on A^{⊗m}; P2's K̂ = D_K/N on Sym^m, K̂² = 0, K̂∂K̂ = K̂, every arity (card 198) |
@@ -647,3 +658,34 @@ The files of each stage:
 | `SRFormal/HDA/Precubical.lean` | Precubical sets, pass graphs, C_N, the tensor product, cubical chains, ∂² = 0 |
 | `SRFormal/HDA/Brackets.lean` | Cochains in degrees 0–2, the Serre-diagonal cup, ℓ₁, ℓ₂, Thm "The brackets" (i)–(iii) |
 | `SRFormal/HDA/BCH.lean` | Truncated exp/log, the plaquette formula, flatness, curvature, interaction vertices, abelian sector |
+| `SRFormal/HDA/CubicalIdentities.lean` | Grandis–Mauri's cocubical relations (5), (16) for the concrete maps; P2's precubical identity; presheaves on `BoxP` as `Precubical` (Step 7 of 3 December) |
+
+### Files added after Stage 7 (Lean)
+
+| File | Content (card) |
+|---|---|
+| `SRFormal/Bord/CobordismHypothesis.lean` | P3 Prop 5.3(iii): the Cobordism Hypothesis does not determine Z_CTQFT (148) |
+| `SRFormal/Classes/Adjunction.lean` | P1 Rem "The scope of the adjunction": no counit 𝕊_h𝔸 ⇒ id when ker 𝔸 ≠ 0 (153) |
+| `SRFormal/CFA/Prefactorization.lean` | P2 Defs "Prefactorization Algebra" and "Locally Constant Factorization Algebra" (173) |
+| `SRFormal/SDR/ComplexB.lean` | P2 Def "The IR Complex B" (154) |
+| `SRFormal/SDR/Homological.lean` | P2 Def "Strong Deformation Retract" on Mathlib's homological complexes (170) |
+| `SRFormal/HPL/Valuation.lean` | Causal time is the valuation: the exact order of each increment (132) |
+| `SRFormal/HDA/Product.lean` | The n-cubes of 𝒢₁ ⊗ ⋯ ⊗ 𝒢_r, for every r (90) |
+| `SRFormal/HDA/BCHBanach.lean` | Plaquette holonomy with an O(t³) remainder in a Banach algebra (94) |
+| `SRFormal/HDA/GaugeVertex.lean` | The interaction vertices on C_N through ℓ₃, from the lattice gauge generator (133) |
+| `SRFormal/HDA/BernoulliVertex.lean` | The lattice gauge generator at all orders: Bernoulli coefficients (136) |
+| `SRFormal/HDA/DexpDerivation.lean` | The dexp derivative lemma for the lattice gauge algebra (140) |
+| `SRFormal/HDA/HomotopyJacobi.lean` | The homotopy Jacobi identity on P2's inputs (141) |
+| `SRFormal/HDA/Remarks.lean` | P2 §4 remarks on the HDA: ∂_□ of a square, and C²(HDA) (152) |
+| `SRFormal/HDA/Connections.lean` | Cubical sets with connections, the cubical completion HDA^Γ, cubical Dold–Kan stated (171) |
+| `SRFormal/Super/Grassmann.lean`, `Super/Functions.lean` | Super functions: Grassmann-odd coordinates and superderivations (137) |
+| `SRFormal/Super/Antibracket.lean` | The BV antibracket and Q_S² = ½ Q_{(S,S)} (138) |
+| `SRFormal/Super/BVLaplacian.lean` | The BV Laplacian and Berezin integration on the odd model (180) |
+| `SRFormal/BV/AbelianMaster.lean`, `BV/GhostNumber.lean` | P2 Prop "Q_BV is Hamiltonian" with odd ghosts; the ghost number (139) |
+| `SRFormal/BV/LatticeMaster.lean`, `BV/LatticeClosure.lean` | The lattice gauge algebra closes with odd ghosts (140) |
+| `SRFormal/BV/MasterLinear.lean`, `BV/LatticeLinfty.lean` | The master action of lattice gauge theory and the L∞ relations on C_N (141) |
+| `SRFormal/Atiyah/Local.lean`, `Atiyah/BRST.lean` | P1 Cors BRST, ghost, Russian formula on a local patch (144–146) |
+| `SRFormal/Atiyah/Patching.lean` | P1 Thm 5.1, its proof's computation f_i − f_j = i_v d ln g_ij (147) |
+| `SRFormal/Atiyah/Invariant.lean` | P1 Thm 5.1 on the chart model: Atiyah's description proved (169) |
+
+The Agda files are listed with their cards in [`agda/README.md`](agda/README.md).

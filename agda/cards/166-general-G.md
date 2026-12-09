@@ -52,7 +52,8 @@ additive line is silent (ʃBR contractible, card 108).
    identified by the cited Layer 2 hypothesis (card 167). P1's π₁(G) means the topological one.
 2. **BG for BG_conn** in Rem shape-corner-identification. At U(1) they have the same shape
    (card 111). For non-abelian G, BG_conn needs 𝔤-valued form classifiers, which are not stated.
-3. **E ≅ Hom(π₁G, π₁G)** (§2.4.4) stays at U(1) (card 124).
+3. **E ≅ Hom(π₁G, π₁G)** (§2.4.4) stays at U(1) in this card (card 124); card 188 proves
+   π₀hofib ≅ H² ≅ Hom beyond U(1), and records that this is E only for cyclic E.
 
 **Rows (item 3 after the review of #55–#58).** `S³-silent` and `manifold-cell≃π₁` use the cited
 shape of closed manifolds. They are listed only under the cited row "P1 §2.3.1 … for G a closed

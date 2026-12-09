@@ -62,10 +62,12 @@ classes agree into a connected homogeneous target, but that step is not formaliz
 
 ## What is not formalized
 
-- **The H²(ΠBG; π₁G) form** of the middle term, as cohomology (see above).
+- **The H²(ΠBG; π₁G) form** of the middle term, as cohomology (see above), in this card. Card 188
+  (Step 4) proves π₀hofib ≅ H²(ΠBG; A) ≅ Hom(π₂ΠBG, A) beyond U(1).
 - **E as a group.** E ≃ ℤ is a bijection taking id to 1. The group structure on E, which the LES
   would provide, is not stated.
-- **The converse,** that the cell is invertible when π₁G = 0, is not stated for a general G.
+- **The converse,** that the cell is invertible when π₁G = 0, is not stated here for a general G.
+  Card 165 (`cover-equiv≃π₁`) and card 167 (closed manifolds, cited shape) state it since Step 4.
 - **The general-k computation** (relative Hurewicz and universal coefficients) stays a cited
   item (risk R7).
 
