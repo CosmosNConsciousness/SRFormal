@@ -71,3 +71,4 @@ import SRFormal.Cohesion.LiftU1
 import SRFormal.Cohesion.PassU1
 import SRFormal.Cohesion.CurvatureU1
 import SRFormal.Cohesion.SO3Cyclic
+import SRFormal.Cohesion.TwoLevel

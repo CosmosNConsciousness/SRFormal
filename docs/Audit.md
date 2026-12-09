@@ -827,3 +827,29 @@ group isos).
   r166. No group changes.
 - **Paper sentences.** P3 Thm 4.6 "constructed as in Theorem 4.1": the two formal constructions
   agree up to u ∈ Aut(E), a possible sign at ℤ; the identification is not supported beyond that.
+
+## Item 4 of the round after the paper pass of 9 December: the two-level tower run (card 214)
+
+- **The statement** (`Cohesion/TwoLevel.agda`, `two-level m Θ X₂ : TwoLevel m Θ X₂`, under 𝒞):
+  (1) level 1 is `pass-U1 m Θ`; (2) SU(2)'s intrinsic cell is silent; (3) the minimal resolving
+  classifier is the product; (4) the fibre of s : ʃBU(1) → ʃBU(1) × ʃBSU(2) is ΩʃBSU(2),
+  3-connected with π₃ ≅ ℤ (E = ℤ, k = 3), and τ_{≤4}ʃBSU(2) ≃ K(ℤ,4); (5) the promotion datum
+  at the comparison object of level 1's accumulated datum (the charge n) with any SU(2)-side data
+  is contractible; (6) no extraction with E = ℤ exists there.
+- **Generic part** (`Cohesion/PromotionPassive.agda`, plain cubical): on families of n-types with
+  A₂ (n+1)-connected, the cell of s is invertible (`cell-s-invertible`, `passive`,
+  `passive-Cmp`).
+- **Where it stops.** P1's promotion needs accumulated data on which the relational cell of s is
+  not invertible (Def minimal-resolving: "the homotopy fiber of the relational cell at the data
+  the tower has accumulated"; Def mech-obs-gen: "spectral test data accumulated across the
+  existing nodes of the tower"). Level 1's data are 2-types and ʃBSU(2) is 4-connected, so the
+  datum is trivial and the second pass is not seeded. P1–P3 do not construct the data that would
+  seed it; P1 points to [P5 §4.2] and [P5 Prop 6.1]. A relative extraction for s
+  (H⁴(Π(BU(1) × BSU(2)), ΠBU(1)) ≅ Hom(ℤ, ℤ)) is also missing.
+- **Hypotheses.** (b1) for the generic part; (b2), char 0 (c), `FormData`/`FormResolution` (d) via
+  level 1, and 𝒞 (d) for SU(2). Names in r141 and the SU(2) row; no group changes.
+- **Paper sentences.** P1 §2 describes every promotion as seeding the next level from the data
+  accumulated so far ("This class is what triggers the next step of the framework"; Def
+  reg-inter). For U(1) → SU(2) on the data P1–P3 produce, the promotion is passive and seeds
+  nothing; the non-passive case rests on [P5], which is not formalized. P1 says as much in §2.3.1
+  ("it is the arrival of asymmetric test data that exposes the obstruction [P5 §4.2]").

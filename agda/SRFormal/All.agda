@@ -24,6 +24,7 @@ import SRFormal.ChargeGroupAll
 import SRFormal.SphereJ
 import SRFormal.Cohesion.TowerContexts
 import SRFormal.Cohesion.TowerCells
+import SRFormal.Cohesion.PromotionPassive
 import SRFormal.Cohesion.TowerVerification
 import SRFormal.Cohesion.TowerMechanisms
 import SRFormal.Cohesion.TowerInternal
