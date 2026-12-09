@@ -781,7 +781,11 @@ external (∞,1)-layer, after the author has coordinated with InfinityCosmos. On
     3 December did the S_m action, Ŝ(A[1]) and the tensor coalgebra, cards 190, 191; item 3
     after Step 7 the coproduct on Sym and the symmetrized condition, which fails, card 193);
     the assembly of card 198's componentwise coalgebra data into one coalgebra on Π_m Sym^m
-    (Props A–C are proved in Lean for that abstract structure, card 198);
+    (Props A–C are proved in Lean for that abstract structure, card 198); card 208 (item 3 after the paper pass of 9 December) built the coderivation of each
+    ℓ_k on the tensor coalgebra (deconcatenation), δ on the ϰ-graded object, P2's coefficientwise
+    finiteness, and Props A–C without nilpotence hypotheses on the ϰ-truncated object. What remains
+    is in card 208, Differences 4: a completed tensor product, the assembly, `NumberOp` over a
+    ℚ-algebra, and the Sym/unshuffle restriction;
   - the BV pushforward along a gauge-fixing Lagrangian (cited, Cattaneo 2026);
   - SDR instances in Mathlib form.
 - General G (from Step 4; Step 10a (a) did SU(2), SO(3), P3 Thm 4.6 / Cor 4.8 at SU(2), and
