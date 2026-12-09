@@ -203,7 +203,10 @@ Out of reach from Stage 8:
   [S^k, G] (the pointwise H-space product versus the π_k group law, Eckmann–Hilton). Card 88 takes
   π_k(G) ≅ E as a hypothesis and proves the charge bijection. Stage 9 does the group structure at
   k = 1 and removes the hypothesis by taking E := π_k(G) (cards 92, 93). Stage 10 constructs the
-  Postnikov map (card 98) and does the group structure for every k (card 100).
+  Postnikov map (card 98) and does the group structure for every k (card 100). The round of 9
+  December makes Thm 4.6's identification explicit through the Postnikov map (card 203,
+  `ηO-is-charge`, as a bijection), and proves Lem 3.1's delooping and the class id_E with P1's E
+  for every k ≥ 1 (card 202).
 
 ## Stage 9: closing the remaining in-reach items. Complete (cards 89–94)
 

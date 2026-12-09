@@ -44,3 +44,6 @@ import SRFormal.RP3
 import SRFormal.EMMapsGeneral
 import SRFormal.RP3Pi1
 import SRFormal.ExtractEGeneral
+import SRFormal.EMMapsAll
+import SRFormal.ExtractEAll
+import SRFormal.ChargeGeneral
