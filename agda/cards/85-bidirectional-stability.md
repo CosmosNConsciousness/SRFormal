@@ -80,9 +80,10 @@ and the generic lemmas `loopOf-has-class`, `sym-loop-class`, `loop-sym-cancel` o
    - (Σg)*ε*ι = (ε ∘ Σg)*ι holds definitionally.
 
    Under H²(S²) ≅ ℤ the class is the charge, and θ⁽ⁿ⁾ gives n.
-3. **[η]_O is a definition here, from g.** The paper defines it the same way, as (ε ∘ Σg)*ι. What is
-   not formalized is the reading of [η] as the Beck–Chevalley 2-cell of the causal transition, the
-   tautological class of the tower (`docs/Roadmap.md`).
+3. **[η]_O is a definition here, from g.** The paper defines it the same way, as (ε ∘ Σg)*ι.
+   Since card 201 it is proved equal to the value on the state of the tower's intrinsic cell
+   class (see the note below). What is not formalized is the reading of [η] as the Beck–Chevalley
+   2-cell (a mate) of the causal transition (`docs/Roadmap.md`).
 
 **[η]_O and the tower cell** (the audit round of 8 December (audit of 82a1779); resolved in the
 round of 9 December, card 201). [η]_O is defined from the gauge transformation g, as
@@ -94,8 +95,9 @@ and restates `σʃ⁻¹-class` with its right side in π₀(S¹ → ʃU(1)).
    inverse path, and η̄ ∙ σ⁻¹ ≡ refl because η̄ and σ represent the same class. The 2-loops are
    chosen representatives (π₂ is a set and Ω²K(ℤ,2) ≃ ℤ).
 5. **Not formalized here:** the general stage (Thm 4.6's Postnikov reading) and P3 Cor "Constructive
-   Sufficiency". Since then: the Postnikov map is card 98, Constructive Sufficiency is counted
-   restricted at U(1) (cards 126, 127) and specified at every level (card 126).
+   Sufficiency". Since then: the Postnikov map is card 98, Thm 4.6 holds for every k ≥ 1 (cards
+   203, 207), Constructive Sufficiency is counted restricted at U(1) (cards 126, 127) and
+   specified at every level (card 126).
 
 **Sign-off:** ☒ approved — 2026-11-22
 
