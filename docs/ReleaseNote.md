@@ -2,11 +2,12 @@
 
 **Status: draft for the author's review. Not published, not tagged, not sent anywhere.**
 State of `main` on 9 December 2026, after the read-only audit of 82a1779 and the four pull
-requests that answer it (#67–#70, §6), and the rounds of 9 December (#71–#75 and after). The papers are the
+requests that answer it (#67–#70, §6), the rounds of 9 December (#71–#83), and the last round
+before release (#84–#87). The papers are the
 texts of 9 December 2026 (the paper pass of 9 December, Digest §28), installed under `papers/` in the
 re-sync of 9 December. No paper file was edited. The repository is prepared for an outside, read-only audit
-(one was made of 82a1779; `docs/Audit.md`, last section): the README opens with what is proved, the ledger summary and the foundations caveats, in that
-order.
+(one was made of 82a1779; `docs/Audit.md`, last section): the README's first screen gives, for a reader new to the series, what is proved (three sentences),
+the ledger table and the scope; the detailed list, the full ledger and the foundations caveats follow.
 
 SRFormal checks the three Spectral Realization papers in two proof assistants:
 
@@ -20,6 +21,41 @@ The algebra and combinatorics are in Lean 4 with Mathlib. The homotopy-theoretic
 parts are in Cubical Agda (`--safe`). Every formal result has a signed statement card that quotes
 the paper and lists the differences. `docs/PaperMap.md` is the map from paper statements to
 cards.
+
+## 0. In brief
+
+**What is proved.** At the first level, U(1) on the cycle graph C_N, one complete pass is a single
+Agda statement in the `--cohesion` layer: `pass-U1` (cards 209, 210). It consists of:
+- the Synthesis lift, built and not assumed;
+- the integer charge read off a lifted gauge transformation (P2 Def 6.9), as a class in
+  ʃBU(1)_conn ≃ K(ℤ,2);
+- the intrinsic cell and [η]_O = n;
+- Φ(−n) cancelling it on 2-cells;
+- reg^intra returning the shape datum that seeds the next pass.
+
+The dynamics around it are in Lean:
+- At U(1) the interaction δ vanishes, the HPL returns the free data and the pass chain is
+  constant (`u1_dynamics`, card 215), so `pass-U1` is the whole pass.
+- At non-abelian 𝔤 the chain and the HPL are proved order by order in ϰ: each coefficient is a
+  finite sum, the n-th pass changes only order ≥ n, and the coefficientwise limit is the unique
+  gauge-fixed fixed point (cards 50, 132, 178, 184, 208).
+
+Also proved:
+- the directed bordism category: End(x) ≅ ℕ, no duals, the free symmetric monoidal category on
+  one endomorphism;
+- the identity-type theorems of P3 for every k ≥ 1 (cards 202, 203, 207);
+- Lem 3.1's cyclic clause (card 212).
+
+**Scope boundary.** The scope is P1–P3. It ends at the two-level run of card 214 (#83, recorded as
+the boundary in #84). After the U(1) pass, the promotion to SU(2) is passive on the data P1–P3
+produce: the fibre of s is ΩʃBSU(2), 3-connected, and the promotion datum at level 1's accumulated
+data is contractible, so no second pass is seeded. P1 Rem termination-independent says a
+promotion "may also be silent" and refers non-passive data to [P5 §4.2], [P5 Prop 6.1]. This is
+not a gap of the repository. P4–P5 were dropped at the Stage 26 review. P5 is not in the
+repository, so its Prop silent, which the author says states the same, has not been checked here.
+
+**Open items** are in §5. The hypotheses of the headline theorem, and what each would cost to
+remove, are in `docs/HeadlineHypotheses.md` (#86).
 
 ## 1. Counts
 
@@ -37,7 +73,7 @@ cards.
 
 Of the 102 counted rows, 72 are proved in Lean and 30 in Cubical Agda (by where the row was first
 proved). Two Lean rows now also have Agda proofs (§2). `scripts/Axioms.lean` prints the axioms of
-915 Lean results. There are 119 cards in `cards/` (Lean) and 93 in `agda/cards/` (Agda).
+922 Lean results. There are 120 cards in `cards/` (Lean) and 96 in `agda/cards/` (Agda).
 Three further rows, from P4 Thm 8.1, are not counted.
 
 The two out-of-reach rows:
@@ -218,6 +254,22 @@ negative of card 81's route through ℤ (card 206); lem:two-Z says "canonical" w
 so this is a convention, not an error. P3 Thm 4.6's χ is proved a bijection (card 203); its
 agreement with card 100's group isomorphism is not proved.
 
+Sentences the formalization leaves unsupported or qualifies (last round before release; none is
+a finding against the text):
+- P2 eq. (delta-def), "setting $\varkappa=1$ recovers the unweighted form". Every formal statement
+  is coefficientwise in ϰ, and nothing is formalized at ϰ = 1. On Π_m Sym^m, δ at ϰ = 1 is not
+  locally nilpotent (card 198 Differences 5). P2's own Rem no-termination places the limit "in
+  perturbative order at fixed $N$" (card 215 (b)).
+- P2 Prop convergence (iii), "converges in the completion $\widehat{A^{\varkappa}}$". The
+  completion is modelled by ℕ → V, and A ⊗ k[[ϰ]] ≅ ℕ → A for finite-dimensional A is not
+  formalized (card 215 (b)).
+- P2 §6.7, "Interaction needs $2$-cells. On $C_N$ there are none … $\delta(x)=0$ for every field
+  $x$". This is consistent with the formalization: 2-cochains on C_N vanish (card 152), and only
+  the ghost-sector vertices are non-zero there (card 133). So the interacting chain needs the
+  HDA's 2-cells or [P5]'s base; on C_N the field chain is constant at every 𝔤.
+- P1 Rem termination-independent, "[P5 §4]", and the author's report that P5's Prop silent states
+  the same as card 214: unchecked, since P5 is not in the repository.
+
 Not a finding: P1 Def 2.7 describes reg^inter externally, as a map of the slice picture; the
 formalization states it internally, as a morphism over the product context (card 125). This is a
 difference of presentation, recorded on card 125, not an error in P1.
@@ -231,6 +283,21 @@ difference of presentation, recorded on card 125, not an error in P1.
   coderivations of the ℓ_k on Sym (an open Roadmap item), are not formalized.
 - The external (∞,1)-layer (∞-operads, factorization homology, Lurie's theorem), P1 §4.8's
   continuum limit and the compactness lemma are left for Step 10 and later (`docs/Roadmap.md`).
+- **The headline theorem's hypotheses** (`docs/HeadlineHypotheses.md`, #86). `pass-U1` uses, of
+  Myers' form classifiers, only Λ¹ and d₀, and four components of the resolution (ε injective,
+  d₀ ∘ ε = 0, ker d₀ ⊆ im ε, ♭Λ¹ = ∗), all in its hexagon parts (3) and (7). Narrowing the
+  parameters to these takes about 1–2 days and leaves the row in (d). Constructing the
+  classifiers needs a tiny 𝔻 (CohesivePlan §7) and is not possible under the project's rules. A
+  (c)-group restricted pass without connections is possible (about 2–3 days), but it would lose
+  the Synthesis lift and the regulator.
+- **The ℓ_k as one family.** At abelian 𝔤, `u1_dynamics` takes ℓ_k = 0 as a hypothesis. It is
+  supplied by cards 73, 79 and 205 for the components constructed, not for one constructed family
+  of multilinear brackets on L(HDA, 𝔤) (card 215).
+- **No formal Lean–Agda bridge.** `u1_dynamics` (Lean) and `pass-U1` (Agda) are matched through
+  the PaperMap (r094 with r129) and P2 Rem DK-summary, not by a theorem (card 215 (c), README seam
+  section).
+- **Beyond the scope**, and not planned here: non-passive promotion data ([P5]), the interacting
+  chain on a base with 2-cells for a specific non-abelian lattice datum, and the limit ϰ = 1.
 - The ten (d) rows stay (d) (§2). Open questions: no section without exactness at ♭U(1); the U(1)
   clause and J(X) by a route that avoids card 118's step (B), whose conclusion implies ♭Λ¹ = ∗
   given d₀ ∘ ε = 0 (card 199).
@@ -271,10 +338,12 @@ difference of presentation, recorded on card 125, not an error in P1.
 | #84 | Last round before release, item 0: the two-level run (card 214) recorded as the scope boundary of P1–P3 — passive on the data P1–P3 produce, non-passive data referred to [P5] (card 214, Roadmap) |
 | #85 | Last round before release, item 1: dynamics — at U(1) δ = 0, the HPL returns the free data and the chain is constant (`u1_dynamics`); the non-abelian chain order by order in ϰ (what is proved, and what P2 asserts beyond it: the completion, ϰ = 1); the Lean–Agda link to `pass-U1` as a PaperMap matching (card 215, README seam) |
 | #86 | Last round before release, item 2: scoping report on the hypotheses of `pass-U1`, no implementation (docs/HeadlineHypotheses.md, linked from card 209 and the README) |
+| #87 | Last round before release, item 3: this note brought up to date (§0, counts, scope boundary, open items); the README's first screen for an outside reader (what is proved, the ledger table, the scope); `scripts/Axioms.lean` lists card 215's results (922) |
 
 Groups after #66: (a) 80, (b) 13, (c) 17, (d) 5. After #70, with FormData in (d), the split of
 (b), and the counting rule: (a) 72, (b1) 8, (b2) 2, (c) 12, (d) 10.
-After #75, #78, #79, #80 and #81, the groups are unchanged; the new names sit in rows already in their group.
+After #75 and #78–#87 the groups are unchanged: (a) 72, (b1) 8, (b2) 2, (c) 12, (d) 10. The new
+names sit in rows already in their group (card 215's in r094, (a)).
 
 ## 7. Documents that describe an earlier state
 
