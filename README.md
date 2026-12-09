@@ -3,14 +3,29 @@
 SRFormal machine-checks three papers of the *Spectral Realization* series (P1–P3). The papers
 model a physical process as a sequence of *passes* through the differential cohomology hexagon of
 a cohesive ∞-topos, organized by a causal factorization algebra and a directed bordism category.
-At the first level, U(1) on a cycle graph C_N, the repository proves one complete pass in Cubical
-Agda with Shulman's cohesive modalities, taking Myers' form classifiers as a cited hypothesis: a
-Synthesis lift, an integer charge read off a lifted gauge transformation as a class in the shape
-ʃBU(1)_conn ≃ K(ℤ,2), the cancellation of that charge on 2-cells, and the regulator returning
-the shape datum. In Lean 4 with Mathlib it proves the algebra around that pass: the homological
-perturbation lemma and the BV transfer order by order in a formal parameter ϰ, with no
-interaction at U(1), and that the directed bordism category Bord^dir_1 is the free symmetric
-monoidal category on one endomorphism, with End(x) ≅ ℕ and no duals.
+What it proves, in brief:
+
+- **One U(1) pass on the cycle graph C_N**, as a single Cubical Agda statement `pass-U1`
+  (cards 209, 210), in Shulman's cohesive type theory with Myers' form classifiers as a cited
+  hypothesis. Over C_N the shape-class group Bc = π₀(C_N → ʃBU(1)_conn) = H²(S¹; ℤ) and the de
+  Rham corner P(C_N) are both trivial. So the Synthesis map is constant, and reg ∘ Synth = id
+  holds in a one-point set, on π₀ classes. The charge n lives in the gauge transformations
+  (π₀ of the lifts of the trivial state ≅ ℤ) and is read off the R-valued lift selected by the
+  input Θ, which is how P2 Def 6.9 and P3 Thm 4.9 read it. Its class [η]_O on the intrinsic cell
+  is n, and Φ(−n) cancels it on 2-cells.
+- **The algebra around that pass**, in Lean 4 with Mathlib:
+  - the filtered homological perturbation lemma on P2's Π_m Sym^m, at the cochain/SDR level;
+  - the coalgebra and L∞-morphism statements, for an abstract coalgebra with a number operator
+    (deconcatenation);
+  - the pass chain order by order in a formal parameter ϰ;
+  - at U(1), `u1_dynamics`: no interaction corrections. It assumes ℓ_k = 0 for k ≥ 2, which cards
+    73, 79 and 205 supply for the components the repository constructs.
+- **The directed bordism category** Bord^dir_1 is the free symmetric monoidal 1-category on one
+  endomorphism, for functors into symmetric monoidal 1-categories (End(x) ≅ ℕ, no duals; counted
+  restricted, r011).
+
+The Lean dynamics and the Agda pass are matched statement by statement through the PaperMap (rows
+r094 and r129), not by a formal bridge.
 
 Each of 102 paper statements is counted, as stated or in an explicitly restricted form, together
 with what it rests on:
@@ -24,15 +39,18 @@ with what it rests on:
 | (d) | (b2) or (c) plus a cited hypothesis: Myers' form classifiers, or de Rham / the shape of closed manifolds | 10 |
 
 Two statements are proved in both Lean and Agda and count in (a) and (b1), so the column sums to
-104. There are no `sorry`s, no postulates and no new axioms. The headline pass (`pass-U1`, card
+104. There are no `sorry`s, no postulates and no new axioms. In the `--cohesion` files the
+cohesive axioms, the axioms on the line and the form-classifier hypotheses enter as module
+parameters (see Foundations). The headline pass (`pass-U1`, card
 209) is in (d); [`docs/HeadlineHypotheses.md`](docs/HeadlineHypotheses.md) says what each of its
 hypotheses is used for.
 
-**Scope.** The scope is P1–P3, in their texts of 9 December 2026 ([`papers/`](papers)). It ends
-at the two-level run of card 214. After the U(1) pass, the promotion to SU(2) is passive on the
-data P1–P3 produce: the promotion datum is contractible and no second pass is seeded. P1 refers
-the non-passive case to a later paper (P5), which is not formalized here. Also outside the
-scope:
+**Scope.** The scope is P1–P3, in their texts of 9 December 2026 ([`papers/`](papers)). The other papers the texts cite (P0 and P4–P9) are
+outside the repository; three rows quoting P4 Thm 8.1 are kept as uncounted references. The scope
+ends at the two-level run of card 214. After the U(1) pass, the promotion to SU(2) is passive on
+the data P1–P3 produce: the promotion datum is contractible and no second pass is seeded. That
+step uses the cited hypothesis `ClosedManifoldShape` for SU(2) (group (d)). P1 refers the
+non-passive case to P5, which is not formalized here. Also outside the scope:
 - the external (∞,1)-categorical layer (∞-operads, factorization homology, Lurie's theorem);
 - the quantum BV pushforward;
 - the continuum limit of P1 §4.8 and its compactness lemma;

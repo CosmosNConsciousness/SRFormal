@@ -25,34 +25,53 @@ cards.
 ## 0. In brief
 
 **What is proved.** At the first level, U(1) on the cycle graph C_N, one complete pass is a single
-Agda statement in the `--cohesion` layer: `pass-U1` (cards 209, 210). It consists of:
-- the Synthesis lift, built and not assumed;
-- the integer charge read off a lifted gauge transformation (P2 Def 6.9), as a class in
-  ʃBU(1)_conn ≃ K(ℤ,2);
-- the intrinsic cell and [η]_O = n;
-- Φ(−n) cancelling it on 2-cells;
-- reg^intra returning the shape datum that seeds the next pass.
+Agda statement in the `--cohesion` layer: `pass-U1` (cards 209, 210). Its content, stated plainly:
+- Over C_N the shape-class group Bc = π₀(C_N → ʃBU(1)_conn) = H²(S¹; ℤ) and the de Rham corner
+  P(C_N) are both trivial (card 143; `Bc-contr`, card 209). So the Synthesis map is constant,
+  Synth p = [f₀], and reg ∘ Synth = id holds in a one-point set, on π₀ classes.
+- The charge n lives in the gauge transformations: π₀ of the R-valued lifts of the trivial state
+  f₀ is ℤ (card 210). It is read off the lift selected by the input Θ, as the winding
+  w(Θ) = (Θ_N − Θ_0)/2π. This is how P2 Def 6.9 and P3 Thm 4.9 read it.
+- The intrinsic cell's class [η]_O on that gauge transformation is n, and Φ(−n) cancels it on
+  2-cells.
 
 The dynamics around it are in Lean:
-- At U(1) the interaction δ vanishes, the HPL returns the free data and the pass chain is
-  constant (`u1_dynamics`, card 215), so `pass-U1` is the whole pass.
+- At U(1), `u1_dynamics` (card 215): if ℓ_k = 0 for every k ≥ 2, the interaction δ vanishes, the
+  HPL returns the free data and the pass chain is constant. The hypothesis is supplied by cards
+  73, 79 and 205 for the components the repository constructs, not for one constructed family of
+  brackets. That `pass-U1` is then the whole pass is a matching of the Lean and Agda statements
+  through the PaperMap (r094, r129), not a formal bridge.
 - At non-abelian 𝔤 the chain and the HPL are proved order by order in ϰ: each coefficient is a
   finite sum, the n-th pass changes only order ≥ n, and the coefficientwise limit is the unique
   gauge-fixed fixed point (cards 50, 132, 178, 184, 208).
+- The HPL itself is the filtered HPL on P2's Π_m Sym^m at the cochain/SDR level (cards 190, 208).
+  The coalgebra and L∞-morphism statements (i_δ, p_δ coalgebra maps, ∂_B^δ a coderivation) are
+  proved for an abstract coalgebra with a number operator, with deconcatenation as coproduct
+  (card 198).
 
 Also proved:
-- the directed bordism category: End(x) ≅ ℕ, no duals, the free symmetric monoidal category on
-  one endomorphism;
-- the identity-type theorems of P3 for every k ≥ 1 (cards 202, 203, 207);
-- Lem 3.1's cyclic clause (card 212).
+- the directed bordism category Bord^dir_1: the free symmetric monoidal 1-category on one
+  endomorphism, for functors into symmetric monoidal 1-categories (r011, restricted); End(x) ≅ ℕ,
+  no duals;
+- P3 Lem 3.1 for every k ≥ 1 with P1's E: τ_{≤k+1}ʃBG ≃ K(E, k+1), π₀hofib ≅ Hom(E, E), the class
+  id_E (card 202), and its cyclic clause (card 212);
+- P3 Thm 4.6 for every k ≥ 1: χ a bijection and a group isomorphism, [η]_O read through the
+  Postnikov map is the charge (cards 203, 207). Card 207's Φ agrees with card 100's Φ_G up to a
+  twist u ∈ Aut(E), which is ±1 at ℤ and not decided (card 213).
 
 **Scope boundary.** The scope is P1–P3. It ends at the two-level run of card 214 (#83, recorded as
 the boundary in #84). After the U(1) pass, the promotion to SU(2) is passive on the data P1–P3
 produce: the fibre of s is ΩʃBSU(2), 3-connected, and the promotion datum at level 1's accumulated
 data is contractible, so no second pass is seeded. P1 Rem termination-independent says a
 promotion "may also be silent" and refers non-passive data to [P5 §4.2], [P5 Prop 6.1]. This is
-not a gap of the repository. P4–P5 were dropped at the Stage 26 review. P5 is not in the
-repository, so its Prop silent, which the author says states the same, has not been checked here.
+not a gap of the repository. That SU(2) step uses the cited hypothesis `ClosedManifoldShape`
+(group (d)). P4–P5 were dropped at the Stage 26 review. The other papers the texts cite (P0 and
+P4–P9) are outside the repository; three rows quoting P4 Thm 8.1 are kept as uncounted references
+(§1). P5 is not in the repository, so its Prop silent, which the author says states the same, has
+not been checked here.
+
+**Axioms.** No `sorry`, no postulates, no new axioms. In the `--cohesion` files the cohesive
+axioms, the axioms on the line and the form-classifier hypotheses enter as module parameters.
 
 **Open items** are in §5. The hypotheses of the headline theorem, and what each would cost to
 remove, are in `docs/HeadlineHypotheses.md` (#86).
