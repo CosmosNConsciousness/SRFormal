@@ -746,10 +746,10 @@ group isos).
 - **Built, not assumed.** The section of q. Over C_N the corner P is contractible (card 143,
   with ʃ C_N ≃ S¹ by univalence), so h = 0 is a section. Flatness of a gauge-fixed lift follows
   from P = 0 and h(0) = 0, for any section.
-- **Hypotheses.** The module parameters: the six crisp/real-cohesion axioms (b2), the ring with
-  char 0, and Myers' `FormData` and `FormResolution` (d). The row r129 was already (d), so the
-  groups are unchanged. Nothing from (c) and no cited de Rham, `Conj-3-3-8`, `GaugeFixingLink`
-  or `ClosedManifoldShape` is used.
+- **Hypotheses.** The module parameters: the six crisp/real-cohesion axioms (b2), characteristic
+  0 of R (c), and Myers' `FormData` and `FormResolution` (d). The row r129 was already (d), so the
+  groups are unchanged. Of (c), only characteristic 0 is used. No cited de Rham, `Conj-3-3-8`,
+  `GaugeFixingLink` or `ClosedManifoldShape` is used.
 - **The missing link.** The chain is a conjunction of links over the same n, not one composite.
   Nothing formal says that the gauge transformation g whose charge is read is the lifted gauge
   transformation of the Synthesis output O. In the hexagon, O is a class in

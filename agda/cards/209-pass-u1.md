@@ -105,13 +105,13 @@ parameters, and no others.
 | Group | Hypothesis | Used by |
 |---|---|---|
 | (b2) cohesion | crisp Id-induction (`J♭Crisp`), crisp ♭-induction (`♭Crisp`), crisp truncation-induction (`∥∥Crisp`), crisp S¹-induction (`S¹Crisp`), real cohesion R♭ (→), R♭ (←); the `--cohesion` flag and the ♭ modality | every cohesive link: ʃU(1) ≃ S¹ and ʃBU(1) ≃ K(ℤ,2) (2), (4)–(6); the hexagon (3), (7) |
-| — (a plain hypothesis, no group) | a commutative ring R with `char0` | U(1) = R/ℤ (2)–(7) |
+| (c) line | characteristic 0 of the ring R (`char0`, a binder the ledger classes as (c)) | U(1) = R/ℤ (2)–(7); ʃU(1) ≃ S¹ needs ℤ → R injective |
 | (d) cited | Myers' form classifiers, the data Λᵏ, d (`FormData`) | the hexagon at U(1) (3), (7): BU(1)_conn is built from them (cards 109, 116) |
 | (d) cited | Myers' form classifiers (`FormResolution`) | card 143's P = 0 (3) and card 120's injectivity of (−)♭ (7), through card 118 |
 | (b1) | none beyond the cubical library | (1) is plain cubical |
 
-No (c) hypothesis (line axioms, ♭𝔻 ≃ 1, ℚ-algebra) is used, and none of the cited `DeRham`,
-`Conj-3-3-8`, `GaugeFixingLink` or `ClosedManifoldShape`. The section of q is built, not assumed.
+Of (c), only characteristic 0 is used: neither Kock–Lawvere, ♭𝔻 ≃ 1, nor R a ℚ-algebra.
+None of the cited `DeRham`, `Conj-3-3-8`, `GaugeFixingLink` or `ClosedManifoldShape` is used. The section of q is built, not assumed.
 The ledger row r129 is (d) because of the two form-classifier records.
 
 ## The missing link
