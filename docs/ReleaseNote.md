@@ -6,7 +6,9 @@ requests that answer it (#67–#70, §6), the rounds of 9 December (#71–#83), 
 before release (#84–#87) and the pre-release cleanup round, documentation only, which answers
 the audit of 98034d8 (#88 onward; `docs/Audit.md`, last section). The papers are the
 texts of 9 December 2026 (the paper pass of 9 December, Digest §28), installed under `papers/` in the
-re-sync of 9 December. No paper file was edited. The repository is prepared for an outside, read-only audit
+re-sync of 9 December; P1 since then with one added sentence (item 90: the end of Rem "Relation to
+the classical Atiyah sequence", citing Borsten et al. 2026), copied from the author's file in the
+cleanup round. No paper file was edited. The repository is prepared for an outside, read-only audit
 (one was made of 82a1779 and one of 98034d8; `docs/Audit.md`, the last two sections): the README's first screen gives, for a reader new to the series, what is proved (three points),
 the ledger table and the scope; the detailed list, the full ledger and the foundations caveats follow.
 
