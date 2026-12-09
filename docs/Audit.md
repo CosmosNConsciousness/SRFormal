@@ -631,3 +631,12 @@ Requested: five items in order, with a full check before each merge.
   (`ηO-is-charge`); the charge is a bijection π'_k G ≃ E. `Cohesion/SU2General` instantiates both
   at SU(2) (k + 1 = 4 and k = 3, E = ℤ, under 𝒞). Paper finding (Lem 3.1, now in every degree):
   the lemma deloops π₀(hofib) ≅ Hom(E, E), which is E only for cyclic E.
+- **Item 3: P2's L∞ claim on Π_m Sym^m: stalled (card 198, Differences 5; `docs/HPLCoalgebra.md`
+  §6).** No code. (i) On Π_m Sym^m the unshuffle coproduct does not land in the algebraic tensor
+  product that card 198's `CoalgNumber` uses: for one even generator, Σ_m x^m has the Pascal
+  matrix C(p+q, p) as coproduct coefficients, of infinite rank. (ii) δ at ϰ = 1 is not locally
+  nilpotent on Π_m. (iii) On ⊕_m Sym^m, or coefficientwise in ϰ, an instance is possible but
+  needs the arity assembly, the coderivation extension of each ℓ_k with Koszul signs (open since
+  Step 6), and the hypotheses re-verified for the unshuffle coproduct (they are verified for
+  deconcatenation, which differs by C(p+q, p)). Paper observation: P2 does not state the
+  completed or ϰ-coefficientwise convention under which its coalgebra claim holds.
