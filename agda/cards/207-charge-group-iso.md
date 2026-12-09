@@ -74,7 +74,8 @@ is card 85's charge.
 1. **G is a pointed type,** (k−1)-connected with πₖG ≅ E, not a Lie group; Charge is πₖG (based
    classes). For a connected H-space G, free and based classes agree (card 93), and card 100's
    Φ_G is a group iso with the pointwise product on [Sᵏ, G]; that this χ and card 100's
-   composite are the same map is not proved here, only that both are group isos.
+   composite are the same map is not proved here, only that both are group isos. Card 213 makes this
+   precise: they differ by an automorphism u of E, agree iff u = id, and at E = ℤ, u = ±id.
 2. **Resolves card 203's Difference 2**: χ is now a group map, not only a bijection.
 3. The open (k+1)-cell D_{k+1} compactifying to S^{k+1} is not formalized (as card 87).
 
