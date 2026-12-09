@@ -194,7 +194,8 @@ lift, as in P3 Rem flatness-holds ("independent of n"). `pass-U1` holds for ever
 2. On classes at the test object C_N, not on points of ΠÊ (as cards 62, 120).
 3. Flatness is derived from P(C_N) = 0 and h(0) = 0, i.e. from H²(S¹; ℝ) = 0 in card 143's form,
    rather than from "♭_dR Ê evaluated there vanishes identically" (the group F itself is not shown
-   to vanish). The consequence the Lemma uses, θ O = 0 for the gauge-fixed O, is the same.
+   to vanish). The consequence the Lemma uses, θ O = 0 for the gauge-fixed O, is the same. Card
+   211: F(C_N) vanishes on crisp data, and F(C_N) = 0 as a type is not provable in this layer.
 4. U(1) at the first level only; the general k is card 207 (χ a group isomorphism) and card 202,
    without a hexagon.
 
