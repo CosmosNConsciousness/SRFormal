@@ -210,4 +210,10 @@ lift, as in P3 Rem flatness-holds ("independent of n"). `pass-U1` holds for ever
 4. U(1) at the first level only; the general k is card 207 (χ a group isomorphism) and card 202,
    without a hexagon.
 
+**Correction to the hypothesis table** (audit of 98034d8). Part (1) also uses `char0` and
+R♭ (→), R♭ (←): its integer `windingR` (card 210) is unique because ℤ → R is injective, and
+`windℤ` reads the lift's class through `π₀Map-Cyc-ʃU1≅ℤ` (`Rebase`, ʃU(1) ≃ S¹). So the (b2)
+row's cohesive links are (1), (2), (4)–(6), and the (c) row's are (1)–(7)
+(`docs/HeadlineHypotheses.md`).
+
 **Sign-off:** ☒ approved — 2026-12-02 (under the standing sign-off of 3 December for statements of the 2 December text; card written 2026-12-09)

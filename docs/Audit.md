@@ -932,3 +932,13 @@ repository, 3 uncounted P4 rows; card 214's SU(2) step uses the cited ClosedMani
   `Cohesion/LiftU1.agda` as well as `CycleGraph.agda`.
 - A status note at the top of `Roadmap.md` points to the PaperMap and the ReleaseNote; the
   ReleaseNote banner names this round.
+
+**Item 3 (`docs/HeadlineHypotheses.md`).** Verified and applied:
+- R♭ (→, ←) and `char0` enter parts (1)–(7), not (2)–(7). Part (1)'s `windingR` is unique because
+  ℤ → R is injective (`char0`), and `windℤ` reads the lift's class through
+  `π₀Map-Cyc-ʃU1≅ℤ` (`Rebase`, ʃU(1) ≃ S¹, which uses R♭ and `S¹Crisp`). The same correction is
+  made for `J♭Crisp`, `∥∥Crisp` and `S¹Crisp`, which reach (1) by the same route, and recorded as
+  a note on card 209, whose hypothesis table had the same omission.
+- Option 2: ε is defined on ♭(R/ℤ); ♭R ↪ R gives injectivity of ♭R/ℤ → R/ℤ only, so
+  ε-injectivity also needs ♭R/ℤ ≃ ♭(R/ℤ) (♭ commuting with the quotient by the discrete ℤ). The
+  option now lists both steps.

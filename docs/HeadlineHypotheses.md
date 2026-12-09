@@ -34,8 +34,8 @@ module SRFormal.Cohesion.PassU1
 |---|---|---|---|---|---|---|---|
 | `J♭crisp`, `∥∥crisp`, `S¹crisp` | (b2) | all: every use of ♭ on paths, truncations, S¹ | no | not applicable (type-theoretic rules) | no | — | needs Agda support, not project work |
 | `♭crisp` | (b2) | (3), (7) only | only by dropping (3), (7) | not applicable | no | — | as above |
-| `R♭→`, `R♭←` | (b2) | (2)–(7): ʃU(1) ≃ S¹, ʃBU(1) ≃ K(ℤ,2) | no | it is already an axiom on R | no | — | none; keep |
-| `char0` | (c) | (2)–(7): ker(R → R/ℤ) = ℤ | no | already (c), and already minimal | no | — | none; keep |
+| `R♭→`, `R♭←` | (b2) | (1)–(7): ʃU(1) ≃ S¹, ʃBU(1) ≃ K(ℤ,2) | no | it is already an axiom on R | no | — | none; keep |
+| `char0` | (c) | (1)–(7): ker(R → R/ℤ) = ℤ | no | already (c), and already minimal | no | — | none; keep |
 | `D : FormData` | (d) | (1), (2), (3), (7) | no; can be narrowed to (Λ¹, d₀) | no, while Λ¹ is cited | no (needs a tiny 𝔻; CohesivePlan §7) | narrowing ≈ 1 day | the ledger group does not change |
 | `res : FormResolution` | (d) | (3), (7) | no; can be narrowed to 4 of its components | partly: ε-injectivity may be derivable; the rest stays (d) | no (same blocker) | narrowing ≈ 1 day; ε-injectivity ≈ 1–2 days to try | ♭Λ¹ = ∗ is necessary (card 199) |
 
@@ -84,15 +84,16 @@ R-null (README, Foundations).
 **Which part uses them, and for what.**
 - `J♭Crisp`: ♭ commutes with identity types (`FlatPath.con≡`, `tr♭`). It is used wherever ♭
   meets a path. That covers the shape as R-nullification (`GoodFib`), the flat corner and ♭U(1)
-  in (3) and (7), and the discreteness of S¹ (`Discrete.agda`) in (2)–(6).
+  in (3) and (7), and the discreteness of S¹ (`Discrete.agda`) in (1)–(6).
 - `∥∥Crisp`: ♭ commutes with truncations (`FlatConn`). It is used by the class groups π₀ in
-  (3) and (7), and by the shape computations behind (2)–(6).
+  (3) and (7), and by the shape computations behind (1)–(6).
 - `S¹Crisp`: S¹ is discrete (`Discrete.agda`, `s∘ε`). With `R♭←` this makes S¹ R-null, which
-  gives ʃ(R/ℤ) ≃ S¹ (card 106) and ʃBU(1) ≃ K(ℤ,2) (card 108). Every link from (2) on uses
-  these.
+  gives ʃ(R/ℤ) ≃ S¹ (card 106) and ʃBU(1) ≃ K(ℤ,2) (card 108). Every link from (1) on uses
+  these: part (1)'s integer `windℤ` reads the lift's class through `π₀Map-Cyc-ʃU1≅ℤ`
+  (`Rebase`, ʃU(1) ≃ S¹).
 - `♭Crisp`: ♭♭A ≃ ♭A and ♭-induction with crisp motives. It is used by the hexagon (cards 110,
   113, 116) and by `CircleClasses`, i.e. by (3) and (7) only.
-- `R♭→`, `R♭←`: ʃU(1) ≃ S¹ and ʃBU(1) ≃ K(ℤ,2) (2)–(7); Unity of Opposites in the hexagon (3),
+- `R♭→`, `R♭←`: ʃU(1) ≃ S¹ and ʃBU(1) ≃ K(ℤ,2) (1)–(7), part (1) through `windℤ`; Unity of Opposites in the hexagon (3),
   (7); ʃΛ¹ = ∗ (`Forms.Λ-contractible`, through `R♭→` and the R-module structure).
 
 **Removable at U(1) on C_N?** No.
@@ -122,7 +123,8 @@ a ℚ-algebra" is used (card 209).
 π r = 0 iff r = n·1 for a unique n, i.e. the kernel of R → R/ℤ is ℤ. Then:
 - ʃ(R/ℤ) ≃ S¹, through BR → BU(1) with fibre Bℤ (card 106);
 - ʃBU(1) ≃ K(ℤ,2) (card 108);
-- the lifts along BR → BU(1) and their winding (card 210).
+- the lifts along BR → BU(1) and their winding (card 210): in part (1), `windingR` is unique
+  because ℤ → R is injective, and `windℤ` goes through ʃU(1) ≃ S¹.
 
 So every link from (1) to (7) depends on it, through `LiftU1`, `Rebase`, `ExtractE`,
 `CellObstruction` and the hexagon modules.
@@ -240,7 +242,12 @@ hypotheses. It stays (d).
    - *Effort:* 1–2 days.
    - *Buys:* one of the four components leaves (d).
    - *Ledger:* r129 stays (d).
-   - *Risk:* it may not be derivable, and then it is a new (c) axiom.
+   - *Two steps, not one.* ε is defined on ♭U(1) = ♭(R/ℤ). ♭R ↪ R gives injectivity of
+     ♭R/ℤ → R/ℤ only. The comparison ♭R/ℤ → ♭(R/ℤ) must also be an equivalence, i.e. ♭ must
+     commute with the quotient by the discrete ℤ. ♭ is a coreflection, so it need not preserve
+     this colimit in general; for a quotient by a crisp discrete group it may follow from crisp
+     induction on the quotient, but that is not checked.
+   - *Risk:* either step may not be derivable, and then it is a new (c) axiom (one or two).
 3. **A restricted second statement at (c)**: parts (1), (2), (4)–(6) on BU(1) without
    connections. `Rebase`, `ExtractE` and `CellObstruction` already take no form data, and
    ʃBU(1) ≃ K(ℤ,2) is card 108's, at (b2) + (c). `LiftU1` would be re-based on a state of
