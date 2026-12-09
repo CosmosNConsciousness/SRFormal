@@ -140,6 +140,7 @@ cards 00–79. Cards 80–89, 91–93, 95–100 and 103 are Agda cards (90, 94, 
 | `SRFormal/Cohesion/TowerInput.agda` | Λ n = 𝔻ⁿ strong monoidal, inputs out of 𝔻, ʃ𝔻 ≃ 1, crisp infinitesimals vanish | 122 |
 | `SRFormal/Cohesion/TowerCells.agda` | base-change cells as restriction maps, Yoneda, promotion datum, `TowerSpec` (no `--cohesion`) | 123 |
 | `SRFormal/Cohesion/ExtractE.agda` | the intrinsic cell at U(1) is not invertible; the extracted E is ℤ, with id ↦ 1 | 124 |
+| `SRFormal/Cohesion/CellObstruction.agda` | [η]_O is the value of the cell's class on the state; Bidirectional Stability and r112's witness on the cell, in ʃBU(1) | 201 |
 | `SRFormal/EMMaps.agda` | pointed self-maps of K(ℤ,2) are classified by ℤ; pointed maps out of K(G,1) into a 1-type are homomorphisms and H-maps (no `--cohesion`) | 124, 130 |
 | `SRFormal/Cohesion/HexagonLink.agda` | BU(1)_conn ≃ Ω³Y₄ crisp and pointed, carrying the hexagon's left half; card 118's J(X) is the image of card 116's j_* | 116, 118 |
 | `SRFormal/CausalCompleteness.agda` | P3 Rem 6.3: the one-object category of (ℕ,+,0) is univalent; B(ℤ/2) is not (no `--cohesion`) | 142 |

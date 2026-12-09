@@ -612,3 +612,14 @@ The audit's lines were verified, not taken as instructions. What changed (pull r
   `coHomK`) on ʃBU(1)_conn; a direct comparison of χ₂ and π₂K₂ (r101); `σʃ⁻¹-class` stated in
   π₀(S¹ → ʃU(1)) rather than `coHomK`; ℓ_k = 0 for k ≥ 3 at abelian 𝔤 (r094).
 
+## Round of 9 December
+
+Requested: five items in order, with a full check before each merge.
+
+- **Item 1: [η]_O and the tower's cell at U(1) (card 201).** The intrinsic cell is card 124's
+  concrete restriction along Bπ at K = ʃBU(1). `obs-e₁` proves that card 85's [η]_O = (ε ∘ Σg)*ι
+  is the value on the state of the cell's class e₁. `bidirectional-cell` states η̄ · σ⁻¹ = refl
+  on the cell's 2-loop, not only through suspension naturality. `witness-cell`,
+  `witness-corner` and `halting-corner` put r112's witness and `halting-U1` on one pointed type.
+  `σʃ⁻¹-class` is restated with its right side in π₀(S¹ → ʃU(1)) (item 5, second part).
+

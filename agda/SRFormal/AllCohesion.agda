@@ -46,6 +46,7 @@ import SRFormal.Cohesion.Stability
 import SRFormal.Cohesion.VectorFactor
 import SRFormal.Cohesion.TowerInput
 import SRFormal.Cohesion.ExtractE
+import SRFormal.Cohesion.CellObstruction
 import SRFormal.Cohesion.TowerRegulator
 import SRFormal.Cohesion.CircleClasses
 import SRFormal.Cohesion.DeRhamU1

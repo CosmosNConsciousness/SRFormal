@@ -189,9 +189,11 @@ module _ (g : S₊∙ 1 →∙ ʃU1∙) where
     σʃ-class = Stepsʃ.loopOf-has-class (Iso.fun (fst χ₂) ([σ] gK))
       ∙ cong (Iso.fun (fst χ₂)) (class-equation gK) ∙ class-is-charge gK ∙ charge-gK
 
-    -- Step 2′: the return 2-path σ⁻¹ has class −n
-    σʃ⁻¹-class : Stepsʃ.Ψf ∣ sym σʃ ∣₂ ≡ - (Iso.fun (fst χ₂) ([σ] gK))
+    -- Step 2′: the return 2-path σ⁻¹ has class −n, n the charge of g in π₀(S¹ → ʃU(1)) ≅ ℤ
+    -- (round of 9 December: the right-hand side is stated on ʃU(1), not through coHomK)
+    σʃ⁻¹-class : Stepsʃ.Ψf ∣ sym σʃ ∣₂ ≡ - (Iso.fun π₀Map-S¹-ʃU1≅ℤ ∣ fst g ∣₂)
     σʃ⁻¹-class = Stepsʃ.sym-loop-class (Iso.fun (fst χ₂) ([σ] gK))
+      ∙ cong -_ (cong (Iso.fun (fst χ₂)) (class-equation gK) ∙ class-is-charge gK ∙ charge-gK)
 
     -- Step 3: η̄ · σ⁻¹ is the identity 2-path refl_refl, in ʃBU(1)
     bidirectionalʃ : η̄ʃ ∙ sym σʃ ≡ refl

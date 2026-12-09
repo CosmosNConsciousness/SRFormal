@@ -214,7 +214,7 @@ difference of presentation, recorded on card 125, not an error in P1.
   clause and J(X) by a route that avoids card 118's step (B), whose conclusion implies ♭Λ¹ = ∗
   given d₀ ∘ ε = 0 (card 199).
 - Deferred from the audit of 82a1779: the link from [η]_O (defined from g, cards 85, 127, 131) to
-  the tower's cell (cards 124, 159); the instance of card 198's `CoalgNumber` on Sym with the
+  the tower's cell (cards 124, 159), done at U(1) in the round of 9 December (card 201); the instance of card 198's `CoalgNumber` on Sym with the
   unshuffle coproduct (its hypotheses are verified for deconcatenation only); and connecting
   card 197's `Hexagon` record to the shared hexagon of cards 116 and 168.
 
