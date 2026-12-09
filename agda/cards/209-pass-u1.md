@@ -15,6 +15,10 @@ P3 Lem roundtrip and Rem flatness-holds; P3 Thm 3.5 (Bidirectional Stability); P
 
 **Agda file:** `agda/SRFormal/Cohesion/PassU1.agda`
 
+**Dynamics.** At U(1), δ = 0: the HPL returns the free data and the chain is constant (Lean card
+215, `u1_dynamics`), so this pass, with its Synthesis lift and no correction term, is the whole
+pass. The link is a matching of PaperMap rows (r094 with r129), not a formal bridge (card 215 (c)).
+
 ## Agda statements
 
 ```agda
