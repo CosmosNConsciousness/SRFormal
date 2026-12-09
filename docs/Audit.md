@@ -942,3 +942,12 @@ repository, 3 uncounted P4 rows; card 214's SU(2) step uses the cited ClosedMani
 - Option 2: ε is defined on ♭(R/ℤ); ♭R ↪ R gives injectivity of ♭R/ℤ → R/ℤ only, so
   ε-injectivity also needs ♭R/ℤ ≃ ♭(R/ℤ) (♭ commuting with the quotient by the discrete ℤ). The
   option now lists both steps.
+
+**Item 4 (`site/p3.html`, `scripts/blueprint.py`).** Verified and applied. The page's statement
+texts were already read from the 9 December P3 in `papers/`; only the labels said "text of
+2 December" (page header, each statement's text box, `docs/P3Statements.md`). They now say
+9 December. The macro expansion produced, e.g., `\Gammaη^cov_X` (the control word ran into the
+expansion, and the subscript attached to "cov"). Each expansion is now a braced group
+(`\Gamma{η^{cov}}_X`), and `\reginter`, `\Being`, `\Becoming`, defined in P3's preamble, are
+expanded too. The two remaining mentions of "2 December" on the page are in a row's history note
+(the paper finding of Step 1, addressed in the 9 December text) and are correct.
