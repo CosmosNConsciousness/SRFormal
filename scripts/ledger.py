@@ -60,12 +60,12 @@ STD = ("propext", "Quot.sound", "Classical.choice")
 AX = "SRFormal.Cohesion.Axioms."
 CI = "SRFormal.Cohesion.Cited."
 AXIOM_TYPES = [
-    (AX + "♭Crisp", "crisp ♭-induction", "b"),
-    (AX + "J♭Crisp", "crisp Id-induction", "b"),
-    (AX + "∥∥Crisp", "crisp truncation-induction", "b"),
-    (AX + "S¹Crisp", "crisp S¹-induction", "b"),
-    (AX + "R♭→", "real cohesion R♭ (→)", "b"),
-    (AX + "R♭←", "real cohesion R♭ (←)", "b"),
+    (AX + "♭Crisp", "crisp ♭-induction", "b2"),
+    (AX + "J♭Crisp", "crisp Id-induction", "b2"),
+    (AX + "∥∥Crisp", "crisp truncation-induction", "b2"),
+    (AX + "S¹Crisp", "crisp S¹-induction", "b2"),
+    (AX + "R♭→", "real cohesion R♭ (→)", "b2"),
+    (AX + "R♭←", "real cohesion R♭ (←)", "b2"),
     (AX + "LineAxioms", "char 0 and Kock–Lawvere", "c"),
     (AX + "♭𝔻≃1", "♭𝔻 ≃ 1", "c"),
     (AX + "ℚAlgebra", "R a ℚ-algebra", "c"),
@@ -74,6 +74,7 @@ AXIOM_TYPES = [
     (CI + "DeRhamSetting.Conj-3-3-8", "Myers Conj 3.3.8", "d"),
     (CI + "GaugeFixingLink", "gauge-fixing link (Myers §3.3)", "d"),
     (CI + "ClosedManifoldShape", "shape of closed manifolds", "d"),
+    (CI + "FormClassifiers.FormData", "Myers' form classifiers (the data Λᵏ, d)", "d"),
     (CI + "FormClassifiers.FormResolution", "Myers' form classifiers", "d"),
     (CI + "FormClassifiers.♭R-linear", "Myers' form classifiers", "d"),
     (CI + "FormClassifiers.LongExact", "Myers' form classifiers", "d"),
@@ -103,6 +104,20 @@ CONSTRUCTIVE_CLAIMS = {
         'w(θ) = (θ_N − θ_0)/2π, "computable" (Rem bhk-interpretation); "the inhabitant is exhibited '
         'rather than merely shown to exist"',
 }
+# What a row's Agda results leave open, beyond the column's test, keyed by PaperMap location
+# (audit of 82a1779, §5). Shown after the constructive cell.
+CONSTRUCTIVE_CAVEATS = {
+    'P3 Thm 4.9, proof at U(1)':
+        'the lift τ : ℤ → ℚ of θ is an input (card 196); P3 Rem 6.4\'s passage from the circle-valued '
+        'θ to its lift is not constructed',
+    'P3 Thm 3.5 (thm:bidirectional) at U(1)':
+        'stated under the crisp ring R and the axioms of group (c) as module parameters; no model of '
+        'them is built, so the terms are explicit relative to those parameters',
+    'P3 Thm 4.1 (thm:charge-witness) at U(1)':
+        'stated under the crisp ring R and the axioms of group (c) as module parameters; no model of '
+        'them is built, so the terms are explicit relative to those parameters',
+}
+
 # a choice principle passed as a binder (none occurs in the library; the check guards the column)
 CHOICE = re.compile(r"(?<![\w-])(AxiomOfChoice|Choice|QInjective|Baer|ExcludedMiddle|LEM|WLPO|LPO)(?![\w-])")
 
@@ -329,6 +344,31 @@ def agda_deps(term):
     return deps
 
 
+def conclusion_kind(term):
+    """"mere existence" if the conclusion of `term` (after its last top-level arrow) is a
+    propositional truncation or ∃, else "explicit term"."""
+    t, depth, cut = " ".join(term.split()), 0, 0
+    i = 0
+    while i < len(t):
+        c = t[i]
+        if c in "({":
+            depth += 1
+        elif c in ")}":
+            depth -= 1
+        elif depth == 0 and t.startswith("→", i):
+            cut = i + 1
+        i += 1
+    concl = t[cut:].strip()
+    # Agda prints qualified mixfix names: `Cubical.HITs.PropositionalTruncation.Base.∥ X ∥₁`
+    concl = re.sub(r"^(?:[\w-]+\.)+(?=[∥∃])", "", concl)
+    return "mere existence" if re.match(r"(∥.*∥₁$|∥_∥₁|∃)", concl) else "explicit term"
+
+
+assert conclusion_kind("A → Cubical.HITs.PropositionalTruncation.Base.∥ Σ X (λ S → (p : P) → Q) ∥₁") \
+    == "mere existence"
+assert conclusion_kind("(f : A → ∥ B ∥₁) → C") == "explicit term"
+
+
 def agda_lookup(contents, mod, name):
     """The full type of `name` (or `Sub.name`) in module `mod` or one of its submodules."""
     if "." in name:
@@ -349,8 +389,14 @@ def agda_lookup(contents, mod, name):
 
 # ---------------------------------------------------------------- the ledger
 
-def agda_group(deps):
-    return max([g for _, g in deps] + ["b"])
+def x_supporting(r, n, main):
+    """Whether Agda name `n` of row `r` is a supporting result kept out of the row's group."""
+    return n in r["supporting"] and all(m != n for m, *_ in main)
+
+
+def agda_group(deps, coh):
+    """(b1) for a plain cubical file, (b2) for a --cohesion file; higher if an axiom type occurs."""
+    return max([g for _, g in deps] + ["b2" if coh else "b1"])
 
 
 def group_of(lean_axioms, agda_dep_sets):
@@ -359,7 +405,7 @@ def group_of(lean_axioms, agda_dep_sets):
     if lean_axioms is not None:
         parts.append("a")
     if agda_dep_sets:
-        parts.append(max(agda_group(d) for d in agda_dep_sets))
+        parts.append(max(agda_group(d, c) for d, c in agda_dep_sets))
     return "+".join(parts)
 
 
@@ -397,22 +443,27 @@ def build(rows):
                 continue
             facts_p = facts[p]
             agda_detail.append((n, mod, sorted(agda_deps(term)), "--cohesion" in facts_p["options"]))
+            r.setdefault("agda_kind", {})[n] = conclusion_kind(term)
             if CHOICE.search(term):
                 r.setdefault("agda_choice", []).append(n)
         r["agda_detail"] = agda_detail
         if r["agda"] and not agda_detail:
             problems.append("no Agda name of row %s is exported" % r["location"])
-        r["group"] = group_of(lean_ax, [set(d) for _, _, d, _ in agda_detail])
-        r["agda_spread"] = {}
-        for _, _, d, _ in agda_detail:
-            g = agda_group(d)
+        main = [x for x in agda_detail if x[0] not in r["supporting"]] or agda_detail
+        r["group"] = group_of(lean_ax, [(set(d), c) for _, _, d, c in main])
+        r["agda_spread"], r["supporting_spread"] = {}, {}
+        for n, _, d, c in agda_detail:
+            g = agda_group(d, c)
+            if x_supporting(r, n, main):
+                r["supporting_spread"][g] = r["supporting_spread"].get(g, 0) + 1
+                continue
             r["agda_spread"][g] = r["agda_spread"].get(g, 0) + 1
         if not r["lean"] and not r["agda"]:
             r["group"] = ""
 
     locs = {r["location"] for r in rows}
     problems += ["constructivity claim for a location the PaperMap does not have: %s" % l
-                 for l in CONSTRUCTIVE_CLAIMS if l not in locs]
+                 for l in list(CONSTRUCTIVE_CLAIMS) + list(CONSTRUCTIVE_CAVEATS) if l not in locs]
 
     libflags = library_flags()
     file_rows = []
@@ -437,12 +488,15 @@ def build(rows):
 
 GROUP_TEXT = {
     "a": "Lean, with at most propext, Quot.sound and Classical.choice",
-    "b": "Agda, with at most the cohesion layer: ♭ (--cohesion), the crisp induction principles, "
-         "and ʃ as nullification at a crisp ring R with real cohesion R♭",
-    "c": "Agda, (b) plus an axiom about the line R: characteristic 0 or Kock–Lawvere "
+    "b1": "Agda, plain cubical: a file without `--cohesion`, so no modality and no axiom (Cubical "
+          "Agda with `--safe` alone)",
+    "b2": "Agda with `--cohesion`, with at most the cohesion layer: ♭, the crisp induction "
+          "principles, and ʃ as nullification at a crisp ring R with real cohesion R♭",
+    "c": "Agda, (b2) plus an axiom about the line R: characteristic 0 or Kock–Lawvere "
          "(`LineAxioms`), R a ℚ-algebra, ♭𝔻 ≃ 1",
-    "d": "Agda, (b) or (c) plus a cited hypothesis of `Cohesion/Cited.agda`: the shape of closed "
-         "manifolds, de Rham / Myers Conj 3.3.8, Myers' form classifiers",
+    "d": "Agda, (b2) or (c) plus a cited hypothesis of `Cohesion/Cited.agda`: the shape of closed "
+         "manifolds, de Rham / Myers Conj 3.3.8, Myers' form classifiers (the record `FormData` or "
+         "any of its axioms)",
 }
 
 
@@ -457,6 +511,9 @@ def agda_cell(r):
         return "—"
     coh = any(c for *_, c in r["agda_detail"])
     spread = " ".join("%s:%d" % (g, n) for g, n in sorted(r["agda_spread"].items()))
+    if r.get("supporting_spread"):
+        spread += " (supporting, not in the row's group: %s)" % " ".join(
+            "%s:%d" % (g, n) for g, n in sorted(r["supporting_spread"].items()))
     deps = sorted({lab for _, _, d, _ in r["agda_detail"] for lab, _ in d})
     return "%s; names by group %s%s" % ("--cohesion" if coh else "plain cubical", spread,
                                          "; " + ", ".join(deps) if deps else "")
@@ -469,7 +526,14 @@ def constructive_cell(r):
         return "**no**: choice in %s" % ", ".join("`%s`" % n for n in r["agda_choice"])
     if not r["agda_detail"]:
         return "**no**: Lean only"
-    return "yes"
+    kinds = r.get("agda_kind", {})
+    mere = [n for n, *_ in r["agda_detail"] if kinds.get(n) == "mere existence"]
+    out = "yes, explicit term" if not mere else (
+        "yes, explicit term; mere existence (∥ … ∥₁) for %s" % ", ".join("`%s`" % n for n in mere)
+        if len(mere) < len(r["agda_detail"]) else "yes, mere existence only (∥ … ∥₁)")
+    if r["location"] in CONSTRUCTIVE_CAVEATS:
+        out += "; but " + CONSTRUCTIVE_CAVEATS[r["location"]]
+    return out
 
 
 def gtag(r):
@@ -495,7 +559,8 @@ def summary(rows):
     S["lean_names"] = sum(len(r["lean_detail"]) for r in S["lean"])
     S["agda_names"] = sum(len(r["agda_detail"]) for r in S["agda"])
     S["claims"] = [r for r in rows if r["location"] in CONSTRUCTIVE_CLAIMS]
-    S["claims_yes"] = sum(1 for r in S["claims"] if constructive_cell(r) == "yes")
+    S["claims_yes"] = sum(1 for r in S["claims"] if constructive_cell(r).startswith("yes"))
+    S["claims_explicit"] = sum(1 for r in S["claims"] if constructive_cell(r).startswith("yes, explicit"))
     return S
 
 
@@ -520,10 +585,18 @@ def blocks(rows, file_rows, libflags, local):
                "*stated under*: Agda abstracts every parameter of the enclosing module, used or not, "
                "so a dependency can be an over-approximation of what the proof uses."),
          ("p", "**Groups.** A row's group is (a) if it lists Lean names and the highest group among "
-               "its Agda names otherwise; a row with both is `a+X`. Rows whose Agda names fall in "
+               "its Agda names otherwise; a row with both is `a+X`. Names the PaperMap marks "
+               "*(supporting)* (results the row cites without resting on them, such as card 199's "
+               "necessity theorems) are ledgered but do not raise the row's group; the column "
+               "*Agda* shows their groups separately. Rows whose Agda names fall in "
                "different groups are listed below, with the spread."),
          ("table", ["Group", "Meaning"], [["(%s)" % g, t] for g, t in GROUP_TEXT.items()]),
-         ("p", "**The (b) / (c)–(d) boundary.** (b) uses no property of R beyond R♭, which is what "
+         ("p", "**The (b1) / (b2) split.** (b1) is a file without `--cohesion`: no modality occurs, "
+               "and the result is plain Cubical Agda. (b2) is a file with `--cohesion` whose result "
+               "names no axiom of (c) or (d). A `--cohesion` file is (b2) even when the result uses "
+               "no modality: Agda's `--cohesion` is infective, so a file that imports a `--cohesion` "
+               "file (e.g. for a definition in `Cited.agda`) must carry the flag."),
+         ("p", "**The (b) / (c)–(d) boundary.** (b2) uses no property of R beyond R♭, which is what "
                "makes ʃ the shape; it is the cohesion of the modalities alone. (c) adds a property "
                "of the line itself; every (c) dependency found is listed by name. (d) adds a "
                "statement about the model cited from the literature. The vocabulary, matched "
@@ -546,8 +619,8 @@ def blocks(rows, file_rows, libflags, local):
          ("table", ["Row", "Location", "Group", "Names by group", "Names above the row's lowest group"],
           [[r["id"], r["location"], gtag(r),
             " ".join("%s:%d" % kv for kv in sorted(r["agda_spread"].items())),
-            ", ".join("`%s` (%s)" % (n, agda_group(d)) for n, _, d, _ in r["agda_detail"]
-                      if agda_group(d) > min(r["agda_spread"]))]
+            ", ".join("`%s` (%s)" % (n, agda_group(d, c)) for n, _, d, c in r["agda_detail"]
+                      if agda_group(d, c) > min(r["agda_spread"]) and n not in r["supporting"])]
            for r in S["mixed"]])]
     B.append(("h", 2, "Rows whose paper statement claims constructivity"))
     B.append(("p", "Cubical Agda with `--safe` and no postulates is constructive: a result can use "
@@ -558,8 +631,16 @@ def blocks(rows, file_rows, libflags, local):
                    "The rows are those whose statement, proof or a remark about it claims "
                    "constructivity (kept by hand in `CONSTRUCTIVE_CLAIMS`); the abstracts' and "
                    "conclusions' general description of Spectral Realization as \"constructive\" is "
-                   "carried by these rows. %d rows, %d of them certified in Agda."
-              % (len(S["claims"]), S["claims_yes"])))
+                   "carried by these rows. The cell also says what kind of inhabitant the Agda "
+                   "results give: an *explicit term*, or *mere existence* when the conclusion of a "
+                   "result's type is a propositional truncation ∥ … ∥₁ (or ∃), which BHK reads as "
+                   "a proof that a term exists, not as the term. Every Agda result is stated under "
+                   "the parameters of its enclosing modules (the axioms of its group, and the crisp "
+                   "ring R); the library builds no model of them, so an explicit term is explicit "
+                   "relative to those parameters. Where a row's results leave a further input "
+                   "open, the cell says so after \"but\". %d rows, %d of them certified in Agda, "
+                   "%d of these with explicit terms for every result."
+              % (len(S["claims"]), S["claims_yes"], S["claims_explicit"])))
     B.append(("table", ["Row", "Location", "Claim", "Group", "Constructive (Agda)", "Agda results"],
               [[r["id"], r["location"], CONSTRUCTIVE_CLAIMS[r["location"]], gtag(r),
                 constructive_cell(r), ", ".join("`%s`" % n for n, *_ in r["agda_detail"]) or "—"]
@@ -575,9 +656,9 @@ def blocks(rows, file_rows, libflags, local):
                                  for r in rows if pred(r)]))
     B.append(("h", 2, "Agda results of counted rows, with the axiom types in their statements"))
     B.append(("table", ["Row", "Name", "Module", "Group", "Axiom types in the type"],
-              [[r["id"], "`%s`" % n, "`%s`" % m, "(%s)" % agda_group(d),
+              [[r["id"], "`%s`" % n, "`%s`" % m, "(%s)" % agda_group(d, c),
                 ", ".join(lab for lab, _ in d) or "none"]
-               for r in S["agda"] for n, m, d, _ in r["agda_detail"]]))
+               for r in S["agda"] for n, m, d, c in r["agda_detail"]]))
     B.append(("p", "Names the PaperMap lists that Agda does not export (local `where` definitions "
                    "or private names); their rows are ledgered through their other names: %s."
               % ("; ".join("`%s` (%s)" % (n, m) for n, m, _ in local) or "none")))
@@ -665,17 +746,19 @@ def readme_table(rows):
     S = summary(rows)
     o = ["<!-- LEDGER:BEGIN (generated by scripts/ledger.py) -->",
          "| Group | What a result in it may depend on | Counted rows |", "|---|---|---|"]
-    for g in "abcd":
+    for g in GROUP_TEXT:
         o.append("| (%s) | %s | %d |" % (g, GROUP_TEXT[g], S["letters"].get(g, 0)))
     o += ["", "A row with Lean and Agda names counts under both letters. Lean: %d counted rows "
           "(propext %d, Quot.sound %d, Classical.choice %d, none %d). Agda: %d counted rows, %d of "
           "them without `--cohesion`; %d have Agda names in more than one group and are counted "
           "under the highest. Constructivity: %d rows claim it in the paper, and %d of them are "
-          "certified by Agda results with no choice principle (column *constructive (Agda)*). "
+          "certified by Agda results with no choice principle, %d of these with an explicit term "
+          "for every result (column *constructive (Agda)*, which also lists the inputs a row "
+          "leaves open). "
           "Full table: [`docs/Ledger.md`](docs/Ledger.md), and `site/ledger.html` in the blueprint."
           % (len(S["lean"]), S["by_ax"]["propext"], S["by_ax"]["Quot.sound"],
              S["by_ax"]["Classical.choice"], S["no_ax"], len(S["agda"]), S["plain"],
-             len(S["mixed"]), len(S["claims"]), S["claims_yes"]),
+             len(S["mixed"]), len(S["claims"]), S["claims_yes"], S["claims_explicit"]),
           "<!-- LEDGER:END -->"]
     return "\n".join(o)
 
@@ -722,6 +805,33 @@ def with_card_line(text, line):
     return "\n".join(lines)
 
 
+def axioms_cell(r):
+    """The PaperMap's "Axioms used" cell, generated: the axiom types in the statements of the
+    row's Agda names (supporting names apart)."""
+    main = [d for n, _, d, _ in r["agda_detail"] if n not in r["supporting"]] or \
+           [d for _, _, d, _ in r["agda_detail"]]
+    labs = sorted({lab for d in main for lab, _ in d})
+    return "generated (`scripts/ledger.py`): %s" % (", ".join(labs) or "none beyond Cubical Agda")
+
+
+def with_axioms_column(text, rows):
+    """docs/PaperMap.md with every "Axioms used" cell regenerated from the ledger."""
+    by_raw = {r["raw"]: r for r in rows}
+    out, col = [], None
+    for line in text.split("\n"):
+        if line.startswith("| Paper and location"):
+            c = bp.cells(line)
+            col = c.index("Axioms used") if "Axioms used" in c else None
+        elif not line.startswith("|"):
+            col = None
+        elif col is not None and line in by_raw:
+            c = line.split(" | ")
+            c[col] = axioms_cell(by_raw[line])
+            line = " | ".join(c)
+        out.append(line)
+    return "\n".join(out)
+
+
 def with_readme(text, table):
     if "<!-- LEDGER:BEGIN" not in text:
         sys.exit("README.md has no LEDGER markers")
@@ -735,6 +845,7 @@ def main():
     B = blocks(rows, file_rows, libflags, local)
     outputs = {LEAN_OUT: lean_text, MD_OUT: render_md(B), HTML_OUT: render_html(B)}
     outputs[README] = with_readme(open(README, encoding="utf-8").read(), readme_table(rows))
+    outputs[bp.PAPERMAP] = with_axioms_column(open(bp.PAPERMAP, encoding="utf-8").read(), rows)
     for path, line in card_ledger_lines(rows).items():
         outputs[path] = with_card_line(open(path, encoding="utf-8").read(), line)
     for f in file_rows:

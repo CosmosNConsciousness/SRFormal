@@ -19,6 +19,11 @@ counted (it sits with card 167 in "Statements that depend on a cited hypothesis"
 **Agda files:** `agda/SRFormal/Quaternions.agda` (no cited hypothesis),
 `agda/SRFormal/Cohesion/SU2Level.agda`
 
+`Quaternions.agda` uses no modality and no cited field, but it carries `--cohesion`: it imports
+`Sph` and `sumSq` from `Cited.agda`, and Agda's `--cohesion` is infective (a file without the flag
+cannot import one with it; checked in the audit round of 8 December). `π₄≅ℤ` is exported since
+that round, so the ledger reads its type.
+
 ## Paper statement (plain language)
 
 SU(2) is simply connected, so its intrinsic cell is silent. Its bottom homotopy group is
