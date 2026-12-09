@@ -1,6 +1,6 @@
-# Card 214 — The two-level tower run: the U(1) pass, then one promotion to SU(2), up to the step the repository does not have
+# Card 214 — The two-level tower run: the U(1) pass, then one promotion to SU(2), which is passive; the scope boundary of P1–P3
 
-**Status:** proved, and stopped at the step described below. `Cohesion/PromotionPassive.agda`
+**Status:** proved. The run ends at the scope boundary of the repository (below). `Cohesion/PromotionPassive.agda`
 (plain cubical, no `--cohesion`) and `Cohesion/TwoLevel.agda` (`--cohesion`, cited-dependent
 through 𝒞); no postulates, no holes. Written in the round after the paper pass of 9 December
 (item 4).
@@ -78,7 +78,26 @@ TwoLevel m Θ X₂ =
 | "extract … the invariant E … deloop until (halting) holds" (reg^inter seeds level 2) | (6) no extraction with E = ℤ at σ₁ | proved: **the second pass is not seeded** |
 | the second pass at level 2 | — | **not run: stopped here** |
 
-## Where the run stops, and why
+## The scope boundary
+
+**Recorded in the last round before release (item 0).** This run is the boundary of the
+repository's scope, which is P1–P3. On the data P1–P3 produce, the promotion U(1) → SU(2) is
+passive: the promotion datum is contractible and nothing seeds a second pass. That is the
+expected outcome, not a gap to close here:
+- P1 §2.4 (Rem termination-independent): "A promotion may also be silent, when the classifier that
+  enters has cells that are equivalences on the data reached [P5 §4]";
+- P1 §2.3.1: "when simply connected gauge groups are adjoined, data built from connections extend
+  over the product, and it is the arrival of asymmetric test data that exposes the obstruction
+  [P5 §4.2]";
+- per the author, P5's Prop silent states the same for this promotion. P5 is not in the
+  repository (`papers/` holds P1–P3), so the comparison with P5 is on the author's statement and on
+  P1's two sentences above, not checked against P5's text.
+
+Non-passive data, on which the relational cell of s fails to be invertible, are referred by P1 to
+[P5]. They are out of the repository's scope (P4–P5 were dropped at the Stage 26 review; Roadmap,
+"Scope boundary").
+
+## Why the promotion is passive on P1–P3's data
 
 P1's promotion needs, at its fourth step, accumulated data on which the relational cell of s is
 **not** invertible: "the homotopy fiber of the relational cell at the data the tower has
@@ -99,7 +118,7 @@ passive case: "when simply connected gauge groups are adjoined, data built from 
 extend over the product, and it is the arrival of asymmetric test data that exposes the
 obstruction [P5 §4.2]".
 
-**The missing step.** The data X at which the relational cell of s fails to be invertible, and
+**Beyond the scope.** The data X at which the relational cell of s fails to be invertible, and
 which the tower is said to have accumulated by the time SU(2) is appended: P1 Def mech-obs-gen,
 "When the comparison between two distinct symmetries is evaluated on spectral test data
 accumulated across the existing nodes of the tower, an obstruction arises where those data fail to
@@ -109,9 +128,10 @@ computed from those data". P1–P3 do not construct such data. P1 points to [P5 
 test data) and to [P5 Prop 6.1] (SO(1,3) spinors, on which the SU(2) comparison acts on the
 left-handed component alone). On the shape classifiers, such data would have to carry homotopy in
 degree ≥ 3 (for example the test object Disc K(ℤ,4) of Def mech-obs-gen, which is not data level 1
-produces), or be read on the stack BSU(2) rather than its shape. Neither is assumed here.
+produces), or be read on the stack BSU(2) rather than its shape. Neither is assumed here, and
+both belong to [P5].
 
-A second gap, if such data were supplied: card 202's extraction (`ExtractEAll`) needs the source of
+A further step, if such data were supplied (also beyond the scope): card 202's extraction (`ExtractEAll`) needs the source of
 q (k+1)-connected after ʃ, and ʃBU(1) ≃ K(ℤ,2) is not 4-connected. The relative statement for s,
 H⁴(Π(BU(1) × BSU(2)), ΠBU(1)) ≅ Hom(ℤ, ℤ), is not in the repository.
 
@@ -136,7 +156,8 @@ H⁴(Π(BU(1) × BSU(2)), ΠBU(1)) ≅ Hom(ℤ, ℤ), is not in the repository.
 
 ## Differences from the paper
 
-1. The run stops before the second pass; the paper describes the promotion as seeding it.
+1. The run ends at the passive promotion. P1 describes promotions in general as seeding the next
+   level; for this promotion on P1–P3's data P1 itself says it is silent (above).
 2. The shape classifiers stand for the stacks (above).
 3. The paper's second level at SU(2) is the relational Higgs mechanism of [P5]; nothing of [P5] is
    formalized.
