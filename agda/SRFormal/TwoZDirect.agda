@@ -178,3 +178,28 @@ direct≡ℤroute∘- = ⊎-rec (λ h → ⊥-rec (contra (h ∣ ∣_∣ₕ ∣�
   contra h = posNotnegsuc 1 0
     (sym eQ ∙ cong e (sym (sym direct-gen ∙ h ∙ ℤroute-gen))
      ∙ IsGroupHom.presinv (snd π₂K₂) ∣ Q₀ ∣₂ ∙ cong Cubical.Data.Int.-_ eQ)
+
+------------------------------------------------------------------------
+-- P1 Lem two-Z by the paper's own chain (re-sync of 9 December, card 206):
+--   H̃¹(S¹) →Σ H̃²(S²) ≅ [S², K(ℤ,2)]_* ≅ π₂ K(ℤ,2),
+-- the right-hand identification being the direct one above (no route through ℤ).
+
+open import SRFormal.Suspension using (Σ-GroupIso ; two-Z ; two-Z-def ; two-Z-charge ; χ₁)
+
+two-Z-direct : GroupIso (coHomGr 1 (S₊ 1)) (πGr 1 K₂∙)
+two-Z-direct = compGroupIso Σ-GroupIso H²S²≅π₂K₂-direct
+
+-- card 81's route through ℤ is two-Z-direct after −ₕ
+two-Z-direct≡two-Z∘- : (c : coHom 1 (S₊ 1))
+  → Iso.fun (fst two-Z-direct) c ≡ Iso.fun (fst two-Z) (-ₕ c)
+two-Z-direct≡two-Z∘- c =
+    direct≡ℤroute∘- (Iso.fun (fst Σ-GroupIso) c)
+  ∙ cong (Iso.fun (fst H²S²≅π₂K₂)) (sym (IsGroupHom.presinv (snd Σ-GroupIso) c))
+
+-- the charge: under card 81's ℤ-coordinate on π₂K₂ the direct chain sends charge n to −n
+two-Z-direct-charge : (c : coHom 1 (S₊ 1))
+  → Iso.fun (fst π₂K₂) (Iso.fun (fst two-Z-direct) c) ≡ - (Iso.fun (fst χ₁) c)
+two-Z-direct-charge c =
+    cong (Iso.fun (fst π₂K₂)) (two-Z-direct≡two-Z∘- c)
+  ∙ two-Z-charge (-ₕ c)
+  ∙ IsGroupHom.presinv (snd χ₁) c

@@ -2,8 +2,9 @@
 
 **Status: draft for the author's review. Not published, not tagged, not sent anywhere.**
 State of `main` on 9 December 2026, after the read-only audit of 82a1779 and the four pull
-requests that answer it (#67–#70, §6). The papers are the texts of 2 December 2026, with the decisions of
-3 December. No paper file was edited. The repository is prepared for an outside, read-only audit
+requests that answer it (#67–#70, §6), and the rounds of 9 December (#71–#75 and after). The papers are the
+texts of 9 December 2026 (the paper pass of 9 December, Digest §28), installed under `papers/` in the
+re-sync of 9 December. No paper file was edited. The repository is prepared for an outside, read-only audit
 (one was made of 82a1779; `docs/Audit.md`, last section): the README opens with what is proved, the ledger summary and the foundations caveats, in that
 order.
 
@@ -29,20 +30,22 @@ cards.
 | of which with an extra hypothesis or restricted (e.g. at U(1), or 1-categorical) | 31 | 18 | 14 | 63 |
 | **Second row** of a counted statement (class (a′), not counted again) | 1 | 2 | 1 | 4 |
 | **Specified** (a definition, or a restatement of Mathlib or of a counted row) | 20 | 12 | 11 | 43 |
-| **Out of reach** | 2 | 1 | 0 | 3 |
+| **Out of reach** | 1 | 1 | 0 | 2 |
 | **Pending** (definitions not yet stated; author's claims in remarks) | 1 | 3 | 1 | 5 |
 | **Not a target** (interpretive, metatheoretic, or needing choice) | 1 | 1 | 1 | 3 |
-| **Cited** (a cited result, recorded as a hypothesis, not counted) | 5 | 2 | 0 | 7 |
+| **Cited** (a cited result, recorded as a hypothesis, not counted) | 6 | 2 | 0 | 8 |
 
 Of the 102 counted rows, 72 are proved in Lean and 30 in Cubical Agda (by where the row was first
 proved). Two Lean rows now also have Agda proofs (§2). `scripts/Axioms.lean` prints the axioms of
 896 Lean results. There are 118 cards in `cards/` (Lean) and 90 in `agda/cards/` (Agda).
 Three further rows, from P4 Thm 8.1, are not counted.
 
-The three out-of-reach rows:
+The two out-of-reach rows:
 - P1 Lem lem:compactness-failure (i), (ii);
-- P1 Lem lem:dcart and the Assumption after it;
 - P2's quantum BV pushforward.
+
+P1 Lem lem:dcart and its Assumption were out of reach until the re-sync of 9 December; the
+9 December text replaces them by cited facts (P1 §2.2, card 187), now among the cited rows.
 
 The five pending rows are remarks:
 - P1 Rem left-corner-real;
@@ -139,7 +142,12 @@ and Def 2.3 (the charge of a level), were given rows as specified definitions (c
 
 ## 4. Findings sent back to the papers
 
-These are proposals for the author. The papers were not edited.
+These are proposals for the author. The papers were not edited. **The 9 December text addresses
+findings 1, 2, 3, 5, 6 and 7** (re-sync of 9 December): P2 §6.6.1 drops the K̂ replacement, states
+what K̂² = 0 is used for, cites Berglund's Thm 1.5 "coefficientwise in ϰ" with a finiteness
+sentence; P1 §2.4.4 adds "The invariant is E = π₁G"; P1 Thm 3.3 (i) reads "finitely generated";
+P3 Lem 3.1 deloops E with id_E ∈ Hom(E, E). Finding 4 is about a source, not the papers. The
+findings are kept below as sent.
 
 1. **P2 §6.6, the K̂² sentence (card 185).** "The perturbed $i_\delta$, $p_\delta$ and
    $\partial_B^\delta$ do not use $\hat K^{2}=0$, which only $K_\delta$ requires" is false for

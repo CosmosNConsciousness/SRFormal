@@ -10,7 +10,13 @@ Proof: "The right-hand identification is the defining property of the Eilenberg-
 $\pi_2(K(\mathbb{Z},2))\cong[S^2,K(\mathbb{Z},2)]_*\cong\widetilde H^2(S^2;\mathbb{Z})$, together with
 \eqref{eq:u1-shape}."
 
-**Agda file:** `agda/SRFormal/TwoZDirect.agda`
+**Agda file:** `agda/SRFormal/TwoZDirect.agda`; the re-base on ʃBU(1) in
+`agda/SRFormal/Cohesion/Rebase.agda` (`--cohesion`).
+
+**Since the re-sync of 9 December this card is the formalization of the lemma (row r101).** The
+9 December text keeps the proof's chain π₂(K(ℤ,2)) ≅ [S², K(ℤ,2)]_* ≅ H̃²(S²), the direct route.
+`two-Z-direct` composes the suspension with it; card 81's route through ℤ (`two-Z`) is auxiliary,
+equal to `two-Z-direct` after −ₕ (`two-Z-direct≡two-Z∘-`).
 
 ## Agda statements
 
@@ -25,6 +31,14 @@ direct-gen         : D ∣ ∣_∣ₕ ∣₂ ≡ ∣ sym Q₀ ∣₂
 direct≡ℤroute∘-    : (x : coHom 2 (S₊ 2)) → D x ≡ Iso.fun (fst H²S²≅π₂K₂) (-ₕ x)
 -- D = Iso.fun (fst H²S²≅π₂K₂-direct); H²S²≅π₂K₂ = χ₂ ⨾ π₂K₂⁻¹ is card 81's route through ℤ;
 -- Q₀ = c⁻¹ ∙∙ cong σ loop ∙∙ c, with σ = Kn→ΩKn+1 1 and c = Kn→ΩKn+10ₖ 1
+
+-- the lemma's chain (re-sync of 9 December)
+two-Z-direct          : GroupIso (coHomGr 1 (S₊ 1)) (πGr 1 K₂∙)       -- Σ-GroupIso ⨾ H²S²≅π₂K₂-direct
+two-Z-direct≡two-Z∘-  : (c : coHom 1 (S₊ 1)) → Iso.fun (fst two-Z-direct) c ≡ Iso.fun (fst two-Z) (-ₕ c)
+two-Z-direct-charge   : (c : coHom 1 (S₊ 1)) → Iso.fun (fst π₂K₂) (Iso.fun (fst two-Z-direct) c) ≡ - (Iso.fun (fst χ₁) c)
+-- Cohesion/Rebase.agda, with the shape corner ʃBU(1) ≃ K(ℤ,2) (eq. u1-shape):
+two-Z-direct-ʃ        : GroupIso (coHomGr 1 (S₊ 1)) (πGr 1 ʃBU1∙)    -- two-Z-direct ⨾ πK₂≅πʃ
+two-Z-direct-ʃ-charge : (c : coHom 1 (S₊ 1)) → Iso.fun (fst π₂ʃBU1≅ℤ) (Iso.fun (fst two-Z-direct-ʃ) c) ≡ - (Iso.fun (fst χ₁) c)
 ```
 
 ## Proof
@@ -51,6 +65,8 @@ merid a ∙ merid(base)⁻¹). So D sends the class of ∣_∣ₕ to flipSquare 
 | `H²S²≅π₂K₂-direct`, `direct-based` | essential | "π₂(K(ℤ,2)) ≅ [S², K(ℤ,2)]_* ≅ H̃²(S²; ℤ)", as a group iso, not through ℤ. |
 | `direct≡ℤroute∘-`, `direct-gen`, `ℤroute-gen`, `direct-vs-ℤ` | essential | "canonically identified": the canonical (direct) iso compared with card 81's route through ℤ. |
 | `K₂-HSpace`, `K₂-conn` | supporting | K(ℤ,2) as a connected H-space. |
+| `two-Z-direct`, `two-Z-direct-ʃ` | essential | the lemma's display, H̃¹(S¹) →Σ H̃²(S²) ≅ π₂(ΠÊ_ω), with the proof's chain and eq. (u1-shape) (re-sync of 9 December). |
+| `two-Z-direct≡two-Z∘-`, `two-Z-direct-charge`, `two-Z-direct-ʃ-charge` | essential | the sign against card 81's ℤ-coordinate: charge n goes to −n there. |
 
 **Non-vacuity.** `direct-gen` evaluates the iso on the generator; Q₀ ≠ Q₀⁻¹ in π₂ (they map
 to 1 and −1 in ℤ).
@@ -63,9 +79,15 @@ to 1 and −1 in ℤ).
    outer loop, and the delooping K₁ ≃ ΩK₂ reads it as the inner one; the transposition of a
    2-loop is its inverse. Card 81's `two-Z` and its re-base are bijections either way; their
    sign is a convention. P1's Lem two-Z is unaffected.
-2. The corner is K(ℤ,2) (`coHomK 2`), as card 81. The re-base on ʃBU(1) (card 81's
-   `two-Z-ʃ`) is not restated with the direct iso.
+2. The corner is K(ℤ,2) (`coHomK 2`), as card 81; since the re-sync of 9 December it is also
+   restated on ʃBU(1) (`two-Z-direct-ʃ`, `--cohesion`). Still restricted as card 81's row:
+   π₀(Gau(P)) ≅ H̃¹(S¹) needs the smooth gauge group, and the corner is the unstable ʃBU(1), not
+   the spectrum Π Ê_ω.
+3. **Which charge.** In the direct identification the charge of a class is its image in
+   π₂(K(ℤ,2)) itself; read in card 81's coordinate π₂K₂ ≅ ℤ (the delooping K₁ ≃ ΩK₂), it is −n.
+   Nothing in P1 fixes that coordinate, so no paper sentence is affected.
 
-History: 2026-12-09, round of 9 December (item 5).
+History: 2026-12-09, round of 9 December (item 5); re-sync of 9 December (item 1(c)): the lemma's
+chain `two-Z-direct`, its sign, and the re-base on ʃBU(1).
 
 **Sign-off:** ☒ approved — 2026-12-02 (under the standing sign-off of 3 December for statements of the 2 December text; card written 2026-12-09)

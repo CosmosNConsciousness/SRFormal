@@ -105,4 +105,6 @@ which the replacement supplies."
    commutative ring.
 2. **δ is linear here.** A linear perturbation is a special case of the paper's δ.
 
+**Re-sync of 9 December.** The finding is addressed: the 9 December text reads "That the perturbed $i_\delta$, $p_\delta$ are chain maps and $(\partial_B^\delta)^{2}=0$ does not use $\hat K^{2}=0$; the identities $p_\delta i_\delta=\id$, $\hat K i_\delta=0$ and $p_\delta\hat K=0$, and with them the side conditions of $K_\delta$, do." Both halves are this card's statements (the chain-map half in general, the other half by the counterexample).
+
 **Sign-off:** ☒ approved — 2026-12-02

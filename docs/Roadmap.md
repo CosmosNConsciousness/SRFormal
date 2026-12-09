@@ -844,8 +844,9 @@ Agda)". They are listed here and not attempted. Where Stage 8 proves the homotop
 Cubical Agda, the row says so.
 
 This is the table of Stage 11. Several items have moved since, and the current out-of-reach rows
-are the three of the PaperMap (P1 Lem compactness-failure (i), (ii); P1 Lem dcart and the
-Assumption after it; P2's quantum BV pushforward). In particular: the shape modality and
+are the two of the PaperMap (P1 Lem compactness-failure (i), (ii); P2's quantum BV pushforward).
+P1 Lem dcart and its Assumption left the list at the re-sync of 9 December: the 9 December text
+replaces them by cited facts (card 187). In particular: the shape modality and
 cohesion are a synthetic layer (Stages 12–16, `--cohesion`); U(1) is the synthetic R/ℤ; the
 Atiyah algebroid is proved on charts and P1 Thm 5.1 and the BRST corollaries are counted
 restricted (Stage 25, Step 5); P3 Rem 6.3 is counted in its 1-categorical form (card 142); P3
@@ -857,7 +858,7 @@ U(1) cell (card 201).
 |---|---|---|
 | The shape modality Π and cohesion | P1 throughout, P3 | cohesive ∞-toposes |
 | Eilenberg–MacLane spaces as homotopy types K(ℤ, n) | P1 §2.4.4, §4.1; P3 §4 | EM spaces as ∞-groupoids or homotopy types. In Cubical Agda the library has them; Stage 8 uses them (cards 81–87), and Stage 10 proves their recognition theorem (cards 95–96). |
-| The suspension identification | P1 Lem two-Z | stable homotopy, suspension isomorphisms. Done in Cubical Agda (Stage 8, card 81), with the shape corner modelled by K(ℤ,2); the direct H²(S²) ≅ π₂ and its sign against the route through ℤ: card 206 (round of 9 December). |
+| The suspension identification | P1 Lem two-Z | stable homotopy, suspension isomorphisms. Done in Cubical Agda (Stage 8, card 81), with the shape corner modelled by K(ℤ,2); the direct H²(S²) ≅ π₂ and its sign against the route through ℤ: card 206 (round of 9 December); since the re-sync of 9 December card 206's `two-Z-direct` (also on ʃBU(1)) is the lemma's formalization and card 81's route is auxiliary. |
 | The encode–decode proof of ΩS¹ ≃ ℤ in Lean | P1 §4.1 | HoTT (univalence, higher inductive types). The classical π₁(S¹) ≅ ℤ *is* in Mathlib; see Stage 3. Done in Cubical Agda (Stage 8, card 80). |
 | π₀(Gau(P)) ≅ [ΠX, K(ℤ,1)] ≅ H¹(ΠX; ℤ) for general X | P1 Lem large-gauge-charge | shape, EM spaces, gauge groups of bundles. Done only at X = C_N (Stage 3), and in homotopy form at X = S¹ in Cubical Agda (Stage 8, card 82). |
 | Lurie's theorem (E₁-algebras as locally constant factorization algebras on ℝ) | P2 §5 | ∞-operads, factorization algebras |

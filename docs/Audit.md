@@ -659,3 +659,30 @@ Requested: five items in order, with a full check before each merge.
   (b) `σʃ⁻¹-class` is stated in π₀(S¹ → ʃU(1)) (done with item 1). (c) r094 (card 205): the
   vertices of every order of the gauge generator vanish for commutative R (`vertexB_comm`,
   `genB_comm`), so ℓ_k = 0 for every k ≥ 2 in that component (Lean).
+
+## Re-sync to the paper text of 9 December (item 1 of the round after the paper pass)
+
+The papers under `papers/` are the texts of 9 December (Digest §28). No paper file was edited;
+the three uploaded texts replace the 2 December ones, as at the decisions of 3 December.
+
+- **(a) P1 §2.2 (option C), card 187.** The base is E_dSt = Sh_∞(Cart_ℑ), with its cohesion cited
+  to DCCT Prop 4.4.8, §4.5, Def 3.4.17 and Prop 3.4.18. The Lemma "The site dCart" and the
+  Assumption are gone; the derived site appears only in E^der = Sh_∞(dCart), into which E_dSt
+  embeds fully faithfully (Stacks 00XT; Alfonsi–Young Prop 3.24), with no cohesion claimed.
+  Card 187 is a cited fact; its row moves from "Out of reach" to the cited rows, with P1 §3.1.3
+  (dCrit in E^der) and P2 §1 as further locations. Out of reach 3 → 2, cited 7 → 8. No formal
+  statement uses E^der; the formal disk is an object of Cart_ℑ, and the rows on Λ and the input
+  are unaffected.
+- **(b) Rows checked against the new quotes.** A script compared every 7-word window of the
+  changed lines of the 2 December text against the PaperMap and all cards; the rows that quoted
+  changed text are re-quoted: P1 Thm 3.3 (i), P1 §2.4.4, P2 §6.6 (two rows), P3 Lem 3.1, P3 Thm 4.1
+  (Φ into Ω²K(ℤ,2)), and the lemma dcart row. Cards 179, 183, 185, 189, 190, 191, 193, 198 and 202
+  carry a "Re-sync of 9 December" note. The paper findings on these sentences (P1 §2.4.4, P1 Thm
+  3.3 (i), P2 §6.6's K̂² sentence and L∞ clause, P3 Lem 3.1, P2's coefficientwise convention) are
+  addressed by the new text. Changed sentences with no row (P1 §2.1's freeness of ℕ, P1 §3.4's
+  η_O · σ⁻¹ : refl_A ⇒ refl_A, P3's abstract and §1.1, P3 Thm 3.5's "on 2-cells") are consistent
+  with the cards (cards 201, 204 state the 2-loop form).
+- **(c) Lem two-Z (r101).** The lemma's chain is the direct route: `two-Z-direct` = Σ followed by
+  card 206's χ-iso, re-based on ʃBU(1) (`two-Z-direct-ʃ`). Card 81's route through ℤ is
+  auxiliary: `two-Z-direct≡two-Z∘-`, and in card 81's ℤ-coordinate the direct chain sends charge
+  n to −n (`two-Z-direct-charge`, `two-Z-direct-ʃ-charge`).
