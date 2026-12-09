@@ -71,6 +71,8 @@ two-Z-charge : (c) → Iso.fun (fst π₂K₂) (Iso.fun (fst two-Z) c) ≡ Iso.f
 3. **π₂(Π Ê_ω) is π₂(K(ℤ,2)),** with the shape corner modelled by K(ℤ,2). The identification
    H²(S²) ≅ π₂(K(ℤ,2)) goes through ℤ (`H²S²≅π₂K₂`), not through the paper's
    [S², K(ℤ,2)]_* ≅ H̃²(S²) (the defining property of K(ℤ,2)). Both are isomorphisms with ℤ.
+   Card 206 (round of 9 December) proves the paper's direct iso (`H²S²≅π₂K₂-direct`) and that
+   it is `H²S²≅π₂K₂` composed with −ₕ (`direct≡ℤroute∘-`): the two differ by a sign convention.
 4. **Out of reach:**
    - π₀(Gau(P)) ≅ H̃¹(S¹), since Gau(P) is the smooth gauge group of a principal U(1)-bundle. The
      homotopy form at X = S¹ is card 82.
@@ -92,7 +94,7 @@ two-Z-ʃ-charge : Iso.fun (fst π₂ʃBU1≅ℤ) (Iso.fun (fst two-Z-ʃ) c) ≡ 
 - The shape corner is now ʃBU(1), shown to be K(ℤ,2) from the axioms (card 108), not a model.
   Σ still sends n to n.
 - **Still restricted:** π₀(Gau(P)) ≅ H̃¹(S¹) needs the smooth gauge group; H²(S²) ≅ π₂ goes
-  through ℤ (χ₂ and π₂K₂ are not compared directly); and the corner is the unstable space ʃBU(1) ≃∙ K(ℤ,2), not the spectrum Π Ê_ω. (Since card 111
+  through ℤ here, and card 206 compares χ₂ and π₂K₂ directly (they differ by −1); and the corner is the unstable space ʃBU(1) ≃∙ K(ℤ,2), not the spectrum Π Ê_ω. (Since card 111
   ʃBU(1)_conn ≃∙ ʃBU(1), and since card 163 Π Ê_ω ≃ Σ²Hℤ as spectra; this card is not re-stated
   on the spectrum.)
 - **Axioms used:** crisp Id-, truncation- and S¹-induction; the line R with characteristic 0; real cohesion in both directions (card 104). Kock–Lawvere is not used.

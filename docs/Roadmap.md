@@ -857,7 +857,7 @@ U(1) cell (card 201).
 |---|---|---|
 | The shape modality Π and cohesion | P1 throughout, P3 | cohesive ∞-toposes |
 | Eilenberg–MacLane spaces as homotopy types K(ℤ, n) | P1 §2.4.4, §4.1; P3 §4 | EM spaces as ∞-groupoids or homotopy types. In Cubical Agda the library has them; Stage 8 uses them (cards 81–87), and Stage 10 proves their recognition theorem (cards 95–96). |
-| The suspension identification | P1 Lem two-Z | stable homotopy, suspension isomorphisms. Done in Cubical Agda (Stage 8, card 81), with the shape corner modelled by K(ℤ,2). |
+| The suspension identification | P1 Lem two-Z | stable homotopy, suspension isomorphisms. Done in Cubical Agda (Stage 8, card 81), with the shape corner modelled by K(ℤ,2); the direct H²(S²) ≅ π₂ and its sign against the route through ℤ: card 206 (round of 9 December). |
 | The encode–decode proof of ΩS¹ ≃ ℤ in Lean | P1 §4.1 | HoTT (univalence, higher inductive types). The classical π₁(S¹) ≅ ℤ *is* in Mathlib; see Stage 3. Done in Cubical Agda (Stage 8, card 80). |
 | π₀(Gau(P)) ≅ [ΠX, K(ℤ,1)] ≅ H¹(ΠX; ℤ) for general X | P1 Lem large-gauge-charge | shape, EM spaces, gauge groups of bundles. Done only at X = C_N (Stage 3), and in homotopy form at X = S¹ in Cubical Agda (Stage 8, card 82). |
 | Lurie's theorem (E₁-algebras as locally constant factorization algebras on ℝ) | P2 §5 | ∞-operads, factorization algebras |

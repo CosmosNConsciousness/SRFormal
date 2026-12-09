@@ -93,6 +93,7 @@ cards 00–79. Cards 80–89, 91–93, 95–100 and 103 are Agda cards (90, 94, 
 | `SRFormal/Feasibility.agda` | The feasibility check: the library's ΩS¹ ≃ ℤ | — |
 | `SRFormal/Circle.agda` | P1 §4.1: ΩS¹ ≃ ℤ by encode–decode, decode n = loopⁿ | 80 |
 | `SRFormal/Suspension.agda` | P1 Lem two-Z: the suspension isomorphism, its naturality, charge n ↦ n, π₂(K(ℤ,2)) ≅ ℤ | 81 |
+| `SRFormal/TwoZDirect.agda` | H²(S²) ≅ π₂(K(ℤ,2)) directly (K₂ an H-space, Eckmann–Hilton); it is card 81's route through ℤ composed with −ₕ | 206 |
 | `SRFormal/LargeGauge.agda` | P1 Lem large-gauge-charge, homotopy form: π₀(S¹ → K(ℤ,1)) ≅ H¹(S¹) ≅ ℤ | 82 |
 | `SRFormal/Delooping.agda` | P3 Lem 3.1: E ≅ π_{k+1}(K(E,k+1)), generic over loop spectra | 83 |
 | `SRFormal/Witness.agda` | Generic lemmas on a group isomorphism G ≅ π_{k+1}(A) (classes, loops, inverses, cancellation) | 84–87 |

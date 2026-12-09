@@ -36,7 +36,7 @@ cards.
 
 Of the 102 counted rows, 72 are proved in Lean and 30 in Cubical Agda (by where the row was first
 proved). Two Lean rows now also have Agda proofs (§2). `scripts/Axioms.lean` prints the axioms of
-890 Lean results. There are 117 cards in `cards/` (Lean) and 84 in `agda/cards/` (Agda).
+896 Lean results. There are 118 cards in `cards/` (Lean) and 90 in `agda/cards/` (Agda).
 Three further rows, from P4 Thm 8.1, are not counted.
 
 The three out-of-reach rows:
@@ -197,6 +197,19 @@ These are proposals for the author. The papers were not edited.
    prove that case without choice. Proposed: replace "free" by "finitely generated" (PaperMap,
    "Paper findings").
 
+6. **P3 Lem 3.1, B^{k+1}(π₀hofib) (card 202).** The general-k statement needs E, not π₀hofib:
+   π₀hofib ≅ Hom(E, E), which differs from E for non-cyclic E in every degree k. Same point as
+   finding 2, at every level. Proposed: write B^{k+1}E and identify the class with id_E ∈ Hom(E, E).
+7. **P2, the coalgebra on Π_m Sym^m (card 198 Differences 5).** P2 does not say whether its
+   coalgebra on Π_m Sym^m is completed or taken coefficientwise in ϰ. Literally, the number
+   operator's inverse is not defined at ϰ = 1 (Pascal-matrix obstruction) and the ⊕_m instance does
+   not give local nilpotence. Proposed: state "coefficientwise in ϰ" with the replacement of finding 3.
+
+Not findings (sign and scope notes): the direct identification H²(S²; ℤ) ≅ π₂K₂ by χ is the
+negative of card 81's route through ℤ (card 206); lem:two-Z says "canonical" without fixing a sign,
+so this is a convention, not an error. P3 Thm 4.6's χ is proved a bijection (card 203); its
+agreement with card 100's group isomorphism is not proved.
+
 Not a finding: P1 Def 2.7 describes reg^inter externally, as a map of the slice picture; the
 formalization states it internally, as a morphism over the product context (card 125). This is a
 difference of presentation, recorded on card 125, not an error in P1.
@@ -234,9 +247,15 @@ difference of presentation, recorded on card 125, not an error in P1.
 | #68 | Item 2: one counting rule (one row per paper statement); new totals (§1) |
 | #69 | Item 3: r132, R = ℤ (card 200), cards 199, 198, 197, [η]_O, card 125 |
 | #70 | Item 4: stale documentation |
+| #71 | Round of 9 Dec, item 1: the tower's cell at U(1) and its class = [η]_O from g; Bidirectional Stability on the cell (card 201) |
+| #72 | Item 2: Lem 3.1 and Thm 4.6 for every k ≥ 1, E abelian, via K(G,n); instance at SU(2) (cards 202, 203) |
+| #73 | Item 3, stalled: the Pascal-matrix obstruction to `CoalgNumber` on Π_m Sym^m (card 198 Differences 5, `HPLCoalgebra.md` §6, §9) |
+| #74 | Item 4: Defect, ReturnPath, ChargeConcat on ʃBU(1)_conn; card 197's `Hexagon` = the shared hexagon (card 204) |
+| #75 | Item 5: χ₂ against π₂K₂ directly (card 206); ℓ_k = 0 for k ≥ 3 at abelian 𝔤 (card 205) |
 
 Groups after #66: (a) 80, (b) 13, (c) 17, (d) 5. After #70, with FormData in (d), the split of
 (b), and the counting rule: (a) 72, (b1) 8, (b2) 2, (c) 12, (d) 10.
+After #75 the groups are unchanged; the new names sit in rows already in their group.
 
 ## 7. Documents that describe an earlier state
 

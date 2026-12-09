@@ -650,3 +650,12 @@ Requested: five items in order, with a full check before each merge.
   `Cohesion/HexagonU1Bridge.agda` applies card 197's `gaugeFixed-exists` to card 116's U(1)
   hexagon. The additive Synthesis maps at U(1) still need π₀Becoming finitely generated (card 197,
   Differences 4).
+- **Item 5: the small deferred items.** (a) r101 (card 206): H²(S²) ≅ π₂(K(ℤ,2)) proved directly,
+  the paper's π₂(K(ℤ,2)) ≅ [S², K(ℤ,2)]_* ≅ H̃²(S²). K(ℤ,2) is a connected H-space, and card 100's
+  Eckmann–Hilton comparison is a group iso since +ₕ is pointwise. Compared with card 81's route
+  through ℤ, it is that route composed with −ₕ (`direct≡ℤroute∘-`): on the generator ∣_∣ₕ the
+  direct iso gives flipSquare Q₀ = Q₀⁻¹ and the ℤ route gives Q₀. This is a sign convention (the
+  meridian of S² is the outer loop for one, the inner for the other), not a paper error.
+  (b) `σʃ⁻¹-class` is stated in π₀(S¹ → ʃU(1)) (done with item 1). (c) r094 (card 205): the
+  vertices of every order of the gauge generator vanish for commutative R (`vertexB_comm`,
+  `genB_comm`), so ℓ_k = 0 for every k ≥ 2 in that component (Lean).
