@@ -44,7 +44,7 @@ plain: For SU(2), whose first nontrivial homotopy group is π₃ ≅ ℤ, the sh
 ## lead: The k = 0 case (card 186)
 key: thm:charge-witness-general
 rows: P3 Thm 4.6 (thm:charge-witness-general), EM part ;; P3 Lem 3.1 (lem:delooping-id)
-plain: For k = 0, any group E: the first delooping BE has π₁ ≅ E and Φ(n) is the n-fold concatenation of the generating loop; for k ≥ 1 the group must be abelian.
+plain: For k = 0, any group E, abelian or not: the first delooping BE has π₁ ≅ E, and Φ₀(e) is the based loop emloop(e), which cancels with emloop(e⁻¹). For k ≥ 1 the group must be abelian. (At U(1), k = 1 and E = ℤ, Φ(n) is the n-fold concatenation of the degree-one 2-loop.)
 
 ## def:identity-type
 rows: P3 Def identity-type (Semantic Identity Type in DCCT)
@@ -60,7 +60,7 @@ plain: The charge of a level is the group of large gauge transformations modulo 
 
 ## rem:spec-correction
 status: remark; claim covered (remark audit)
-cards: 27
+cards: 27, 81, 128, 129
 plain: The charge is not the holonomy: holonomy is a continuous phase, the charge is the integer lattice in its kernel.
 
 ## def:forward-arrow
@@ -96,7 +96,7 @@ plain: The roundtrip is about the shape component, not about transporting the ch
 
 ## rem:flatness-holds
 status: remark; claim covered (remark audit)
-cards: 36, 55
+cards: 23, 36, 55, 56, 168
 plain: On the one-dimensional base C_N curvature vanishes, and the winding connections have trivial holonomy.
 
 ## thm:bidirectional

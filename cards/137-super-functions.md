@@ -44,7 +44,9 @@ theorem SDer_ext                                     -- a superderivation is fix
 ## Differences from the paper
 
 1. **Parity only, no ℤ ghost-number grading.** Signs depend only on parity (ghost number mod 2);
-   ghost numbers are recorded in the cards, not in Lean.
+   ghost numbers are recorded in the cards, not in Lean. (Since Step 1 of 3 December the ℤ grading
+   is in Lean for P2's odd BV model: `Ngh` and `Ngh_sBV`, `BV/GhostNumber.lean`, card 139, row r050.
+   This card's algebra is unchanged.)
 2. **Polynomial (or truncated) functions,** not formal power series in the even coordinates. Card 140
    uses polynomials over ℚ[ϰ]/(ϰᴺ), P2's interaction parameter truncated.
 

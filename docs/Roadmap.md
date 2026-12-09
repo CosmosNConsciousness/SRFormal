@@ -13,6 +13,13 @@ with an extra hypothesis or in a restricted form, which its card records. The it
 reach** are those for which Mathlib (or the cubical library) lacks the theory. They are listed
 per stage, in the final list after Stage 10 and in the final table, and were not attempted.
 
+**Current status (9 December 2026).** The paragraph above is the status after Stage 11. Since
+then Stages 12–26, Steps 0–9 of 3 December, the rounds after the reviews of #55–#58 and #59–#63,
+and the four pull requests answering the read-only audit of 82a1779 (#67–#70) are done. The
+counts are in `docs/PaperMap.md` (Summary): 102 counted rows (72 Lean, 30 Agda; 39 as stated,
+63 restricted), 4 second rows, 43 specified, 3 out of reach. Ledger groups of the counted rows:
+(a) 72, (b1) 8, (b2) 2, (c) 12, (d) 10. Step 10 has not started.
+
 The rules are the same as before. Work from the papers' exact statements. Where a statement is
 false or needs an extra hypothesis, prove the corrected version and record it in the card's
 "Differences" section. No `sorry`, no new axioms, and `#print axioms` shows only `propext`,
@@ -436,7 +443,8 @@ upstreaming on hold.
 | M5 | the lattice master action: master equation and `Q_S² = 0` order by order in ϰ (`BV/MasterLinear.lean`, `BV/LatticeLinfty.lean`); the homotopy Jacobi identity on P2's inputs (`HDA/HomotopyJacobi.lean`), card 141 |
 | M6 | cards, PaperMap (P2: 44 counted, 5 out of reach), Audit, blueprint |
 
-**Paper finding, awaiting the author (card 141):** P2 §sec:sdr-lift, "whose restriction to the field
+**Paper finding (card 141), resolved in the 2 December text, which uses ghosts based at v₀,
+c(v₀) = 0:** P2 §sec:sdr-lift, in the earlier text, "whose restriction to the field
 sector Ω⁰_red ⊗ 𝔤 ⊕ Ω¹ ⊗ 𝔤 …": for non-abelian 𝔤 the reduced ghosts are not closed under the
 bracket.
 
@@ -702,10 +710,11 @@ external (∞,1)-layer, after the author has coordinated with InfinityCosmos. On
   - `scripts/ledger.py` and `scripts/Ledger.lean` (generated); `docs/Ledger.md`,
     `site/ledger.html`; README summary and "The Agda–Lean seam"; a ledger line in every card;
     `scripts/check.sh` runs `ledger.py --check`.
-  - Groups of the 113 counted rows: (a) 80, (b) 11, (c) 13, (d) 9.
+  - Groups of the 113 counted rows: (a) 80, (b) 11, (c) 13, (d) 9 (then; for the current groups
+    see the status paragraph at the top).
 
 - **Item 2 after Step 7 of 3 December. Done** (the P3 page, `site/p3.html`).
-  - Every numbered P3 statement (42) with its rows, status, ledger group, cards, a plain line and
+  - Every numbered P3 statement (41; this line first said 42, a miscount) with its rows, status, ledger group, cards, a plain line and
     the text of 2 December; `blueprint.py --check` fails if a statement or a P3 row is unassigned.
   - Open: Defs 2.1 and 2.3 have no PaperMap row (not classified). Done in item 4 after the
     review of #55–#58 (cards 194, 195, specified).
@@ -721,7 +730,7 @@ external (∞,1)-layer, after the author has coordinated with InfinityCosmos. On
   - Left: a proof of that (a candidate mechanism: K̂ = ∫₀¹ H_t dt, H_t the coderivation of K
     along Ŝ((1−t) + t·ip)). Done on paper in the next item.
 
-- **Item 1 after the review of #55–#58. Done on paper, not formalized** (P2's L∞-morphism
+- **Item 1 after the review of #55–#58. Done on paper; formalized since #64 in the item below** (P2's L∞-morphism
   claim): [`HPLCoalgebra.md`](HPLCoalgebra.md). K̂ = D_K/N; i_δ, p_δ coalgebra maps and ∂_B^δ a
   coderivation in all arities; Berglund (AGT 2014) Thm 1.5 covers P2's construction exactly; the
   replacement K̂ ↦ K̂∂K̂ is never necessary. Lean proof in the item below.
@@ -780,8 +789,13 @@ external (∞,1)-layer, after the author has coordinated with InfinityCosmos. On
   (Grandis–Mauri Thm 5.2 (c); the concrete site is checked against their Thm 5.2 (a)).
 - Spectrification (fiber = cofiber), optional.
 - Decisions for the author:
-  - P1 Def reg-inter (flagged since Stage 16, card 125);
-  - the lattice master action finding (card 141).
+  - P1 Def reg-inter (flagged since Stage 16, card 125): settled in the audit of 82a1779 as a
+    difference of presentation (the formalization is internal, P1 describes the external
+    picture), not a paper error;
+  - the lattice master action finding (card 141): resolved in the 2 December text.
+- Deferred in the audit of 82a1779: [η]_O (defined from g) linked to the tower cell (cards 124,
+  159); card 198's `CoalgNumber` on Sym with the unshuffle coproduct; card 197's `Hexagon` record
+  connected to the shared hexagon of cards 116 and 168.
 
 ## Deferred work: order (Stage 20 brief)
 
@@ -822,6 +836,16 @@ These are not out of reach; the author has deferred them.
 Mathlib lacks the theory for these, and so does the cubical library for those marked "(in Cubical
 Agda)". They are listed here and not attempted. Where Stage 8 proves the homotopy content in
 Cubical Agda, the row says so.
+
+This is the table of Stage 11. Several items have moved since, and the current out-of-reach rows
+are the three of the PaperMap (P1 Lem compactness-failure (i), (ii); P1 Lem dcart and the
+Assumption after it; P2's quantum BV pushforward). In particular: the shape modality and
+cohesion are a synthetic layer (Stages 12–16, `--cohesion`); U(1) is the synthetic R/ℤ; the
+Atiyah algebroid is proved on charts and P1 Thm 5.1 and the BRST corollaries are counted
+restricted (Stage 25, Step 5); P3 Rem 6.3 is counted in its 1-categorical form (card 142); P3
+Cor 4.8 is counted restricted at U(1) (r112) and specified at every level (card 126); the
+Beck–Chevalley cells are specified internally (cards 123, 124, 159), and the link from [η]_O to
+them is deferred.
 
 | Item | Paper | Missing |
 |---|---|---|

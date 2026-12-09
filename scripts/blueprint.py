@@ -185,6 +185,7 @@ def parse_papermap():
         rows.append({
             "paper": c[0][:2], "location": c[0], "section": section, "raw": line,
             "statement": row.get("Statement (plain)", row.get("Sentence", row.get("Statement", ""))),
+            "difference": row.get("Difference from the paper", row.get("Missing theory", "")),
             "class": cls if "Specified" not in section else "(b)/(c)",
             "category": category,
             "missing": row.get("Missing theory", ""),
@@ -404,7 +405,13 @@ def check_summary(counts):
     return out
 
 
+TEX_MACROS = {"\\Gau": "Gau", "\\etacov": "η^cov", "\\etarel": "η^rel", "\\regintra": "reg^intra",
+              "\\Ebom": "Ê_ω", "\\flatEb": "♭Ê_ω"}
+
+
 def tex_plain(t, numbers):
+    for k, v in TEX_MACROS.items():
+        t = re.sub(re.escape(k) + r"(?![A-Za-z])", v, t)
     t = re.sub(r"\\label\{[^}]*\}", "", t)
     t = re.sub(r"\\(?:eq)?ref\{([^}]*)\}", lambda m: numbers.get(m.group(1), "(" + m.group(1) + ")"), t)
     t = re.sub(r"\\cite(\[[^\]]*\])?\{([^}]*)\}", lambda m: "[%s%s]" % (m.group(2), (", " + m.group(1)[1:-1]) if m.group(1) else ""), t)
@@ -421,7 +428,13 @@ def card_links_raw(raw):
 
 def short_cat(cat):
     return ("specified" if cat.startswith("specified") else
+            "second row (counted once)" if cat.startswith("counted once") else
             "cited-dependent (not counted)" if cat.startswith("cited") else cat)
+
+
+# a statement with several rows takes the first of these that occurs among its rows
+P3_RANK = ["counted", "second row (counted once)", "out of reach", "pending", "specified",
+           "cited-dependent (not counted)", "not a target"]
 
 
 def build_p3(rows):
@@ -456,7 +469,7 @@ def build_p3(rows):
 
     def rows_table(locs):
         o = ['<div class="wrap"><table><tr><th>PaperMap row</th><th>Status</th><th>Ledger group</th>'
-             "<th>Cards</th></tr>"]
+             "<th>Cards</th><th>Difference from the paper</th></tr>"]
         for loc in locs:
             r = by_loc.get(loc)
             if r is None:
@@ -465,9 +478,10 @@ def build_p3(rows):
             cards = ", ".join('<a href="../%s">%s</a>' % (
                 html.escape(os.path.relpath(os.path.normpath(os.path.join(ROOT, "docs", l)), ROOT)), n)
                 for n, l in card_links_raw(r["raw"]))
-            o.append("<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>" % (
+            o.append("<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>" % (
                 md_inline(loc), html.escape(short_cat(r["category"])),
-                ('<a href="ledger.html#%s">%s</a>' % (rid, html.escape(g))) if rid else "—", cards))
+                ('<a href="ledger.html#%s">%s</a>' % (rid, html.escape(g))) if rid else "—", cards,
+                md_inline(r["difference"]) or "—"))
         o.append("</table></div>")
         return "".join(o)
 
@@ -482,7 +496,7 @@ def build_p3(rows):
         if d["head"].startswith("lead:"):
             continue
         cats = {short_cat(by_loc[l]["category"]) for l in d["rows"] if l in by_loc}
-        k = ("counted" if "counted" in cats else sorted(cats)[0] if cats else
+        k = (min(cats, key=lambda c: P3_RANK.index(c) if c in P3_RANK else len(P3_RANK)) if cats else
              "remark covered by a card" if "covered" in d["status"] else
              "no PaperMap row" if d["status"].startswith("no PaperMap") else
              "cited, not a target" if d["status"].startswith("cited") else "not a target")
@@ -496,8 +510,11 @@ def build_p3(rows):
          "<h1>P3: Causal Topological Quantum Field Theory</h1>",
          '<p class="plain">Every numbered statement of P3 (text of 2 December), with what the SRFormal '
          "repository proves about it. <b>Counted</b>: proved in Lean or Cubical Agda, possibly in a "
-         "restricted form (at U(1), say), which the row says. <b>Specified</b>: the object is defined "
-         "but nothing beyond definitions is proved. <b>Cited-dependent</b>: proved from a hypothesis "
+         "restricted form (at U(1), say), which the row's last column says. <b>Second row</b>: a "
+         "further formal form of a counted statement, not counted again. <b>Specified</b>: a "
+         "definition, or a restatement of Mathlib or of a counted row; not counted. "
+         "<b>Pending</b>: a definition not yet stated, or an author's claim in a remark. "
+         "<b>Cited-dependent</b>: proved from a hypothesis "
          "cited from the literature, not counted. <b>Not a target</b>: interpretive or metatheoretic. "
          "The <b>ledger group</b> says what a result rests on, at most: (a) Lean with its standard "
          "axioms; (b1) plain Cubical Agda; (b2) Cubical Agda with the cohesion modalities; (c) plus "
@@ -526,7 +543,7 @@ def build_p3(rows):
             p.append('<p class="muted"><code>%s</code></p>' % html.escape(st["label"]))
         p.append('<p class="plain">%s</p>' % html.escape(d["plain"]))
         p.append(rows_table(d["rows"]) if d["rows"] else extra(d))
-        p.append("<details><summary>Text of 2 December (LaTeX source; references resolved to numbers, citations as [key])</summary><pre>%s</pre></details>"
+        p.append("<details><summary>Text of 2 December (LaTeX source, lightly cleaned: references to numbered statements resolved to their numbers, to sections and equations shown as (label), macros expanded, citations as [key])</summary><pre>%s</pre></details>"
                  % html.escape(tex_plain(st["text"], numbers)))
     p.append("</body></html>\n")
     return "".join(p), problems

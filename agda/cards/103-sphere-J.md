@@ -73,7 +73,8 @@ isContr-J-S²-line : isContr (J-S² Rab ℤAbGroup ιAb)     -- J(S²) = H¹(S²
   longer arbitrary parameters).
 - **Still restricted:** the cohomology side only. J(S²) as the image of the left corner and
   π₀Becoming_ω(S²) are out of reach.
-- **Axioms used:** the line R (a commutative ring). No cohesive axiom is needed for this
-  instance; the module takes them all as parameters.
+- **Axioms used:** the proof uses only the line R (a commutative ring). Agda abstracts every module parameter of `Cohesion/Rebase.agda` into the types, so the
+  generated ledger row lists all six: characteristic 0, crisp Id-, S¹- and truncation-induction,
+  R♭ in both directions (audit of 82a1779).
 
 **Sign-off (re-base):** ☒ approved — 2026-11-25

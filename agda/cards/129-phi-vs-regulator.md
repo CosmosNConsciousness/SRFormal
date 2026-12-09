@@ -13,7 +13,8 @@ the data it moves … The semantic function Φ is a map of groups, Spec(Ê_ω) �
 carries the charge n … to the 2-cell class that inhabits the obstructed identity type." Stage 17,
 item (b).
 
-**Agda file:** `agda/SRFormal/Cohesion/CoefficientTruncated.agda` (with card 128)
+**Agda files:** `agda/SRFormal/Cohesion/RegIntraU1.agda` (since #61; re-exported by
+`agda/SRFormal/Cohesion/CoefficientTruncated.agda`, with card 128)
 
 ## Agda statements
 
@@ -40,7 +41,9 @@ the other" in degree two.
    other half, that reg returns the shape datum seeding the next Synthesis, is the roundtrip:
    Lean card 62, with A_eq at U(1) in Agda card 120. It is not restated here.
 2. **"The charge is not among the data it moves"** is read as the non-factorization in degree two.
-3. **At U(1), unstable;** Γ is ♭ (risk R2). Axioms: those of card 118.
+3. **At U(1), unstable;** Γ is ♭ (risk R2). Axioms: those of its ledger row (generated). Since #61 the statements
+   are in `RegIntraU1.agda` and do not use the form classifiers (the next paragraph); before, they
+   were those of card 118.
 
 **Hypotheses (item 3 after the review of #55–#58).** `reg-π₂-zero`, `Φʃ` and `no-factorization` are
 stated in `Cohesion/RegIntraU1.agda` (re-exported by `CoefficientTruncated.agda`), without Myers'

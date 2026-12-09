@@ -1,7 +1,7 @@
 # P2's L∞-morphism claim: a proof for P2's K̂ and the published source
 
 Item 1 after the review of PRs #55–#58 (3 December). Follows up card 193. **Status: proved on
-paper; not formalized.** Each lemma below is also checked by exact rational arithmetic
+paper, and formalized in Lean since #64 (card 198; §9 says what is not).** Each lemma below is also checked by exact rational arithmetic
 (`scripts/experiments/hpl_coalgebra.py`; this script is not run by `scripts/check.sh`). The
 papers are not edited.
 
@@ -353,8 +353,8 @@ $\hat K^{2}=0$, which only $K_\delta$ requires." by
 > $\ker p$. Then $\hat K=D_K N^{-1}$ on the image of $\id-\hat S(ip)$ and $\hat K=0$ on the
 > image of $\hat S(ip)$. Since $K^{2}=0$, $D_K^{2}=0$, and $D_K$ commutes with $N$, while
 > $\partial D_K+D_K\partial=N$ by \eqref{eq:SDR2}; hence $\hat K^{2}=0$ and
-> $\hat K\partial\hat K=\hat K$. That the perturbed $i_\delta$, $p_\delta$ are chain maps and
-> $(\partial_B^\delta)^{2}=0$ does not use $\hat K^{2}=0$; the identities $p_\delta i_\delta=\id$,
+> $\hat K\partial\hat K=\hat K$. That the perturbed $i_\delta$, $p_\delta$ are chain maps,
+> $(\partial_B^\delta)^{2}=0$, and $K_\delta$ is a homotopy (SDR2) does not use $\hat K^{2}=0$; the identities $p_\delta i_\delta=\id$,
 > $\hat K i_\delta=0$ and $p_\delta\hat K=0$, and with them the side conditions of $K_\delta$,
 > do."
 

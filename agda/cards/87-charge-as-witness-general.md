@@ -63,4 +63,8 @@ Card 83 (`πEM`, `ΩEM`), on `Cubical.Homotopy.EilenbergMacLane`.
    every level of the tower and uses the halting condition. Its per-level content is this card
    (`docs/Roadmap.md`).
 
+**Later (audit of 82a1779).** Of the items in 2, the Postnikov-stage map is card 98 (H-space G)
+and the SU(2) level card 175. Cor 4.8 is now specified at every level (card 126) and counted
+restricted at U(1) (PaperMap r112). This card is unchanged.
+
 **Sign-off:** ☒ approved — 2026-11-22

@@ -1,17 +1,19 @@
 # SRFormal: release note (draft, not published)
 
 **Status: draft for the author's review. Not published, not tagged, not sent anywhere.**
-State of `main` on 8 December 2026, after the round that followed the review of #59–#63
-(pull requests #64–#66, §6). The papers are the texts of 2 December 2026, with the decisions of
-3 December. No paper file was edited. The repository is prepared for an outside, read-only audit:
-the README opens with what is proved, the ledger summary and the foundations caveats, in that
+State of `main` on 9 December 2026, after the read-only audit of 82a1779 and the four pull
+requests that answer it (#67–#70, §6). The papers are the texts of 2 December 2026, with the decisions of
+3 December. No paper file was edited. The repository is prepared for an outside, read-only audit
+(one was made of 82a1779; `docs/Audit.md`, last section): the README opens with what is proved, the ledger summary and the foundations caveats, in that
 order.
 
 SRFormal checks the three Spectral Realization papers in two proof assistants:
 
 - P1, *Spectral Realization: A Constructive Traversal of the Differential Cohomology Hexagon*;
-- P2, *Causal Factorization Algebras*;
-- P3, *Causal Topological Quantum Field Theory*.
+- P2, *Causal Factorization Algebras and the BV Pushforward: Deriving the L∞ Quasi-Isomorphism
+  from Cohesive Topology*;
+- P3, *Directed Causality, Bidirectional Stability, and the Type Theory of Causal Topological
+  Quantum Field Theories (CTQFTs)*.
 
 The algebra and combinatorics are in Lean 4 with Mathlib. The homotopy-theoretic and cohesive
 parts are in Cubical Agda (`--safe`). Every formal result has a signed statement card that quotes
@@ -23,8 +25,8 @@ cards.
 | | P1 | P2 | P3 | Total |
 |---|---|---|---|---|
 | **Counted** (proved, as stated or in a stated restricted form; one row per paper statement) | 39 | 44 | 19 | **102** |
-| of which proved as stated | 11 | 27 | 5 | 43 |
-| of which with an extra hypothesis or restricted (e.g. at U(1), or 1-categorical) | 28 | 17 | 14 | 59 |
+| of which proved as stated | 8 | 26 | 5 | 39 |
+| of which with an extra hypothesis or restricted (e.g. at U(1), or 1-categorical) | 31 | 18 | 14 | 63 |
 | **Second row** of a counted statement (class (a′), not counted again) | 1 | 2 | 1 | 4 |
 | **Specified** (a definition, or a restatement of Mathlib or of a counted row) | 20 | 12 | 11 | 43 |
 | **Out of reach** | 2 | 1 | 0 | 3 |
@@ -34,7 +36,7 @@ cards.
 
 Of the 102 counted rows, 72 are proved in Lean and 30 in Cubical Agda (by where the row was first
 proved). Two Lean rows now also have Agda proofs (§2). `scripts/Axioms.lean` prints the axioms of
-890 Lean results. There are 117 cards in `cards/` (Lean) and 83 in `agda/cards/` (Agda).
+890 Lean results. There are 117 cards in `cards/` (Lean) and 84 in `agda/cards/` (Agda).
 Three further rows, from P4 Thm 8.1, are not counted.
 
 The three out-of-reach rows:
@@ -119,14 +121,20 @@ Statements by status:
 
 | Status | Statements |
 |---|---|
-| counted | 18 |
-| specified | 5 |
+| counted (as stated or restricted) | 16 |
+| specified (a definition, or a restatement of a counted row) | 7 |
+| pending | 1 |
 | remark, its claim covered by a card | 8 |
 | not a target | 7 |
 | cited, not a target | 2 |
-| cited-dependent (not counted) | 1 |
 
-Every numbered statement now has a row or a remark status. The last two, Def 2.1 (identity type)
+A statement with several rows takes the status of its strongest row (counted, then second row,
+out of reach, pending, specified, cited-dependent, not a target). The tally changed with the
+audit of 82a1779: under the counting rule of #68 some P3 rows that restate a counted row or
+define an object are specified; the page now ranks a statement by its strongest row and shows
+the pending status (P3 Rem postnikov-staging); and P3 Cor 4.8 is counted restricted at U(1)
+(r112), so no statement is cited-dependent. Every numbered statement has a row or a remark
+status. The last two, Def 2.1 (identity type)
 and Def 2.3 (the charge of a level), were given rows as specified definitions (cards 194, 195).
 
 ## 4. Findings sent back to the papers
@@ -184,6 +192,14 @@ These are proposals for the author. The papers were not edited.
    corrected one. Nothing in P2 changes: P2's precubical identity is (5), dualized, which is
    correct. The note is for whoever uses (16) as printed, perhaps the journal's errata. The dual
    form in Brown–Higgins–Sivera was compared from memory only.
+5. **P1 Thm 3.3 (i), "free".** The text of 2 December still reads "free"; by the decision of
+   3 December the hypothesis is "finitely generated", and card 183 (Lean) and card 197 (Agda)
+   prove that case without choice. Proposed: replace "free" by "finitely generated" (PaperMap,
+   "Paper findings").
+
+Not a finding: P1 Def 2.7 describes reg^inter externally, as a map of the slice picture; the
+formalization states it internally, as a morphism over the product context (card 125). This is a
+difference of presentation, recorded on card 125, not an error in P1.
 
 ## 5. What is not done
 
@@ -194,8 +210,13 @@ These are proposals for the author. The papers were not edited.
   coderivations of the ℓ_k on Sym (an open Roadmap item), are not formalized.
 - The external (∞,1)-layer (∞-operads, factorization homology, Lurie's theorem), P1 §4.8's
   continuum limit and the compactness lemma are left for Step 10 and later (`docs/Roadmap.md`).
-- The five (d) rows stay (d). Open questions: no section without exactness at ♭U(1); the U(1)
-  clause and J(X) by a route that avoids card 118's step (B), which needs ♭Λ¹ = ∗ (card 199).
+- The ten (d) rows stay (d) (§2). Open questions: no section without exactness at ♭U(1); the U(1)
+  clause and J(X) by a route that avoids card 118's step (B), whose conclusion implies ♭Λ¹ = ∗
+  given d₀ ∘ ε = 0 (card 199).
+- Deferred from the audit of 82a1779: the link from [η]_O (defined from g, cards 85, 127, 131) to
+  the tower's cell (cards 124, 159); the instance of card 198's `CoalgNumber` on Sym with the
+  unshuffle coproduct (its hypotheses are verified for deconcatenation only); and connecting
+  card 197's `Hexagon` record to the shared hexagon of cards 116 and 168.
 
 ## 6. Pull requests in this release note
 
@@ -209,8 +230,13 @@ These are proposals for the author. The papers were not edited.
 | #64 | P2's K̂ = D_K/N, K̂² = 0, K̂∂K̂ = K̂, and Props A–C in Lean (card 198); combined replacement for P2 §6.6.1 |
 | #65 | Given d₀ ∘ ε = 0, the conclusions of the four `Infinitesimal` rows imply ♭Λ¹ = ∗ (Agda card 199; restated in the audit of 82a1779) |
 | #66 | Audit preparation: README order, this note, stale headers |
+| #67 | Audit of 82a1779, item 1: ledger tooling (FormData in (d), a file for every name, (b) split into plain cubical and `--cohesion`, constructivity kinds) |
+| #68 | Item 2: one counting rule (one row per paper statement); new totals (§1) |
+| #69 | Item 3: r132, R = ℤ (card 200), cards 199, 198, 197, [η]_O, card 125 |
+| #70 | Item 4: stale documentation |
 
-Groups after #66: (a) 80, (b) 13, (c) 17, (d) 5, unchanged since #62.
+Groups after #66: (a) 80, (b) 13, (c) 17, (d) 5. After #70, with FormData in (d), the split of
+(b), and the counting rule: (a) 72, (b1) 8, (b2) 2, (c) 12, (d) 10.
 
 ## 7. Documents that describe an earlier state
 

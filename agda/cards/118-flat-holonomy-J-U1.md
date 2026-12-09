@@ -128,7 +128,8 @@ definition or by a generic library fact).
    separately formalized.
 3. **The group structure on J(X)** is that of a subgroup of H¹(X; ♭U(1)) (flat U(1)-bundles),
    through the injective Ψ. Its agreement with card 116's group structure on Being(X) (from the
-   delooping Ω²Y₄) is not formalized. J(X) here is card 114's definition for the pointed type
+   delooping Ω²Y₄) is not formalized in this card; card 130 (Stage 17 (c)) proves it: J(X), as
+   a subgroup of card 116's Be(X), is ≅ H¹(X;♭ℝ)/H¹(X;ℤ) as groups. J(X) here is card 114's definition for the pointed type
    BU(1)_conn. Card 116's hexagon presents G as Ω³Y₄ ≃ BU(1)_conn, and the transport along that
    crisp pointed equivalence is not formalized.
 4. **n ≥ 2** needs the Deligne objects B^n_∇U(1). It stays deferred (Roadmap, Deferred).

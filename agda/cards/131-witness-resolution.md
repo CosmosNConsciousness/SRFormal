@@ -41,7 +41,8 @@ sends to 1. Deferred.
 
 1. **One step: the U(1) level,** with the shape corner K(ℤ,2). "At each step of the tower" needs a
    hexagon per level, which exists only at U(1) (card 126).
-2. **Theorem type-evaluation** is Lean card 30: the integer computed from the lift. The Agda
+2. **Theorem type-evaluation** is Lean card 30: the integer computed from the lift (since item 2
+   after the review of #55–#58 also Agda, card 196, constructively; `witness` is not linked to it). The Agda
    charge here is the class of θ⁽ⁿ⁾ in H¹(S¹), which card 82 identifies with the winding number.
    The two are a cross-system correspondence.
 3. **Axioms used:** none.
