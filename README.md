@@ -5,7 +5,7 @@ three papers of the *Spectral Realization* series:
 P1 (*Spectral Realization*), P2 (*Causal Factorization Algebras*) and P3 (*Causal Topological
 Quantum Field Theory*). The sources are in [`papers/`](papers), in their versions of 9 December
 2026 (the paper pass of 9 December). Every formalized statement has a signed statement
-card: 119 Lean cards in [`cards/`](cards) and 93 Cubical Agda cards in
+card: 119 Lean cards in [`cards/`](cards) and 95 Cubical Agda cards in
 [`agda/cards/`](agda/cards). Each card quotes the paper, gives the Lean or Agda statement, and
 lists every difference between them. [`docs/PaperMap.md`](docs/PaperMap.md) maps each paper
 statement to its formal names and cards. [`docs/ReleaseNote.md`](docs/ReleaseNote.md) is the

@@ -48,5 +48,7 @@ import SRFormal.EMMapsAll
 import SRFormal.ExtractEAll
 import SRFormal.ChargeGeneral
 import SRFormal.ChargeGeneralHom
+import SRFormal.CyclicClause
+import SRFormal.ChargeCompare
 import SRFormal.HexagonBridge
 import SRFormal.TwoZDirect
