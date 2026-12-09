@@ -405,8 +405,12 @@ def check_summary(counts):
     return out
 
 
-TEX_MACROS = {"\\Gau": "Gau", "\\etacov": "η^cov", "\\etarel": "η^rel", "\\regintra": "reg^intra",
-              "\\Ebom": "Ê_ω", "\\flatEb": "♭Ê_ω"}
+# Each expansion is a braced group, so that a following sub- or superscript attaches to the whole
+# symbol (\etacov_X -> {η^{cov}}_X) and a preceding control word ends (\Gamma\etacov -> \Gamma{η^{cov}}).
+TEX_MACROS = {"\\Gau": "{Gau}", "\\etacov": "{η^{cov}}", "\\etarel": "{η^{rel}}",
+              "\\regintra": "{reg^{intra}}", "\\reginter": "{reg^{inter}}",
+              "\\Being": "{Being}", "\\Becoming": "{Becoming}",
+              "\\Ebom": "{Ê_ω}", "\\flatEb": "{♭Ê_ω}"}
 
 
 def tex_plain(t, numbers):
@@ -508,7 +512,7 @@ def build_p3(rows):
          " .plain{font-size:16px} h3{margin-bottom:4px}</style></head><body>\n",
          '<p class="muted"><a href="index.html">Blueprint</a> · P3 · <a href="ledger.html">Axiom ledger</a></p>',
          "<h1>P3: Causal Topological Quantum Field Theory</h1>",
-         '<p class="plain">Every numbered statement of P3 (text of 2 December), with what the SRFormal '
+         '<p class="plain">Every numbered statement of P3 (text of 9 December), with what the SRFormal '
          "repository proves about it. <b>Counted</b>: proved in Lean or Cubical Agda, possibly in a "
          "restricted form (at U(1), say), which the row's last column says. <b>Second row</b>: a "
          "further formal form of a counted statement, not counted again. <b>Specified</b>: a "
@@ -543,7 +547,7 @@ def build_p3(rows):
             p.append('<p class="muted"><code>%s</code></p>' % html.escape(st["label"]))
         p.append('<p class="plain">%s</p>' % html.escape(d["plain"]))
         p.append(rows_table(d["rows"]) if d["rows"] else extra(d))
-        p.append("<details><summary>Text of 2 December (LaTeX source, lightly cleaned: references to numbered statements resolved to their numbers, to sections and equations shown as (label), macros expanded, citations as [key])</summary><pre>%s</pre></details>"
+        p.append("<details><summary>Text of 9 December (LaTeX source, lightly cleaned: references to numbered statements resolved to their numbers, to sections and equations shown as (label), macros expanded, citations as [key])</summary><pre>%s</pre></details>"
                  % html.escape(tex_plain(st["text"], numbers)))
     p.append("</body></html>\n")
     return "".join(p), problems

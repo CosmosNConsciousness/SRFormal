@@ -2,7 +2,7 @@
 
 Input to `scripts/blueprint.py`, which writes the blueprint's P3 page (`site/p3.html`). The
 statements, their numbers and their text come from `papers/CausalTopologicalQuantumFieldTheory.tex`
-(text of 2 December); the status, cards and ledger group of each row come from
+(text of 9 December); the status, cards and ledger group of each row come from
 `docs/PaperMap.md` and `docs/Ledger.md`. This file gives, per statement, only what the sources do
 not: which PaperMap rows formalize it (`rows`, exact locations, separated by ` ;; `), for a remark
 without a row its status from `docs/RemarkAudit.md` (`status`, `cards`), and one line in plain
