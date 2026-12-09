@@ -82,7 +82,9 @@ MainThm-iii-torus : (u v : ♭U(1)) → ∥ ((x : EM₁ ℤ²) → rreg (B(pairH
 K(A',1) → K(ℚ,2) null, since H²(K(A',1); ℚ) = Hom(Λ²A', ℚ) need not vanish. At A' = ℤ²
 (`MainThm-iii-torus`, any two classes u, v ∈ ♭U(1)) it is ℚ, and the map is null because the
 extension it comes from is abelian and splits after ⊗ℚ. For cyclic A' the conclusion is automatic
-(H²(K(ℤ/n,1); ℚ) = H²(S¹; ℚ) = 0). No module parameter beyond those of card 128.
+(H²(K(ℤ/n,1); ℚ) = H²(S¹; ℚ) = 0). Module parameters: those of `RegIntraU1.agda` (crisp induction,
+R♭, characteristic 0, and the form data `FormData` without any of its axioms); not those of card
+128, which add `FormResolution`.
 
 ## Not a target: the fully general case (Baer)
 
@@ -107,7 +109,9 @@ case is not a target and choice is not added as a parameter.
    form classifiers (`FormResolution`). It entered only as a parameter of the module that stated
    reg^intra (`CoefficientTruncated.agda`). reg^intra now lives in `Cohesion/RegIntraU1.agda`,
    and `RationalRegulator.agda` and `RationalRegulatorProof.agda` no longer take the parameter, so
-   the row moves from ledger group (d) to (c). The proof uses:
+   the row moved from ledger group (d) to (c). Since item 1 of the audit of 82a1779 the ledger
+   counts the form data `FormData` itself as cited, so the row is (d) again, through the data
+   (Λᵏ, d) that define BU(1)_conn, not through any axiom on them. The proof uses:
    - ʃBU(1) ≃ K(ℤ,2) and ʃBℝ ≃ ∗ (card 108);
    - the naturality of ♭;
    - the forgetful map ♭BU(1)_conn → ♭BU(1);
@@ -116,10 +120,19 @@ case is not a target and choice is not added as a parameter.
    the resolution, ♭BU(1)_conn → K(♭U(1),1) is an equivalence (card 128). This is what makes the
    restrictions along K(ψ,1) restrictions of P2's composite on its source.
 
+6. **What is restricted, exactly (audit of 82a1779).** `MainThm-iii-fg` restricts `rreg`, on
+   ♭BU(1) ≃ K(♭U(1),1), along K(ψ,1). P2's composite on ♭BU(1)_conn is `rreg` after
+   ♭BU(1)_conn → ♭BU(1) (`rationalized-reg-factors`). Without the resolution that map is not
+   shown to be an equivalence, so the theorem covers P2's composite only through this
+   factorization: a map K(A',1) → ♭BU(1)_conn whose image in ♭BU(1) is K(ψ,1) has null
+   rationalized regulator. The row is restricted on this account as well as by item 1.
+
 5. **Mere division (card 197).** `Extends` takes `MDiv F` (an (m+1)-th part merely exists)
    instead of `Div F`, so that card 197 can extend into J(X), a quotient of a divisible group.
    ℚ's explicit division enters through `Div→MDiv ℚ-div`; nothing else changes.
 
 History: statement 2026-12-02; finitely generated proof without choice, decisions of 3 December.
+
+History: 2026-12-09, audit of 82a1779 (Non-vacuity parameters; Differences 4 and 6).
 
 **Sign-off:** ☒ approved — 2026-12-02

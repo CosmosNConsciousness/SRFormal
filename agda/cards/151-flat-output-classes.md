@@ -32,18 +32,25 @@ with the discrete topology.
   ℤ (cards 24, 82). The remark's "neither is a homotopy group of the other" is card 129 at π₂:
   π₂(ΓÊ) = 0 while π₂(ΠÊ) ≅ ℤ.
 - **Not claimed:** that ♭U(1) has more than one element. That needs an element of the line outside
-  ℤ, which the ring axioms do not provide.
+  ℤ, which the ring axioms do not provide. [Card 200](200-line-not-discrete.md) (audit of 82a1779)
+  shows that characteristic 0 and R♭ exclude a discrete line, and that with R a ℚ-algebra ♭U(1)
+  is not a point (`♭U1-nontrivial`). This row does not assume the ℚ-algebra axiom, and its axioms
+  are not shown to exclude ♭R ≅ ℤ (♭U(1) a point), so it is restricted on this account too.
 
 ## Differences from the paper
 
 1. **ΠX ≃ S¹ is taken as X = S¹.** For a crisp X with ʃX ≃ S¹ the classes agree, because ♭BU(1)_conn
    is discrete (card 143's argument).
 2. **"a continuum"** is interpretive: in the synthetic setting ♭U(1) is the underlying discrete group.
+3. **A bijection of sets.** `flat-output-classes` is an `Iso` of sets; the group structure of
+   Hom(π₁(X), U(1)) ≅ U(1) is not formalized (audit of 82a1779).
 
 **The cited ♭Λ¹ = ∗ (item 3 after the review of #59–#63).** `flat-output-classes` goes
 through `ΓÊ≃B♭U`. By [card 199](199-flat-lambda-necessary.md) (`flatΛ¹-of-constant-classes`), if
 every constant loop S¹ → ♭BU(1)_conn lies in the class of the constant loop at the base point, as
 it must when the classes are the holonomy, then ♭Λ¹ = ∗. A bare bijection with ♭U(1) would not
 force this; the paper's "the holonomy" does.
+
+History: 2026-12-09, audit of 82a1779 (card 200 cited; Difference 3).
 
 **Sign-off:** ☒ approved — 2026-12-01

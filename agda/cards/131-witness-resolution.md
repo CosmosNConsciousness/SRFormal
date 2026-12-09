@@ -30,6 +30,15 @@ witness : (n : ℤ)
 
 ## Differences from the paper
 
+**[η]_O and the tower cell** (the audit round of 8 December (audit of 82a1779)). Here [η]_O is *defined* from the gauge
+transformation g, as (ε ∘ Σg)*ι in H²(S²) on `coHomK`; it is not obtained from the tower's
+intrinsic cell (card 124 at U(1); the forward arrow, card 159). The paper's [η]_O is that
+cell's class. Linking the two is feasible now but not done: card 124 gives E ≅ ℤ with the
+class of the shape unit ↦ 1 on ʃBU(1), card 85's re-base (`Rebase.agda`) puts σ in ʃBU(1)
+but leaves [η]_O and the right side of `σʃ⁻¹-class` in `coHomK`; the missing steps are to
+state [η]_O on ʃBU(1)_conn and to show it is the pull-back along Σg of the class that card 124
+sends to 1. Deferred.
+
 1. **One step: the U(1) level,** with the shape corner K(ℤ,2). "At each step of the tower" needs a
    hexagon per level, which exists only at U(1) (card 126).
 2. **Theorem type-evaluation** is Lean card 30: the integer computed from the lift. The Agda

@@ -171,7 +171,7 @@ ledger group and one line in plain language, the directed-cobordism results firs
 | (c) | Agda, (b2) plus an axiom about the line R: characteristic 0 or Kock–Lawvere (`LineAxioms`), R a ℚ-algebra, ♭𝔻 ≃ 1 | 12 |
 | (d) | Agda, (b2) or (c) plus a cited hypothesis of `Cohesion/Cited.agda`: the shape of closed manifolds, de Rham / Myers Conj 3.3.8, Myers' form classifiers (the record `FormData` or any of its axioms) | 10 |
 
-A row with Lean and Agda names counts under both letters. Lean: 72 counted rows (propext 72, Quot.sound 72, Classical.choice 72, none 0). Agda: 32 counted rows, 8 of them without `--cohesion`; 18 have Agda names in more than one group and are counted under the highest. Constructivity: 6 rows claim it in the paper, and 6 of them are certified by Agda results with no choice principle, 6 of these with an explicit term for every result (column *constructive (Agda)*, which also lists the inputs a row leaves open). Full table: [`docs/Ledger.md`](docs/Ledger.md), and `site/ledger.html` in the blueprint.
+A row with Lean and Agda names counts under both letters. Lean: 72 counted rows (propext 72, Quot.sound 72, Classical.choice 72, none 0). Agda: 32 counted rows, 8 of them without `--cohesion`; 18 have Agda names in more than one group and are counted under the highest. Constructivity: 6 rows claim it in the paper, and 6 of them are certified by Agda results with no choice principle, 5 of these with an explicit term for every result (column *constructive (Agda)*, which also lists the inputs a row leaves open). Full table: [`docs/Ledger.md`](docs/Ledger.md), and `site/ledger.html` in the blueprint.
 <!-- LEDGER:END -->
 
 **Where constructivity is certified.** Cubical Agda without postulates is constructive, so
@@ -535,10 +535,11 @@ Stages 1–19, the phase (d) survey and the survey of phases E and F with its fi
     p_δ are coalgebra maps and ∂_B^δ a coderivation, every arity, for an abstract coalgebra with
     a number operator whose hypotheses are proved componentwise for P2's data. Not formalized:
     the assembly into one coalgebra on Π_m Sym^m, and δ from the ℓ_k.
-51. **Item 3 after the review of #59–#63 (the ♭Λ¹ = ∗ counterexample):** Agda card 199. For the
-    four (d) rows that use `Infinitesimal`, the conclusion of the step that uses it implies
-    ♭Λ¹ = ∗ (given d₀ ∘ ε = 0), and the form data Λᵏ = ℝ, d₀ = d = 0 refute it. The rows stay (d);
-    "essential" is now a theorem rather than an argument.
+51. **Item 3 after the review of #59–#63 (♭Λ¹ = ∗ is necessary):** Agda card 199. For the
+    four (d) rows that use `Infinitesimal`, given d₀ ∘ ε = 0, the conclusion of the step that uses
+    it implies ♭Λ¹ = ∗. These are necessity theorems, not a refutation independent of
+    `LongExact`: the form data Λᵏ = ℝ, d₀ = d = 0, which show the conclusion is not automatic,
+    violate `LongExact` (restated in the audit of 82a1779). The rows stay (d).
 
 The files of each stage:
 

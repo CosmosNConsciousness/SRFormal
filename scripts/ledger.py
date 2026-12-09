@@ -560,7 +560,8 @@ def summary(rows):
     S["agda_names"] = sum(len(r["agda_detail"]) for r in S["agda"])
     S["claims"] = [r for r in rows if r["location"] in CONSTRUCTIVE_CLAIMS]
     S["claims_yes"] = sum(1 for r in S["claims"] if constructive_cell(r).startswith("yes"))
-    S["claims_explicit"] = sum(1 for r in S["claims"] if constructive_cell(r).startswith("yes, explicit"))
+    S["claims_explicit"] = sum(1 for r in S["claims"] if constructive_cell(r).startswith("yes, explicit")
+                              and "mere existence" not in constructive_cell(r))
     return S
 
 

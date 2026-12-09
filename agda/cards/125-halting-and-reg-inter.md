@@ -92,4 +92,13 @@ a theorem.
 The flag on "an assignment between levels" stays as a note: the 2 December text keeps the
 sentence, and the formal object is as described above.
 
+**Presentation, not a paper error** (the audit round of 8 December (audit of 82a1779)). reg^inter is formalized internally: one
+morphism over the product context A_{ω₁} × A_{ω₂}, into the universe of pointed types. P1
+describes the external picture: the output of one level's topos carried to the next level's,
+"an assignment between levels". Externally the internal morphism over the product context is
+such an assignment (slicing over the classifier of the next level), so the sentence and the
+formal object describe the same thing from outside and from inside. This is a difference of
+presentation; the candidate rewording above is offered for the reader, not as a correction,
+and it is not listed among the findings sent back to the papers.
+
 **Sign-off:** ☒ approved — 2026-12-02

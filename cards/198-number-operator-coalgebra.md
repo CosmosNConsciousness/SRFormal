@@ -108,7 +108,7 @@ The cross terms vanish by K i_δ = 0 and p_δ K = 0, which use K̂² = 0.
 | `khat_numOp`, `numOp_khat`, `khat_eq`, `khat_eigen`, `kSum_id_u` | (a) | "$\hat K := \bigoplus_m \pi_m\circ(\sum (ip)^{\otimes r}\otimes K\otimes\id^{\otimes s})\circ\iota_m$" (its structure: D_K/N) |
 | `khat_sq`, `khat_d_khat`, `hatK_eq_khat`, `symSDR_K_eq_khat` | (a) | "after replacing $\hat K$ by $\hat K\partial\hat K$ if necessary to secure $\hat K^2=0$" (not necessary: K̂² = 0, K̂∂K̂ = K̂) |
 | `khat_homotopy`, `khat_pw_i`, `pw_p_khat` | (a) | "form a strong deformation retract of $\hat S(A[1])$ onto $\hat S(B[1])$", with P2's K̂ as written |
-| `iδ_coalg`, `pδ_coalg`, `dBδ_coder` | (a), restricted | "the perturbed data $i_\delta,p_\delta,K_\delta$ it returns are the $L_\infty$-morphisms" (i_δ, p_δ coalgebra maps, ∂_B^δ a coderivation; under the hypotheses of `CoalgNumber`) |
+| `iδ_coalg`, `pδ_coalg`, `dBδ_coder` | (a), restricted (deconcatenation, Differences 2) | "the perturbed data $i_\delta,p_\delta,K_\delta$ it returns are the $L_\infty$-morphisms" (i_δ, p_δ coalgebra maps, ∂_B^δ a coderivation; under the hypotheses of `CoalgNumber`) |
 | `numOp_pw_i`, `pw_p_numOp`, `pw_deconcat`, `numOp_deconcat`, `DK_deconcat`, `pw_ε_DK`, `H2op_evenExt`, `numOp_hOp` | supporting | the hypotheses of `CoalgNumber`, componentwise for P2's data |
 
 **Non-vacuity.** Lemma 1 and the corollaries are proved for every signed SDR over a field of
@@ -129,10 +129,16 @@ assembles the components into one coalgebra is not built (Differences 1).
    ⊕_m Sym^m (or P2's Π_m Sym^m, coefficientwise in ϰ) as one `CoalgNumber` instance, and
    P2's δ itself (the arity-k coderivations of the ℓ_k, an open Roadmap item). The δ-hypotheses
    (odd coderivation, local nilpotence) are therefore assumed, not derived from the ℓ_k.
-2. **Reduced coproduct.** Coalgebra maps are for the reduced coproduct Δ̄, as for
-   L∞-morphisms between reduced symmetric coalgebras. On P2's symmetric tensors Δ̄ is the
-   deconcatenation (card 193); with symmetric tensors as invariants this is the cofree
-   cocommutative coalgebra's coproduct, so no rescaling by C(p+q, p) enters.
+2. **Deconcatenation only, not P2's unshuffle coproduct** (corrected in the audit round of 8 December (audit of 82a1779)).
+   Coalgebra maps are for the reduced coproduct Δ̄, and the hypotheses of `CoalgNumber` are
+   verified componentwise for the tensor deconcatenation on A^{⊗p} ⊗ A^{⊗q} (`pw_deconcat`,
+   `numOp_deconcat`, `DK_deconcat`). Restricted to symmetric tensors, deconcatenation is P2's
+   unshuffle coproduct on Sym divided by C(p+q, p) in each bidegree (card 193). The two
+   coalgebra conditions agree for maps that preserve arity, but i_δ and p_δ do not, so being a
+   coalgebra map for one coproduct does not give it for the other. The hypotheses are not
+   verified for the unshuffle coproduct, and no `CoalgNumber` instance on Sym (with either
+   coproduct) is built. Previously this item said no rescaling enters; that was wrong for
+   P2's coproduct as written.
 3. **Chain maps.** The chain-map half of "L∞-morphism" is the HPL (card 33); this card adds
    the coalgebra half. K_δ is a homotopy, not a morphism (card 193, Differences 3).
 4. **The K̂² sentence.** Props A–C use K i_δ = 0 and p_δ K = 0, which use K̂² = 0. This
@@ -141,4 +147,4 @@ assembles the components into one coalgebra is not built (Differences 1).
 
 History: 2026-12-08, item 2 after the review of #59–#63.
 
-**Sign-off:** ☒ approved — 2026-12-02
+**Sign-off:** ☒ approved — 2026-12-02 (under the standing sign-off of 3 December for statements of the 2 December text; card written 2026-12-08)

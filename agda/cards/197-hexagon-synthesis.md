@@ -110,10 +110,21 @@ with remainder by 2.
    only the explicit map, as in the paper.
 3. **"Finitely generated" in its constructive form.** A finite direct sum of cyclic groups
    (`FinCyc`), as in card 172; the structure theorem gives it classically.
-4. **Not the U(1) hexagon of card 116.** The hexagon here is a record of abelian groups, as in
-   Lean's `Hexagon`, not the cohesive one; card 168 relates the two. The general case (Baer,
+4. **Not the U(1) hexagon of card 116, and not card 168's record** (the audit round of 8 December (audit of 82a1779)). The
+   hexagon here is a standalone record `Hexagon` of abelian groups, modelled on Lean's
+   `Hexagon`. It is not card 168's `Stage6Hexagon`, which card 168 instantiates at U(1) as
+   `U1-hexagon X` from card 116, and no map between the two records is built: the synthesis maps
+   of this card are not proved to exist for card 116's hexagon. Connecting them needs card 116's
+   groups to satisfy `FinCyc Bc` and `Div L`, `Div D`; Bc = π₀Becoming(X) is not shown finitely
+   generated there. Recorded, not done.
+5. **Mere existence.** `additive-synthesis` concludes ∥ Σ[ S ∈ AbGroupHom Bc Be ] … ∥₁: it
+   proves that an additive Synthesis map exists, it does not exhibit one. The explicit map
+   (`Explicit.explicitSynthesis`) is a term once an additive lift S₀ of A, the diagonal and a
+   Hodge section are given; the lift S₀ itself is only shown to exist merely
+   (`LiftL.additive-lift`), so `explicitSynthesis-exists` is again mere existence. The ledger's
+   constructivity column records this for r064. The general case (Baer,
    card 55) is not a target, by the decisions of 3 December.
 
 History: 2026-12-03, item 2 after the review of #55–#58.
 
-**Sign-off:** ☒ approved — 2026-12-02
+**Sign-off:** ☒ approved — 2026-12-02 (under the standing sign-off of 3 December for statements of the 2 December text; card written 2026-12-03)
