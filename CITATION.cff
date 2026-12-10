@@ -1,0 +1,56 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite it as below, together with the papers it checks (P1-P3, listed under references)."
+type: software
+title: "SRFormal: a machine-checked formalization of the Spectral Realization papers P1-P3 in Lean 4 and Cubical Agda"
+version: "1.0"
+license: Apache-2.0
+authors:
+  - family-names: Shaw
+    given-names: "Barclay L."
+repository-code: "https://github.com/CosmosNConsciousness/SRFormal"
+# Release DOI: to be filled in after Zenodo mints it for the v1.0 release, as
+# doi: 10.5281/zenodo.<record-id>
+# date-released: <YYYY-MM-DD of the v1.0 tag>
+abstract: >-
+  SRFormal checks three papers of the Spectral Realization series in two proof
+  assistants: P1, Spectral Realization: A Constructive Traversal of the
+  Differential Cohomology Hexagon; P2, Causal Factorization Algebras and the BV
+  Pushforward; P3, Directed Causality, Bidirectional Stability, and the Type
+  Theory of Causal Topological Quantum Field Theories. The algebra and
+  combinatorics are in Lean 4 with Mathlib; the homotopy-theoretic and cohesive
+  parts are in Cubical Agda (--safe, with --cohesion for the synthetic cohesive
+  layer). 101 paper statements are counted, as stated or in an explicitly
+  restricted form, each with a statement card and an axiom-ledger entry. There
+  is no sorry, no postulate and no new axiom; the cohesive axioms and cited
+  hypotheses enter as module parameters.
+keywords:
+  - formalization
+  - Lean 4
+  - Mathlib
+  - Cubical Agda
+  - cohesive homotopy type theory
+  - differential cohomology
+  - homological perturbation lemma
+  - topological quantum field theory
+references:
+  - type: article
+    title: "Spectral Realization: A Constructive Traversal of the Differential Cohomology Hexagon"
+    authors:
+      - family-names: Shaw
+        given-names: "Barclay L."
+    year: 2026
+    doi: 10.5281/zenodo.25066823
+  - type: article
+    title: "Causal Factorization Algebras and the BV Pushforward: Deriving the L∞ Quasi-Isomorphism from Cohesive Topology"
+    authors:
+      - family-names: Shaw
+        given-names: "Barclay L."
+    year: 2026
+    doi: 10.5281/zenodo.25066950
+  - type: article
+    title: "Directed Causality, Bidirectional Stability, and the Type Theory of Causal Topological Quantum Field Theories (CTQFTs)"
+    authors:
+      - family-names: Shaw
+        given-names: "Barclay L."
+    year: 2026
+    doi: 10.5281/zenodo.25067027

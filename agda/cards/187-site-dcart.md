@@ -93,4 +93,24 @@ P2 §6, where P2 itself says no derived geometry is needed to compute).
 History: 2026-12-03 (Step 1 and the wording check, out of reach); 2026-12-09 (re-sync to the
 text of 9 December, item 1(a): cited).
 
+**Note (final re-sync before release, published text).** The published P1 (Zenodo,
+doi:10.5281/zenodo.25066823) changes one sentence of the passage quoted above. In place of
+"… and so lies in $Cart_{\Im}$ \cite[Tag 00XT]{Stacks}." it reads:
+
+> "… a cover in $dCart$ of an object of $Cart_{\Im}$ is a good open cover of its factor
+> $\mathbb{R}^{n}$ and so lies in $Cart_{\Im}$. Right Kan extension along a cocontinuous functor of
+> sites carries sheaves to sheaves \cite[Exp.~III, Prop.~2.3]{SGA4}, by an argument that uses only
+> descent along covering sieves and so applies to $\infty$-sheaves \cite[\S 6.2.2]{Lurie2009},
+> and Kan extension along a fully faithful functor restricts back to the identity
+> \cite[Prop.~4.3.2.17]{Lurie2009}."
+
+The rest of the quoted passage is unchanged. The claim (E_dSt ↪ E^der fully faithful, no
+cohesion claimed for E^der) is the same; only its justification is cited differently. So the
+Decision's second bullet, the fidelity table's "(Stacks 00XT; …)" and Differences 2 now read, for
+the published text, SGA 4 Exp. III Prop. 2.3 with HTT §6.2.2 and Prop. 4.3.2.17 in place of
+Stacks Tag 00XT. The status is unchanged: cited, not counted, no formal statement. SGA 4 and HTT
+were not re-read for this card; the citations are recorded as P1 gives them. Whether SGA 4's
+1-categorical argument transfers to ∞-sheaves as the sentence says is the paper's claim, not
+checked here.
+
 **Sign-off:** ☒ approved — 2026-12-02 (under the standing sign-off of 3 December for statements of the 2 December text; card written 2026-12-09)

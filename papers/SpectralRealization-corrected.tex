@@ -56,12 +56,8 @@
 		\maketitle
 		
 		\begin{abstract}
-The differential cohomology hexagon classifies gauge fields, characteristic classes and flat moduli in a cohesive $\infty$-topos and is normally a static taxonomy. This paper introduces \emph{Spectral Realization} $\mathbb{S} \to \mathbb{A}$, a constructive traversal of the hexagon that formalizes Causal Topological Quantum Field Theory, deriving continuous gauge fields and discrete spectra from discrete causal topology without a background spacetime or action.
-
-Over a differentially cohesive base, a strong monoidal functor sends pass words to infinitesimal steps, and Spectral Realization over the classifiers in force there builds a tower of slice $\infty$-toposes, which detects topological obstructions as Beck--Chevalley failures and resolves them by slicing over the minimal resolving classifier. It carries out the fundamental cohesive equivalence $\mathcal{E}_\omega(X, \flat\widehat{\mathbb{E}}_\omega) \simeq \infty\mathrm{Grpd}(\Pi X, \Gamma\widehat{\mathbb{E}}_\omega)$ constructively. \emph{Synthesis} lifts discrete topological data to a gauge-fixed state by cohesive descent and transgression, and \emph{Analysis} projects onto the flat moduli and extracts a discrete spectrum by global sections.
-
-At a test object with metric data, Synthesis is a section of Analysis on classes for every gauge-fixing section $h$. The residual of the idempotent $\mathbb{S}_h\mathbb{A}$ is the curvature of a state's deviation from its gauge-fixed representative, and on the gauge-fixed sector the phases are inverse on classes modulo the flat holonomy $J(X)$. The intra-node chain converges in the completed tangent algebra. At $U(1)$ the framework recovers integer charge quantization as large gauge transformations modulo small ones, and Lie differentiation of the automorphism groupoid of the synthesized state yields the BRST complex. The results take two inputs, a structure group and the gauge-fixing datum.
-\end{abstract}
+			Gauge theory usually starts from a spacetime, a structure group and an action. This paper derives gauge fields and their discrete charges from a discrete sequence of causal steps instead. The construction, \emph{Spectral Realization}, uses the differential cohomology hexagon of a cohesive $\infty$-topos, usually read as a classification, as a sequence of operations. At each step the structure in force is compared with its universal cover or with the structure of earlier steps. Where the comparison fails, the failure is a topological obstruction, and the construction adds the least structure that removes it, which builds a tower of slice $\infty$-toposes, one level per structure group. Each step then has two phases. \emph{Synthesis} turns the obstruction class into a gauge-fixed field, and \emph{Analysis} recovers from that field its flat part and a discrete spectrum, the charges. We prove that Analysis recovers every class Synthesis receives, constructively, and that the curvature a field carries beyond its gauge-fixed form passes to the next step. At $U(1)$ the construction recovers integer charge quantization, and differentiating the symmetries of the resulting field yields the BRST complex of gauge theory. The only inputs are a structure group and a choice of gauge fixing.
+		\end{abstract}
 		
 		\tableofcontents
 		\vspace{1cm}
@@ -123,7 +119,7 @@ At a test object with metric data, Synthesis is a section of Analysis on classes
 			\subsection{The Tower of Slice Toposes}\label{sec:tower}
 				Let $dCart$ denote the $\infty$-site of derived formal Cartesian spaces: derived smooth manifolds \cite{Spivak2010} of the form $\mathbb{R}^{n}\times D$, where $D$ is a derived manifold whose underlying space is a point, covered by the good open covers of the factor $\mathbb{R}^{n}$. Its full subsite $Cart_{\Im}$ on the objects with $D$ $0$-truncated is the site of formal Cartesian spaces of \cite[\S 4.5]{Schreiber2013}. Define the base topos as $\mathcal{E}_{dSt} = \mathrm{Sh}_\infty(Cart_{\Im})$. Every object of $Cart_{\Im}$ has a point and a contractible underlying space, $Cart_{\Im}$ is closed under finite products, and a good open cover has a \v{C}ech nerve that is degreewise a coproduct of representables and has contractible realization. These are the conditions of \cite[Prop.\ 4.4.8]{Schreiber2013}, verified for this site in \cite[\S 4.5]{Schreiber2013}, so $Cart_{\Im}$ is an $\infty$-cohesive site in the sense of \cite[Def.\ 3.4.17]{Schreiber2013}. The points $D$ are infinitesimal: a map from an ordinary Cartesian space into $D$ factors uniquely through its point, so reduction $\mathbb{R}^{n}\times D\mapsto\mathbb{R}^{n}$ is right adjoint to the inclusion of Cartesian spaces. As in \cite[\S 4.5]{Schreiber2013}, this makes $\mathcal{E}_{dSt}$ a differentially cohesive $\infty$-topos \cite[Prop.\ 3.4.18]{Schreiber2013}, which serves as the base of the type telescope of slices \cite[\S 4.1]{Schreiber2013}.
 				
-				The derived extension $\mathcal{E}^{\mathrm{der}} = \mathrm{Sh}_\infty(dCart)$ receives every derived manifold, derived critical loci among them, through its functor of points, and the inclusion $Cart_{\Im}\hookrightarrow dCart$ embeds $\mathcal{E}_{dSt}$ in it fully faithfully, since the inclusion is fully faithful, continuous and cocontinuous: a cover in $dCart$ of an object of $Cart_{\Im}$ is a good open cover of its factor $\mathbb{R}^{n}$ and so lies in $Cart_{\Im}$ \cite[Tag 00XT]{Stacks}. Smooth stacks embed in formal derived smooth stacks in the same way \cite[Prop.~3.24]{AlfonsiYoung2023}. $\mathcal{E}^{\mathrm{der}}$ carries the differential structure of \cite[\S 4.1]{AlfonsiYoung2023}; its cohesion is not established there. The modalities of the hexagon are applied below only to objects of $\mathcal{E}_{dSt}$: the classifiers, their spectrum objects and the test data.
+				The derived extension $\mathcal{E}^{\mathrm{der}} = \mathrm{Sh}_\infty(dCart)$ receives every derived manifold, derived critical loci among them, through its functor of points, and the inclusion $Cart_{\Im}\hookrightarrow dCart$ embeds $\mathcal{E}_{dSt}$ in it fully faithfully, since the inclusion is fully faithful, continuous and cocontinuous: a cover in $dCart$ of an object of $Cart_{\Im}$ is a good open cover of its factor $\mathbb{R}^{n}$ and so lies in $Cart_{\Im}$. Right Kan extension along a cocontinuous functor of sites carries sheaves to sheaves \cite[Exp.~III, Prop.~2.3]{SGA4}, by an argument that uses only descent along covering sieves and so applies to $\infty$-sheaves \cite[\S 6.2.2]{Lurie2009}, and Kan extension along a fully faithful functor restricts back to the identity \cite[Prop.~4.3.2.17]{Lurie2009}. Smooth stacks embed in formal derived smooth stacks in the same way \cite[Prop.~3.24]{AlfonsiYoung2023}. $\mathcal{E}^{\mathrm{der}}$ carries the differential structure of \cite[\S 4.1]{AlfonsiYoung2023}; its cohesion is not established there. The modalities of the hexagon are applied below only to objects of $\mathcal{E}_{dSt}$: the classifiers, their spectrum objects and the test data.
 				
 				The site $Cart_{\Im}$ also contains the formal disk of \S\ref{sec:gen_func}. The formal disk \eqref{eq:formal-disk} is the derived vanishing locus of $x \mapsto x^{2}$ on $\mathbb{R}$; since $x^{2}$ is a non-zero-divisor in $C^\infty(\mathbb{R})$, that locus is $0$-truncated with function algebra the $1$-jet ring $C^\infty(\mathbb{R})/(x^{2}) \cong \mathbb{R}[\varepsilon]/\varepsilon^{2}$. It is therefore an infinitesimal point of $Cart_{\Im}$ in the sense above, so $\mathbb{D}$ is an object of $\mathcal{E}_{dSt}$ rather than of an auxiliary topos, and the modality $\Im$ invoked at \eqref{eq:formal-disk} is the one $\mathcal{E}_{dSt}$ carries as a differentially cohesive $\infty$-topos.
 				
@@ -1303,7 +1299,7 @@ Its bisections are the pairs $(\varphi,\tilde\varphi)$ with $\varphi\in\mathrm{D
 		J. Lurie, \emph{Higher Algebra}. Unpublished manuscript, version September 18, 2017. Available at: \url{https://www.math.ias.edu/~lurie/papers/HA.pdf}.
 		
 		\bibitem{Shaw2026P3}
-		Shaw, Barclay L. ``Directed Causality, Bidirectional Stability, and the Type Theory of Causal Topological Quantum Field Theories (CTQFTs).'' \textit{Zenodo preprint} (2026). Available at: \url{https://doi.org/10.5281/zenodo.24260689}.
+		Shaw, Barclay L. ``Directed Causality, Bidirectional Stability, and the Type Theory of Causal Topological Quantum Field Theories (CTQFTs).'' \textit{Zenodo preprint} (2026). Available at: \url{https://doi.org/10.5281/zenodo.25067027}.
 		
 		\bibitem{Mellies2009}
 		Mellies, Paul-André. "Categorical semantics of linear logic." Panoramas et syntheses 27 (2009): 15-215. %Available at: \url{https://www.researchgate.net/profile/Paul-Andre-Mellies/publication/238675890_Categorical_Semantics_of_Linear_Logic/links/570d42b408ae3199889bbcaf/Categorical-Semantics-of-Linear-Logic.pdf}.
@@ -1311,8 +1307,8 @@ Its bisections are the pairs $(\varphi,\tilde\varphi)$ with $\varphi\in\mathrm{D
 		\bibitem{Baez2010}
 		Baez, John, and Mike Stay. "Physics, topology, logic and computation: a Rosetta Stone." New structures for physics. Berlin, Heidelberg: Springer Berlin Heidelberg, 2010. 95-172. Available at: \url{https://arxiv.org/pdf/0903.0340}.
 		
-		\bibitem{Stacks}
-		The Stacks Project Authors. \textit{The Stacks Project}, Tag 00XT. Available at: \url{https://stacks.math.columbia.edu/tag/00XT}.
+		\bibitem{SGA4}
+		Artin, Michael, Alexander Grothendieck, and Jean-Louis Verdier. \textit{Th\'eorie des topos et cohomologie \'etale des sch\'emas (SGA 4)}, Tome 1. Lecture Notes in Mathematics 269. Springer, 1972.
 		
 		\bibitem{AlfonsiYoung2023}
 		Alfonsi, Luigi, and Charles A. S. Young. ``Towards non-perturbative BV-theory via derived differential geometry.'' arXiv preprint arXiv:2307.15106v2 (2023). Available at: \url{https://arxiv.org/abs/2307.15106}.
@@ -1336,16 +1332,16 @@ Its bisections are the pairs $(\varphi,\tilde\varphi)$ with $\varphi\in\mathrm{D
 		Schreiber, Urs. "Modern Physics formalized in modal homotopy type theory." 2016. Available at: \url{https://ncatlab.org/schreiber/files/MPfiMHTT200618.pdf}.
 		
 		\bibitem{Shaw2026P5}
-		Shaw, Barclay L. ``Genesis of Quantum Field Theory: Spectral Realization of the Standard Model.'' \textit{Zenodo preprint} (2026). Available at: \url{https://doi.org/10.5281/zenodo.24260841}.
+		Shaw, Barclay L. ``Genesis of Quantum Field Theory: Spectral Realization of the Standard Model.'' \textit{Zenodo preprint} (2026). Available at: \url{https://doi.org/10.5281/zenodo.25067180}.
 		
 		\bibitem{Shaw2026P9}
-		Shaw, Barclay L. ``Spectral Realization: Mathematical Principles of Natural Philosophy.'' \textit{Zenodo preprint} (2026). Available at: \url{https://doi.org/10.5281/zenodo.24261055}.
+		Shaw, Barclay L. ``Spectral Realization: Mathematical Principles of Natural Philosophy.'' \textit{Zenodo preprint} (2026). Available at: \url{https://doi.org/10.5281/zenodo.25067612}.
 		
 		\bibitem{Shaw2026P2}
-		Shaw, Barclay L. ``Causal Factorization Algebras and the BV Pushforward: Deriving the $L_{\infty}$ Quasi-Isomorphism from Cohesive Topology.'' \textit{Zenodo preprint} (2026). Available at: \url{https://doi.org/10.5281/zenodo.24260627}.
+		Shaw, Barclay L. ``Causal Factorization Algebras and the BV Pushforward: Deriving the $L_{\infty}$ Quasi-Isomorphism from Cohesive Topology.'' \textit{Zenodo preprint} (2026). Available at: \url{https://doi.org/10.5281/zenodo.25066950}.
 		
 		\bibitem{Shaw2026P4}
-		Shaw, Barclay L. ``Spectral Realization, Equivariant Principal $\infty$-Bundles, and the Dagger on $2$-Cells.'' \textit{Zenodo preprint} (2026). Available at: \url{https://doi.org/10.5281/zenodo.24260757}.
+		Shaw, Barclay L. ``Spectral Realization, Equivariant Principal $\infty$-Bundles, and the Dagger on $2$-Cells.'' \textit{Zenodo preprint} (2026). Available at: \url{https://doi.org/10.5281/zenodo.25067103}.
 		
 		\bibitem{Roe1998}
 		Roe, John. Elliptic operators, topology, and asymptotic methods. CRC Press, 2013. %Available at: \url{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/roeindex.pdf}.
@@ -1400,7 +1396,7 @@ Its bisections are the pairs $(\varphi,\tilde\varphi)$ with $\varphi\in\mathrm{D
 		Trans. Amer. Math. Soc. 85 (1957), 181--207.
 		
 		\bibitem{Shaw2026P0}
-		Shaw, Barclay L. ``Reality as Computation: A Conceptual White Paper on the Spectral Realization Program.'' \textit{Zenodo preprint} (2026). Available at: \url{https://doi.org/10.5281/zenodo.24260275}.
+		Shaw, Barclay L. ``Reality as Computation: A Conceptual White Paper on the Spectral Realization Program.'' \textit{Zenodo preprint} (2026). Available at: \url{https://doi.org/10.5281/zenodo.25066598}.
 		
 		\bibitem{Shaw2026}
 		Shaw, Barclay L. \textit{Cosmos \& Consciousness: Mathematical Principles of Natural Philosophy}. Independent publication, 2026. Available at: \url{https://doi.org/10.5281/zenodo.20327471}.
