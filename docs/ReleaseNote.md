@@ -423,9 +423,7 @@ before release changes no row: (a) 71, (b1) 8, (b2) 2, (c) 12, (d) 11.
 
 Kept as historical records, not updated: `docs/CohesivePlan.md` (Stage 12 plan, 25 November),
 `docs/SurveyEF.md`, `docs/SurveyStage20.md`, `docs/SurveyStage22.md`, `docs/SurveyStage24.md`,
-`docs/SurveyStage26.md` (surveys, each frozen at its stage), `docs/release-notes-v1.0.md`,
-`v1.1.md` and `v1.2.md` (drafts written for tags `v1.0`–`v1.2` that were never created: the
-repository has no tags; superseded by this note, and each now says so at its top), and `docs/RemarkAudit.md` (Step 0 audit; current
+`docs/SurveyStage26.md` (surveys, each frozen at its stage), and `docs/RemarkAudit.md` (Step 0 audit; current
 statuses are in the PaperMap). `agda/README.md` opens with its Stage 8 description; its file
 table is current. Signed cards keep their original text, with later notes added above the
 sign-off line.

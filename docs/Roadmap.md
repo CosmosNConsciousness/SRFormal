@@ -4,8 +4,8 @@
 > now, see [`docs/PaperMap.md`](PaperMap.md) (every row, with its class and cards) and
 > [`docs/ReleaseNote.md`](ReleaseNote.md) (summary, counts, ledger groups, what is not done).
 > The papers under `papers/` are now the published versions (Zenodo; DOIs in the README). The
-> "releases" v1.0–v1.2 named below were drafts whose tags were never created; the release being
-> prepared is v1.0 of `docs/ReleaseNote.md`.
+> "releases" v1.0–v1.2 named below were drafts whose tags were never created (the drafts are
+> deleted); the release being prepared is v1.0 of `docs/ReleaseNote.md`.
 
 This is the plan for formalizing P1–P3 (the versions of 2 December 2026 in [`papers/`](../papers),
 read with the decisions of 3 December; the plan began on the versions of 21 November).
@@ -436,7 +436,6 @@ product context into pointed types (card 125). Nothing else is changed.
 | 1 (1 day) | P1 Prop "Stability is a property of the seeding mechanism" at U(1), card 134 (`Cohesion/Stability.agda`). For passes indexed by any D, the intrinsic cell's classes form D → ℤ and the shape cell's class is constant 1 (`shape-class-constant`); the relational half varies (`datum-trivial-at`, `datum-empty-at`) |
 | 2 (half a day) | P1 Lem compactness (iii), card 135 (`Cohesion/VectorFactor.agda`): ʃRᵐ ≃ 1, the projection's cell is invertible, no class (`no-class`), no charge (`no-charge`). (i) and (ii) stay out of reach |
 | 3 (2 days, Lean) | P2's gauge generator as the Bernoulli series in ad_A, card 136 (`HDA/BernoulliVertex.lean`): `gauge_generator_bernoulli` at every nilpotency order; `genB_eq_gen`, `dexpB_eq_dexp` agree with card 133 through ℓ₃. **Blocked:** the L∞ relations on C_N, which are trivial with even ghosts and need the deferred Grassmann-odd ghosts |
-| release | [`release-notes-v1.2.md`](release-notes-v1.2.md), Stages 12–19, for the author to publish |
 
 With Stage 19, P1–P3 is closed: every statement is counted content, specified, or out of reach
 with its missing theory named (PaperMap).

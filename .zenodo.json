@@ -2,6 +2,7 @@
   "upload_type": "software",
   "title": "SRFormal: a machine-checked formalization of the Spectral Realization papers P1–P3 in Lean 4 and Cubical Agda",
   "version": "1.0",
+  "license": "Apache-2.0",
   "creators": [
     { "name": "Shaw, Barclay L." }
   ],

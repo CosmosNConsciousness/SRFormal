@@ -464,12 +464,18 @@ formalized here.
 | P4 | Spectral Realization, Equivariant Principal ∞-Bundles, and the Dagger on 2-Cells | [10.5281/zenodo.25067103](https://doi.org/10.5281/zenodo.25067103) |
 | P5 | Genesis of Quantum Field Theory: Spectral Realization of the Standard Model | [10.5281/zenodo.25067180](https://doi.org/10.5281/zenodo.25067180) |
 | P6 | Cosmological Stabilization of Quantum Gravity: Spectral Realization of the Yang–Mills–Einstein System | [10.5281/zenodo.25067279](https://doi.org/10.5281/zenodo.25067279) |
-| P7 | (not cited in P1–P3) | [10.5281/zenodo.25067390](https://doi.org/10.5281/zenodo.25067390) |
-| P8 | (not cited in P1–P3) | [10.5281/zenodo.25067492](https://doi.org/10.5281/zenodo.25067492) |
+| P7 | Life, Mind, and Conscious Experience: A Quantum Definition through Spectral Realization | [10.5281/zenodo.25067390](https://doi.org/10.5281/zenodo.25067390) |
+| P8 | Culture and Sapience: Spectral Realization of Our Reality | [10.5281/zenodo.25067492](https://doi.org/10.5281/zenodo.25067492) |
 | P9 | Spectral Realization: Mathematical Principles of Natural Philosophy | [10.5281/zenodo.25067612](https://doi.org/10.5281/zenodo.25067612) |
 
-The titles are as P1–P3 cite them. To cite this repository, use
+The titles of P0–P6 and P9 are as P1–P3 cite them; P7 and P8 are not cited by P1–P3. To cite this repository, use
 [`CITATION.cff`](CITATION.cff); its DOI is filled in once Zenodo mints one for the release.
+
+## License
+
+- **Code** (Lean, Agda, scripts): Apache License 2.0, see [LICENSE](LICENSE). Copyright (c) 2026 Barclay L. Shaw.
+- **Documentation** (`docs/` and the blueprint): Creative Commons Attribution 4.0 International (CC BY 4.0), see [LICENSE-docs](LICENSE-docs).
+- **Papers** (`papers/`): under the licences stated on their Zenodo records (DOIs above).
 
 ## Building
 
@@ -543,7 +549,6 @@ Stages 1–19, the phase (d) survey and the survey of phases E and F with its fi
     - P2's gauge generator from the full Bernoulli series, agreeing with card 133 through ℓ₃
       (card 136). The L∞ relations need Grassmann-odd ghosts (deferred).
 
-    Release notes for v1.2: [`docs/release-notes-v1.2.md`](docs/release-notes-v1.2.md).
 20. **Stage 20:** survey of Grassmann-odd ghosts and of upstreaming (no code).
 21. **Stage 21:** Grassmann-odd ghosts. New content cards 137–141:
     - super functions with odd ghosts and antifields, and the BV antibracket;
