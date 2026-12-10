@@ -1,9 +1,9 @@
 # SRFormal v1.0: release note
 
-**Status: prepared for v1.0, not yet tagged.** The author makes the repository public, connects
-Zenodo and tags `v1.0` on `main`; the release DOI is minted by Zenodo then and goes into
-[`CITATION.cff`](../CITATION.cff) (a commented placeholder until then; [`.zenodo.json`](../.zenodo.json)
-needs none, since Zenodo assigns it).
+**Status: released as v1.0** (tag `v1.0`, 10 December 2026). Cite this release as
+doi:[10.5281/zenodo.25069353](https://doi.org/10.5281/zenodo.25069353) (v1.0), and the software in
+all its versions as doi:[10.5281/zenodo.25069352](https://doi.org/10.5281/zenodo.25069352) (concept
+DOI); both are in [`CITATION.cff`](../CITATION.cff).
 State of `main` after the final re-sync before release: the papers under `papers/` are the
 published versions of P1–P3 on Zenodo (below). Against the texts of 9 December 2026 with item 90
 (the end of P1's Rem "Relation to the classical Atiyah sequence", citing Borsten et al. 2026),

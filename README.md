@@ -1,5 +1,7 @@
 # SRFormal
 
+[![DOI](https://zenodo.org/badge/github/1465974914.svg)](https://doi.org/10.5281/zenodo.25069352)
+
 SRFormal machine-checks three papers of the *Spectral Realization* series (P1–P3). The papers
 model a physical process as a sequence of *passes* through the differential cohomology hexagon of
 a cohesive ∞-topos, organized by a causal factorization algebra and a directed bordism category.
@@ -468,8 +470,9 @@ formalized here.
 | P8 | Culture and Sapience: Spectral Realization of Our Reality | [10.5281/zenodo.25067492](https://doi.org/10.5281/zenodo.25067492) |
 | P9 | Spectral Realization: Mathematical Principles of Natural Philosophy | [10.5281/zenodo.25067612](https://doi.org/10.5281/zenodo.25067612) |
 
-The titles of P0–P6 and P9 are as P1–P3 cite them; P7 and P8 are not cited by P1–P3. To cite this repository, use
-[`CITATION.cff`](CITATION.cff); its DOI is filled in once Zenodo mints one for the release.
+The titles of P0–P6 and P9 are as P1–P3 cite them; P7 and P8 are not cited by P1–P3. **How to cite.** The software, all versions: [10.5281/zenodo.25069352](https://doi.org/10.5281/zenodo.25069352)
+(concept DOI). This release, v1.0: [10.5281/zenodo.25069353](https://doi.org/10.5281/zenodo.25069353).
+[`CITATION.cff`](CITATION.cff) gives both.
 
 ## License
 
