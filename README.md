@@ -38,16 +38,18 @@ with what it rests on:
 | (c) | (b2) plus an axiom on R: characteristic 0, Kock–Lawvere, R a ℚ-algebra, or ♭𝔻 ≃ 1 | 12 |
 | (d) | (b2) or (c) plus a cited hypothesis: Myers' form classifiers, or de Rham / the shape of closed manifolds | 11 |
 
-Two statements are proved in both Lean and Agda and count in (a) and (b1), so the column sums to
-104. There are no `sorry`s, no postulates and no new axioms. In the `--cohesion` files the
+Three statements have both Lean and Agda results and count under two letters (two in (a) and
+(b1), one in (a) and (d)), so the column sums to 104. There are no `sorry`s, no postulates and no new axioms. In the `--cohesion` files the
 cohesive axioms, the axioms on the line and the form-classifier hypotheses enter as module
 parameters (see Foundations). The headline pass (`pass-U1`, card
 209) is in (d); [`docs/HeadlineHypotheses.md`](docs/HeadlineHypotheses.md) says what each of its
 hypotheses is used for.
 
-**Scope.** The scope is P1–P3, in their texts of 9 December 2026 ([`papers/`](papers); P1 with one
-sentence added since, at the end of its Rem "Relation to the classical Atiyah sequence", citing
-Borsten et al. 2026 on higher Atiyah sequences, which is cited and not formalized). The other papers the texts cite (P0 and P4–P9) are
+**Scope.** The scope is P1–P3, in their published versions on Zenodo
+(P1 [10.5281/zenodo.25066823](https://doi.org/10.5281/zenodo.25066823),
+P2 [10.5281/zenodo.25066950](https://doi.org/10.5281/zenodo.25066950),
+P3 [10.5281/zenodo.25067027](https://doi.org/10.5281/zenodo.25067027); the LaTeX sources are in
+[`papers/`](papers), and the whole series is listed under [The papers](#the-papers)). The other papers the texts cite (P0 and P4–P9) are
 outside the repository; three rows quoting P4 Thm 8.1 are kept as uncounted references. The scope
 ends at the two-level run of card 214. After the U(1) pass, the promotion to SU(2) is passive on
 the data P1–P3 produce: the promotion datum is contractible and no second pass is seeded. That
@@ -447,6 +449,27 @@ to the value on the state of its class (card 201), and spectra levelwise as Ω-s
 The Lean works with the 1-categorical skeleton: ordinary monoidal categories and `Over`-slices.
 It also works with classes (π₀), and takes the exact sequences of the fracture squares as
 hypotheses. The ∞-level inputs rest on the published theory that the papers cite.
+
+## The papers
+
+The Spectral Realization series, by Barclay L. Shaw, as published on Zenodo. Only P1–P3 are
+formalized here.
+
+| | Title | DOI |
+|---|---|---|
+| P0 | Reality as Computation: A Conceptual White Paper on the Spectral Realization Program | [10.5281/zenodo.25066598](https://doi.org/10.5281/zenodo.25066598) |
+| **P1** | **Spectral Realization: A Constructive Traversal of the Differential Cohomology Hexagon** | [10.5281/zenodo.25066823](https://doi.org/10.5281/zenodo.25066823) |
+| **P2** | **Causal Factorization Algebras and the BV Pushforward: Deriving the L∞ Quasi-Isomorphism from Cohesive Topology** | [10.5281/zenodo.25066950](https://doi.org/10.5281/zenodo.25066950) |
+| **P3** | **Directed Causality, Bidirectional Stability, and the Type Theory of Causal Topological Quantum Field Theories (CTQFTs)** | [10.5281/zenodo.25067027](https://doi.org/10.5281/zenodo.25067027) |
+| P4 | Spectral Realization, Equivariant Principal ∞-Bundles, and the Dagger on 2-Cells | [10.5281/zenodo.25067103](https://doi.org/10.5281/zenodo.25067103) |
+| P5 | Genesis of Quantum Field Theory: Spectral Realization of the Standard Model | [10.5281/zenodo.25067180](https://doi.org/10.5281/zenodo.25067180) |
+| P6 | Cosmological Stabilization of Quantum Gravity: Spectral Realization of the Yang–Mills–Einstein System | [10.5281/zenodo.25067279](https://doi.org/10.5281/zenodo.25067279) |
+| P7 | (not cited in P1–P3) | [10.5281/zenodo.25067390](https://doi.org/10.5281/zenodo.25067390) |
+| P8 | (not cited in P1–P3) | [10.5281/zenodo.25067492](https://doi.org/10.5281/zenodo.25067492) |
+| P9 | Spectral Realization: Mathematical Principles of Natural Philosophy | [10.5281/zenodo.25067612](https://doi.org/10.5281/zenodo.25067612) |
+
+The titles are as P1–P3 cite them. To cite this repository, use
+[`CITATION.cff`](CITATION.cff); its DOI is filled in once Zenodo mints one for the release.
 
 ## Building
 

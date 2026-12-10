@@ -1,5 +1,9 @@
 # SRFormal v1.1: P1–P3, with the Cubical Agda layer
 
+> **Superseded draft, kept as a record.** The tag `v1.1` this note was written for was never
+> created. The release now being prepared is v1.0, described in
+> [`ReleaseNote.md`](ReleaseNote.md); do not paste this note into a release.
+
 Draft release notes for v1.1, for the author to publish. Paste everything below the line into a
 GitHub release with tag `v1.1` on `main` and the title "SRFormal v1.1: P1–P3, with the Cubical
 Agda layer". The links point to the `v1.1` tag. v1.1 covers Stages 8–11, the work since v1.0.

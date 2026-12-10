@@ -1,5 +1,9 @@
 # SRFormal v1.0: P1–P3
 
+> **Superseded draft, kept as a record.** The tag `v1.0` this note was written for was never
+> created. The release now being prepared is v1.0, described in
+> [`ReleaseNote.md`](ReleaseNote.md); do not paste this note into a release.
+
 Release notes for v1.0. Paste everything below the line into the GitHub release, which has tag
 `v1.0` on `main` and the title "SRFormal v1.0: P1–P3". The text is the README's "What is
 formalized" section. Its links point to the `v1.0` tag.

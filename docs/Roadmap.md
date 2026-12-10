@@ -3,6 +3,9 @@
 > **Current state (9 December 2026).** This file is the plan and its history. For what is proved
 > now, see [`docs/PaperMap.md`](PaperMap.md) (every row, with its class and cards) and
 > [`docs/ReleaseNote.md`](ReleaseNote.md) (summary, counts, ledger groups, what is not done).
+> The papers under `papers/` are now the published versions (Zenodo; DOIs in the README). The
+> "releases" v1.0–v1.2 named below were drafts whose tags were never created; the release being
+> prepared is v1.0 of `docs/ReleaseNote.md`.
 
 This is the plan for formalizing P1–P3 (the versions of 2 December 2026 in [`papers/`](../papers),
 read with the decisions of 3 December; the plan began on the versions of 21 November).

@@ -1,0 +1,24 @@
+{
+  "upload_type": "software",
+  "title": "SRFormal: a machine-checked formalization of the Spectral Realization papers P1–P3 in Lean 4 and Cubical Agda",
+  "version": "1.0",
+  "creators": [
+    { "name": "Shaw, Barclay L." }
+  ],
+  "description": "<p>SRFormal checks three papers of the Spectral Realization series in two proof assistants: P1, <i>Spectral Realization: A Constructive Traversal of the Differential Cohomology Hexagon</i>; P2, <i>Causal Factorization Algebras and the BV Pushforward: Deriving the L∞ Quasi-Isomorphism from Cohesive Topology</i>; P3, <i>Directed Causality, Bidirectional Stability, and the Type Theory of Causal Topological Quantum Field Theories (CTQFTs)</i>.</p><p>The algebra and combinatorics are in Lean 4 with Mathlib; the homotopy-theoretic and cohesive parts are in Cubical Agda (<code>--safe</code>, with <code>--cohesion</code> for the synthetic cohesive layer). 101 paper statements are counted, as stated or in an explicitly restricted form, each with a statement card and an axiom-ledger entry. There is no <code>sorry</code>, no postulate and no new axiom; the cohesive axioms and the cited hypotheses enter as module parameters. See <code>docs/ReleaseNote.md</code> for what is proved, the ledger and the foundations caveats.</p>",
+  "keywords": [
+    "formalization",
+    "Lean 4",
+    "Mathlib",
+    "Cubical Agda",
+    "cohesive homotopy type theory",
+    "differential cohomology",
+    "homological perturbation lemma",
+    "topological quantum field theory"
+  ],
+  "related_identifiers": [
+    { "identifier": "10.5281/zenodo.25066823", "relation": "isSupplementTo", "scheme": "doi", "resource_type": "publication-preprint" },
+    { "identifier": "10.5281/zenodo.25066950", "relation": "isSupplementTo", "scheme": "doi", "resource_type": "publication-preprint" },
+    { "identifier": "10.5281/zenodo.25067027", "relation": "isSupplementTo", "scheme": "doi", "resource_type": "publication-preprint" }
+  ]
+}

@@ -1,28 +1,42 @@
-# SRFormal: release note (draft, not published)
+# SRFormal v1.0: release note
 
-**Status: draft for the author's review. Not published, not tagged, not sent anywhere.**
-State of `main` on 9 December 2026, after the read-only audit of 82a1779 and the four pull
-requests that answer it (#67–#70, §6), the rounds of 9 December (#71–#83), the last round
-before release (#84–#87) and the pre-release cleanup round, documentation only, which answers
-the audit of 98034d8 (#88 onward; `docs/Audit.md`, last section). The papers are the
-texts of 9 December 2026 (the paper pass of 9 December, Digest §28), installed under `papers/` in the
-re-sync of 9 December; P1 since then with one added sentence (item 90: the end of Rem "Relation to
-the classical Atiyah sequence", citing Borsten et al. 2026), copied from the author's file in the
-cleanup round. No paper file was edited. The repository is prepared for an outside, read-only audit
-(one was made of 82a1779 and one of 98034d8; `docs/Audit.md`, the last two sections): the README's first screen gives, for a reader new to the series, what is proved (three points),
-the ledger table and the scope; the detailed list, the full ledger and the foundations caveats follow.
+**Status: prepared for v1.0, not yet tagged.** The author makes the repository public, connects
+Zenodo and tags `v1.0` on `main`; the release DOI is minted by Zenodo then and goes into
+[`CITATION.cff`](../CITATION.cff) (a commented placeholder until then; [`.zenodo.json`](../.zenodo.json)
+needs none, since Zenodo assigns it).
+State of `main` after the final re-sync before release: the papers under `papers/` are the
+published versions of P1–P3 on Zenodo (below). Against the texts of 9 December 2026 with item 90
+(the end of P1's Rem "Relation to the classical Atiyah sequence", citing Borsten et al. 2026),
+the published texts change the abstracts, cite P1 §2.2's fully faithful embedding to SGA 4 and
+HTT in place of the Stacks Project, and carry the published DOIs in their bibliographies. No
+numbered statement changed; one PaperMap row was re-quoted (card 187, cited) and no count moved.
+The paper files are the author's, copied unchanged; the repository's work edits none of them. Before release the repository had two outside,
+read-only audits (of 82a1779 and of 98034d8; `docs/Audit.md`, the last two sections), each
+answered by a round of pull requests (§6).
 
 SRFormal checks the three Spectral Realization papers in two proof assistants:
 
-- P1, *Spectral Realization: A Constructive Traversal of the Differential Cohomology Hexagon*;
+- P1, *Spectral Realization: A Constructive Traversal of the Differential Cohomology Hexagon*,
+  doi:[10.5281/zenodo.25066823](https://doi.org/10.5281/zenodo.25066823);
 - P2, *Causal Factorization Algebras and the BV Pushforward: Deriving the L∞ Quasi-Isomorphism
-  from Cohesive Topology*;
+  from Cohesive Topology*, doi:[10.5281/zenodo.25066950](https://doi.org/10.5281/zenodo.25066950);
 - P3, *Directed Causality, Bidirectional Stability, and the Type Theory of Causal Topological
-  Quantum Field Theories (CTQFTs)*.
+  Quantum Field Theories (CTQFTs)*, doi:[10.5281/zenodo.25067027](https://doi.org/10.5281/zenodo.25067027).
+
+All three are by Barclay L. Shaw. The other papers of the series, cited by P1–P3 and not
+formalized: P0 [10.5281/zenodo.25066598](https://doi.org/10.5281/zenodo.25066598),
+P4 [10.5281/zenodo.25067103](https://doi.org/10.5281/zenodo.25067103),
+P5 [10.5281/zenodo.25067180](https://doi.org/10.5281/zenodo.25067180),
+P6 [10.5281/zenodo.25067279](https://doi.org/10.5281/zenodo.25067279),
+P9 [10.5281/zenodo.25067612](https://doi.org/10.5281/zenodo.25067612); and, not cited by P1–P3,
+P7 [10.5281/zenodo.25067390](https://doi.org/10.5281/zenodo.25067390) and
+P8 [10.5281/zenodo.25067492](https://doi.org/10.5281/zenodo.25067492). Titles are in the README
+("The papers").
 
 The algebra and combinatorics are in Lean 4 with Mathlib. The homotopy-theoretic and cohesive
-parts are in Cubical Agda (`--safe`). Every formal result has a signed statement card that quotes
-the paper and lists the differences. `docs/PaperMap.md` is the map from paper statements to
+parts are in Cubical Agda (`--safe`). Every formal result has a statement card that quotes the paper
+and lists the differences; every card behind a counted row is signed (four specification cards,
+121–123 and 126, carry an open sign-off line). `docs/PaperMap.md` is the map from paper statements to
 cards.
 
 ## 0. In brief
@@ -75,6 +89,30 @@ not been checked here.
 
 **Axioms.** No `sorry`, no postulates, no new axioms. In the `--cohesion` files the cohesive
 axioms, the axioms on the line and the form-classifier hypotheses enter as module parameters.
+
+**Foundations caveats** (README, "Foundations", gives the details):
+- *Lean is classical.* Every Lean result uses only `propext`, `Quot.sound` and
+  `Classical.choice`; choice appears in all 71 Lean rows because Mathlib is classical. The
+  constructivity claims of the papers are certified in Cubical Agda (§2), not in Lean.
+- *The cohesive layer is axiomatic.* It works in Shulman's real-cohesive HoTT with Myers' smooth
+  reals, using Agda's `--cohesion` flag; the axioms (crisp induction principles, real cohesion,
+  the line R with characteristic 0, Kock–Lawvere, R a ℚ-algebra, ♭𝔻 ≃ 1) are types taken as
+  module parameters, so every result holds in any model of the axioms it takes. Their common
+  intended model is Schreiber's SynthDiff∞Grpd; soundness of crisp type theory with univalent
+  universes in ∞-toposes is itself conjectural (Shulman Rem 7.5, Myers Rem 1.5.4), so "holds in
+  the model" is the intended reading, not a theorem here.
+- *Cited hypotheses.* Myers' form classifiers (`FormData`, `FormResolution`), the shape of closed
+  manifolds (`ClosedManifoldShape`) and de Rham's theorem (Myers Conj 3.3.8) are types in
+  `Cohesion/Cited.agda`, never assumed globally. The headline `pass-U1` rests on the first
+  (group (d)). P1 §2.2's model of the axioms, Sh_∞(Cart_ℑ), is cited (card 187), not built.
+- *1-categorical skeleton.* The Lean works with ordinary monoidal categories, slices and π₀
+  classes; the (∞,1)-layer (∞-operads, factorization homology, Lurie's theorem) is cited, not
+  formalized. Several counted rows are restricted for this reason (r011, for instance).
+- *No Lean–Agda bridge.* The two systems share no terms; the correspondence is made in the cards
+  and the PaperMap (README, "The Agda–Lean seam").
+- *Restricted forms.* 64 of the 101 counted rows are proved with an extra hypothesis or in a
+  restricted form (often at U(1), n = 1, coefficientwise in ϰ, or finitely generated); each
+  card says exactly how.
 
 **Open items** are in §5. The hypotheses of the headline theorem, and what each would cost to
 remove, are in `docs/HeadlineHypotheses.md` (#86).
@@ -370,20 +408,24 @@ difference of presentation, recorded on card 125, not an error in P1.
 | #85 | Last round before release, item 1: dynamics — at U(1) δ = 0, the HPL returns the free data and the chain is constant (`u1_dynamics`); the non-abelian chain order by order in ϰ (what is proved, and what P2 asserts beyond it: the completion, ϰ = 1); the Lean–Agda link to `pass-U1` as a PaperMap matching (card 215, README seam) |
 | #86 | Last round before release, item 2: scoping report on the hypotheses of `pass-U1`, no implementation (docs/HeadlineHypotheses.md, linked from card 209 and the README) |
 | #87 | Last round before release, item 3: this note brought up to date (§0, counts, scope boundary, open items); the README's first screen for an outside reader (what is proved, the ledger table, the scope); `scripts/Axioms.lean` lists card 215's results (922) |
+| #88–#93 | Pre-release cleanup round (audit of 98034d8), items 1–6: README first screen and this note; stale and wrong text; `HeadlineHypotheses.md` corrections; the P3 page; the counting checks (r026, r085, r072, r087/r088); P1 with item 90 (Borsten et al.) |
+| this PR | Final re-sync before release: the published P1–P3 installed; card 187 and its row re-quoted (SGA 4 and HTT in place of Stacks 00XT); the published DOIs throughout; this note finalized for v1.0; `CITATION.cff` and `.zenodo.json` |
 
 Groups after #66: (a) 80, (b) 13, (c) 17, (d) 5. After #70, with FormData in (d), the split of
 (b), and the counting rule: (a) 72, (b1) 8, (b2) 2, (c) 12, (d) 10.
 After #75 and #78–#87 the groups are unchanged: (a) 72, (b1) 8, (b2) 2, (c) 12, (d) 10. The new
 names sit in rows already in their group (card 215's in r094, (a)). After item 5 of the cleanup
 round (audit of 98034d8): r088 becomes a second row of r087 and r072 gains the Agda proof
-`Bc-contr`, so (a) 71, (b1) 8, (b2) 2, (c) 12, (d) 11 (101 counted rows).
+`Bc-contr`, so (a) 71, (b1) 8, (b2) 2, (c) 12, (d) 11 (101 counted rows). The final re-sync
+before release changes no row: (a) 71, (b1) 8, (b2) 2, (c) 12, (d) 11.
 
 ## 7. Documents that describe an earlier state
 
 Kept as historical records, not updated: `docs/CohesivePlan.md` (Stage 12 plan, 25 November),
 `docs/SurveyEF.md`, `docs/SurveyStage20.md`, `docs/SurveyStage22.md`, `docs/SurveyStage24.md`,
 `docs/SurveyStage26.md` (surveys, each frozen at its stage), `docs/release-notes-v1.0.md`,
-`v1.1.md` and `v1.2.md` (tied to their tags), and `docs/RemarkAudit.md` (Step 0 audit; current
+`v1.1.md` and `v1.2.md` (drafts written for tags `v1.0`–`v1.2` that were never created: the
+repository has no tags; superseded by this note, and each now says so at its top), and `docs/RemarkAudit.md` (Step 0 audit; current
 statuses are in the PaperMap). `agda/README.md` opens with its Stage 8 description; its file
 table is current. Signed cards keep their original text, with later notes added above the
 sign-off line.

@@ -1,5 +1,9 @@
 # SRFormal v1.2: P1–P3 closed, with the cohesive layer and the fidelity audit
 
+> **Superseded draft, kept as a record.** The tag `v1.2` this note was written for was never
+> created. The release now being prepared is v1.0, described in
+> [`ReleaseNote.md`](ReleaseNote.md); do not paste this note into a release.
+
 Draft release notes for v1.2, for the author to publish. Paste everything below the line into a
 GitHub release with tag `v1.2` on `main` and the title "SRFormal v1.2: P1–P3 closed, with the
 cohesive layer and the fidelity audit". The links point to the `v1.2` tag. v1.2 covers Stages
