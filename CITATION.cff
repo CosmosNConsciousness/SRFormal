@@ -8,9 +8,12 @@ authors:
   - family-names: Shaw
     given-names: "Barclay L."
 repository-code: "https://github.com/CosmosNConsciousness/SRFormal"
-# Release DOI: to be filled in after Zenodo mints it for the v1.0 release, as
-# doi: 10.5281/zenodo.<record-id>
-# date-released: <YYYY-MM-DD of the v1.0 tag>
+doi: 10.5281/zenodo.25069352
+date-released: 2026-12-10
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25069353
+    description: "v1.0"
 abstract: >-
   SRFormal checks three papers of the Spectral Realization series in two proof
   assistants: P1, Spectral Realization: A Constructive Traversal of the
